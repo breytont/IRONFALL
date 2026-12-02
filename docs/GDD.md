@@ -1,0 +1,93 @@
+# IRONFALL — Game Design Document
+
+**Status:** Living design reference; reconciled with v0.10.7 on 2026-12-02.  
+**Audience:** Owner, designers, developers, AI collaborators.  
+**Implementation details:** [TDD](TDD.md) | [Art guide](ART_GUIDE.md) | [Current checkpoint](HANDOFF.md)
+
+## 1. Concept and pillars
+
+IRONFALL is a single-player, top-down military science-fiction mech roguelite. Choose a specialized mech and survive a progressively more capable conventional military force. A run begins with infantry and escalates into combined-arms engagements with light vehicles, tanks, carriers, aircraft, enemy mechs and siege bosses.
+
+- **Grounded military sci-fi:** familiar mechanical hardware extrapolated into the future. Conventional firearms, rockets, missiles and limited energy weapons belong; avoid magical effects, cartoon designs or arbitrary technology.
+- **Accessible tactical power fantasy:** automatic weapons and a small number of active abilities keep controls approachable, while positioning, cover, facing, target choice and chassis specialties matter. A mech should feel heavier and more dangerous than infantry, without making later waves trivial.
+- **Meaningful chassis identity:** distinct mobility, armor, crushing capability, starting weapon and class ability. Avoid homogenizing all chassis through upgrades.
+- **A battlefield that changes:** destroyed vegetation, structures, wrecks and environmental obstacles matter during a sector.
+- **Finite meaningful choices:** cap weapon slots and upgrade trees. Depth comes from combinations, tactical tradeoffs and a branching operation, not excessive inventory management.
+- **Browser and mobile viability:** playable on desktop and Android with readable art, touch controls and scalable effects; performance is a design constraint, not a late afterthought.
+
+## 2. Core loop
+
+Hangar: select a chassis, spend permanent research cores, select a starting region. Deploy into a sector, maneuver, auto-engage visible enemies, use dash/abilities, destroy threats and collect scrap. Survive the wave and resolve incoming fire; a short salvage period precedes refit. Buy, upgrade, modify or replace weapons, repair/upgrade the chassis and choose auxiliary/experimental systems when available. Continue until victory or death; retain permanent research progress and start a fresh run.
+
+A full operation has **12 waves in three sectors** (four waves per sector). Damage, destruction and salvage persist between waves in a sector. On changing sectors, part of uncollected scrap is recovered and the new battlefield is generated. Routes branch after waves 4 and 8. Boss threats occur late; exact encounter composition is governed by code and may be tuned.
+
+## 3. Player chassis
+
+Baseline values before permanent research and refits; speed in world units/second, armor is a mitigation stat (not percent). The five approved names and internal IDs are fixed unless explicitly changed.
+
+| Chassis | ID | Role / weight | HP | Speed | Armor | Damage multiplier | Starter | Class ability |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| Wraith | scout | Light reconnaissance | 100 | 250 | 0 | 1.05 | Machine gun | Vector thrust: 4 s, speed and damage reduction |
+| Vanguard | assault | Medium assault | 155 | 200 | 12 | 1.00 | Autocannon | Combat overdrive: 6 s, faster firing |
+| Longbow | marksman | Light fire support | 115 | 225 | 6 | 1.10 | Guided missile | Fire control: 7 s, range/damage/precision |
+| Kodiak | breacher | Heavy close assault | 185 | 185 | 22 | 1.04 | Rocket launcher | Breach charge: extended crushing dash |
+| Bastion | heavy | Heavy siege | 220 | 150 | 27 | 1.14 | Heavy railgun | Siege stance: 7 s, armor/range at cost of speed |
+
+Wraith, Vanguard and Bastion are initially available; Longbow and Kodiak unlock through Technology research. Each chassis has at most three weapon slots. Light/medium/heavy mass determines crushing and terrain interaction; do not equate armor stat with weight.
+
+## 4. Combat and weapon systems
+
+Current weapons are the light machine gun (machine), autocannon (cannon), heavy railgun (heavy), pulse laser (laser), guided missile (missile) and rocket launcher (rocket). They occupy different ranges, damage profiles, fire rates and penetration/splash roles. A build may carry at most three; weapon level is capped at 10, with milestones at 5 and 10. Each weapon has four permitted modification paths, up to rank 3 per path, gated at weapon levels 2/4/6. Experimental refits are limited to one per weapon and depend on objective rewards. Read WEAPONS, MODS, MOD_PATHS and EXP in source before changing values.
+
+Auto-targeting engages visible hostiles within weapon range; mouse aim is an alternative. Weapons fire automatically. Dash, class ability and auxiliary action are the active combat inputs. Side mounts visually belong in the arm positions below torso artwork; a third mount is above the body. Future direction: limit firing arcs relative to torso rotation; **deferred**, current weapons still rotate freely. Preserve the distinction between movement heading, weapon aim and eventual torso-rotation design.
+
+Armor mitigation is nonlinear; heavy units resist light weapons, and armored enemy front/side/rear protection differs. Projectiles can be blocked by structures; piercing, homing and explosive splash are weapon-specific. Telegraphs for rocket attacks, artillery and airstrikes must remain readable. Mech death includes a reactor explosion and wreckage.
+
+## 5. Opponents
+
+| Family | Tactical role |
+| --- | --- |
+| Infantry | Numerous mobile threats; squads and leaders, massed attacks, rout behavior |
+| Rocket infantry | Telegraphs and anti-armor explosive threat |
+| Radio operators | Call air strikes; priority targets |
+| Mortar crews | Delayed area bombardment |
+| Light vehicles | Mobile harassment / flanking |
+| APC | Delivers infantry and supports fire; destroying it before unloading matters |
+| Tanks | Heavy armor and directional vulnerability |
+| Turrets | Fortified emplacements and static threats |
+| VTOL gunships | Mobile aircraft with attack phases |
+| Standard enemy mech | Higher-tier armored combatant, final dedicated art pending |
+| Siege Colossus | Large siege boss, final dedicated art pending |
+
+Special encounter waves include infantry onslaught, mechanized assault, air superiority and ground offensive. Encounter variety and branching routes prevent every run being identical. Exact schedule/randomization lives in wavePlan and randomizeSpecials.
+
+## 6. World and objectives
+
+| Sector | Route A | Route B |
+| --- | --- | --- |
+| 1 | Verdant frontier (forest) | Saffron wastes (desert) |
+| 2 | Ashgate city | Breakwater port (coast) |
+| 3 | Redline industrial | Ironwall fortress |
+
+Each location has a distinct palette, layout, terrain/cover profile, defenses and deployment reward. Buildings may be modular, with damaged sections and ruins; vegetation, crates, fuel and wreckage interact with movement and weapons. Higher-weight units can crush appropriate obstacles; otherwise ruins/wrecks may slow movement. Daylight changes over waves.
+
+Optional objectives include supply recovery, depot destruction, radar destruction and holding a location. Rewards grant additional scrap and experimental refit opportunities. Telegraphs, markers, collision and salvage must remain legible on small screens.
+
+## 7. Progression and economy
+
+- Scrap is earned from enemies, wave completion and optional objectives, collected during runs and spent at refit. Five chassis upgrades (hull, armor, engine, power, magnet) are capped at rank 5. Equipment resets each new run.
+- Permanent research uses cores and is split across Engineering, Weapons, Logistics and Technology. Current RESEARCH table contains 24 paths and 76 total maximum ranks; unlocks include two chassis and four auxiliary systems. Research persists locally; no account/backend is required.
+- One auxiliary slot: active protection (passive interception), smoke, repair module or signal jammer. Additional abilities should justify their input and UI cost rather than stack indefinitely.
+- Avoid gratuitous power creep and economy inflation. Test early and later runs with both fresh and researched chassis.
+
+## 8. Controls and presentation
+
+Desktop: WASD/arrows movement, Space dash, Q chassis ability, E auxiliary, M toggle aim, Esc pause. Android: virtual movement stick, dash and HUD ability controls, auto-aim. Support landscape and avoid UI overlap at narrow viewport sizes. Keep attack telegraphs, damage feedback, salvage and objective markers clear at actual zoom.
+
+A grounded, weathered military visual family and layered audio are already established. See [ART_GUIDE](ART_GUIDE.md) for mandatory image workflow and visual constraints.
+
+## 9. Direction and non-goals
+
+Current priority: finish dedicated enemy mech and boss artwork, then revisit deferred arcs and test/tune the full campaign. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
+
+Do not introduce multiplayer, an open world, a large inventory, a major engine migration, additional chassis or unrelated weapon classes without owner approval. These are scope guardrails for the current browser prototype, not a claim that future extensions are impossible.
