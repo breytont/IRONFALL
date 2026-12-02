@@ -56,8 +56,8 @@ Armor mitigation is nonlinear; heavy units resist light weapons, and armored ene
 | Tanks | Heavy armor and directional vulnerability |
 | Turrets | Fortified emplacements and static threats |
 | VTOL gunships | Mobile aircraft with attack phases |
-| Standard enemy mech | Higher-tier armored combatant, final dedicated art pending |
-| Siege Colossus | Large siege boss, final dedicated art pending |
+| Standard enemy mech | Higher-tier armored combatant, provisional art integrated |
+| Siege Colossus | Large siege boss, provisional art integrated |
 
 Special encounter waves include infantry onslaught, mechanized assault, air superiority and ground offensive. Encounter variety and branching routes prevent every run being identical. Exact schedule/randomization lives in wavePlan and randomizeSpecials.
 
@@ -88,6 +88,6 @@ A grounded, weathered military visual family and layered audio are already estab
 
 ## 9. Direction and non-goals
 
-Current priority: finish dedicated enemy mech and boss artwork, then revisit deferred arcs and test/tune the full campaign. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
+Current priority: both enemy mech assemblies are provisionally accepted; next planned task is deferred weapon mounting/firing arcs, then campaign testing and tuning. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
 
 Do not introduce multiplayer, an open world, a large inventory, a major engine migration, additional chassis or unrelated weapon classes without owner approval. These are scope guardrails for the current browser prototype, not a claim that future extensions are impossible.
