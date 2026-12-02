@@ -1,6 +1,6 @@
 # IRONFALL — Art direction and production guide
 
-**Status:** Living, mandatory continuity reference. Baseline: v0.10.9 (2026-12-02).  
+**Status:** Living, mandatory continuity reference. Baseline: v0.11.0 (2026-12-02).  
 **Owner-approved workflow:** the successful Longbow component-by-component process.  
 See [HANDOFF](HANDOFF.md) for the current pending asset and [TDD](TDD.md) for the renderer.
 
@@ -53,7 +53,7 @@ Do not generate a composite mech then cut out its legs or weapons as a substitut
 
 ### D. Assemble in live renderer / Asset Lab
 
-Use mechRender, drawMount and mountPosition; inspect the actual compositing and gait used in combat. Current player layering: shadow, legs, side/arm weapons below body, torso, optional third weapon above body. For enemies, inspect the equivalent renderer path; currently it uses a different armed path, so adapt only the visual layering if necessary and keep hit/shot origin consistent. Do not introduce firing arc restrictions while changing art unless separately authorized.
+Use mechRender, drawMount, playerMountAt/enemyMechMounts and muzzlePoint; inspect the actual compositing and gait used in combat. The torso is now independent of leg heading; arm mounts are relative to torso and clamped to ±75°, with optional 360° top slot. Current player layering: shadow, legs, side/arm weapons below body, torso, optional third weapon above body. Enemies use the same shared mount geometry for visual and projectile origins; preserve this alignment, including both boss guns. Do not introduce firing arc restrictions while changing art unless separately authorized.
 
 Preview standing, walking, turning, firing, different body and weapon headings, lighting and zoom. Show real collision radius and mount/muzzle anchors. Check limbs connect while gait moves, shadows and rotations make sense, and weapon tips align with projectile origins. Confirm actual gameplay view as well as a high-zoom inspection. Include a side-by-side with an existing mech if scale/identity is uncertain.
 
