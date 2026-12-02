@@ -17,7 +17,7 @@ The single file evolved through sequential extensions and overrides. A function 
 | --- | --- |
 | Configuration | MECHS, WEAPONS, ENEMIES, UPGRADES, RESEARCH, ABILITIES, AUX, MAPS, ROUTES |
 | Lifecycle | setState, menu, startRun, beginWave, shop, routeMenu, finish, pause |
-| Encounter planning | wavePlan, randomizeSpecials, spawn, spawnGroup, updateSquads, specialAI, groundMove |
+| Encounter planning | wavePlan, randomizeSpecials, ungroupedWavePlan, buildFormationPackets, legacySpawnDelay, spawnFormationGroup, spawn, spawnGroup, updateSquads, specialAI, groundMove |
 | Simulation | loop, update, updateDeath, movePlayer, updateSystems, updateObjective |
 | Combat | playerMountAt, mountPose, mountPosition, enemyMechMounts, muzzlePoint, weaponSpriteLength, updatePlayerWeapons, getWeapon, fire, updateBullets, lineHit, hitEnemy, playerDamage, armorFacing, explode |
 | Environment | makeWorld, moduleBuilding, hitProp, drawRuin, addWreck, wreckThreshold, ruinThreshold |
@@ -40,6 +40,15 @@ The single file evolved through sequential extensions and overrides. A function 
 ## 4. Simulation and mechanics
 
 v0.10.7 uses requestAnimationFrame with a fixed 1/60-second simulation step. Accumulate wall-clock delta, cap accumulated time at 0.20 s and allow at most 12 catch-up steps per callback. Render separately at the selected frame target; inactive screens render less frequently. At sustained extreme overload, bounded catch-up necessarily drops time, so the fix is not a guarantee against all slowdowns. Preserve pause/resume and state transition boundaries.
+
+### Combined-arms arrival scheduler (v0.11.1)
+
+- The last wavePlan override wraps ungroupedWavePlan, preserving every original descriptor, including squad sizes, special roles and APC passenger counts. buildFormationPackets is a pure planner (optional injected RNG); it creates a flat queue with formation id/label/index/count/back/side metadata and delayAfter. Existing HUD and completion logic still consume the flat queue.
+- Packet construction reserves eligible mixed groups first, then randomly groups remaining contacts and shuffles packet order. The original first radio contact (if any) and separate boss entries at the end are retained. Special mechanized waves keep their convoy descriptors; air-superiority waves cluster VTOLs into wings of up to four.
+- legacySpawnDelay gives the old per-descriptor delay. For each packet, a short stagger (up to 0.65 s) separates detachments; the final descriptor carries the remaining delay budget. The sum is conserved, not the exact time of each individual spawn or the end of the fight.
+- spawnFormationGroup captures the actual first unit's spawn position and heading, then offsets remaining groups around it. Ground squads and APCs use spawnGroup; other descriptors use spawn with the same position fallback checks. Reset activeFormation and lastFormationLabel at wave start. If a new detachment would appear within 380 units of the player, use default placement. Existing obstacle/edge fallbacks can separate a group. No persistent vehicle/escort AI, unit stats or aiming rules changed.
+- Diagnostics adds the last contact label. Do not mistake it for a guarantee all units remain together. Larger arrival peaks can affect difficulty and real frame rate; measure before further balancing.
+- Validation at introduction: 6,480 randomized plans retained original descriptors and delay budget; mock-runtime spawn test across 12 waves verified counts and positions on empty terrain (1,177 units, 259 grouped detachment anchors). Mock combat at 30/15 FPS preserved 30 s simulation, firing arcs and pause. Device benchmark not performed.
 
 Projectile hit testing uses swept segments rather than only testing the final position. lineHit performs cheap axis rejection before segment-circle intersection. updateBullets uses a 128-world-unit collision grid for static props; the grid is rebuilt when the array identity/count changes. It indexes object extents and deduplicates query results while preserving original order. A dynamic enemy grid is used when at least eight bullets exist and a player projectile is present. Dead objects remain excluded at collision time. If introducing moving props, mid-pass movement or same-length array replacement, reconsider invalidation/index correctness.
 
