@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.10.9 — Siege Colossus (provisional art)
+
+- Integrated provisionally accepted Review 01 torso, reversed/darkened Bastion overhead legs and twin heavy weapons.
+- Shared combat/Asset Lab assembly; existing gameplay, collision radius and three-projectile attack preserved.
+- Both inline scripts compile; nine targeted gameplay/performance sections and unrelated sprite bytes unchanged. Browser deployment and actual mobile frame rate not verified.
+- Next planned task: weapon mounts and firing arcs, when requested. Both enemy art assemblies may be refined later.
+
 ## v0.10.8 — Standard enemy mech (provisional art)
 
 - Integrated the owner-accepted Review 02 torso and reversed, darkened overhead leg silhouettes; retained existing autocannon.
