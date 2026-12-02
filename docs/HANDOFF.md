@@ -40,6 +40,8 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 
 ## Resume here: Siege Colossus boss artwork
 
+**Review 01 available:** [Assembled Siege Colossus preview](https://breytont.github.io/IRONFALL/preview/colossus.html). Generated isolated heavier torso, trimmed/rotated into +X runtime copy (94 × 96 WebP); reused approved Bastion left/right overhead leg geometry, with the same horizontal reversal and dark charcoal/red palette conversion as accepted hostile Review 02. Two heavy weapons mounted under the torso. Preview uses current Asset Lab renderer, boss scale 1.85, gameplay radius 47 unchanged. Preview commit a923a4a; production index.html untouched. Syntax validation passed for preview and patched game scripts. Actual browser appearance and Pages publication not independently verified. Owner visual review pending. The next step is review of the **assembled** mech, not generation of additional isolated components. Original high-resolution torso is not archived in GitHub.
+
 1. Inspect approved player and provisionally accepted hostile components in the current game. Retrieve actual existing overhead geometry before producing new art.
 2. Develop a distinct heavier boss silhouette, with a charcoal/red faction palette and substantial armor. Preserve the existing boss radius and mechanics.
 3. Generate an isolated overhead torso and independent overhead leg components, or adapt verified overhead geometry if generation fails. Do not create upright legs or composite sheets. Follow ART_GUIDE and stop repeating failed methods.
