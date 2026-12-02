@@ -59,7 +59,7 @@ Armor mitigation is nonlinear; heavy units resist light weapons, and armored ene
 | Standard enemy mech | Higher-tier armored combatant, provisional art integrated |
 | Siege Colossus | Large siege boss, provisional art integrated |
 
-Special encounter waves include infantry onslaught, mechanized assault, air superiority and ground offensive. Encounter variety and branching routes prevent every run being identical. Exact schedule/randomization lives in wavePlan and randomizeSpecials.
+Special encounter waves include infantry onslaught, mechanized assault, air superiority and ground offensive. v0.11.1 adds randomized combined-arms arrival packets: massed infantry squads, light patrols, armored infantry groups, APC convoys with VTOL escorts, mech assault groups, mortar support and VTOL wings. Preserve progression and existing roster budgets, but create distinct concentrations of pressure and intervals between them. Ground and air detachments approach from a shared direction; existing unit behavior is retained after arrival. Dedicated mechanized and air-superiority encounters retain their original identities. Exact roster and packet schedule live in wavePlan, randomizeSpecials and buildFormationPackets.
 
 ## 6. World and objectives
 
@@ -88,6 +88,6 @@ A grounded, weathered military visual family and layered audio are already estab
 
 ## 9. Direction and non-goals
 
-Current priority: both enemy mech assemblies are provisionally accepted and the first-pass weapon mounting/firing arcs are implemented. Next: playtest arcs and campaign pacing, then balance and tune. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
+Current priority: both enemy mech assemblies are provisionally accepted; owner likes the current aiming and balance. Combined-arms arrival formations are implemented in v0.11.1. Next: playtest their variety, cohesion and pressure without speculative balance changes. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
 
 Do not introduce multiplayer, an open world, a large inventory, a major engine migration, additional chassis or unrelated weapon classes without owner approval. These are scope guardrails for the current browser prototype, not a claim that future extensions are impossible.
