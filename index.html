@@ -310,8 +310,8 @@ const RASTER10=(()=>{
   c.save();c.scale(s,s);c.rotate(body);if(opts.shadow!==false)shadow(c,0,0,23,bh*.55);const step=Math.sin(walk)*4.3;
   if(col==='#514c43'||col==='#67645b')c.filter='grayscale(0.75) brightness(0.62)';
   const legX=k==='scout'?-16.5:-bw*.87;image(c,k+'_legL',legX+step,-side-lh/2,lw,lh);image(c,k+'_legR',legX-step,side-lh/2,lw,lh);
-  c.rotate(a-body);image(c,k+'_body',-bw*.43,-bh/2,bw,bh);c.filter='none';
-  if(armed)drawMount(c,hostile?'cannon':kind==='scout'?'machine':kind==='heavy'?'heavy':kind==='breacher'?'rocket':kind==='marksman'?'missile':'cannon',1,0);c.restore();
+  image(c,k+'_body',-bw*.43,-bh/2,bw,bh);c.filter='none';
+  if(armed)drawMount(c,hostile?'cannon':kind==='scout'?'machine':kind==='heavy'?'heavy':kind==='breacher'?'rocket':kind==='marksman'?'missile':'cannon',1,a-body);c.restore();
  };
  const lengths={machine:32,cannon:41,heavy:49,laser:37,missile:28,rocket:30};
  drawMount=function(c,id,lv,rotation,recoil=0,mountR=0){if(!ready(id))return oldMount(c,id,lv,rotation,recoil);let w=id==='machine'&&mountR?9+(.68*mountR+12)/(mountR/23):lengths[id]||35,i=images[id],h=Math.min(id==='rocket'||id==='missile'?22:15,w*i.naturalHeight/i.naturalWidth);c.save();c.rotate(rotation);c.translate(-recoil*3,0);image(c,id,-9,-h/2,w,h);for(let j=0;j<Math.min(4,Math.floor((lv-1)/2));j++)rect(c,-7+j*3,-h/2-1,2,2,WEAPONS[id].color);c.restore()};
