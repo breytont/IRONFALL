@@ -39,7 +39,7 @@ Wraith, Vanguard and Bastion are initially available; Longbow and Kodiak unlock 
 
 Current weapons are the light machine gun (machine), autocannon (cannon), heavy railgun (heavy), pulse laser (laser), guided missile (missile) and rocket launcher (rocket). They occupy different ranges, damage profiles, fire rates and penetration/splash roles. A build may carry at most three; weapon level is capped at 10, with milestones at 5 and 10. Each weapon has four permitted modification paths, up to rank 3 per path, gated at weapon levels 2/4/6. Experimental refits are limited to one per weapon and depend on objective rewards. Read WEAPONS, MODS, MOD_PATHS and EXP in source before changing values.
 
-Auto-targeting engages visible hostiles within weapon range; mouse aim is an alternative. Weapons fire automatically. Dash, class ability and auxiliary action are the active combat inputs. Side mounts visually belong in the arm positions below torso artwork; a third mount is above the body. Future direction: limit firing arcs relative to torso rotation; **deferred**, current weapons still rotate freely. Preserve the distinction between movement heading, weapon aim and eventual torso-rotation design.
+Auto-targeting engages visible hostiles within weapon range; mouse aim is an alternative. Weapons fire automatically. Dash, class ability and auxiliary action are the active combat inputs. Side mounts visually belong in the arm positions below torso artwork; a third mount is above the body. Implemented in v0.11.0: arm mounts have a 150° total forward arc (±75° relative to the upper torso), and a third/top mount rotates 360°. The torso independently tracks the nearest visible in-range hostile or manual aim cursor at up to 240°/s; legs follow movement. Auto-aim arms select legal targets and hold fire when none is eligible; the top mount can engage behind the torso. These initial arc and turn-speed values are provisional, subject to playtesting.
 
 Armor mitigation is nonlinear; heavy units resist light weapons, and armored enemy front/side/rear protection differs. Projectiles can be blocked by structures; piercing, homing and explosive splash are weapon-specific. Telegraphs for rocket attacks, artillery and airstrikes must remain readable. Mech death includes a reactor explosion and wreckage.
 
@@ -88,6 +88,6 @@ A grounded, weathered military visual family and layered audio are already estab
 
 ## 9. Direction and non-goals
 
-Current priority: both enemy mech assemblies are provisionally accepted; next planned task is deferred weapon mounting/firing arcs, then campaign testing and tuning. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
+Current priority: both enemy mech assemblies are provisionally accepted and the first-pass weapon mounting/firing arcs are implemented. Next: playtest arcs and campaign pacing, then balance and tune. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
 
 Do not introduce multiplayer, an open world, a large inventory, a major engine migration, additional chassis or unrelated weapon classes without owner approval. These are scope guardrails for the current browser prototype, not a claim that future extensions are impossible.

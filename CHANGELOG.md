@@ -2,6 +2,15 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.0 — Weapon mounts and firing arcs
+
+- Independent upper torso tracking, 240°/s initial turn rate; legs still follow movement.
+- First two arm mounts ±75° relative to torso, third/top mount 360°. Auto aim selects eligible in-arc targets; manual aim holds fire when outside an arm arc.
+- Shared mount and muzzle geometry for player/enemy projectiles, beams, and weapon sprites. Boss keeps three rounds, alternates the extra round between two visible guns.
+- Asset Lab supports independent leg/torso/aim headings, player slot count, real mount/muzzle anchors and arc overlays.
+- Initial arc/rotation values need actual playtesting. No embedded sprite changes or deliberate damage/rate/HP changes.
+- Both scripts compile; 18,841 pure assertions passed; mocked DOM/Canvas gameplay ran at 30/15/60 FPS with correct elapsed simulation, firing and pause. Actual browser/mobile rendering and Pages publication not independently verified.
+
 ## v0.10.9 — Siege Colossus (provisional art)
 
 - Integrated provisionally accepted Review 01 torso, reversed/darkened Bastion overhead legs and twin heavy weapons.
