@@ -29,11 +29,17 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 | True weapon firing arc restrictions | Agreed direction; deferred, not implemented |
 | Final balance/presentation | Later work |
 
+## Latest enemy art checkpoint — review only
+
+- Rejected generated leg images: they showed upright/front or oblique legs instead of the required overhead footprint. Do not reuse them or generate additional composite sheets.
+- A separate [hostile Asset Lab candidate](https://breytont.github.io/IRONFALL/preview/hostile.html) uses the existing Longbow leg silhouettes with an alpha-preserving charcoal/red palette conversion, the previously generated hostile torso (trimmed and rotated +X, 80-pixel review copy), and the existing autocannon. It loads a modified copy of the current game into an isolated preview, not the production game. Candidate proportions and mounts are provisional. The original high-resolution torso is still not archived in the repository.
+- Preview and patched inline scripts passed syntax validation; actual browser appearance and Pages publication have not been independently verified. Owner visual approval is pending. Inspect this candidate first, fix only the offending geometry/placement/palette, and then integrate if approved. Do not re-generate the torso or legs by default.
+
 ## Resume here: enemy mech art
 
 1. Inspect live v0.10.7 and the current hostile renderer/configuration. Review the approved Longbow/player assets as visual reference. Do not regenerate player mechs.
 2. Retrieve or ask for the already-generated enemy torso PNG if it is not available in the current session. The source file was generated as a standalone image with transparent background, charcoal armor, red angular identification stripes, weathered cream angular faction crest, amber lights and symmetrical arm mounts. Its file was named a_top_down_isolated_png_style_concept_art_of_a_fu.png. It is **not a repository asset** as of this checkpoint. Do not falsely claim access to it.
-3. Create matching left and right legs as individually generated, true-overhead modules. Preserve silhouette, metal finish and directional orientation. Do not reuse an oblique pair, crop them from a full mech, or place them too far behind the torso.
+3. Review the current candidate's exact approved Longbow leg silhouettes, recolored to match hostile art. If they need replacement, create matching left and right legs as individually generated, true-overhead modules. Preserve silhouette, metal finish and directional orientation. Do not reuse an oblique pair, crop them from a full mech, or place them too far behind the torso.
 4. Inspect the existing weapon sprites first. Reuse a compatible autocannon if it fits the enemy identity; only generate a dedicated weapon if necessary. Mount weapons at arm positions below the upper body.
 5. Assemble in Asset Lab or an equivalent preview using the live renderer, not a separate mock that conceals in-game geometry. Verify neutral/rotated/walking/firing views, muzzle and collision alignment. Present the assembled result to the owner for approval.
 6. After approval, integrate into a scoped feature branch, validate and merge; update the art guide, changelog and this file. Then proceed to dedicated boss art.
