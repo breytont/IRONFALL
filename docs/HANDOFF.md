@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-02  
-**Playable build:** v0.10.8 ENEMY MECH  
-**Latest gameplay change:** [4911bf5](https://github.com/breytont/IRONFALL/commit/4911bf5639bb9a3ef8621cb448d3e9db76cd6934)  
+**Playable build:** v0.10.9 SIEGE COLOSSUS  
+**Latest gameplay change:** [cf737ba](https://github.com/breytont/IRONFALL/commit/cf737ba246cf823363d5f096923d931722ceccdc)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
@@ -12,7 +12,7 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 - All five player chassis are visually approved. Bastion was the last approved player mech, completed in v0.10.6.
 - v0.10.7 was requested because combat and intermittent general slowdown occurred on Android. The owner reports the new build feels quite a bit better.
 - The owner wants to return to art after creating persistent project documentation to prevent drift between chats.
-- Standard enemy mech Review 02 received provisional acceptance: "That's fine for now." Integrate that accepted appearance without treating it as final polished art. Next: Siege Colossus boss artwork.
+- Standard enemy mech Review 02 received provisional acceptance: "That's fine for now." Integrate that accepted appearance without treating it as final polished art. Siege Colossus Review 01 was also provisionally accepted ("Yeah that's fine for now, I guess"). Neither enemy artwork is considered final polish.
 
 ## Current status
 
@@ -23,8 +23,8 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 | Weapons and basic battlefield/enemy sprites | Implemented; refinement remains possible |
 | Standard enemy mech | Review 02 provisionally accepted and integrated in v0.10.8; refinements deferred |
 | New hostile torso concept | 80-pixel runtime copy integrated; original high-resolution PNG not archived |
-| Siege Colossus boss | Existing placeholder components; final dedicated art not approved |
-| Asset Lab | Five player chassis plus standard enemy; boss inspection next |
+| Siege Colossus boss | Review 01 provisionally accepted and integrated in v0.10.9; refinements deferred |
+| Asset Lab | Five player chassis, standard enemy and Siege Colossus |
 | v0.10.7 mobile optimization | Merged via [PR #10](https://github.com/breytont/IRONFALL/pull/10); user reports improvement |
 | True weapon firing arc restrictions | Agreed direction; deferred, not implemented |
 | Final balance/presentation | Later work |
@@ -38,17 +38,16 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 - Enemy projectile origins are still the legacy combat origin, not the side-mounted gun's visual muzzle. Aligning them could change hit geometry and is deferred to weapon-mount/arc work.
 - Original high-resolution torso PNG is still not archived. Do not claim it is saved; embedded runtime copy is durable.
 
-## Resume here: Siege Colossus boss artwork
+## Siege Colossus art checkpoint
 
-**Review 01 available:** [Assembled Siege Colossus preview](https://breytont.github.io/IRONFALL/preview/colossus.html). Generated isolated heavier torso, trimmed/rotated into +X runtime copy (94 × 96 WebP); reused approved Bastion left/right overhead leg geometry, with the same horizontal reversal and dark charcoal/red palette conversion as accepted hostile Review 02. Two heavy weapons mounted under the torso. Preview uses current Asset Lab renderer, boss scale 1.85, gameplay radius 47 unchanged. Preview commit a923a4a; production index.html untouched. Syntax validation passed for preview and patched game scripts. Actual browser appearance and Pages publication not independently verified. Owner visual review pending. The next step is review of the **assembled** mech, not generation of additional isolated components. Original high-resolution torso is not archived in GitHub.
+- Review 01 provisionally accepted and integrated in v0.10.9. Original generated heavier torso runtime copy, horizontally reversed and darkened Bastion leg silhouettes, two existing heavy weapons mounted below torso. Shared combat and Asset Lab renderer; scale 1.85 and collision radius 47 unchanged.
+- [Inspect the boss](https://breytont.github.io/IRONFALL/?inspect=boss&v=0.10.9). The old preview route redirects here. Original high-resolution torso PNG not archived. Both enemy mechs may be refined later; do not redo them without owner direction.
+- Both scripts compile; targeted comparison confirmed nine combat/performance source sections unchanged and all unrelated embedded art bytes unchanged. Actual browser appearance, mobile performance and deployment not independently verified.
+- Visual twin weapons do not alter existing three-projectile boss attack; muzzle alignment and firing arc design are still deferred. Asset Lab's existing generic anchor overlay is not yet a precise representation of both boss mounts.
 
-1. Inspect approved player and provisionally accepted hostile components in the current game. Retrieve actual existing overhead geometry before producing new art.
-2. Develop a distinct heavier boss silhouette, with a charcoal/red faction palette and substantial armor. Preserve the existing boss radius and mechanics.
-3. Generate an isolated overhead torso and independent overhead leg components, or adapt verified overhead geometry if generation fails. Do not create upright legs or composite sheets. Follow ART_GUIDE and stop repeating failed methods.
-4. Reuse compatible weapon sprites where appropriate; assemble using the shared live renderer and extend Asset Lab for boss inspection.
-5. Obtain owner approval on the assembled preview before integrating into the playable game. Verify actual combat scale, gait, mounting and performance. Update handoff and changelog.
+## Resume here: weapon mounting and firing arc design
 
-Do not combine this work with weapon arc restrictions or balance changes. Standard enemy artwork can be revisited later if requested.
+Next planned task, when requested by owner: inspect current mountPosition, fire, drawMount, mechRender, hostile/boss assembly and targeting. Establish a shared mount transform and torso-relative angle rules before changing firing behavior. Present a concise proposal or inspectable prototype before applying gameplay changes; exact arc sizes, target selection behavior and body/torso rotation rules are not yet approved. Preserve player movement, autonomous aim, existing three-slot limit, art, enemy attack patterns and mobile performance. Test mount and projectile alignment and angles at wraparound, movement and rotation. Do not silently modify damage, rate of fire or enemy count.
 
 ## Deferred work / known limitations
 

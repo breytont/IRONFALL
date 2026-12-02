@@ -1,6 +1,6 @@
 # IRONFALL — Art direction and production guide
 
-**Status:** Living, mandatory continuity reference. Baseline: v0.10.8 (2026-12-02).  
+**Status:** Living, mandatory continuity reference. Baseline: v0.10.9 (2026-12-02).  
 **Owner-approved workflow:** the successful Longbow component-by-component process.  
 See [HANDOFF](HANDOFF.md) for the current pending asset and [TDD](TDD.md) for the renderer.
 
@@ -22,7 +22,7 @@ Use strong silhouettes and a modest palette to distinguish chassis and enemy fac
 | Kodiak | breacher | Complete, integrated |
 | Bastion | heavy | Complete, integrated in v0.10.6 |
 | Standard enemy mech | hostile (enemy gameplay ID mech) | Review 02 provisionally accepted; integrated in v0.10.8 |
-| Siege Colossus | boss | Placeholder exists; final design pending |
+| Siege Colossus | boss | Review 01 provisionally accepted; integrated in v0.10.9 |
 
 Do not redesign or regenerate approved player components unless the owner asks. Use live embedded art and Asset Lab to recover the actual appearance. Any standalone concept sheet is secondary to the actual integrated, approved result. The existing weapon sprites, infantry, vehicles, terrain and environmental sprites are available as stylistic references; do not infer that every one has final approval.
 
@@ -75,4 +75,4 @@ Show the assembled live-renderer result to the owner and obtain approval before 
 
 ## 5. Next art tasks
 
-Standard enemy mech first, then Siege Colossus. The new hostile torso concept exists only as an uncommitted chat image at this checkpoint. Retrieve it if available, then generate matching legs as separate components. Reuse compatible existing weapons where reasonable. Do not generate another torso simply to restart the process. After mech artwork is complete, review remaining enemy/weapon/environment refinements based on in-game readability and owner feedback, not a blanket replacement pass.
+Both enemy mech assemblies are provisionally accepted and integrated. The Colossus uses a distinct torso, reversed/darkened Bastion overhead legs and twin heavy weapons. Keep both assemblies stable unless the owner requests refinement; original high-resolution torso files remain unarchived. Further art work should be based on in-game readability and owner feedback, not a blanket replacement pass.
