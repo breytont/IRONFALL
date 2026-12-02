@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.1 — Combined-arms formations
+
+- Larger infantry concentrations, tank/infantry formations, air-supported APC convoys, light vehicle patrols, mech assaults and VTOL wings.
+- Reorganizes existing rosters into randomized, staggered arrival packets with a common approach direction and redistributed spawn delays; preserves all original descriptors, unit stats, APC payloads, special-wave identities, and aiming.
+- Contact label in FPS diagnostics. No persistent escort AI introduced; local pressure and difficulty may still change.
+- Both scripts compile. 6,480 randomized plan comparisons passed; mock-runtime placement and 30/15 FPS simulation tests passed. Actual device and gameplay balance validation pending.
+
 ## v0.11.0 — Weapon mounts and firing arcs
 
 - Independent upper torso tracking, 240°/s initial turn rate; legs still follow movement.
