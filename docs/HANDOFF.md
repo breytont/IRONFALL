@@ -31,6 +31,8 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 
 ## Latest enemy art checkpoint — review only
 
+- Review 02: owner reported that the legs were backwards and the gray was too light. Corrected the preview's existing leg sprites by reversing their horizontal orientation and reducing the gray brightness multiplier from 0.68 to 0.43; muted red accents also darkened. No new generated assets used, torso unchanged. Preview code committed as dcdf948. Syntax checked; visual approval and actual Pages rendering remain unverified. Main gameplay index.html unchanged.
+
 - Rejected generated leg images: they showed upright/front or oblique legs instead of the required overhead footprint. Do not reuse them or generate additional composite sheets.
 - A separate [hostile Asset Lab candidate](https://breytont.github.io/IRONFALL/preview/hostile.html) uses the existing Longbow leg silhouettes with an alpha-preserving charcoal/red palette conversion, the previously generated hostile torso (trimmed and rotated +X, 80-pixel review copy), and the existing autocannon. It loads a modified copy of the current game into an isolated preview, not the production game. Candidate proportions and mounts are provisional. The original high-resolution torso is still not archived in the repository.
 - Preview and patched inline scripts passed syntax validation; actual browser appearance and Pages publication have not been independently verified. Owner visual approval is pending. Inspect this candidate first, fix only the offending geometry/placement/palette, and then integrate if approved. Do not re-generate the torso or legs by default.
