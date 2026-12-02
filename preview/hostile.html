@@ -11,8 +11,8 @@ function patch(s,body,left,right){
  rep("const cfg={id:'assault',mode:'walk',weapon:'cannon',zoom:2,pace:1,body:0,aim:0,light:'day',ground:'forest',paused:false,hit:true,anchors:true,ref:true,shadow:true};","const cfg={id:'hostile',mode:'idle',weapon:'cannon',zoom:5,pace:1,body:0,aim:0,light:'day',ground:'forest',paused:false,hit:false,anchors:false,ref:false,shadow:true};");
  rep("const radius=m=>m.weight===3?31:m.weight===1?17:23;","const radius=m=>m.id==='hostile'?29:m.weight===3?31:m.weight===1?17:23;");
  rep("const chosen=()=>MECHS.find(m=>m.id===cfg.id)||MECHS[0];","const hostilePreview={id:'hostile',name:'ENEMY MECH (CANDIDATE)',speed:83,weight:3,color:'#b66e70',starter:'cannon'};const chosen=()=>cfg.id==='hostile'?hostilePreview:MECHS.find(m=>m.id===cfg.id)||MECHS[0];");
- rep("ASSET LAB // BASTION PREVIEW","ASSET LAB // HOSTILE OVERHEAD CANDIDATE");
- rep("Live combat renderer. All five player chassis now use dedicated raster components. Locked chassis can be inspected here.","Preview only. Original torso with exact Longbow leg silhouettes recolored charcoal/red. Compare against approved chassis. Main game is unchanged.");
+ rep("ASSET LAB // BASTION PREVIEW","ASSET LAB // HOSTILE REVIEW 02");
+ rep("Live combat renderer. All five player chassis now use dedicated raster components. Locked chassis can be inspected here.","Preview only. Original torso with reversed Longbow leg silhouettes and darker charcoal/red. Compare against approved chassis. Main game is unchanged.");
  rep("'+MECHS.map(m=>'<button data-al-mech=","'+[hostilePreview,...MECHS].map(m=>'<button data-al-mech=");
  rep("V10.stride[m.id],true","V10.stride[m.id==='hostile'?'mech':m.id],true");
  rep("const ms=m.id==='heavy'?-1:","const ms=m.id==='heavy'||m.id==='hostile'?-1:");
@@ -22,10 +22,10 @@ function patch(s,body,left,right){
 }
 async function recolor(bytes){
  const im=new Image();im.src='data:image/webp;base64,'+bytes;await im.decode();
- const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);
+ const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const ctx=c.getContext('2d');ctx.save();ctx.translate(c.width,0);ctx.scale(-1,1);ctx.drawImage(im,0,0);ctx.restore();
  const id=ctx.getImageData(0,0,c.width,c.height),p=id.data;
  for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const r=p[i],g=p[i+1],b=p[i+2],l=.2126*r+.7152*g+.0722*b;const accent=r>g*1.16&&r>b*1.35&&r-g>17;
- if(accent){p[i]=Math.min(255,l*.83+29);p[i+1]=l*.36+12;p[i+2]=l*.33+11}else{const v=l*.68+7;p[i]=v*1.02;p[i+1]=v;p[i+2]=v*.98}}
+ if(accent){p[i]=Math.min(255,l*.66+18);p[i+1]=l*.28+8;p[i+2]=l*.25+7}else{const v=l*.43+3;p[i]=v*1.02;p[i+1]=v;p[i+2]=v*.98}}
  ctx.putImageData(id,0,0);const url=c.toDataURL('image/webp',.88);if(!url.startsWith('data:image/webp;base64,'))throw Error('WebP encoding unavailable');return url.split(',')[1]
 }
 (async()=>{try{const res=await fetch('../index.html',{cache:'no-store'});if(!res.ok)throw Error('Unable to load live game');const s=await res.text();const get=k=>{const match=s.match(new RegExp('"'+k+'":"([A-Za-z0-9+/=]+)"'));if(!match)throw Error('Missing '+k);return match[1]};const [left,right]=await Promise.all([recolor(get('marksman_legL')),recolor(get('marksman_legR'))]);const iframe=document.getElementById('lab');iframe.srcdoc=patch(s,body,left,right);iframe.hidden=false;document.getElementById('message').hidden=true}catch(e){document.getElementById('message').textContent='Preview failed: '+e.message}})();
