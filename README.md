@@ -1,2 +1,35 @@
 # IRONFALL
-Top-down military sci-fi mech roguelite
+
+Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
+
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current playable version at documentation baseline: **v0.10.7 (Mobile Performance)**.
+
+## Start here — project continuity
+
+These are living project references, not a one-time design pitch. Update them as work progresses.
+
+| Document | Purpose |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Instructions for new AI sessions and contributors; read first. |
+| [Current handoff](docs/HANDOFF.md) | Last completed work, pending approvals, next task and blockers. |
+| [Game design document](docs/GDD.md) | Creative direction, mechanics, progression and scope. |
+| [Technical design document](docs/TDD.md) | Architecture, renderer, performance, state, tests and deployment. |
+| [Art production guide](docs/ART_GUIDE.md) | Approved visual style and repeatable Longbow component workflow. |
+| [Changelog](CHANGELOG.md) | Release milestones and validation history. |
+
+### Starting a fresh chat
+
+Copy this prompt:
+
+> Continue development of IRONFALL at https://github.com/breytont/IRONFALL. Read AGENTS.md first, then docs/HANDOFF.md, GDD.md, TDD.md, ART_GUIDE.md and CHANGELOG.md. Inspect the latest main branch and relevant implementation. Resume the next task in HANDOFF without redesigning approved features or changing the established art workflow. Work within the documented scope, validate changes, and update the handoff before ending the session.
+
+## Run locally
+
+The current game is a standalone HTML/JavaScript Canvas 2D application with embedded sprites. Serve this repository with a static HTTP server (for example, `python -m http.server 8000`) and open `http://localhost:8000`. No build step is needed for index.html.
+
+Desktop: WASD/arrows, Space dash, Q class ability, E auxiliary, M aim toggle, Esc pause. Mobile: virtual movement stick, dash and HUD ability controls. Graphics presets and FPS diagnostics are available in the hangar and pause menu. Mobile defaults to Performance mode.
+
+## Contribution workflow
+
+Read AGENTS.md; use a scoped branch and PR, validate the actual game, obtain owner approval for final art, merge and check deployment when possible. Keep research saves, approved visuals and mobile performance intact. Update the living documentation, particularly HANDOFF, before switching conversations.
+

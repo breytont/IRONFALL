@@ -1,0 +1,78 @@
+# IRONFALL — Art direction and production guide
+
+**Status:** Living, mandatory continuity reference. Baseline: v0.10.7 (2026-12-02).  
+**Owner-approved workflow:** the successful Longbow component-by-component process.  
+See [HANDOFF](HANDOFF.md) for the current pending asset and [TDD](TDD.md) for the renderer.
+
+## 1. Visual direction
+
+The game is gritty, grounded military sci-fi: weathered painted metal, realistic armor panels, exposed hydraulics, vents, bolts, functional machinery and plausible conventional armaments. Use restrained military colors, scuffs, small markings and subtle lights. Do not drift toward cartoon/chibi, glossy toy, exaggerated neon, fantasy armor or elaborate nonfunctional ornament.
+
+Perspective is **true orthographic top-down (90 degrees overhead)**, not isometric, three-quarter, tilted top-down or a front view with the top visible. All sprites must agree on viewpoint, lighting, material and scale. A leg showing mostly its front/side is not an acceptable overhead leg just because the body is overhead. Favor clarity at normal gameplay zoom over decorative microdetail.
+
+Use strong silhouettes and a modest palette to distinguish chassis and enemy factions. Existing art is the primary visual reference. For example Bastion is bulky heavy siege armor in olive/gunmetal with hazard markings and distinctive identification; do not blindly apply its markings to every mech. The new enemy torso concept uses charcoal/gunmetal, muted red identification stripes, cream angular crest and amber indicators. Enemy faction markings are a current art direction, not additional lore or gameplay.
+
+## 2. Approved player roster / actual sprite IDs
+
+| Chassis | Runtime ID | Approved art status |
+| --- | --- | --- |
+| Wraith | scout | Complete, integrated |
+| Vanguard | assault | Complete, integrated |
+| Longbow | marksman | Complete, integrated; gold-standard process |
+| Kodiak | breacher | Complete, integrated |
+| Bastion | heavy | Complete, integrated in v0.10.6 |
+| Standard enemy mech | hostile (enemy gameplay ID mech) | Placeholder exists; dedicated final design in progress |
+| Siege Colossus | boss | Placeholder exists; final design pending |
+
+Do not redesign or regenerate approved player components unless the owner asks. Use live embedded art and Asset Lab to recover the actual appearance. Any standalone concept sheet is secondary to the actual integrated, approved result. The existing weapon sprites, infantry, vehicles, terrain and environmental sprites are available as stylistic references; do not infer that every one has final approval.
+
+## 3. Required production workflow — do not vary it per chassis
+
+The original failure mode was generating an attractive assembled image, attempting to cut pieces from it, then repeatedly regenerating when legs did not match the overhead angle. The Longbow process avoided that.
+
+### A. Prepare
+
+- Read the current art guide and handoff. Inspect the nearest approved chassis/components in the game, including the actual orientation used by the renderer.
+- Define role, silhouette, palette, front direction, mounting points, size relative to existing units and which components already exist. Record the reference and task in the handoff if needed.
+- Choose a consistent native image heading before generating. Current runtime angle zero is +X (right); if a generated source faces up, rotate the source consistently before integration. Do not compensate for an inconsistent camera view by stretching the asset.
+
+### B. Generate components independently
+
+Generate the torso/upper body **by itself**, centered with transparent background, with no legs or attached guns. Preserve clean edges, shoulder attachment geometry, material, identification and intended silhouette. Inspect it.
+
+Generate a left and a right leg independently as overhead components consistent with the approved torso. Symmetric design can use a deliberate mirror if appropriate, but inspect handedness, lighting and markings. Each leg must show credible foot/hip mechanics from directly above. Legs should naturally attach beneath/alongside the body, not trail behind like a tail. Make or reuse the matching weapon as a separate transparent component; check its muzzle and attachment orientation.
+
+Do not generate a composite mech then cut out its legs or weapons as a substitute. Do not repeatedly regenerate the entire asset to fix one part. If one component is wrong, fix that component while keeping the approved ones intact. A labeled assembly/contact sheet may be useful only after individual components exist.
+
+### C. Prepare production images
+
+- Preserve original transparent PNGs at working resolution where possible, plus optimized WebP/runtime versions. Alpha must be real transparency, not a checkerboard or solid backdrop. Remove unwanted margins/background but retain enough room for parts; avoid baked drop shadows that rotate incorrectly.
+- Scale consistently against other chassis; do not use a generic common width/height if it distorts proportions. Record actual pixel dimensions, runtime draw dimensions, pivots, native heading and weapon mount/muzzle offsets.
+- Name runtime keys using existing conventions: hostile_body, hostile_legL, hostile_legR; boss_body, boss_legL, boss_legR; weapon keys match the existing weapon IDs. Keep source and runtime art distinct. If originals are not available in the repo or current chat, explicitly disclose the missing source rather than claiming it is saved.
+- Use compressed runtime art sized for in-game display and inspection. Check alpha and visual quality at real combat scale before enlarging textures.
+
+### D. Assemble in live renderer / Asset Lab
+
+Use mechRender, drawMount and mountPosition; inspect the actual compositing and gait used in combat. Current player layering: shadow, legs, side/arm weapons below body, torso, optional third weapon above body. For enemies, inspect the equivalent renderer path; currently it uses a different armed path, so adapt only the visual layering if necessary and keep hit/shot origin consistent. Do not introduce firing arc restrictions while changing art unless separately authorized.
+
+Preview standing, walking, turning, firing, different body and weapon headings, lighting and zoom. Show real collision radius and mount/muzzle anchors. Check limbs connect while gait moves, shadows and rotations make sense, and weapon tips align with projectile origins. Confirm actual gameplay view as well as a high-zoom inspection. Include a side-by-side with an existing mech if scale/identity is uncertain.
+
+### E. Approval and integration
+
+Show the assembled live-renderer result to the owner and obtain approval before final art merges. If feedback identifies angle or position drift, fix only the offending component/anchor and present the corrected preview. Do not substitute verbal assurance for an inspection. Then integrate into a scoped feature branch, verify game behavior and mobile performance, review PR and merge. Record the approved art, relevant commit, any source file location, and next task in HANDOFF. No unrelated balance or gameplay changes.
+
+## 4. Art acceptance checklist
+
+- [ ] Directly overhead across all parts; no perspective mismatch.
+- [ ] Readable silhouette, coherent color/material/lighting, consistent with role and faction.
+- [ ] Separate alpha-bearing torso, left/right leg and reusable weapon components.
+- [ ] Legs correctly placed, attached and animated; no backward drift or floating parts.
+- [ ] Correct mount layering, heading, weapon/muzzle and collision alignment.
+- [ ] Preview with existing live renderer at multiple angles, walk/fire and combat scale.
+- [ ] No visual loss or unnecessary load on mobile Performance mode.
+- [ ] Owner approval recorded before final-art merge.
+- [ ] Source availability and runtime asset keys documented; tests and blockers disclosed.
+
+## 5. Next art tasks
+
+Standard enemy mech first, then Siege Colossus. The new hostile torso concept exists only as an uncommitted chat image at this checkpoint. Retrieve it if available, then generate matching legs as separate components. Reuse compatible existing weapons where reasonable. Do not generate another torso simply to restart the process. After mech artwork is complete, review remaining enemy/weapon/environment refinements based on in-game readability and owner feedback, not a blanket replacement pass.
