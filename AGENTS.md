@@ -1,6 +1,6 @@
 # IRONFALL — contributor and AI instructions
 
-This is the persistent onboarding file for human and AI contributors. Read it first on every new chat or coding session. Last reconciled: 2026-12-02, game v0.10.9.
+This is the persistent onboarding file for human and AI contributors. Read it first on every new chat or coding session. Last reconciled: 2026-12-02, game v0.11.0.
 
 ## Start here
 
