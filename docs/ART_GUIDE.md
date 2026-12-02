@@ -1,6 +1,6 @@
 # IRONFALL — Art direction and production guide
 
-**Status:** Living, mandatory continuity reference. Baseline: v0.10.7 (2026-12-02).  
+**Status:** Living, mandatory continuity reference. Baseline: v0.10.8 (2026-12-02).  
 **Owner-approved workflow:** the successful Longbow component-by-component process.  
 See [HANDOFF](HANDOFF.md) for the current pending asset and [TDD](TDD.md) for the renderer.
 
@@ -21,14 +21,14 @@ Use strong silhouettes and a modest palette to distinguish chassis and enemy fac
 | Longbow | marksman | Complete, integrated; gold-standard process |
 | Kodiak | breacher | Complete, integrated |
 | Bastion | heavy | Complete, integrated in v0.10.6 |
-| Standard enemy mech | hostile (enemy gameplay ID mech) | Placeholder exists; dedicated final design in progress |
+| Standard enemy mech | hostile (enemy gameplay ID mech) | Review 02 provisionally accepted; integrated in v0.10.8 |
 | Siege Colossus | boss | Placeholder exists; final design pending |
 
 Do not redesign or regenerate approved player components unless the owner asks. Use live embedded art and Asset Lab to recover the actual appearance. Any standalone concept sheet is secondary to the actual integrated, approved result. The existing weapon sprites, infantry, vehicles, terrain and environmental sprites are available as stylistic references; do not infer that every one has final approval.
 
 ## 3. Required production workflow — do not vary it per chassis
 
-The original failure mode was generating an attractive assembled image, attempting to cut pieces from it, then repeatedly regenerating when legs did not match the overhead angle. The Longbow process avoided that.
+For standard enemy Review 02, the owner provisionally accepted recolored and horizontally reversed approved Longbow leg silhouettes after multiple generated-leg perspective failures. Reusing verified geometry is an acceptable fallback, not permission to disregard direction or silhouette. The original failure mode was generating an attractive assembled image, attempting to cut pieces from it, then repeatedly regenerating when legs did not match the overhead angle. The Longbow process avoided that.
 
 ### A. Prepare
 
