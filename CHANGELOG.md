@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.10.8 — Standard enemy mech (provisional art)
+
+- Integrated the owner-accepted Review 02 torso and reversed, darkened overhead leg silhouettes; retained existing autocannon.
+- Enemy combat renderer and Asset Lab share the same visual assembly. Leg processing occurs once at load.
+- No intentional combat, collision, player-art or performance-setting changes. Legacy projectile origin retained pending weapon-mount work.
+- Original high-resolution hostile torso remains unarchived. Next: Siege Colossus boss art.
+
 ## v0.10.7 — Mobile performance (2026-12-02)
 
 [PR #10](https://github.com/breytont/IRONFALL/pull/10) · [Gameplay commit](https://github.com/breytont/IRONFALL/commit/68cd4a28f33b178bf69ba0fc96db4de9f5904c8d)
