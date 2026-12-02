@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-02  
-**Playable build:** v0.10.9 SIEGE COLOSSUS  
-**Latest gameplay change:** [cf737ba](https://github.com/breytont/IRONFALL/commit/cf737ba246cf823363d5f096923d931722ceccdc)  
+**Playable build:** v0.11.0 WEAPON MOUNTS  
+**Latest gameplay change:** [5ed8a36](https://github.com/breytont/IRONFALL/commit/5ed8a368637a2b9e66c33c82cd2ea4c36ff58335)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
@@ -24,9 +24,9 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 | Standard enemy mech | Review 02 provisionally accepted and integrated in v0.10.8; refinements deferred |
 | New hostile torso concept | 80-pixel runtime copy integrated; original high-resolution PNG not archived |
 | Siege Colossus boss | Review 01 provisionally accepted and integrated in v0.10.9; refinements deferred |
-| Asset Lab | Five player chassis, standard enemy and Siege Colossus |
+| Asset Lab | Seven chassis; separate leg/torso/aim controls, slot count, arc and muzzle overlays |
 | v0.10.7 mobile optimization | Merged via [PR #10](https://github.com/breytont/IRONFALL/pull/10); user reports improvement |
-| True weapon firing arc restrictions | Agreed direction; deferred, not implemented |
+| Weapon mounts, projectile alignment, firing arcs | Implemented in v0.11.0; first-pass tuning pending |
 | Final balance/presentation | Later work |
 
 ## Latest enemy art checkpoint
@@ -35,7 +35,7 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 - Review 02 uses the original hostile torso (trimmed/rotated +X, 80-pixel runtime copy), exact Longbow leg silhouettes horizontally reversed and recolored to dark charcoal/muted red (gray multiplier 0.43), and an existing autocannon beneath the torso. Owner accepted it provisionally.
 - v0.10.8 shares the hostile renderer between combat and Asset Lab. Leg color conversion is performed once at load, preserving alpha; old components remain as fallback if decoding fails. No player asset, combat stat, spawn, projectile origin or collision radius was intentionally changed.
 - [Inspect enemy mech](https://breytont.github.io/IRONFALL/?inspect=hostile&v=0.10.8). The old review route redirects to this inspection.
-- Enemy projectile origins are still the legacy combat origin, not the side-mounted gun's visual muzzle. Aligning them could change hit geometry and is deferred to weapon-mount/arc work.
+- Since v0.11.0 the enemy mech's projectile origins use its actual visual mount and muzzle transform.
 - Original high-resolution torso PNG is still not archived. Do not claim it is saved; embedded runtime copy is durable.
 
 ## Siege Colossus art checkpoint
@@ -43,15 +43,26 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 - Review 01 provisionally accepted and integrated in v0.10.9. Original generated heavier torso runtime copy, horizontally reversed and darkened Bastion leg silhouettes, two existing heavy weapons mounted below torso. Shared combat and Asset Lab renderer; scale 1.85 and collision radius 47 unchanged.
 - [Inspect the boss](https://breytont.github.io/IRONFALL/?inspect=boss&v=0.10.9). The old preview route redirects here. Original high-resolution torso PNG not archived. Both enemy mechs may be refined later; do not redo them without owner direction.
 - Both scripts compile; targeted comparison confirmed nine combat/performance source sections unchanged and all unrelated embedded art bytes unchanged. Actual browser appearance, mobile performance and deployment not independently verified.
-- Visual twin weapons do not alter existing three-projectile boss attack; muzzle alignment and firing arc design are still deferred. Asset Lab's existing generic anchor overlay is not yet a precise representation of both boss mounts.
+- Since v0.11.0 the three-projectile boss attack alternates the extra round between its two visible guns. Both muzzle anchors are represented in Asset Lab.
 
-## Resume here: weapon mounting and firing arc design
+## Weapon mounts and firing arcs checkpoint
 
-Next planned task, when requested by owner: inspect current mountPosition, fire, drawMount, mechRender, hostile/boss assembly and targeting. Establish a shared mount transform and torso-relative angle rules before changing firing behavior. Present a concise proposal or inspectable prototype before applying gameplay changes; exact arc sizes, target selection behavior and body/torso rotation rules are not yet approved. Preserve player movement, autonomous aim, existing three-slot limit, art, enemy attack patterns and mobile performance. Test mount and projectile alignment and angles at wraparound, movement and rotation. Do not silently modify damage, rate of fire or enemy count.
+- Owner authorized proceeding with weapon mounting and arc work. Initial tuning chosen by implementer, not individually approved: both arm guns ±75° relative to torso (150° total), third/top mount 360°, player torso turns independently of legs at up to 240°/s.
+- Auto aim turns the torso toward the nearest visible eligible-range hostile; arms choose the nearest in-arc target, or hold fire until one is available. The top mount may fire behind the torso. Manual aim turns the torso toward the cursor and holds arm fire outside the arc. Existing dash/abilities, movement, weapon capacities, damage/rate values and enemy counts retained.
+- Shared mountPose, playerMountAt, enemyMechMounts, weaponSpriteLength and muzzlePoint helpers couple visual mounting and projectile/beam/flash origins. Leg heading stays movement-relative; torso/mounts rotate independently. Enemy mechs' torso follows existing aim; their shots originate at their guns with existing volley size and cadence.
+- [Inspect weapon mounts and arcs](https://breytont.github.io/IRONFALL/?inspect=mounts&v=0.11.0). Asset Lab supports one/two/three player mounts, independent leg/torso/aim headings, firing modes and real mount/muzzle/arc overlays. Enemy mount count is fixed by chassis.
+- Both scripts compile; 18,841 pure assertions passed (wraparound, angle limits, mount transforms, muzzle geometry, target eligibility, torso rate and rear-target behavior). Mock DOM/Canvas combat at 30/15/60 FPS passed, with 9 s simulation over 9 s elapsed at combined 30/15 FPS, successful shots and pause. Real browser graphics, mobile frame rate and Pages publication not independently verified. No embedded sprite changes.
+
+## Resume here: combat playtest and balance
+
+1. Ask for or collect feedback on v0.11.0 in actual play, especially retreating while firing, quick turns, close-range combat, auto aim with one/two/three guns, and Android performance.
+2. Tune the initial ±75° arm arcs and 240°/s torso rate only if playtesting supports it. Check for point-blank shots passing a target or nearby cover at the barrel, and aim/visual synchronization under movement and recoil.
+3. Review wave pacing, enemy mix, difficulty curves, weapon and chassis progression, shop value and research economy. Use small testable changes; preserve approved player art, provisionally accepted enemy art and performance presets.
+4. Later visual polish and source art archiving remain separate tasks. Do not restart enemy sprite production by default.
 
 ## Deferred work / known limitations
 
-- Weapon firing arcs: constrain side mounts relative to torso/upper-body rotation, with a third weapon above; coordinate design and combat implications separately. Current game still permits free weapon rotation.
+- First-pass firing arcs and torso speed are provisional. Check close-range muzzle/cover interactions, rapid target switching and actual mobile frame time before treating the system as final.
 - More mobile profiling: measure frame time during dense waves on actual Android. Enemy movement collision loops still use broadphase rejection rather than full dynamic partitioning; further optimization is possible if needed. Do not remove gameplay-relevant wreckage to improve FPS.
 - Single-file HTML has layered historical function overrides and embedded art. Future code organization can be improved, but avoid a disruptive rewrite during art production.
 - GitHub Pages publication is not guaranteed merely by a merge. Owner confirmed improved gameplay, but no automated device benchmark was performed.
