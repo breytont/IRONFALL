@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.3 — Air support frequency
+
+- Remove the global pending-airstrike gate on radio calls; operators have independent cooldowns. Call time 2.5→1.8 s; cooldown 13→7.5 s, scaling to 5.5 s at wave 12 with ±15% variation. Minimum radio contacts on waves 4–5: 2; 6–8: 3; 9–11: 4; 12: 5, including special waves. Original units retained.
+- Warning time (3.6 s), damage, radius, radar objective and jammer unchanged. No sprites changed. Advanced radio tiers deferred.
+- Validation: both scripts compile; 1,800 synthetic formation cases, pending-strike regression and four-radio 60 s simulation (16→32 impacts; four concurrent; zero under radar jam). Real gameplay/device balance and Pages deployment not verified.
+
 ## v0.11.2 — Mobile dash placement
 
 - Move the touch dash button to the left, 100 px above the bottom to allow room for the weapon HUD. Floating joystick, dash input behavior, gameplay and all sprite bytes unchanged.

@@ -49,7 +49,7 @@ Armor mitigation is nonlinear; heavy units resist light weapons, and armored ene
 | --- | --- |
 | Infantry | Numerous mobile threats; squads and leaders, massed attacks, rout behavior |
 | Rocket infantry | Telegraphs and anti-armor explosive threat |
-| Radio operators | Call air strikes; priority targets |
+| Radio operators | Independently call overlapping air strikes; priority targets; more operators from wave 4 onward, including special waves |
 | Mortar crews | Delayed area bombardment |
 | Light vehicles | Mobile harassment / flanking |
 | APC | Delivers infantry and supports fire; destroying it before unloading matters |
@@ -59,7 +59,7 @@ Armor mitigation is nonlinear; heavy units resist light weapons, and armored ene
 | Standard enemy mech | Higher-tier armored combatant, provisional art integrated |
 | Siege Colossus | Large siege boss, provisional art integrated |
 
-Special encounter waves include infantry onslaught, mechanized assault, air superiority and ground offensive. v0.11.1 adds randomized combined-arms arrival packets: massed infantry squads, light patrols, armored infantry groups, APC convoys with VTOL escorts, mech assault groups, mortar support and VTOL wings. Preserve progression and existing roster budgets, but create distinct concentrations of pressure and intervals between them. Ground and air detachments approach from a shared direction; existing unit behavior is retained after arrival. Dedicated mechanized and air-superiority encounters retain their original identities. Exact roster and packet schedule live in wavePlan, randomizeSpecials and buildFormationPackets.
+Special encounter waves include infantry onslaught, mechanized assault, air superiority and ground offensive. v0.11.1 adds randomized combined-arms arrival packets: massed infantry squads, light patrols, armored infantry groups, APC convoys with VTOL escorts, mech assault groups, mortar support and VTOL wings. Preserve progression and existing roster budgets, but create distinct concentrations of pressure and intervals between them. Ground and air detachments approach from a shared direction; existing unit behavior is retained after arrival. Dedicated mechanized and air-superiority encounters retain their original identities. Exact roster and packet schedule live in wavePlan, randomizeSpecials, addRadioContacts and buildFormationPackets. v0.11.3 adds radio contacts to ensure at least 2 on waves 4–5, 3 on 6–8, 4 on 9–11 and 5 on wave 12. They can request air support independently, including during another pending strike; advanced radio tiers remain future work.
 
 ## 6. World and objectives
 
