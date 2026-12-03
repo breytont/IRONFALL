@@ -1,13 +1,21 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.12 COMBINED ARMS  
+**Playable build:** v0.11.13 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.13 — vegetation integration
+
+- Owner authorized integration and independent evaluation of approved individual vegetation artwork. Cleaned alpha fringes and low-opacity shadows, preserved aspect ratios, and optimized 21 WebP textures to at most 112 px (153,746 bytes total). Exact runtime data and checksums archived in `assets/vegetation.js` and embedded in `index.html` to preserve standalone operation. High-resolution source artwork remains in the conversation; no new generations in this integration.
+- 13 named vegetation families, including 11 gameplay families and 2 snow preview families. Deterministic spatial selection uses existing map ID, without consuming game RNG or changing generated prop counts, positions, radius, health, crushing limits, damage or collisions. Forest uses mixed broadleaf/conifers, city uses broadleaf/evergreen, desert uses arid/scrub/bare trees, industrial mixes dry/scorched/broadleaf, fortress uses hardy trees; port retains existing tree-to-crate conversion. Snow is inspection-only since no snowy map exists. No structure behavior/art changes.
+- `drawVegetation` switches intact to associated wreck on existing `o.dead`, keeps original heading, centers aspect-preserved sprites within diameter 2r, and uses prior rendering if texture unavailable. Most families have matched debris; shrub, weathered spruce, scorched forms and light snow fir reuse nearest existing debris. A true flattened leafy shrub and dedicated scorched debris would be optional later refinements. Some sparse tree art has more visible open space than the circular collider; preserved gameplay intentionally. Both weapon destruction and crushing use the same debris state.
+- [Vegetation Lab](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.13) is available from hangar and chassis inspection, with biome filters, side-by-side intact/destroyed views, scale, rotation and collision guides. Snow previews use a snowy background. Local cleaned contact sheet reviewed visually; all 21 FNV-1a hashes verified, 19,200 deterministic assignment checks, 312 mock draw/geometry cases (156 destroyed), fallback and syntax checks passed. Existing gameplay and prior embedded art preserved; actual browser/mobile performance and Pages publication not independently verified.
+- Next: owner gameplay evaluation of vegetation. Discuss owner-requested structure gameplay changes BEFORE generating or modifying building assets. Avoid further vegetation generation unless playtest identifies a deficiency.
 
 ## v0.11.12 — approved fixed gun emplacement integrated
 
