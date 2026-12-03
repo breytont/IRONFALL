@@ -73,6 +73,10 @@ Show the assembled live-renderer result to the owner and obtain approval before 
 - [ ] Owner approval recorded before final-art merge.
 - [ ] Source availability and runtime asset keys documented; tests and blockers disclosed.
 
+### v0.11.12 — fixed gun emplacement approved
+
+Owner approved separate overhead stationary base, rotating gun and destroyed artwork. Keep the base fixed at its body orientation, rotate only the gun at simulation aim around the center bearing. Dedicated wreck is a single baked broken assembly aligned to the base; retain generic crushed wreck. All three approved runtime textures and draw geometry are archived in `assets/defensive-emplacement.json`. The combined concept was a visual alignment reference only. Shared combat/Asset Lab renderer; preserve collision radius 24 and existing AI/attack behavior. Do not regenerate approved emplacement or infantry artwork.
+
 ### v0.11.11 — all infantry approved
 
 Owner rejected procedural equipment overlays. Use individual generated, 90° overhead upper-body sprites referencing the original rifleman; only the existing boots and locomotion are reused. Approved final squad leader has bronze/gold markings with cream chevrons, rocket infantry has a purpose-built launcher, radio operator has a backpack/antenna and handset, mortar crew has a carried mortar tube and rounds. All four are integrated in combat and Asset Lab, with individual aspect-preserving pivots; `assets/infantry-specialists.json` is the optimized runtime art archive. Preserve all five approved designs. No separate deployed mortar animation was approved or created. Full-resolution source PNGs remain in the originating conversation.
