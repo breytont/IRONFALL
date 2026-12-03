@@ -70,7 +70,7 @@ Diagnostics overlay reports rendered FPS, smoothed CPU update/draw durations and
 
 ## 6. Persistence and input
 
-localStorage keys: ironfall.v1 (meta cores, best wave, research perks); ironfall.graphics; ironfall.diagnostics; ironfall.mute; ironfall.audio.v10 (effects/music sliders). Maintain backward-compatible research and settings keys. Active run is not a durable cross-session save. Do not erase storage as a shortcut to fix a bug. Browser audio must be unlocked via user gesture. Touch events drive virtual joystick and dash; desktop keyboard/mouse use the same simulation.
+localStorage keys: ironfall.v1 (meta cores, best wave, research perks); ironfall.graphics; ironfall.diagnostics; ironfall.mute; ironfall.audio.v10 (effects/music sliders). Maintain backward-compatible research and settings keys. Active run is not a durable cross-session save. Do not erase storage as a shortcut to fix a bug. Browser audio must be unlocked via user gesture. Touch events drive virtual joystick and dash; desktop keyboard/mouse use the same simulation. In v0.11.2 the dash button is anchored 20 CSS px from the left and 100 CSS px above the bottom, intended to clear the lower-left weapon HUD; actual mobile layout verification remains pending.
 
 ## 7. Asset pipeline
 
