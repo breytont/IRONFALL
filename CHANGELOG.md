@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.9 — Enemy mech leg alignment
+
+- Corrects hostile and Siege Colossus leg orientation, matched mirrored silhouettes and 22%/24% narrower stance centers, with a small lower chassis and gait-linked hip connectors. Preserves independent torso rotation, weapon mounts and gameplay. Uncrushed wrecks now use corrected full leg/torso assembly; Asset Lab hip markers added.
+- Both scripts compile; 722 geometric gait checks passed. Prior embedded raster bytes and checked gameplay functions unchanged. Actual visual overlap, browser/mobile playtest and Pages publication remain unverified.
+
 ## v0.11.8 — Approved VTOL gunship
 
 - Integrates approved stationary airframe and two counter-rotating instances of a hub-centered rotor sprite. Shared combat and Asset Lab renderer preserves bank, bob, shadow and crash visuals; stopped rotors for uncrushed wrecks, legacy fallback retained. Visual wingspan 2.6r; collision radius, AI, projectile behavior and airstrike jets unchanged.

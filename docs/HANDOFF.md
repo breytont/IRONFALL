@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.8 COMBINED ARMS  
+**Playable build:** v0.11.9 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
@@ -37,6 +37,12 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 - v0.11.8 uses drawVTOL for combat, crash visuals, stopped-rotor uncrushed wrecks and [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=vtol&v=0.11.8). Blade instances counter-rotate at 24 radians/s behind stationary ring openings; existing bank, bob, shadow and crash-scale inputs retained. Visual wingspan 2.6r vs legacy 2.2r for proportions, collision radius remains 24. The existing aircraft movement heading and independently aimed projectile direction are preserved; nose gun art can therefore differ from projectile direction during orbiting. Airstrike jet art/logic unchanged. Legacy fallback remains.
 - Both inline scripts parse; 216 mock renderer geometry cases passed, source alpha and asset checksums verified, prior embedded sprite bytes and checked gameplay functions unchanged. Assembled static image inspected locally. Full browser/device playtest, GPU performance and Pages deployment remain unverified. User is deferring visual reviews until later.
 - Next atomic task: infantry and specialist sprites, define role-readable silhouettes before generating isolated assets. Defensive emplacements follow. Pending enemy tiers, boss support, and late-game balance remain separate gameplay tasks.
+
+## Enemy mech alignment — v0.11.9
+
+- Owner observed detached, overly wide and misaligned legs on standard hostile mech and Siege Colossus, and requested correction before infantry. The recolor pipeline previously flipped both donor legs in X, reversing the toes relative to the +X torso. Donor pairs also had unequal silhouettes. Now uses the existing left Longbow/Bastion leg as each pair's canonical sprite and mirrors Y for the right leg, preserving the toes' +X direction. No new source art or modifications to approved player artwork.
+- Stance centers narrowed from ±17.2 to ±13.5 (hostile) and ±23 to ±17.5 (boss), 22%/24% reduction; matching leg dimensions 32×11.4 and 36×18.5 in local space. Legs moved slightly forward, and stride amplitude reduced to 3.2/3.6. Lower chassis and short articulated hip links follow gait/leg heading, independent of torso. Uncrushed mech wrecks now preserve the full corrected leg/torso assembly rather than stretching the torso alone. Asset Lab adds amber hip markers under Mount / muzzle anchors.
+- Both scripts compile; 722 geometric gait checks passed (symmetric centers, alternating stride, nonoverlap, hip positions within leg rectangles, at least 1.92 local units of leg rectangle beyond aligned torso bounds). Source raster bytes, checked AI and weapon/muzzle functions unchanged. Actual alpha overlap, full browser/device visual review and Pages publication not independently verified; user has deferred game review. Next: infantry and specialist sprites; no gameplay changes authorized.
 
 ## Last owner feedback
 

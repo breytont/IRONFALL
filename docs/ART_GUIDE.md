@@ -96,3 +96,8 @@ Light reconnaissance vehicle: independently generated four-wheel hull and turret
 
 
 VTOL v0.11.8: owner-approved transparent airframe with stationary integrated duct housings plus one isolated three-blade/hub sprite reused twice. For tightly fitted aircraft assemblies, an approved full aircraft reference may establish geometry before isolated components are made. Native +X body 61×100; rotor 32×32 padded around actual hub. Shared drawVTOL renders counter-rotating blade instances behind fixed airframe, preserved existing flight and crash presentation, and stopped blades for wrecks. Never rotate the surrounding rings. Next: infantry and specialists, then defensive emplacements. Owner requested direct integration and deferred in-game visual review.
+
+
+### Enemy leg alignment revision (v0.11.9)
+
+Owner requested narrower, aligned legs for standard enemy and Siege Colossus. Supersedes earlier reversed-leg notes: use canonical left Longbow/Bastion donor leg, preserve +X toes and mirror only Y for the right side; existing recolor preserved. Stance centers ±13.5/±17.5, matched aspect and shorter stride. Lower hip linkage follows body and moving leg anchors. Shared combat/Asset Lab renderer; amber markers show hips. Existing weapons and player art unchanged. Actual visual acceptance pending owner review.
