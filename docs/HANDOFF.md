@@ -9,6 +9,13 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## Tank Review 01 — component approval received
+
+- Owner approved independently generated hull and turret components ("perfect"). Assembly review remains pending. [Inspect tank](https://breytont.github.io/IRONFALL/?inspect=tank&review=01). Review-only changes do not change v0.11.3 combat art, stats, projectiles or collision.
+- Runtime assets archived in `assets/tank-review-01.json` and embedded as tankReviewHull (88×68) and tankReviewTurret (68×43) WebP; real alpha, native +X. High-resolution original PNGs supplied to owner in a separate archive, not in the repo.
+- Candidate drawTank uses independent hull and turret rotations, hull-ring pivot at 48.8% width, turret pivot at 34.5% width and existing radius 25 muzzle. Asset Lab supports independent hull and turret angles, zoom, firing flash, hit radius and pivot markers. Both scripts parse; 72 mock geometry cases passed; existing embedded art unchanged. Real browser/Android and Pages publication not independently verified.
+- Next atomic task: receive assembly approval; then call drawTank in tank combat rendering and update wreck artwork if appropriate, preserving other vehicles and turret sprite. Test and merge final art; APC follows.
+
 ## Last owner feedback
 
 - Owner noticed infrequent airstrikes and requested removal of the one-pending-strike restriction before resuming sprites. v0.11.3 removes the global radioAI pending-strike gate, lowers call time to 1.8 s, sets base cooldown to 7.5 s with wave scaling down to 5.5 s and ±15% variation, adds radio contacts on waves 4–12 (2/3/4/5 minimum as waves progress, including special waves). Keeps 3.6 s warning, blast radius, damage and radar/jammer behavior unchanged. Both scripts parse; 1,800 synthetic grouped plans and deterministic 60 s four-radio simulation passed (16→32 impacts, up to four concurrent; radar jam zero; old pending-strike gate prevented new call, new one allows it). Actual combat balance and Android/Pages verification pending. Next art remains tank hull/turret review; no sprite changes.
