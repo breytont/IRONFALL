@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.11 COMBINED ARMS  
+**Playable build:** v0.11.12 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.12 — approved fixed gun emplacement integrated
+
+- Owner approved generated fixed gun emplacement concept, separate rotating gun, stationary platform and dedicated wreck, and authorized integration. The live renderer now draws the approved base at existing body heading and the independent head at simulation aim; Asset Lab uses the same renderer. Native +X images share a centered bearing; aspect-preserving geometry keeps the base footprint near the existing collision radius of 24. The gun reaches approximately 31.2 world units from its pivot. Three cropped alpha WebPs archived in `assets/defensive-emplacement.json` (79×84 base, 84×61 head, 84×73 wreck, 8,122 bytes total before base64), with checksums. Intact assembled concept was used for visual alignment, not as a runtime sprite. Original full-resolution artwork remains in the originating conversation.
+- Destroyed emplacements use the dedicated wreck at existing wreck base heading; baked broken barrel has a fixed relative angle. Crushed wrecks and missing/failed image fallback retain legacy rendering. Existing stats, spawn logic, targeting, projectiles, damage, collision, destruction and salvage unchanged. Existing projectile origin remains at collision radius, about 7 units inside the visual muzzle; no combat behavior adjustment.
+- [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=turret&v=0.11.12) now offers idle, turret traverse, fire, destroyed modes, independent base and aim controls, optional pivot/muzzle guides and three component images. Both scripts parse; 432 mock transform/draw cases, two fallback cases and three asset checksum verifications passed; previous artwork and gameplay source lines unchanged. Local static layered composition reviewed at multiple angles. Actual browser/device performance and Pages publication unverified.
+- Defensive emplacements complete; all current enemy combat-unit art categories have received the overhaul. Next: review battlefield structures/environment and outstanding visual alignment/balance issues against current game, rather than regenerate approved units.
 
 ## v0.11.11 — approved specialist infantry integrated
 
