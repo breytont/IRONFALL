@@ -120,6 +120,12 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 - drawVTOL/ vtolGeometry share approved 61×100 native +X airframe and 32×32 hub-centered rotor in combat, wrecks and Asset Lab. Wingspan 2.6r, body native aspect, rotor diameter .238 of wingspan, anchors at local x .038 of body width and y ±.323 of wingspan. Draw two opposite-rotation blade copies under static body; phase based on existing elapsed simulation time. Preserve bank, bob, crash scale and offset shadow. Wreck rotors stopped. No changes to collision radius 24, enemy AI, existing independent aim direction/projectile origin or airstrike jet. Legacy sprite fallback retained.
 
 
+### Vegetation rendering (v0.11.13)
+
+- `IRONFALL_VEGETATION` is embedded from the archived `assets/vegetation.js` data, 21 alpha WebPs, max 112 px, 153,746 decoded bytes. No new network runtime dependency. `vegetationPools` maps existing sector IDs to families; `vegetationFamily` uses a deterministic hash of position, no RNG. `makeWorld` wrapper assigns visual family after the previous generation pipeline. `drawVegetation` uses existing radius, heading and dead flag, preserves aspect ratio, centers within diameter 2r, retains fallback.
+- No changes to prop health, collision, damage, crushing, spawn counts, road clearance, structures or destruction flags. Snow families preview-only; no snow map. 13 family previews with 11 active families. Some families reuse debris; one destroyed state is used for weapons and crushing.
+- Vegetation Lab is a static canvas gallery with environment filter, zoom, rotation, collision circle and shared render helper; no ongoing RAF. 21 checksums, 19,200 selection tests, 312 render/geometry tests, fallback and both scripts parse. Browser/device and live deployment verification pending.
+
 ### Fixed gun emplacement integration (v0.11.12)
 
 - `emplacementArt` defines three approved alpha WebP textures and radius-relative geometry, native +X. `drawEmplacement` renders base at body heading, gun at existing aim and dedicated wreck at base heading. Asset Lab uses same function; optional pivot and muzzle guides, idle/traverse/fire/destroyed modes. Missing images and crushed wrecks fall back to prior renderer. No changes to enemy AI, hitbox, firing, stats, salvage or destruction.
