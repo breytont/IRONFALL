@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.9 COMBINED ARMS  
+**Playable build:** v0.11.10 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.10 — rifleman combat integration; specialist equipment review
+
+- Owner approved Review 02 ("This is brilliant") and explicitly authorized combat integration and continuation of other infantry using the same appearance and movement. Rifleman (`inf`) now renders with the exact approved body/boot WebPs and shared `drawInfantry` / `infantryPose` in both combat and Asset Lab. Render-only pose state advances after existing simulation update and death sequence from actual position displacement, not time since spawn. Retain original AI, projectile origins, collision, stats, rewards and infantry wreck treatment; legacy raster fallback if decode fails. Visual aim can briefly lag actual shot direction during sharp turns due to approved rate limit; legacy bullets originate at collision radius 9 rather than the visual tip near 17.5. This is a known art/shot alignment limitation, not a change to gameplay.
+- Four equipment candidates now available in Asset Lab: leader (rank insignia), rocket infantry (shoulder tube; original rifle remains in this candidate), radio operator (backpack and antenna), mortar (ammo backpack and separate preview-only deployable mortar). Exact rifleman base art and gait reused, role-specific equipment drawn as separate procedural overlays; not newly generated specialist raster art or final approval. Existing specialist combat art/AI remains unchanged. [Review](https://breytont.github.io/IRONFALL/?inspect=rifleman&v=0.11.10). Each uses actual role radius/speed in preview and the same walk/backpedal/sidestep/turn modes. Radio call/mortar deploy actions are illustrative only.
+- Both scripts compile; 9,600 gait cases, 80 mock renderer cases and four displacement wrapper scenarios passed; existing large embedded raster/source lines and approved two infantry data URIs unchanged; original AI and update function bodies unchanged. Actual browser/device combat, Pages publication and sustained mobile performance unverified. Next: owner review specialist equipment; refine or generate individual specialist upper bodies as needed, then integrate all four with same renderer, preserve telegraphs and role behavior. Defensive emplacements follow.
 
 ## Rifleman Review 02 — natural gait, preview only
 
