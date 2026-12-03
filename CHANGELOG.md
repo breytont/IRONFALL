@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.8 — Approved VTOL gunship
+
+- Integrates approved stationary airframe and two counter-rotating instances of a hub-centered rotor sprite. Shared combat and Asset Lab renderer preserves bank, bob, shadow and crash visuals; stopped rotors for uncrushed wrecks, legacy fallback retained. Visual wingspan 2.6r; collision radius, AI, projectile behavior and airstrike jets unchanged.
+- Asset Lab adds VTOL hover, flight/bank, turn, fire, stopped rotor and crash previews. Both inline scripts compile; 216 mock geometry cases passed; approved component checksums and prior raster bytes verified. Full browser/device playtest and Pages publication not independently verified.
+
 ## v0.11.7 — Approved light reconnaissance vehicle
 
 - Integrates approved separate four-wheel hull and rotating turret in combat, Asset Lab and new hull in uncrushed wrecks. Original collision radius, projectile origin, AI and stats unchanged; legacy art remains fallback.
