@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.4 — Approved enemy tank
+
+- Integrates approved Tank Review 01 hull/turret assembly into live combat, sharing Asset Lab renderer; uncrushed wrecks use new hull. Legacy tank art remains fallback. Other vehicles and shared turret unchanged.
+- Both scripts compile; embedded art bytes and checked gameplay functions unchanged. Real browser, Android and Pages publication not independently verified. APC next.
+
 ## v0.11.3 — Air support frequency
 
 - Remove the global pending-airstrike gate on radio calls; operators have independent cooldowns. Call time 2.5→1.8 s; cooldown 13→7.5 s, scaling to 5.5 s at wave 12 with ±15% variation. Minimum radio contacts on waves 4–5: 2; 6–8: 3; 9–11: 4; 12: 5, including special waves. Original units retained.
