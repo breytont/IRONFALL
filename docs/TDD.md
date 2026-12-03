@@ -98,3 +98,8 @@ Historical v0.10.7 validation: both scripts parsed; 9,000 randomized projectile 
 ## 9. Known technical debt
 
 Single large HTML file, historical overrides, base64 payload and all-in-one simulation/rendering make changes harder to isolate. Eventual modularization and automated test harness could help, but are proposed future work, not permission for a rewrite. No verified persistent CI/browser performance suite is established by this baseline. Additional opportunities: profile AI movement scans, audio node churn, wreck rendering and sprite sizes. Preserve public compatibility, approved visual geometry and mobile gains.
+
+
+### Tank art (v0.11.4)
+
+- Approved independent tankReviewHull and tankReviewTurret are rendered by drawTank in combat and Asset Lab. Native +X, independent headings, existing radius-25 muzzle, fallback to legacy art until ready. Uncrushed tank wrecks use new hull with preserved aspect. Other vehicle sprites and all gameplay unchanged. Real device validation pending.
