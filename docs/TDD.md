@@ -120,6 +120,12 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 - drawVTOL/ vtolGeometry share approved 61×100 native +X airframe and 32×32 hub-centered rotor in combat, wrecks and Asset Lab. Wingspan 2.6r, body native aspect, rotor diameter .238 of wingspan, anchors at local x .038 of body width and y ±.323 of wingspan. Draw two opposite-rotation blade copies under static body; phase based on existing elapsed simulation time. Preserve bank, bob, crash scale and offset shadow. Wreck rotors stopped. No changes to collision radius 24, enemy AI, existing independent aim direction/projectile origin or airstrike jet. Legacy sprite fallback retained.
 
 
+### Mortar batteries (v0.11.15)
+
+- `addMortarContacts` runs after radio additions and before formation grouping. Targets 0/2/3/4/6 crews by wave bands 1/2–3/4–5/6–8/9–12; skips added mortar squads on air superiority. Reallocates three ordinary infantry from eligible 6+ squads or adds a new 3-member descriptor. `buildFormationPackets` extracts mortar groups into 2–3 squad packets, keeping early radio and final boss handling.
+- `spawnFormationGroup` shares one battery object per mortar packet and assigns each mortar a slot. `mortarImpact` groups game strike targets for 4.5s with distinct offsets, first-shot readiness staggered; existing warning, damage, reload and strike resolution unchanged. Crew losses reduce future volleys; already scheduled impacts persist as before. Distinct batteries never share state. Existing spawn fallback can separate the formation.
+- 1,800 synthetic planner checks, 7,200 actual wave-plan checks, 100 shared impact cases, two mock battery attachment cases, syntax and art/objective preservation passed. No real-device or full-run balance verification. Owner prefers direct public release after scoped checks.
+
 ### Staged optional objectives (v0.11.14)
 
 - `OBJECTIVE_CONFIG`, `newObjective`, `objectiveApproach`, `activateObjective`, `updateObjective`, `objectiveEnd`: pending (7s) → incoming (4s) → active → deliver (supply only) → complete/expired. Timer does not tick before active; reward idempotent. Safe site selection uses bounded random then grid search, coast water and occupied prop exclusion. Destruction target spawns only on clear landing; hold 3s and reroute once if blocked, otherwise cancel. Existing radar jam and HP preserved.
