@@ -73,6 +73,10 @@ Show the assembled live-renderer result to the owner and obtain approval before 
 - [ ] Owner approval recorded before final-art merge.
 - [ ] Source availability and runtime asset keys documented; tests and blockers disclosed.
 
+### v0.11.13 — vegetation library integrated
+
+Owner approved individual vegetation pairs and rejected isometric multi-asset sheets. Keep strict overhead perspective, isolated crowns and debris, no baked background or cast shadow, consistent muted painterly palette. Clean alpha fringe and preserve aspect ratio. Source-size variation is acceptable at normal gameplay scale. The runtime archive `assets/vegetation.js` contains 21 cleaned 112px-max textures and checksums; it is also embedded in the standalone HTML. Use `drawVegetation` in both combat and Vegetation Lab, map-specific deterministic family selection, matching destroyed sprites where available. Reused shrub/scorched/spruce debris is a documented compromise. Snow art is preview-only until a snow sector is authorized. Do not alter structures until the owner has explained gameplay changes.
+
 ### v0.11.12 — fixed gun emplacement approved
 
 Owner approved separate overhead stationary base, rotating gun and destroyed artwork. Keep the base fixed at its body orientation, rotate only the gun at simulation aim around the center bearing. Dedicated wreck is a single baked broken assembly aligned to the base; retain generic crushed wreck. All three approved runtime textures and draw geometry are archived in `assets/defensive-emplacement.json`. The combined concept was a visual alignment reference only. Shared combat/Asset Lab renderer; preserve collision radius 24 and existing AI/attack behavior. Do not regenerate approved emplacement or infantry artwork.
