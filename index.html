@@ -21,16 +21,16 @@ Object.assign(ENEMIES,{
 });Object.assign(PENETRATION,{apc:.12,vtol:.30,leader:0,rocketInf:.65,radio:0,mortar:.38});
 const isInf=id=>['inf','leader','rocketInf','radio','mortar'].includes(id);
 // Per-unit tier profiles retain role IDs and are calculated once at spawn.
-const ENEMY_TIERS=[null,{hp:1,armor:0,damage:1,rate:1},{hp:1.30,armor:8,damage:1.06,rate:.93},{hp:1.70,armor:18,damage:1.16,rate:.85}];
+const ENEMY_TIERS=[null,{hp:1,armor:0,damage:1,rate:1},{hp:1.25,armor:8,damage:1.05,rate:.96},{hp:1.55,armor:16,damage:1.12,rate:.90}];
 function enemyTierFor(id,n,roll=Math.random()){
  if(id==='boss')return n>=12?3:2;
  if(n<4)return 1;
- const elite=clamp((n-7)*.05,0,.25),veteran=clamp(.12+(n-4)*.03,.12,.36);
+ const elite=clamp((n-7)*.04,0,.20),veteran=clamp(.12+(n-4)*.025,.12,.32);
  return roll<elite?3:roll<elite+veteran?2:1;
 }
 function makeEnemyProfile(id,tier){
  const base=ENEMIES[id],t=ENEMY_TIERS[tier]||ENEMY_TIERS[1];
- const hp=id==='boss'?(tier===3?1.80:tier===2?1.40:1):t.hp;
+ const hp=id==='boss'?(tier===3?1.60:tier===2?1.30:1):t.hp;
  return {...base,hp:base.hp*hp,armor:base.armor+t.armor*(isInf(id)?.55:1),damage:base.damage*(id==='boss'?(tier===3?1.10:tier===2?1.04:1):t.damage),rate:base.rate*(id==='boss'?(tier===3?.93:tier===2?.97:1):t.rate)*(id==='radio'?.85:1)};
 }
 const enemySpec=e=>e.profile||ENEMIES[e.id];
@@ -326,7 +326,7 @@ const plan08=wavePlan;wavePlan=function(n){let a=plan08(n);if(SPECIAL_WAVES[n]?.
 // A packet changes arrival geometry and pacing, not the wave's roster or total scheduled spawn time.
 let activeFormation=null,lastFormationLabel='';
 function legacySpawnDelay(g,n,special){
- return g.id==='boss'?2.4:special&&special!=='GROUND OFFENSIVE'?(g.id==='apc'?5.2:g.id==='inf'?1.6:1.9):Math.max(.48,1.22-n*.05)*(g.id==='inf'?2.5:1);
+ return g.id==='boss'?3.6:special&&special!=='GROUND OFFENSIVE'?(g.id==='apc'?5.2:g.id==='inf'?1.6:1.9):Math.max(.48,1.22-n*.05)*(g.id==='inf'?2.5:1);
 }
 function buildFormationPackets(plan,n,special='',rng=Math.random){
  const pool=plan.slice(),packets=[],prefix=[],suffix=[];
@@ -384,7 +384,7 @@ function buildFormationPackets(plan,n,special='',rng=Math.random){
  const result=[];
  // Put boss arrivals inside the battle, never after the entire supporting army.
  const ordered=[...prefix,...packets];
- for(let i=0;i<suffix.length;i++){const at=Math.max(prefix.length,Math.min(ordered.length-1,Math.floor(ordered.length*(suffix.length===1?.40:i===0?.32:.65))));ordered.splice(at,0,suffix[i])}
+ for(let i=0;i<suffix.length;i++){const at=Math.max(prefix.length,Math.min(ordered.length-1,Math.floor(ordered.length*(suffix.length===1?.48:i===0?.45:.75))));ordered.splice(at,0,suffix[i])}
  for(const [id,pkt] of ordered.entries()){
   const groups=pkt.groups,total=groups.reduce((sum,g)=>sum+legacySpawnDelay(g,n,special),0);
   // Stagger members within a packet; carry the rest of the original delay to the next packet.
