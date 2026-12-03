@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.11 — Approved specialist infantry
+
+- Replaces rejected specialist overlays with four individually generated and approved upper-body sprites. Bronze/gold squad leader, dedicated rocket launcher, radio backpack/handset, mortar tube and ammunition.
+- All five infantry classes now share the approved displacement-driven natural gait and renderer in combat and Asset Lab; original rifleman and boot art unchanged.
+- Retains existing rocket lock warning and strike behavior, adds render-only radio/mortar status cues. No deliberate AI, balance, collision, projectile or wreck changes.
+- Four asset checksums verified, both scripts parse, 160 mock render cases, 10 cue cases and 20 displacement scenarios passed. Actual browser/mobile and Pages checks remain unverified.
+
 ## v0.11.10 — Animated riflemen and specialist previews
 
 - Approved rifleman body and natural constrained gait now render in combat from actual movement displacement; shared with Asset Lab. No deliberate AI, collision, balance, projectile or wreck changes.

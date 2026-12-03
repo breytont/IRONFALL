@@ -73,6 +73,10 @@ Show the assembled live-renderer result to the owner and obtain approval before 
 - [ ] Owner approval recorded before final-art merge.
 - [ ] Source availability and runtime asset keys documented; tests and blockers disclosed.
 
+### v0.11.11 — all infantry approved
+
+Owner rejected procedural equipment overlays. Use individual generated, 90° overhead upper-body sprites referencing the original rifleman; only the existing boots and locomotion are reused. Approved final squad leader has bronze/gold markings with cream chevrons, rocket infantry has a purpose-built launcher, radio operator has a backpack/antenna and handset, mortar crew has a carried mortar tube and rounds. All four are integrated in combat and Asset Lab, with individual aspect-preserving pivots; `assets/infantry-specialists.json` is the optimized runtime art archive. Preserve all five approved designs. No separate deployed mortar animation was approved or created. Full-resolution source PNGs remain in the originating conversation.
+
 ### v0.11.10 infantry integration checkpoint
 
 Rifleman Review 02 approved and integrated. Exact approved torso and boot imagery now shared in combat and Asset Lab; each rifleman uses actual displacement to animate. Four specialist equipment candidates use the identical base armor and gait with procedural equipment overlays pending visual approval. They are not final standalone generated specialist sprites; rocket candidate still carries base rifle. Refine role-specific upper body/equipment without regenerating accepted common boots, and preserve existing AI, action cues and stats. Legacy infantry wrecks unchanged.
