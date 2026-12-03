@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.10 — Animated riflemen and specialist previews
+
+- Approved rifleman body and natural constrained gait now render in combat from actual movement displacement; shared with Asset Lab. No deliberate AI, collision, balance, projectile or wreck changes.
+- Added four specialist review candidates with matching base armor and role equipment overlays; not yet integrated in combat. Existing raster art and gameplay retained.
+- Both scripts parse; 9,600 gait checks, 80 mock renderer cases, four displacement scenarios. Real browser/device and Pages verification pending.
+
 ## v0.11.9 — Enemy mech leg alignment
 
 - Corrects hostile and Siege Colossus leg orientation, matched mirrored silhouettes and 22%/24% narrower stance centers, with a small lower chassis and gait-linked hip connectors. Preserves independent torso rotation, weapon mounts and gameplay. Uncrushed wrecks now use corrected full leg/torso assembly; Asset Lab hip markers added.
