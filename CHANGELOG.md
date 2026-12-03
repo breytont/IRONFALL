@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.17 — Connected structures, phase one
+
+- Building sections now share a parent footprint, perimeter/exposed-edge masks, integrity and local stress. Continuous provisional roofs and five damage states replace repeated standalone roof blocks.
+- Walking into a wall damages it on a 0.36s per-section interval; dashes apply one stronger impact per section per dash. Weight, speed, approach angle and material affect damage. Existing heavy instant-crush rules and ruin-flattening thresholds retained.
+- Modular walls use oriented square collision and swept projectile tests, with enemy wall sliding. Objective buildings retain their prior rules. Added interactive Structure Lab.
+- Both scripts compile; 8,962 geometry/state/movement/grid/art preservation assertions and 1,890 mock render calls passed. Actual browser, mobile, visual gameplay and Pages validation pending. No final structure sprites generated.
+
 ## v0.11.16 — Approved bomber artwork
 
 - Replaces the radio-called airstrike polygon with the owner-approved overhead bomber on approach and exit. A single cropped alpha WebP is embedded in the standalone game and archived with its checksum; legacy shape retained if decoding fails.
