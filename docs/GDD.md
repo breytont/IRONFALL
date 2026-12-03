@@ -71,7 +71,7 @@ Special encounter waves include infantry onslaught, mechanized assault, air supe
 
 Each location has a distinct palette, layout, terrain/cover profile, defenses and deployment reward. Buildings may be modular, with damaged sections and ruins; vegetation, crates, fuel and wreckage interact with movement and weapons. Higher-weight units can crush appropriate obstacles; otherwise ruins/wrecks may slow movement. Daylight changes over waves.
 
-Optional objectives include supply recovery, depot destruction, radar destruction and holding a location. Rewards grant additional scrap and experimental refit opportunities. Telegraphs, markers, collision and salvage must remain legible on small screens.
+Optional objectives include supply recovery and delivery, depot destruction, radar destruction and antenna capture. They enter the battlefield after a delay and an announced delivery/deployment sequence rather than being immediately active. Supply arrives by parachute, must be collected and carried to a separate extraction point; capture is centered on a deployed antenna; enemy depot/radar structures deploy by rocket-powered pod and become destructible only after landing. Rewards grant additional scrap and experimental refit opportunities upon completion, not pickup. The active timer starts when deployed. A bounded post-wave grace period permits finishing an optional objective before refit. Telegraphs, markers, collision and salvage must remain legible on small screens. Numerical timing and provisional visuals are subject to playtest.
 
 ## 7. Progression and economy
 

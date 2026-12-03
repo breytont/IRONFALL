@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.14 — Staged optional objectives
+
+- Delayed objective introduction and announced arrival; timers start on deployment.
+- Parachute supply recovery now requires delivery to a separate extraction site. Capture uses an antenna; depot and radar deploy from rocket-powered pods.
+- Added active/incoming HUD status, offscreen guidance, cargo marker, capture progress and bounded post-wave grace; existing rewards and target HP preserved. Provisional visuals only.
+- 24 objective scenarios, three edge scenarios, 72 mock render cases, eight intermission firing checks and syntax checks passed. Actual browser/device and Pages validation pending.
+
 ## v0.11.13 — Vegetation artwork
 
 - Integrated 21 cleaned alpha WebP textures across 13 vegetation families, with deterministic environment-based selection, paired destroyed art and original collision sizes.
