@@ -523,9 +523,9 @@ const RASTER10=(()=>{
  const ready=(...names)=>names.every(n=>images[n]?.complete&&images[n].naturalWidth>0);
  function image(c,k,x,y,w,h){const i=images[k];if(!ready(k))return false;c.drawImage(i,x,y,w,h);counts[k]=(counts[k]||0)+1;return true}
  const oldMech=mechRender,oldMount=drawMount,oldEnemy=drawEnemy,oldProp=drawProp,oldWreck=drawWreck;
- const chassis={scout:[30,26,25,8.4,13.5],assault:[33,35,27,11.6,17.4],heavy:[38,48,32,16.5,21],breacher:[36,28,28,14.3,14.8],marksman:[34,18,27,9.2,10.8],hostile:[35,34.56,30,10.7,10.5],boss:[46,47,34,17.5,14]};
+ const chassis={scout:[30,26,25,8.4,13.5],assault:[33,35,27,11.6,17.4],heavy:[38,48,32,16.5,21],breacher:[36,28,28,14.3,14.8],marksman:[34,18,27,9.2,10.8],hostile:[35,34.56,32,11.4,13.5],boss:[46,47,36,18.5,17.5]};
  // Lower chassis and hip links follow the legs, not the independently turning torso.
- const enemyLegGeometry={hostile:{x:-12.5,step:3.2,hip:.20,bridge:7},boss:{x:-15,step:3.6,hip:.20,bridge:10}};
+ const enemyLegGeometry={hostile:{x:-16.5,step:3.2,hip:.20,bridge:7},boss:{x:-19.5,step:3.6,hip:.20,bridge:10}};
  function enemyLegPose(k,walk){const g=enemyLegGeometry[k],v=chassis[k],step=Math.sin(walk)*g.step;return [-1,1].map(side=>({side,x:g.x-side*step,y:side*v[4]-v[3]/2,hipX:g.x-side*step+v[2]*g.hip,hipY:side*v[4],w:v[2],h:v[3]}))}
  function drawEnemyLower(c,k,walk){const g=enemyLegGeometry[k],legs=enemyLegPose(k,walk);const b=g.bridge;
   c.fillStyle='#252a29';c.fillRect(-b,-b*.74,2*b,b*1.48);
