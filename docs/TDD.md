@@ -108,3 +108,8 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ### APC art (v0.11.6)
 
 - Approved drawAPC shared by combat and Asset Lab. Ramp render progress uses existing phase 1 and initial unload action timer; closes after last passenger. Uncrushed wrecks use approved hull. Collision radius 21 and existing projectile origin/AI/roster unchanged; legacy art fallback retained.
+
+
+### Light vehicle art (v0.11.7)
+
+- drawLight renders approved 72×42 and 52×34 WebP components at independent headings, muzzle radius 16 unchanged. Used in combat and Asset Lab; uncrushed wrecks use new hull. No AI, collision, stats or projectile changes. Legacy fallback retained.
