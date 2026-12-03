@@ -1,18 +1,21 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-02  
-**Playable build:** v0.11.2 COMBINED ARMS  
+**Playable build:** v0.11.3 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
-**Latest gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
+**Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
+**Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
 ## Last owner feedback
 
+- Owner noticed infrequent airstrikes and requested removal of the one-pending-strike restriction before resuming sprites. v0.11.3 removes the global radioAI pending-strike gate, lowers call time to 1.8 s, sets base cooldown to 7.5 s with wave scaling down to 5.5 s and ±15% variation, adds radio contacts on waves 4–12 (2/3/4/5 minimum as waves progress, including special waves). Keeps 3.6 s warning, blast radius, damage and radar/jammer behavior unchanged. Both scripts parse; 1,800 synthetic grouped plans and deterministic 60 s four-radio simulation passed (16→32 impacts, up to four concurrent; radar jam zero; old pending-strike gate prevented new call, new one allows it). Actual combat balance and Android/Pages verification pending. Next art remains tank hull/turret review; no sprite changes.
+
 - Owner requests mobile dash on the left and a return to sprite development. v0.11.2 moves the button to the left, 100 px above the bottom to leave room for weapon HUD; floating joystick, pointer handler and combat behavior remain unchanged.
 - Both enemy mech assemblies were provisionally approved; no specific next art asset was previously locked. Proposed next review: conventional enemy vehicle sprites (tank hull/turret first), retaining approved mech art and using individual components with live-renderer review before final merge.
-- Previous pending gameplay feedback: boss waves need support, varied enemy tactics (especially mech dashes), more frequent airstrikes/advanced radio operators, enemy tiers and late-game balance across chassis. These are not implemented by the mobile layout fix.
+- Previous pending gameplay feedback: boss waves need support, varied enemy tactics (especially mech dashes), advanced radio operators, enemy tiers and late-game balance across chassis. Airstrike frequency addressed in v0.11.3; advanced radio tiers remain pending. These are not implemented by the mobile layout fix.
 
 - Owner loves the v0.11.0 aiming and independent torso rotation; current balance feels good. Preserve both rather than tuning them speculatively. Requested larger enemy groupings, including infantry concentrations, tank/infantry groups, and APC convoys with VTOL escort.
 
