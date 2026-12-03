@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.15 COMBINED ARMS  
+**Playable build:** v0.11.16 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.16 — approved bomber aircraft
+
+- Owner approved the standalone overhead right-facing bomber on 2026-12-03. Exact approved image cropped to alpha bounds, faint fringe removed, opaque interior normalized; 111×112 alpha WebP (4,174 bytes, FNV-1a `745edfff`) archived in `assets/bomber-review-01.json`, embedded in `index.html`. High-resolution transparent original remains in originating conversation. No baked shadow or separate wing/engine sprites needed.
+- `drawJet` now draws the single centered, native +X bomber at 90×90.81 world units, preserving aspect and current strike heading. Both approach and post-impact exit call the same renderer. Legacy polygon fallback while unloaded or on decode failure. The bomber remains a visual effect, not a targetable entity. Radio cooldowns, strike warnings, impact timing/radius/damage, VTOL and other gameplay unchanged.
+- Verified image transfer checksum, both inline scripts compile, 144 mock transforms and two missing-image fallbacks, archive identical to embedded image. Apart from renderer/version strings, original HTML matches main exactly. Runtime sprite inspected statically; no actual live browser or Android playtest, no dedicated Asset Lab bomber preview; Pages publication unverified at this checkpoint.
+- Next: evaluate bomber readability in public gameplay, then discuss structure mechanics and art before generating structure assets.
 
 ## v0.11.15 — mortar batteries and public-release workflow
 
