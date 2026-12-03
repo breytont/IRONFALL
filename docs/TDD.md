@@ -118,3 +118,8 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ### VTOL art (v0.11.8)
 
 - drawVTOL/ vtolGeometry share approved 61×100 native +X airframe and 32×32 hub-centered rotor in combat, wrecks and Asset Lab. Wingspan 2.6r, body native aspect, rotor diameter .238 of wingspan, anchors at local x .038 of body width and y ±.323 of wingspan. Draw two opposite-rotation blade copies under static body; phase based on existing elapsed simulation time. Preserve bank, bob, crash scale and offset shadow. Wreck rotors stopped. No changes to collision radius 24, enemy AI, existing independent aim direction/projectile origin or airstrike jet. Legacy sprite fallback retained.
+
+
+### Enemy mech lower-body alignment (v0.11.9)
+
+- Derived recolored hostile/boss leg pairs now preserve native +X, mirror only Y on right instance from canonical left donor. `enemyLegPose` uses matched dimensions and narrower symmetric centers, alternating stride; `drawEnemyLower` draws the centered chassis and links to moving hip positions before legs, weapons and independently rotating torso. Player sprite geometry unchanged. Wrecks use full leg/torso assembly, no weapons. Existing enemyMechMounts, muzzlePoint, gait cadence and collision unchanged. 722 geometric checks, scripts parse; actual visual review pending.
