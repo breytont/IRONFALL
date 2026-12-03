@@ -120,6 +120,11 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 - drawVTOL/ vtolGeometry share approved 61×100 native +X airframe and 32×32 hub-centered rotor in combat, wrecks and Asset Lab. Wingspan 2.6r, body native aspect, rotor diameter .238 of wingspan, anchors at local x .038 of body width and y ±.323 of wingspan. Draw two opposite-rotation blade copies under static body; phase based on existing elapsed simulation time. Preserve bank, bob, crash scale and offset shadow. Wreck rotors stopped. No changes to collision radius 24, enemy AI, existing independent aim direction/projectile origin or airstrike jet. Legacy sprite fallback retained.
 
 
+### Rifleman locomotion and specialist preview (v0.11.10)
+
+- `infantryPose`, `rifleFeet`, and `drawInfantry` are shared first-script render helpers. The rifleman-only update/death wrappers snapshot positions and update `infantryVisual` after original simulation; movement displacement drives forward/reverse/lateral/pivot gait. Hip/torso twist ±35°, hips 180°/s, upper body 300°/s. No change to AI, projectiles or collision. Legacy rendering fallback and wrecks retained.
+- Specialist variants are Asset Lab candidates using shared base plus procedural equipment; existing specialist combat rendering unchanged. The visual rifle tip extends beyond the legacy shot origin and visual aim can temporarily lag the simulation aim; resolve separately if desired. Both scripts parse, numerical and mock renderer checks passed; actual device performance and deployment unverified.
+
 ### Enemy mech lower-body alignment (v0.11.9)
 
 - Derived recolored hostile/boss leg pairs now preserve native +X, mirror only Y on right instance from canonical left donor. `enemyLegPose` uses matched dimensions and narrower symmetric centers, alternating stride; `drawEnemyLower` draws the centered chassis and links to moving hip positions before legs, weapons and independently rotating torso. Player sprite geometry unchanged. Wrecks use full leg/torso assembly, no weapons. Existing enemyMechMounts, muzzlePoint, gait cadence and collision unchanged. 722 geometric checks, scripts parse; actual visual review pending.
