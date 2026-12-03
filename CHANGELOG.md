@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.7 — Approved light reconnaissance vehicle
+
+- Integrates approved separate four-wheel hull and rotating turret in combat, Asset Lab and new hull in uncrushed wrecks. Original collision radius, projectile origin, AI and stats unchanged; legacy art remains fallback.
+- Both scripts compile; 144 mock geometry cases passed; asset checksums match; all previous sprite bytes and checked gameplay functions unchanged. Real device combat and Pages publication remain unverified.
+
 ## v0.11.6 — Approved APC art
 
 - Integrates approved APC hull and turret into combat and hull into uncrushed wrecks. Ramp opens during existing deployment phase; legacy art remains fallback. No changes to passenger deployment, stats, collisions or projectile origins.
