@@ -1,13 +1,22 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.16 COMBINED ARMS  
+**Playable build:** v0.11.17 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.17 — Connected structures, phase one
+
+- Owner approved connected building system, progressive cause-specific damage, ram damage for non-crushing mechs, and warehouse-first modular art after mechanics. This release is systems plus provisional procedural visuals, not final approved structure artwork.
+- Existing map generation and section HP preserved (desert rural sections now visually adobe); initStructures groups existing section references, records grid membership, total initial/current HP, per-section stress and damage source/side. Original perimeter and live-neighbor masks drive roof/parapet/breach drawing. Five stages: >75% intact; 40–75% damaged; <=40% heavily damaged; destroyed ruin; flattened rubble. Weapon, explosive and impact variants. Adjacent living tiles acquire .08 stress on heavy damage and .18 on collapse, capped .45; integrity below 65% adds up to .20 damage multiplier. No spontaneous/random chain collapse. Collapsed tiles no longer block shots, standing ruins slow movement unless flattened; heavy crush eligibility preserved, adobe ruins match house threshold. Objective depot/radar/capture/supply rules unchanged.
+- Player ramming: per section, inward movement only, 0.36s walking cadence, at most one dash impact per section per dash (including Kodiak ability); nominal light/medium/heavy walking damage 2.5/5.5/9 and dash damage 12/25/44, scaled by material, speed and angle. Bunker factor .38, warehouse .78. Eligible heavy instant crush remains. No recoil/player HP penalty; tuning provisional. Nonbuilding movement/impact behavior retained.
+- Modular building collision uses oriented square section footprints with circle-vs-box resolution and swept slab tests for projectiles/LOS; projectile pad uses conservative expanded box corners, static grid indexes enclosing radius. Enemy vehicles retain existing contact damage rates only for inward movement and slide around walls. Area blast and generation/cover selection still use conservative legacy radii. No new enemy, objective or economy changes.
+- [Structure Lab](https://breytont.github.io/IRONFALL/?inspect=structures&v=0.11.17): choose seven families, five footprint sizes, select a cell, apply gunfire/explosion/walk/dash or flatten with selected weight, inspect section HP, state, stress and shared integrity. Direct test impacts use shared damage amounts, not a live movement/cooldown simulation. Combat and lab use same drawConnectedStructure. No final textures. Both scripts compile; 8,962 geometry/state/movement/grid/art-preservation assertions including 1,500 indexed ray comparisons and actual base player movement mock at 30/60/120 Hz; 1,890 mock draw calls, prior embedded images identical. Real browser, visual in-combat seam checks, mobile performance and Pages publication unverified.
+- Next: owner review of phase-one structure mechanics and Structure Lab, then design/generate warehouse kit in independent components: seamless roof field, perimeter strips and corner joins, compatible roof detail and damage overlays, center/edge/corner ruin and flattened rubble. No full per-tile roofs with baked perimeter or shadows; preserve exact module footprint and destruction masks. Expand other families only after warehouse works.
 
 ## v0.11.16 — approved bomber aircraft
 
