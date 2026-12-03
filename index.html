@@ -658,7 +658,7 @@ function infantryPose(move,requestedAim,speed,dt,prev){
  const forward=old.forward+(amp*Math.cos(travel)-old.forward)*blend;
  const lateral=old.lateral+(amp*Math.sin(travel)-old.lateral)*blend;
  const pivot=old.pivot+(pivotTarget-old.pivot)*blend;
- const phase=(old.phase+(speed*dt/60+(!moving?turned/TAU:0))*TAU)%TAU;
+ const phase=(old.phase+(speed*dt/60+(!moving?turned/(80*Math.PI/180):0))*TAU)%TAU;
  return {hip,aim,phase,forward,lateral,pivot,style:!moving?(pivotTarget>.01?'Pivot':'Idle'):Math.cos(rel)<-.45?'Backpedal':Math.abs(Math.cos(rel))<=.45?'Sidestep':'Forward'};
 }
 function rifleFeet(pose){
