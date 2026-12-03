@@ -2,7 +2,7 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.1 (Combined Arms)**. · [Inspect enemy mech](https://breytont.github.io/IRONFALL/?inspect=hostile&v=0.11.1) · [Inspect Siege Colossus](https://breytont.github.io/IRONFALL/?inspect=boss&v=0.11.1)
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.2 (Combined Arms)**. · [Inspect enemy mech](https://breytont.github.io/IRONFALL/?inspect=hostile&v=0.11.1) · [Inspect Siege Colossus](https://breytont.github.io/IRONFALL/?inspect=boss&v=0.11.1)
 
 ## Start here — project continuity
 
@@ -27,7 +27,7 @@ Copy this prompt:
 
 The current game is a standalone HTML/JavaScript Canvas 2D application with embedded sprites. Serve this repository with a static HTTP server (for example, `python -m http.server 8000`) and open `http://localhost:8000`. No build step is needed for index.html.
 
-Desktop: WASD/arrows, Space dash, Q class ability, E auxiliary, M aim toggle, Esc pause. Mobile: virtual movement stick, dash and HUD ability controls. Graphics presets and FPS diagnostics are available in the hangar and pause menu. Mobile defaults to Performance mode.
+Desktop: WASD/arrows, Space dash, Q class ability, E auxiliary, M aim toggle, Esc pause. Mobile: floating movement stick, left-side dash and HUD ability controls. Graphics presets and FPS diagnostics are available in the hangar and pause menu. Mobile defaults to Performance mode.
 
 ## Contribution workflow
 
