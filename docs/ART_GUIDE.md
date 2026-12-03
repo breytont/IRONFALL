@@ -73,6 +73,10 @@ Show the assembled live-renderer result to the owner and obtain approval before 
 - [ ] Owner approval recorded before final-art merge.
 - [ ] Source availability and runtime asset keys documented; tests and blockers disclosed.
 
+### v0.11.10 infantry integration checkpoint
+
+Rifleman Review 02 approved and integrated. Exact approved torso and boot imagery now shared in combat and Asset Lab; each rifleman uses actual displacement to animate. Four specialist equipment candidates use the identical base armor and gait with procedural equipment overlays pending visual approval. They are not final standalone generated specialist sprites; rocket candidate still carries base rifle. Refine role-specific upper body/equipment without regenerating accepted common boots, and preserve existing AI, action cues and stats. Legacy infantry wrecks unchanged.
+
 ## Infantry locomotion rule (owner direction)
 
 Use reusable lower-body art across infantry roles. Upper body aims at the threat; the hips must not independently spin 360° relative to it. Use backpedaling for rearward travel, lateral steps for strafing and short foot repositioning during standing turns. Review 02 candidate uses ±35° torso/hip twist, maximum hip 180°/s and upper-body 300°/s, distance-linked cadence, and gradual stride blending. These numerical values are provisional visual tuning, not a gameplay speed or aim restriction. A whole-person turn in world space is allowed. For combat integration, derive gait from real displacement, retain existing AI and projectile behavior, and keep the preview renderer shared. Do not transfer mech leg rotation rules to infantry.
