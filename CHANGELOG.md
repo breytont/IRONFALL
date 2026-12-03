@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.15 — Mortar batteries
+
+- Mortar crews appear from wave 2 and arrive in groups of two or three escorted squads, increasing to six crews in late ground waves. Air-superiority wave keeps its aircraft focus.
+- Shared barrage snapshots, distinct warning circles and staggered readiness; individual crew damage, warning time and reload unchanged. Infantry reallocation limits added roster where possible.
+- Staged objectives and previous artwork retained. 1,800 synthetic planner, 7,200 actual wave-plan, 100 impact and two mock battery checks passed; browser/mobile and Pages verification pending.
+
 ## v0.11.14 — Staged optional objectives
 
 - Delayed objective introduction and announced arrival; timers start on deployment.
