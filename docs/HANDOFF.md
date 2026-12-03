@@ -1,13 +1,21 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.14 COMBINED ARMS  
+**Playable build:** v0.11.15 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.15 — mortar batteries and public-release workflow
+
+- Owner requests that scoped updates be delivered to the normal public playable release, not held in a separate preview for approval; owner evaluates live build and advises afterward. AGENTS.md records this durable direction. Continue feature branches, checks and PR merges into main; verify Pages when possible and distinguish source merge from live publication. v0.11.14 staged objectives included unchanged.
+- Root cause of lone mortars: each old mortar-support infantry squad had exactly one mortar crew, and planners could distribute those squads individually. New minimums: wave 1 zero, waves 2–3 two crews, 4–5 three, 6–8 four, 9–12 six, excluding the randomized dedicated air-superiority wave (10 or 11). Dedicated batteries comprise 2–3 mortar squads (each one crew, rifleman, commander). Four squads split 2+2, six split 3+3. Added squads reallocate ordinary infantry in groups of three where possible; otherwise increase wave roster (especially mechanized special). All existing armor, carrier, radio, VTOL and boss descriptors preserved.
+- Battery crews share a game-space target snapshot within a 4.5-second grouping window, with distinct impact circles; first readiness staggered by squad slot. Existing mortar 10s reload, 2.5s warning, radius, damage, armor, setup duration and already-fired strike behavior unchanged. Warning toast added. Shared battery state attached only to mortar entities at spawn, independent between packets. Existing obstacle/spawn fallback can separate squads; losses/fleeing may reduce barrage size. No new real-world mechanics or sprites.
+- Validation: 1,800 synthetic planner cases, 7,200 actual wave-plan cases across all six maps and 100 seeds, 100 shared impact cases, two mock battery attachment cases, both scripts parse, previous embedded art and objective logic unchanged. No full browser combat, difficulty, frame-rate or mobile test performed; live Pages publication not yet independently verified.
+- Next: owner playtest public v0.11.15 objectives and mortar pressure, tune if necessary; then discuss structure mechanics before sprite work.
 
 ## v0.11.14 — staged optional objectives
 
