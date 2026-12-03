@@ -1,13 +1,21 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.13 COMBINED ARMS  
+**Playable build:** v0.11.14 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.14 — staged optional objectives
+
+- Owner requested that objectives not be active immediately, with introduction/notice, antenna capture, parachute supply drop followed by delivery, and rocket-delivered destroy-building targets. Existing four types and wave eligibility retained. All schedule silently for 7 seconds, then announce a landing zone with 4-second arrival. Active timers begin only upon landing; no rewards, capture progress, pickup, or destructible target before activation. Capture antenna and rotating assembly, descending parachute/cargo, descending rocket-powered deployment pods, extraction markers and cargo icon are provisional procedural gameplay visuals, not final approved sprites.
+- Capture retains existing 110-unit zone, 8-second hold, gradual progress decay and 42-second active budget. Supply requires collecting the landed crate, then moving to a separate clear extraction point (300–580 units preferred, 180–800 fallback); at least 30 seconds left after pickup. Rewards unchanged (85 + 15*wave scrap and one experimental refit); no reward for pickup alone. No cargo speed penalty/drop mechanic. Depot/radar retain HP, original targeting and radar jam effect; destructible building appears only after rocket pod lands. Landing waits if a player, ground enemy or live prop overlaps; after 3 seconds reroutes once, then cancels if still blocked. Safe site search rejects coast water and occupied sites. Pod landing does not deal damage.
+- Incoming notice, persistent HUD status, capture percentage, offscreen direction/distance in world units and extraction marker. Unfinished objectives can use up to 18 seconds of existing post-wave salvage/refit transition; destruction-target firing remains enabled only while active; completion/expiration reduces remaining grace to at most 6 seconds. Unfinished objective expires on refit; no carryover. Tuning constants provisional. No changes to ordinary structures, previous art or enemy stats.
+- Both scripts parse; 24 map/type state scenarios, three edge scenarios (blocked landing/reroute, expiry, grace), 72 mock rendering cases at three viewport sizes, eight post-wave firing gate cases passed. Prior art and vegetation data unchanged. Actual browser/Android playtest, visual readability, pacing and Pages deployment not independently verified.
+- Next: owner playtest staged objectives. Discuss requested structure gameplay changes before producing final structure/objective sprites.
 
 ## v0.11.13 — vegetation integration
 
