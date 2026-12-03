@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.16 — Approved bomber artwork
+
+- Replaces the radio-called airstrike polygon with the owner-approved overhead bomber on approach and exit. A single cropped alpha WebP is embedded in the standalone game and archived with its checksum; legacy shape retained if decoding fails.
+- No change to radio AI, strikes, warnings, timing, damage, or VTOL. Both scripts compile; 144 mock transform and two fallback checks passed. Browser/device and Pages verification pending.
+
 ## v0.11.15 — Mortar batteries
 
 - Mortar crews appear from wave 2 and arrive in groups of two or three escorted squads, increasing to six crews in late ground waves. Air-superiority wave keeps its aircraft focus.
