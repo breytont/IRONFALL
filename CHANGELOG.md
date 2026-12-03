@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.13 — Vegetation artwork
+
+- Integrated 21 cleaned alpha WebP textures across 13 vegetation families, with deterministic environment-based selection, paired destroyed art and original collision sizes.
+- Added Vegetation Lab with environment filtering, intact/destroyed comparison, rotation, zoom and collision guides. Snow variants are preview-only because no snow map exists.
+- Retained existing gameplay, prop generation and structure behavior; preserved standalone HTML deployment. 21 checksums, 19,200 assignment checks, 312 mock rendering checks and fallback passed. Real browser/device and Pages verification pending.
+
 ## v0.11.12 — Approved defensive emplacement artwork
 
 - Integrated separately generated stationary base, independently rotating gun and dedicated wreck. Existing enemy targeting, firing, balance, collision and destruction unchanged.
