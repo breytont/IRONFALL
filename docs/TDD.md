@@ -113,3 +113,8 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ### Light vehicle art (v0.11.7)
 
 - drawLight renders approved 72×42 and 52×34 WebP components at independent headings, muzzle radius 16 unchanged. Used in combat and Asset Lab; uncrushed wrecks use new hull. No AI, collision, stats or projectile changes. Legacy fallback retained.
+
+
+### VTOL art (v0.11.8)
+
+- drawVTOL/ vtolGeometry share approved 61×100 native +X airframe and 32×32 hub-centered rotor in combat, wrecks and Asset Lab. Wingspan 2.6r, body native aspect, rotor diameter .238 of wingspan, anchors at local x .038 of body width and y ±.323 of wingspan. Draw two opposite-rotation blade copies under static body; phase based on existing elapsed simulation time. Preserve bank, bob, crash scale and offset shadow. Wreck rotors stopped. No changes to collision radius 24, enemy AI, existing independent aim direction/projectile origin or airstrike jet. Legacy sprite fallback retained.
