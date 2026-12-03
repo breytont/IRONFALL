@@ -120,6 +120,11 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 - drawVTOL/ vtolGeometry share approved 61×100 native +X airframe and 32×32 hub-centered rotor in combat, wrecks and Asset Lab. Wingspan 2.6r, body native aspect, rotor diameter .238 of wingspan, anchors at local x .038 of body width and y ±.323 of wingspan. Draw two opposite-rotation blade copies under static body; phase based on existing elapsed simulation time. Preserve bank, bob, crash scale and offset shadow. Wreck rotors stopped. No changes to collision radius 24, enemy AI, existing independent aim direction/projectile origin or airstrike jet. Legacy sprite fallback retained.
 
 
+### Specialist infantry integration (v0.11.11)
+
+- `infantryArt` maps each role to its approved independent upper body and native +X draw geometry. All five use the original boot texture and unmodified `infantryPose`/`rifleFeet` math. Displacement snapshots/pose updates include every `isInf` role; combat and preview call the same renderer. Legacy sprite fallback remains. Rocket pose uses existing lockAngle during windup; lock line retained, radio/mortar setup cues render only, strike logic unchanged.
+- No changes to stats, AI, spawn roster, projectile origin, damage, timing, collision or wreck handling. Mortar sprite is a carried mortar, not a deployed animation. Existing muzzle-origin mismatch and brief visual aim lag remain. Four asset hashes verified, 160 render cases, 10 cue cases, 20 displacement scenarios, both scripts compile. Browser/mobile and Pages verification pending.
+
 ### Rifleman locomotion and specialist preview (v0.11.10)
 
 - `infantryPose`, `rifleFeet`, and `drawInfantry` are shared first-script render helpers. The rifleman-only update/death wrappers snapshot positions and update `infantryVisual` after original simulation; movement displacement drives forward/reverse/lateral/pivot gait. Hip/torso twist ±35°, hips 180°/s, upper body 300°/s. No change to AI, projectiles or collision. Legacy rendering fallback and wrecks retained.
