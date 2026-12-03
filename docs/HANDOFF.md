@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.10 COMBINED ARMS  
+**Playable build:** v0.11.11 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.11 — approved specialist infantry integrated
+
+- Owner rejected all procedural specialist overlays and explicitly required generated independent upper bodies referencing the approved rifleman; existing boots/gait were approved for reuse. Owner subsequently accepted four new overhead sprites, requested a commander recolor, approved bronze/gold commander markings, and explicitly authorized integration. All four specialist upper bodies now use their exact approved generated artwork, with no procedural equipment overlays. Rifleman raster and locomotion math are byte-identical to v0.11.10. Runtime alpha WebP variants are archived with native +X geometry and checksums in `assets/infantry-specialists.json` (leader 64×50, rocketInf 66×49, radio 61×57, mortar 65×51; total 7,382 bytes before base64). Original full-resolution PNGs were available in the originating conversation, not committed.
+- `drawInfantry` is shared by combat and Asset Lab for all five infantry classes. Each uses the same boot image and approved constrained gait driven by actual displacement. Existing collision radii, stats, AI, spawn/formation behavior, damage, attack timing, projectile origins and wreck behavior unchanged. Rocket aim requests its existing lockAngle while preparing a shot; original dashed warning line retained. Radio call and mortar setup use subtle status rings, and existing strike warnings remain unchanged. Mortar art depicts carried mortar and round, not a separate deployed mortar animation. Visual muzzle/shot-origin discrepancy and brief aim lag remain as in the rifleman integration.
+- All five selectable in [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=rifleman&v=0.11.11); specialist sprite panels show the actual individual upper body and shared boot. Legacy rendering retained as fallback for unloaded/failed textures. Both scripts parse; all four optimized asset hashes matched local preparation, 160 mock draw cases, 10 cue cases, 20 displacement scenarios passed. Approved locomotion code and original large embedded art lines unchanged; relevant gameplay source lines unchanged. Static composition reviewed locally; actual browser/mobile playtest and Pages publication not independently verified.
+- Next art task: defensive emplacements. Follow approved independent sprite workflow, preserve existing combat and warning behavior. Do not redo approved infantry.
 
 ## v0.11.10 — rifleman combat integration; specialist equipment review
 
