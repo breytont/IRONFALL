@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.7 COMBINED ARMS  
+**Playable build:** v0.11.8 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
@@ -29,7 +29,14 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 
 - Owner approved individual hull and turret and explicitly requested direct combat integration. Use those exact independent components; the unnecessary generated composite is not used. Native +X, alpha WebP 72×42 hull and 52×34 turret, runtime archive `assets/light-review-01.json`, embedded keys lightReviewHull and lightReviewTurret. Original PNGs archived separately for owner.
 - v0.11.7 uses drawLight for combat and [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=light&v=0.11.7), independently rotates hull/turret, preserves aspect and existing muzzle radius 16, uses new hull in uncrushed wrecks. Legacy art fallback retained. Both inline scripts parse; 144 mock geometry checks passed; runtime asset checksums match; prior raster bytes and checked gameplay functions unchanged. Actual device combat and Pages deployment not independently verified.
-- Next atomic task: VTOL aircraft sprite, isolated transparent overhead sprite(s) as needed, not a concept board. Continue individual component workflow. No changes to gameplay balance or pending enemy tiers.
+- VTOL completed in v0.11.8; see current checkpoint. Continue individual component workflow. No changes to gameplay balance or pending enemy tiers.
+
+## VTOL gunship — approved and integrated
+
+- Owner corrected the initial design: stationary rings must be part of the body, and only the blades/hub rotate. Owner approved the independently isolated airframe and three-blade rotor reference derivatives and explicitly requested direct combat integration. Original transparent PNGs retained in the owner archive; optimized alpha WebP assets (61×100 airframe, 32×32 hub-centered rotor) archived in `assets/vtol-review-01.json`, keys vtolReviewBody and vtolReviewRotor. Body rotated to native +X; rotor padded about the actual hub before resizing.
+- v0.11.8 uses drawVTOL for combat, crash visuals, stopped-rotor uncrushed wrecks and [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=vtol&v=0.11.8). Blade instances counter-rotate at 24 radians/s behind stationary ring openings; existing bank, bob, shadow and crash-scale inputs retained. Visual wingspan 2.6r vs legacy 2.2r for proportions, collision radius remains 24. The existing aircraft movement heading and independently aimed projectile direction are preserved; nose gun art can therefore differ from projectile direction during orbiting. Airstrike jet art/logic unchanged. Legacy fallback remains.
+- Both inline scripts parse; 216 mock renderer geometry cases passed, source alpha and asset checksums verified, prior embedded sprite bytes and checked gameplay functions unchanged. Assembled static image inspected locally. Full browser/device playtest, GPU performance and Pages deployment remain unverified. User is deferring visual reviews until later.
+- Next atomic task: infantry and specialist sprites, define role-readable silhouettes before generating isolated assets. Defensive emplacements follow. Pending enemy tiers, boss support, and late-game balance remain separate gameplay tasks.
 
 ## Last owner feedback
 
