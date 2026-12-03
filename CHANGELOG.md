@@ -2,6 +2,15 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.2 — Escalation
+
+- Veteran and elite enemy profiles, progressively introduced from wave 4, with readable rank pips and boss health bars.
+- Timed vehicle/mech movement, telegraphed enemy mech dashes, more varied VTOL orbit behavior.
+- More radio operators, staggered multi-aircraft strikes and a cap of four queued strikes.
+- Bosses arrive during waves 8/12 with existing infantry and tank escorts, plus finite conditional reserve support.
+- Preserves player stats, aiming, assets, graphics settings and per-unit salvage. Initial escalation was reduced after scripted stress tests.
+- 24,574 assertions, 1,200 pre-escort plan tests and 3,600 final roster/escort plan tests passed. Scripted combat had mixed late-wave results; actual playtest/device validation remains pending.
+
 ## v0.11.1 — Combined-arms formations
 
 - Larger infantry concentrations, tank/infantry formations, air-supported APC convoys, light vehicle patrols, mech assaults and VTOL wings.
