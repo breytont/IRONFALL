@@ -2,7 +2,7 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.1 (Combined Arms)**. · [Inspect enemy mech](https://breytont.github.io/IRONFALL/?inspect=hostile&v=0.11.1) · [Inspect Siege Colossus](https://breytont.github.io/IRONFALL/?inspect=boss&v=0.11.1)
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.2 (Escalation)**. · [Inspect enemy mech](https://breytont.github.io/IRONFALL/?inspect=hostile&v=0.11.2) · [Inspect Siege Colossus](https://breytont.github.io/IRONFALL/?inspect=boss&v=0.11.2)
 
 ## Start here — project continuity
 
