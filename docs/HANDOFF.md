@@ -16,6 +16,13 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 - Candidate drawTank uses independent hull and turret rotations, hull-ring pivot at 48.8% width, turret pivot at 34.5% width and existing radius 25 muzzle. Asset Lab supports independent hull and turret angles, zoom, firing flash, hit radius and pivot markers. Both scripts parse; 72 mock geometry cases passed; existing embedded art unchanged. Real browser/Android and Pages publication not independently verified.
 - Next atomic task: APC component generation and assembly review. Tank combat integration scripts parse; all existing sprite bytes and checked gameplay functions unchanged. Actual browser/device and Pages verification pending.
 
+## APC Review 01 — component approval received
+
+- Owner approved the independently generated eight-wheel hull and separate rotating turret ("good proceed") after rejecting two composite-sheet generation results. Use only the independent sprites.
+- Preview: [APC Asset Lab](https://breytont.github.io/IRONFALL/?inspect=apc&review=01). Native +X; optimized WebP hull 84×44, turret 60×38; runtime archive `assets/apc-review-01.json`. Original PNGs and runtime copies packaged separately for owner. Both assets verified against original runtime base64 checksums.
+- `drawAPC` uses separate hull/turret heading, original radius 21 muzzle, a render-only rear ramp overlay, and preserved image proportions. Asset Lab deploy mode cycles the ramp; does not simulate infantry spawning. Both inline scripts parse; 216 mock geometry cases passed; all existing raster bytes and combat rendering unchanged. Actual browser, device and Pages verification pending.
+- Assembly approval pending. Next: after approval, use the shared APC renderer in combat with ramp tied to existing phase 1; retain other vehicles, passenger spawning, collisions, stats and projectile behavior. Light vehicle follows.
+
 ## Last owner feedback
 
 - Tank assembly approved. APC is next: independent troop carrier hull, compact remote weapon station, and rear deployment door/ramp; same faction colors, distinctly lighter silhouette. No gameplay changes authorized.
