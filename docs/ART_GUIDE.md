@@ -61,6 +61,10 @@ Preview standing, walking, turning, firing, different body and weapon headings, 
 
 Show the assembled live-renderer result to the owner and obtain approval before final art merges. If feedback identifies angle or position drift, fix only the offending component/anchor and present the corrected preview. Do not substitute verbal assurance for an inspection. Then integrate into a scoped feature branch, verify game behavior and mobile performance, review PR and merge. Record the approved art, relevant commit, any source file location, and next task in HANDOFF. No unrelated balance or gameplay changes.
 
+## Connected structure art (owner-approved direction)
+
+Use the v0.11.17 connected footprint and N/E/S/W perimeter/exposed-edge masks as the contract. Do not generate complete square standalone buildings for every section. Start with warehouse. A common seamless roof field, independent edge strips and corner joins must read as one roof across cells. Keep repeating lines aligned to the local grid and distribute roof hardware deterministically across the whole footprint. Isolate transparent overlays (cracks, scorch/puncture, roof holes, wall/edge/corner breach) and destroyed center/edge/corner sections with matching foundations, exposed interiors, standing shell fragments and low crushed rubble. Use rotated variants only when texture direction and lighting allow. No baked ground or per-cell cast shadows. Match intact, damaged, heavily damaged, collapsed and flattened states to the same footprint and align neighboring pieces; use shared renderer for both combat and Structure Lab. Phase-one visuals are temporary procedural art, not accepted final assets. Review warehouse continuity and state transitions before expanding to office/apartments, bunker and rural/desert sets. Preserve objective-specific art/mechanics until separately addressed.
+
 ## 4. Art acceptance checklist
 
 - [ ] Directly overhead across all parts; no perspective mismatch.
