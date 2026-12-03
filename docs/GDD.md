@@ -82,7 +82,7 @@ Optional objectives include supply recovery, depot destruction, radar destructio
 
 ## 8. Controls and presentation
 
-Desktop: WASD/arrows movement, Space dash, Q chassis ability, E auxiliary, M toggle aim, Esc pause. Android: virtual movement stick, dash and HUD ability controls, auto-aim. Support landscape and avoid UI overlap at narrow viewport sizes. Keep attack telegraphs, damage feedback, salvage and objective markers clear at actual zoom.
+Desktop: WASD/arrows movement, Space dash, Q chassis ability, E auxiliary, M toggle aim, Esc pause. Android: floating movement stick, left-side dash and HUD ability controls, auto-aim. Support landscape and avoid UI overlap at narrow viewport sizes. Keep attack telegraphs, damage feedback, salvage and objective markers clear at actual zoom.
 
 A grounded, weathered military visual family and layered audio are already established. See [ART_GUIDE](ART_GUIDE.md) for mandatory image workflow and visual constraints.
 
