@@ -120,6 +120,11 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 - drawVTOL/ vtolGeometry share approved 61×100 native +X airframe and 32×32 hub-centered rotor in combat, wrecks and Asset Lab. Wingspan 2.6r, body native aspect, rotor diameter .238 of wingspan, anchors at local x .038 of body width and y ±.323 of wingspan. Draw two opposite-rotation blade copies under static body; phase based on existing elapsed simulation time. Preserve bank, bob, crash scale and offset shadow. Wreck rotors stopped. No changes to collision radius 24, enemy AI, existing independent aim direction/projectile origin or airstrike jet. Legacy sprite fallback retained.
 
 
+### Fixed gun emplacement integration (v0.11.12)
+
+- `emplacementArt` defines three approved alpha WebP textures and radius-relative geometry, native +X. `drawEmplacement` renders base at body heading, gun at existing aim and dedicated wreck at base heading. Asset Lab uses same function; optional pivot and muzzle guides, idle/traverse/fire/destroyed modes. Missing images and crushed wrecks fall back to prior renderer. No changes to enemy AI, hitbox, firing, stats, salvage or destruction.
+- Muzzle artwork extends 1.29797r from pivot while legacy projectile origin remains r. Destroyed art has fixed broken barrel angle. Both scripts parse, 432 mock draw/transform cases, two fallback cases and three checksum verifications passed; browser/device and Pages validation pending.
+
 ### Specialist infantry integration (v0.11.11)
 
 - `infantryArt` maps each role to its approved independent upper body and native +X draw geometry. All five use the original boot texture and unmodified `infantryPose`/`rifleFeet` math. Displacement snapshots/pose updates include every `isInf` role; combat and preview call the same renderer. Legacy sprite fallback remains. Rocket pose uses existing lockAngle during windup; lock line retained, radio/mortar setup cues render only, strike logic unchanged.
