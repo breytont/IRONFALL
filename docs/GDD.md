@@ -61,6 +61,8 @@ Armor mitigation is nonlinear; heavy units resist light weapons, and armored ene
 
 Special encounter waves include infantry onslaught, mechanized assault, air superiority and ground offensive. v0.11.1 adds randomized combined-arms arrival packets: massed infantry squads, light patrols, armored infantry groups, APC convoys with VTOL escorts, mech assault groups, mortar support and VTOL wings. Preserve progression and existing roster budgets, but create distinct concentrations of pressure and intervals between them. Ground and air detachments approach from a shared direction; existing unit behavior is retained after arrival. Dedicated mechanized and air-superiority encounters retain their original identities. Exact roster and packet schedule live in wavePlan, randomizeSpecials and buildFormationPackets.
 
+v0.11.2 escalation: regular, veteran and elite enemies share their original role/art, with tier pips indicating stronger health, armor, damage and cadence. Veterans begin on wave 4; elites enter the later operation. Ground vehicles use timed movement choices, enemy mechs telegraph evasive dashes, tanks and bosses alternate holding and repositioning, and VTOLs vary orbit direction. Radio operators can call staggered one-, two-, or three-aircraft strikes, with a bounded concurrent queue. Bosses arrive within the wave with existing infantry and tank escorts, and have limited extra support if isolated. Keep player aiming and the established roster progression; tune late difficulty through enemy behavior and escalation rather than flattening chassis identity.
+
 ## 6. World and objectives
 
 | Sector | Route A | Route B |
@@ -88,6 +90,6 @@ A grounded, weathered military visual family and layered audio are already estab
 
 ## 9. Direction and non-goals
 
-Current priority: both enemy mech assemblies are provisionally accepted; owner likes the current aiming and balance. Combined-arms arrival formations are implemented in v0.11.1. Next: playtest their variety, cohesion and pressure without speculative balance changes. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
+Current priority: owner likes aiming and infantry movement but found Bastion late waves too easy and isolated bosses dull. v0.11.2 adds enemy tiers, distinctive maneuver states, stronger radio support and escorted bosses. Next: actual campaign playtest and measured balance refinement. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
 
 Do not introduce multiplayer, an open world, a large inventory, a major engine migration, additional chassis or unrelated weapon classes without owner approval. These are scope guardrails for the current browser prototype, not a claim that future extensions are impossible.
