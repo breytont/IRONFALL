@@ -90,3 +90,6 @@ Tank Review 01: hull, turret and assembled Asset Lab preview approved; integrate
 
 
 APC Review 01: owner approved assembled preview; v0.11.6 integrates shared renderer in combat and uncrushed wrecks. Ramp follows actual deployment phase; passenger mechanics unchanged. Next: light reconnaissance vehicle, compact four-wheel hull and separately generated light weapon station; strictly overhead, native +X, same faction colors.
+
+
+Light reconnaissance vehicle: independently generated four-wheel hull and turret explicitly approved for direct integration by owner. v0.11.7 shares drawLight between combat and Asset Lab; native +X, 72×42 and 52×34 WebP, radius-16 muzzle, separate angles. Uncrushed wreck uses new hull. Do not use the generated composite or generate another unnecessary assembled image. Next: VTOL true overhead individual sprite(s), no concept sheets.
