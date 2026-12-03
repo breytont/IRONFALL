@@ -336,9 +336,9 @@ function buildFormationPackets(plan,n,special='',rng=Math.random){
  const packet=(label,groups)=>{if(groups.length)packets.push({label,groups})};
  const count=(id)=>pool.filter(g=>g.id===id).length;
  const randomCount=(min,max)=>min+Math.floor(rng()*(max-min+1));
- // Keep the original early radio threat and late bosses, without putting bosses in simultaneous packets.
+ // Keep the original early radio threat and reserve an existing infantry/armor escort for each boss.
  if(pool[0]?.id==='radio')prefix.push({label:'RADIO CONTACT',groups:[pool.shift()]});
- while(has('boss'))suffix.push({label:'SIEGE COLOSSUS',groups:take('boss')});
+ while(has('boss'))suffix.push({label:'SIEGE COLOSSUS BATTLEGROUP',groups:[...take('boss'),...take('inf',1,line),...take('tank',1)]});
  if(special==='AIR SUPERIORITY'){
   while(pool.length)packet('VTOL ATTACK WING',take('vtol',randomCount(3,4)).concat(pool[0]&&pool[0].id!=='vtol'?[pool.shift()]:[]));
  }else if(special==='MECHANIZED ASSAULT'){
@@ -379,7 +379,7 @@ function buildFormationPackets(plan,n,special='',rng=Math.random){
    packet(label,groups);
   }
  }
- // Randomize packet order, keeping the original opening radio and closing bosses.
+ // Randomize ordinary packet order; insert escorted bosses at distinct mid/late points.
  for(let i=packets.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[packets[i],packets[j]]=[packets[j],packets[i]]}
  const result=[];
  // Put boss arrivals inside the battle, never after the entire supporting army.
