@@ -93,3 +93,6 @@ APC Review 01: owner approved assembled preview; v0.11.6 integrates shared rende
 
 
 Light reconnaissance vehicle: independently generated four-wheel hull and turret explicitly approved for direct integration by owner. v0.11.7 shares drawLight between combat and Asset Lab; native +X, 72×42 and 52×34 WebP, radius-16 muzzle, separate angles. Uncrushed wreck uses new hull. Do not use the generated composite or generate another unnecessary assembled image. Next: VTOL true overhead individual sprite(s), no concept sheets.
+
+
+VTOL v0.11.8: owner-approved transparent airframe with stationary integrated duct housings plus one isolated three-blade/hub sprite reused twice. For tightly fitted aircraft assemblies, an approved full aircraft reference may establish geometry before isolated components are made. Native +X body 61×100; rotor 32×32 padded around actual hub. Shared drawVTOL renders counter-rotating blade instances behind fixed airframe, preserved existing flight and crash presentation, and stopped blades for wrecks. Never rotate the surrounding rings. Next: infantry and specialists, then defensive emplacements. Owner requested direct integration and deferred in-game visual review.
