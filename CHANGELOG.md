@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.12 — Approved defensive emplacement artwork
+
+- Integrated separately generated stationary base, independently rotating gun and dedicated wreck. Existing enemy targeting, firing, balance, collision and destruction unchanged.
+- Asset Lab now includes fixed gun emplacement, with traverse, fire and destroyed previews, plus separate base, gun and wreck images.
+- Three image checksums verified, 432 mock render cases and two fallback cases passed; both scripts parse. Browser/device and Pages checks remain unverified.
+
 ## v0.11.11 — Approved specialist infantry
 
 - Replaces rejected specialist overlays with four individually generated and approved upper-body sprites. Bronze/gold squad leader, dedicated rocket launcher, radio backpack/handset, mortar tube and ammunition.
