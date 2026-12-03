@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.6 — Approved APC art
+
+- Integrates approved APC hull and turret into combat and hull into uncrushed wrecks. Ramp opens during existing deployment phase; legacy art remains fallback. No changes to passenger deployment, stats, collisions or projectile origins.
+- Both inline scripts compile; embedded art bytes and checked gameplay functions unchanged. Real combat/device and Pages verification pending.
+
 ## v0.11.5 — APC review access
 
 - Adds APC REVIEW 01 button to hangar, visible Asset Lab version, sprite-loading status and standalone apc-review.html. Main branch already held review assets. Both inline scripts and standalone preview parse, sprite bytes unchanged. Pages availability remains unverified. No combat changes.

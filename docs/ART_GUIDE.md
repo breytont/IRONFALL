@@ -87,3 +87,6 @@ Tank Review 01: hull, turret and assembled Asset Lab preview approved; integrate
 - Preview: [APC Asset Lab](https://breytont.github.io/IRONFALL/?inspect=apc&review=01). Native +X; optimized WebP hull 84×44, turret 60×38; runtime archive `assets/apc-review-01.json`. Original PNGs and runtime copies packaged separately for owner. Both assets verified against original runtime base64 checksums.
 - `drawAPC` uses separate hull/turret heading, original radius 21 muzzle, a render-only rear ramp overlay, and preserved image proportions. Asset Lab deploy mode cycles the ramp; does not simulate infantry spawning. Both inline scripts parse; 216 mock geometry cases passed; all existing raster bytes and combat rendering unchanged. Actual browser, device and Pages verification pending.
 - Assembly approval pending. Next: after approval, use the shared APC renderer in combat with ramp tied to existing phase 1; retain other vehicles, passenger spawning, collisions, stats and projectile behavior. Light vehicle follows.
+
+
+APC Review 01: owner approved assembled preview; v0.11.6 integrates shared renderer in combat and uncrushed wrecks. Ramp follows actual deployment phase; passenger mechanics unchanged. Next: light reconnaissance vehicle, compact four-wheel hull and separately generated light weapon station; strictly overhead, native +X, same faction colors.
