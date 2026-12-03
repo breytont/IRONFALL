@@ -1,13 +1,15 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-02  
-**Playable build:** v0.11.1 COMBINED ARMS  
-**Latest gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
+**Playable build:** v0.11.2 ESCALATION  
+**Latest gameplay change:** [7485e5a](https://github.com/breytont/IRONFALL/commit/7485e5afbef754f6dfebb527e27c0c44d015ddbf)
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
 ## Last owner feedback
+
+- v0.11.1: owner played Bastion and found late waves too easy, bosses boring when alone, airstrikes too rare. Enjoys infantry movement and requested distinctive vehicle/mech behaviors, randomized mech dashes, stronger enemy tiers, more radio operators/aircraft. Asked how to unlock Kodiak and Longbow: Technology research, 8 cores each. Preserve accepted player aiming.
 
 - Owner loves the v0.11.0 aiming and independent torso rotation; current balance feels good. Preserve both rather than tuning them speculatively. Requested larger enemy groupings, including infantry concentrations, tank/infantry groups, and APC convoys with VTOL escort.
 
@@ -29,7 +31,8 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 | Asset Lab | Seven chassis; separate leg/torso/aim controls, slot count, arc and muzzle overlays |
 | v0.10.7 mobile optimization | Merged via [PR #10](https://github.com/breytont/IRONFALL/pull/10); user reports improvement |
 | Weapon mounts, projectile alignment, firing arcs | Implemented in v0.11.0; owner likes current aiming and torso behavior |
-| Combined-arms formations | Implemented in v0.11.1; actual playtest pending |
+| Combined-arms formations | Implemented in v0.11.1; boss escorts added in v0.11.2 |
+| Enemy escalation and behavior | Implemented in v0.11.2; provisional tuning, owner playtest pending |
 | Final balance/presentation | Later work |
 
 ## Latest enemy art checkpoint
@@ -64,11 +67,20 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 - Diagnostics shows the latest formation label. This is coordinated arrival, not a new persistent escort or vehicle formation AI; infantry and vehicles retain their existing behavior after spawning.
 - Validation: both scripts compile; 6,480 randomized legacy-vs-grouped plans across 12 waves, three route settings and 180 seeds preserved every original descriptor and summed delay budget. Actual spawn functions in mock runtime produced 1,177 units across a 12-wave sample, with 259 grouped detachment placements (mean 96.5, max 213 world units from packet anchor on empty terrain). Mock combat at 30/15 FPS preserved 30 seconds of simulation, fired weapons and paused. Actual Android rendering, difficulty, and Pages publication not independently verified.
 
-## Resume here: formation playtest
+## Escalation checkpoint (v0.11.2)
 
-1. Collect owner feedback on v0.11.1, especially the feel of large infantry contacts, wave 4+ armor/infantry groups, wave 5+ APC/VTOL support and dedicated special waves.
-2. If formations disperse too quickly or create unfair difficulty spikes, tune packet grouping, initial offsets or intervals before adjusting stats/rosters; only add persistent escort tactics after a demonstrated need. Keep the aiming/torso system and accepted baseline balance intact.
-3. Check dense-wave performance on Android and close-range muzzle/cover interactions. Continue later campaign refinement, progression, and visual polish only as requested.
+- Enemy tier profiles: regular T1 unchanged; veteran T2 +25% HP, +8 armor, +5% damage, cooldown ×0.96; elite T3 +55% HP, +16 armor, +12% damage, cooldown ×0.90. Infantry receive 55% of added armor. Existing wave scaling remains. Tiers start on wave 4; veteran probability rises from 12% to 32%, elite from wave 8 up to 20%. Bosses have separate HP and damage/cooldown multipliers: wave 8 veteran ×1.30 HP; wave 12 elite ×1.60 HP. Rank pips and boss HP bar are runtime overlays, no sprite replacement. Salvage value per enemy unchanged.
+- Ground units switch timed maneuver states instead of changing direction every frame. Light vehicles withdraw/flank/push, tanks and bosses hold/flank/push, unloaded APCs maneuver, VTOLs sometimes switch orbit direction. Enemy mechs get telegraphed lateral/rear dashes (0.24 s tell, 0.36 s dash, speed ×2.6) without invulnerability. Infantry behavior retained.
+- Radio operators: extra veteran on ordinary waves 5–7, elite from wave 8, plus another veteran from wave 9. Dedicated mechanized/air-superiority waves keep their role. Tier 1/2/3 operators request up to 1/2/3 aircraft, with staggered impacts and a global cap of four queued strikes. Radio cooldown ×0.85 plus tier modifier. Warnings retain at least 3.6 s; airstrike friendly damage factor reduced from 0.65 to 0.25. Radar/jammer still interrupt requests.
+- Bosses now enter within the wave instead of at the end: wave 8 approximately 48% through packet order; wave 12 roughly 45% and 75%, distinct packets. Each boss packet reserves an infantry squad and tank from the original roster. Conditional additional reserve escorts after the queue empties are finite (two on wave 8, three on wave 12) and only deploy while a boss is alive and support is low.
+- Player stats, upgrade prices, aim/torso, art and graphics presets unchanged. Escalation is a provisional balance pass, not validated difficulty for all builds.
+- Validation: two scripts compile; 24,574 assertions and 1,200 plan tests on the final tier tuning before dedicated escort grouping, then 3,600 final roster/plan comparisons including 900 escorted boss packets. Scripted empty-terrain combat across all five chassis showed mixed late-wave outcomes: Bastion cleared wave 8 with 87% HP; one wave 12 attempt lost, another cleared with 37% HP. Other chassis had mixed results. Initial overtuned values were rejected after stress testing. Final escort grouping received planner tests, not an additional full combat simulation. Mock DOM/Canvas is not a human playtest or device benchmark. Actual publication unverified.
+
+## Resume here: escalation playtest
+
+1. Play actual waves 8–12 with Bastion and another chassis. Evaluate boss/escort overlap, dash readability, airstrike frequency and whether high-tier enemies remain rewarding rather than oppressive.
+2. Tune tier probabilities, reinforcement timing or airstrike cap first if needed; avoid increasing player nerfs or making bosses repetitive damage sponges. Preserve accepted aiming. Test late-game build differences and actual mobile frame time.
+3. Continue gameplay refinement and visual polish as requested.
 
 ## Deferred work / known limitations
 
