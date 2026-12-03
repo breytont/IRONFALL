@@ -1,13 +1,18 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-02  
-**Playable build:** v0.11.1 COMBINED ARMS  
+**Playable build:** v0.11.2 COMBINED ARMS  
+**Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
 ## Last owner feedback
+
+- Owner requests mobile dash on the left and a return to sprite development. v0.11.2 moves the button to the left, 100 px above the bottom to leave room for weapon HUD; floating joystick, pointer handler and combat behavior remain unchanged.
+- Both enemy mech assemblies were provisionally approved; no specific next art asset was previously locked. Proposed next review: conventional enemy vehicle sprites (tank hull/turret first), retaining approved mech art and using individual components with live-renderer review before final merge.
+- Previous pending gameplay feedback: boss waves need support, varied enemy tactics (especially mech dashes), more frequent airstrikes/advanced radio operators, enemy tiers and late-game balance across chassis. These are not implemented by the mobile layout fix.
 
 - Owner loves the v0.11.0 aiming and independent torso rotation; current balance feels good. Preserve both rather than tuning them speculatively. Requested larger enemy groupings, including infantry concentrations, tank/infantry groups, and APC convoys with VTOL escort.
 

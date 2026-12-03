@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.2 — Mobile dash placement
+
+- Move the touch dash button to the left, 100 px above the bottom to allow room for the weapon HUD. Floating joystick, dash input behavior, gameplay and all sprite bytes unchanged.
+- Validation: exact CSS replacement and version strings only; both inline scripts otherwise byte-for-byte unchanged. Actual Android layout, simultaneous thumb controls and Pages deployment require verification.
+
 ## v0.11.1 — Combined-arms formations
 
 - Larger infantry concentrations, tank/infantry formations, air-supported APC convoys, light vehicle patrols, mech assaults and VTOL wings.
