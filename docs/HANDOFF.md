@@ -9,6 +9,11 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## Rifleman Review 01 — preview only, assembly approval pending
+
+- Owner approved the independently generated rifleman upper body and lower-body source sheet visually, then authorized assembling a walking/running review. The initial eight-frame assembled gait was mostly occluded by the torso; the candidate instead uses a mirrored boot extracted from the approved sheet, with short hip-to-foot connectors under the torso and symmetrical opposing steps driven by distance traveled. No new generation. Preview uses upper 64×49 and boot 24×19 alpha WebP, native +X; scale 26×19.9 and 7×5 world units at unchanged infantry radius 9. Independent movement heading and weapon aim; 60 world units per full stride cycle, amplitude scales to nominal speed 95, idle stance at zero speed. Values provisional, selected for readable motion.
+- [Rifleman Asset Lab](https://breytont.github.io/IRONFALL/?inspect=rifleman&review=01). Walk/idle/fire/turn, pace, zoom, movement and aim headings, pause/step, component previews. Candidate code is confined to the Asset Lab script; first combat script is byte-for-byte unchanged. Both scripts parse, 480 geometry checks passed (opposed steps, bounded stride, zero speed). No combat integration, actual browser/device testing, or Pages verification yet. Original high-resolution PNGs are available in the originating chat, not archived in repository. Next: owner review of assembled gait; then promote shared renderer and derive leader, rocket, radio and mortar artwork. Defensive emplacements follow.
+
 ## Tank Review 01 — assembly approved and integrated
 
 - Owner approved independently generated hull and turret components ("perfect"). Owner subsequently approved the assembly: "Tank looks good. Move on to the APC". [Inspect tank](https://breytont.github.io/IRONFALL/?inspect=tank&review=01). v0.11.4 calls the same approved drawTank in combat and uses the new hull in uncrushed tank wrecks; stats, projectiles and collision unchanged.
