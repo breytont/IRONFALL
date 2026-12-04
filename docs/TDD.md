@@ -91,6 +91,10 @@ The current Asset Lab previews all five player chassis, standard enemy and Siege
 - `drawConnectedStructure` draws provisional seamless field, outer perimeter and exposed breaches, cause-specific damage and ruins. Shared with Structure Lab via ?inspect=structures; lab applies individual test impacts without a movement simulation, isolates effects/counters, and supports selection, footprint, type, weight and reset.
 - Validation: both inline scripts parse; 8,962 assertions, 1,890 mock render calls; prior embedded raster assets unchanged. No real browser/device or Pages verification. Final warehouse sprite kit remains pending.
 
+## Unified Asset Lab and hangar (v0.11.19)
+
+Single Asset Lab entry and shared category navigation (Units / Vegetation / Structures / Hangar). Grouped unit selector preserves all 17 existing units; irrelevant controls hidden; advanced inspection and sprite components expandable. Structure direct-impact tests expandable; all prior damage controls retained. Direct `?inspect=assets` and existing preview links supported, with `apc-review.html` redirecting to `?inspect=apc`. Hangar Settings groups existing control nodes and preserves their handlers/storage; research and deployment untouched. No art or simulation changes. 172 mock UI/source checks passed; real browser/mobile and Pages verification pending.
+
 ## 8. Testing and deployment
 
 Minimum checks for any change:
