@@ -136,3 +136,7 @@ Owner requested narrower, aligned legs for standard enemy and Siege Colossus. Su
 ## Military bunker kit — implemented v0.11.21
 
 Owner-approved concrete/olive armored family. Keep roof texture independent of outer walls and corners; place blast doors/firing apertures on true exterior faces, and antenna/vents/hatches/fans deterministically. Use cracked concrete and exposed rebar in heavier states; ruin shell edges only where adjacent to a live roof or at the exterior. Flatten to low rubble. 14 runtime components archived in `assets/bunker-atlas.json`; compact 48px main tiles may appear soft at high preview zoom. Remaining rural/adobe/workshop families are provisional. Do not alter existing material resistance merely to match artwork.
+
+## Damage decal rule (v0.11.22)
+
+Surface-only bullet holes and laser burns belong to stage 1 (Damaged). Suppress them at stage 2 and beyond rather than painting them over structural holes or exposed interiors. Use the shared `structureSurfaceDecals(stage)` predicate for future building families. Structural cracks and cause-specific blast/impact breaches can remain.
