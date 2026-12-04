@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.18 COMBINED ARMS  
+**Playable build:** v0.11.19 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.19 — Hangar and Asset Lab cleanup
+
+- Owner liked warehouse integration and requested removal of unnecessary hangar/lab features and APC Review 01. One hangar Asset Lab button now leads to shared Units / Vegetation / Structures / Hangar navigation. Grouped unit selector includes all 17 previous units, including APC. Default clean idle view, role-relevant controls, collapsed advanced inspection and sprite components; direct-impact tests collapsed in Structures. Existing preview mechanics retained. Old standalone APC page redirects to ?inspect=apc; prior deep links retained; new ?inspect=assets opens unified lab.
+- Hangar removes decorative concept banner, redundant audio tagline/test and duplicate lab buttons. Existing sound toggle, effects/music, graphics, FPS diagnostics and camera shake handlers are moved into expandable Settings, not deleted. Research/refund, chassis selection and deployment unchanged. No new gameplay, balance or art changes.
+- Both inline scripts compile; 172 source/mock UI assertions across 17 units, navigation, control relevance, legacy links, settings and preserved source/embedded art. Actual browser/mobile layout and Pages publication not verified.
+- Next: owner review cleaned interface, then urban structure art per warehouse contract.
 
 ## v0.11.18 — Warehouse modular sprite kit integrated
 - Owner authorized integration of the prepared warehouse assets and requested interactive asset preview. 40 named source components (including 4 directional torn edges) packed as a single WebP atlas, 256×347, 17,876 bytes, FNV-1a fc3ae553; exact archive `assets/warehouse-atlas.json` embedded in `index.html`. Runtime tiles max 40 px; higher-resolution originals remain in originating conversation. At high zoom compression and square rubble boundaries are visible. Do not claim high-resolution originals are archived in repo.
