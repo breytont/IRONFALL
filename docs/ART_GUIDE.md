@@ -144,3 +144,7 @@ Surface-only bullet holes and laser burns belong to stage 1 (Damaged). Suppress 
 ## Rural houses — v0.11.23
 
 Use extracted overhead roof fields and interior samples, never the oblique complete buildings from either generated sheet. Shared ridge, perimeter eaves, terracotta tiles and matching timber/masonry damage. Nine compact components archived in `assets/rural-atlas.json`. Alternate slate/metal roof materials and agricultural scenery are not integrated. Surface decal rule applies. Adobe and workshop remain provisional.
+
+## Adobe/desert buildings — v0.11.24
+
+Use independent overhead plaster fields, parapets, dome, access hatch and stairs from approved concept, not angled complete buildings. Cracked plaster, exposed timber and earthen masonry rubble distinguish adobe from concrete and tile. Eleven compact components archived in `assets/adobe-atlas.json`. Market scenery not integrated. Surface decal rule applies. Workshop remains provisional.
