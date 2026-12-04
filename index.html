@@ -1351,7 +1351,7 @@ function ruralRoof(c,o,mask){const z=o.sz,h=z/2,rows=o.rows||1,iy=o.iy||0,mid=ro
  for(let i=0;i<4;i++)if(mask&(1<<i)){c.save();c.rotate(i*Math.PI/2);ruralArt(c,'eave',0,-h+z*.055,z,z*.11);c.restore()}
 }
 function ruralRuin(c,o,mask){const z=o.sz,h=z/2,theta=((o.seed||1)%4)*Math.PI/2;ruralArt(c,'ruin',0,0,z+.05,z+.05,theta);
- for(let i=0;i<4;i++){const n=structureNeighbor(o,i);if(n&&n.dead)continue;if(!n&&!(mask&(1<<i)))continue;c.save();c.rotate(i*Math.PI/2);ruralArt(c,'brokenwall',0,-h+z*.075,z,z*.15,Math.PI/2);c.restore()}
+ for(let i=0;i<4;i++){const n=structureNeighbor(o,i);if(n&&n.dead)continue;if(!n&&!(mask&(1<<i)))continue;c.save();c.rotate(i*Math.PI/2);ruralArt(c,'brokenwall',0,-h+z*.075,z*.15,z,Math.PI/2);c.restore()}
 }
 function drawRural(c,o){const z=o.sz,stage=structureStage(o),mask=structureMask(o),seed=o.seed||1,theta=(seed%4)*Math.PI/2,kind=o.damageKind,side=o.damageSide??0;
  c.save();c.translate(o.x,o.y);c.rotate(o.a||0);
