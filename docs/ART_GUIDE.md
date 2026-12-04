@@ -156,3 +156,7 @@ Use independent overhead corrugated rusted roof, thin steel perimeter, skylight,
 ## Environmental storage (v0.11.29)
 
 Use roof-only overhead container crops, not oblique complete boxes. Six components archived in `assets/storage-atlas.json`. Red intact/damaged roof; collapsed source wreck differs in color; pallet/crate darkened damage and generic rubble provisional. Existing circular crate collision. Finish fuel/equipment, barriers/fences, utilities and vehicles before combat VFX and projectiles.
+
+## Fuel and industrial equipment (v0.11.30)
+
+Seven overhead crops in `assets/industrial-props-atlas.json`. Tank roof intact/punctured/wreck; equipment ventilation, pipe and machinery, darkened intermediate state and shared debris. Existing fuel hazards and circular crate collision. No combat effect changes. Next barriers/fences/gates, utilities and parked vehicles.
