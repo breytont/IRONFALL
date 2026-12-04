@@ -2,9 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.27 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.27)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.28 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.28)**
 
-[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.27) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.27) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.27) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.27) · [Bunker](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.27) · [Rural house](https://breytont.github.io/IRONFALL/?inspect=house&v=0.11.27) · [Adobe](https://breytont.github.io/IRONFALL/?inspect=adobe&v=0.11.27) · [Workshop](https://breytont.github.io/IRONFALL/?inspect=workshop&v=0.11.27) · [Mortar](https://breytont.github.io/IRONFALL/?inspect=mortar&v=0.11.27)
+[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.28) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.28) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.28) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.28) · [Bunker](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.28) · [Rural house](https://breytont.github.io/IRONFALL/?inspect=house&v=0.11.28) · [Adobe](https://breytont.github.io/IRONFALL/?inspect=adobe&v=0.11.28) · [Workshop](https://breytont.github.io/IRONFALL/?inspect=workshop&v=0.11.28) · [Mortar](https://breytont.github.io/IRONFALL/?inspect=mortar&v=0.11.28)
 
 ## Start here — project continuity
 

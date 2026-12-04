@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.27 COMBINED ARMS  
+**Playable build:** v0.11.28 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.28 — Environment-specific roads and facility access
+
+- Owner approved phase two of map composition. Shared `battlefieldRoadPlan` returns primary polylines and conservative lot bands. Forest/desert get different gently winding dirt main roads, city/port/industrial/fort get distinct unequal rectangular block proportions and road widths. District access lanes connect directly to main routes; rural tracks connect hamlets; marked parking areas in four non-rural yard/park blocks, some parked-car props in city. Existing district pads and raster pavement texture are cached; old fixed road grid is no longer painted. No new asset files, movement/AI/objective rules or combat stats changed.
+- 360 seeded maps passed final road/prop clearance, spawn bounds, coast bounds, inter-group overlap and complete-footprint checks. All six maps tested; 8 fuel tanks retained for each coast/industrial/fort seed. 180 separate coarse 20-unit-grid heavy-mech reachability tests found zero inaccessible sampled road centerline points; worst free-area reachable forest 96.49%, desert 99.97%, city 99.71%, remaining maps 100%. Parking center overlap test passed. Both inline scripts parse; previous embedded art unchanged. City prop density reached 296; coast/industrial building counts decreased relative to prior layout due to wider setbacks. Actual browser rendering, gameplay balance, objective placement and mobile performance not verified. Road topology fixed per map; urban blocks remain rectangular, not arbitrary polygons; parking markings are cosmetic and not a driving mechanic.
+- Next: owner evaluates environment layouts; refine composition or add infrastructure artwork as requested. Mortar pivot remains deferred (baseplate pivot rather than orbiting operator).
 
 ## v0.11.27 — Map composition phase one
 

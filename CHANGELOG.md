@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.28 — Road networks and district access
+
+- Different road coordinates and widths per environment, winding rural roads, district service lanes and hamlet tracks, marked parking/yard pads. Placement and cached terrain use the same road geometry; no combat or asset changes.
+- 360 seeded geometry maps, 180 coarse heavy-chassis reachability maps, all sampled road centerlines accessible. Eight fuel tanks retained on applicable maps. Scripts parse; previous sprites preserved. Browser/mobile/Pages and gameplay unverified.
+
 ## v0.11.27 — District-based map composition
 
 - Planned complete building footprints, rural settlements and groves, urban blocks, industrial yards and bunker compounds inside existing roads. Preserved spawn clearance, coast boundary, eight industrial fuel hazards and existing destruction mechanics. No enemy/weapon changes.
