@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.23 COMBINED ARMS  
+**Playable build:** v0.11.24 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.24 — Adobe/desert buildings
+
+- Owner approved extracting overhead components from adobe concept. Eleven cropped components (flat plaster, cracks, breach, ruined interior, rubble, wall, corner, dome, hatch, stairs, broken wall); 116×104 compact alpha WebP, 3,688 bytes, base64 FNV-1a 88a9f8d1. Embedded and archived in assets/adobe-atlas.json. No oblique full buildings, market props or new scenery integrated. Crops inspected; zoom softness and repeated texture/seams may remain.
+- Existing desert conversion from house to adobe retained. Connected roof, external parapets, sparse deterministic equipment, directional structural breaches and neighbor-aware broken walls. Stage-one-only gunfire/heat decals. No gameplay or existing sprite changes; procedural fallback on load failure.
+- [Adobe preview](https://breytont.github.io/IRONFALL/?inspect=adobe&v=0.11.24) shares combat renderer. Both scripts parse; 11,520 mock section cases and 35,520 raster draw calls passed, all 15 prior embedded images preserved. Actual browser/mobile and Pages unverified.
+- Next: owner reviews adobe; industrial workshop is the final provisional building family.
 
 ## v0.11.23 — Rural house kit
 

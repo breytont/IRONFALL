@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.24 — Adobe/desert buildings
+
+- Eleven overhead plaster, parapet, equipment and destruction components. Connected roof, directional breaches, crumbling earthen rubble, all five stages; stage-one-only gunfire/heat decals. Existing desert generation and gameplay unchanged.
+- Direct adobe Asset Lab link. Both scripts parse; 11,520 mock section cases and 35,520 raster draws passed, previous artwork preserved. Actual browser/mobile/Pages unverified.
+
 ## v0.11.23 — Rural houses
 
 - Nine overhead components extracted from corrected concept; shared ridge/eave geometry, terracotta roof, timber breach, masonry ruin and rubble. All five stages; surface decals only at stage one. No gameplay changes.

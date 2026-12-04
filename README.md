@@ -2,9 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.23 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.23)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.24 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.24)**
 
-[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.23) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.23) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.23) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.23) · [Bunker](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.23) · [Rural house](https://breytont.github.io/IRONFALL/?inspect=house&v=0.11.23)
+[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.24) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.24) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.24) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.24) · [Bunker](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.24) · [Rural house](https://breytont.github.io/IRONFALL/?inspect=house&v=0.11.24) · [Adobe](https://breytont.github.io/IRONFALL/?inspect=adobe&v=0.11.24)
 
 ## Start here — project continuity
 
