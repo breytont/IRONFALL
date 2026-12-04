@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.21 — Military bunker kit
+
+- Integrated 14 raster components from approved bunker concept: connected roofs, armored perimeter, entry, firing slits, equipment, concrete cracks/breaches, ruins and rubble. Directional trim breaks and neighbor-aware ruin boundaries; five states; existing gameplay unchanged.
+- Direct bunker Asset Lab inspection and fallback on atlas load failure; 198×128 compact atlas (6,076 bytes). Both scripts parse; 11,520 mock section renders, 43,776 validated raster draws, prior embedded artwork unchanged. Live browser/mobile/Pages unverified.
+
 ## v0.11.20 — Urban office and apartment structures
 
 - Integrated 22 urban raster components, including concrete roofing, perimeter, glass skylights, rooftop housing/terraces, canopies, spalling, concrete breaches, collapsed frames and rubble. Shared warehouse effects and HVAC reused. All five destruction states, deterministic placement and edge-aware collapse; no gameplay or prior warehouse art changes.
