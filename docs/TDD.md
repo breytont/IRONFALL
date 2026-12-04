@@ -172,3 +172,7 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ### Enemy mech lower-body alignment (v0.11.9)
 
 - Derived recolored hostile/boss leg pairs now preserve native +X, mirror only Y on right instance from canonical left donor. `enemyLegPose` uses matched dimensions and narrower symmetric centers, alternating stride; `drawEnemyLower` draws the centered chassis and links to moving hip positions before legs, weapons and independently rotating torso. Player sprite geometry unchanged. Wrecks use full leg/torso assembly, no weapons. Existing enemyMechMounts, muzzlePoint, gait cadence and collision unchanged. 722 geometric checks, scripts parse; actual visual review pending.
+
+## Bunker structures (v0.11.21)
+
+`drawBunker` selected for bunker only when 198×128 embedded atlas decodes. `bunkerTrim` uses existing N/E/S/W mask and directional gap; `bunkerRuin` omits interior shell edges next to dead neighbors. `bunkerEquipment` uses deterministic placements; `?inspect=bunker` selects the same combat renderer in Structure Lab. No simulation edits. 11,520 mock renders and 43,776 validated raster draw calls; both inline scripts parse. Real browser/mobile and Pages unverified.

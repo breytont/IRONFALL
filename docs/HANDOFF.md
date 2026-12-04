@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.20 COMBINED ARMS  
+**Playable build:** v0.11.21 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.21 — Military bunker artwork
+
+- Owner approved bunker concept and authorized integration. 14 extracted components (roof, wall, corner, blast door, firing apertures, vents, hatch, antenna, fan, cracked roof, breach, collapse, ruin and rubble); 198×128 alpha WebP compact runtime atlas, 6,076 bytes, FNV-1a of base64 b9baffd4, archived in assets/bunker-atlas.json and embedded. Higher-resolution 518×334 atlas supplied separately to owner; compact 48px main tiles match normal gameplay scale, may look soft in zoomed lab. Source edges and rubble seams may remain visible.
+- Shared connected renderer uses existing perimeter masks and neighbor-aware ruined edges, deterministic rooftop/entry placement, five stages, directional breach and existing warehouse cause overlays. No changes to existing bunker resistance, HP, physics, spawning or economy. Procedural fallback preserved.
+- [Bunker preview](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.21) uses same renderer as combat. Both inline scripts parse; 11,520 mock renders and 43,776 validated raster draw calls, all 13 previous embedded images unchanged. Real browser/mobile and Pages publication unverified.
+- Next: owner evaluates bunker kit; then rural house/adobe/workshop structures (remaining provisional families). No new combat tuning without explicit direction.
 
 ## v0.11.20 — Urban office and apartment artwork
 
