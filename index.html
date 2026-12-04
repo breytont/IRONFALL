@@ -1471,7 +1471,7 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
   }return placed
  }
  function yard(box,industrial=false){const w=box.x2-box.x1,h=box.y2-box.y1;if(w<72||h<72)return;const n=industrial?3:2;
-  for(let j=0;j<n;j++){const r=industrial?14:11;prop(box.x1+(j+1)*w/(n+1),box.y1+h*.5,industrial&&j===0&&rng()<.45?'fuel':'crate',r,0,industrial&&j!==0?'pallet':undefined)}
+  for(let j=0;j<n;j++){const r=industrial?14:11;prop(box.x1+(j+1)*w/(n+1),box.y1+h*.5,industrial&&j<2?'fuel':'crate',r,0,industrial&&j>=2?'pallet':undefined)}
  }
  for(let j=0;j<ys.length;j++)for(let i=0;i<xs.length;i++){
   const [x1,x2]=xs[i],[y1,y2]=ys[j],box={x1,y1,x2,y2},w=x2-x1,h=y2-y1;
