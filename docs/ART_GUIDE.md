@@ -140,3 +140,7 @@ Owner-approved concrete/olive armored family. Keep roof texture independent of o
 ## Damage decal rule (v0.11.22)
 
 Surface-only bullet holes and laser burns belong to stage 1 (Damaged). Suppress them at stage 2 and beyond rather than painting them over structural holes or exposed interiors. Use the shared `structureSurfaceDecals(stage)` predicate for future building families. Structural cracks and cause-specific blast/impact breaches can remain.
+
+## Rural houses — v0.11.23
+
+Use extracted overhead roof fields and interior samples, never the oblique complete buildings from either generated sheet. Shared ridge, perimeter eaves, terracotta tiles and matching timber/masonry damage. Nine compact components archived in `assets/rural-atlas.json`. Alternate slate/metal roof materials and agricultural scenery are not integrated. Surface decal rule applies. Adobe and workshop remain provisional.
