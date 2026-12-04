@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.26 COMBINED ARMS  
+**Playable build:** v0.11.27 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.27 — Map composition phase one
+
+- Owner accepted mortar art provisionally, specifically noted deployed mortar pivots around operator center. Deferred: anchor the deployed equipment at its own baseplate rather than orbiting the infantry; preserve existing artillery behavior. No mortar edits in this release.
+- Replaced random scatter/late modular expansion with district-based complete footprint placement in `composeBattlefield`. Forest hamlets and groves, desert adobe settlements, city residential/office blocks and parks, coast/industrial warehouse/workshop lots with yards, fortress bunker compounds. Existing roads, 2400×1800 map, coast boundary, sector persistence, existing prop types, destructibility and enemy/objective logic retained. Dedicated fuel yards preserve eight fuel tanks in industrial/coast/fort. District ground pads use cached static terrain. No new infrastructure art or road geometry.
+- Both scripts parse; 480 final seeded maps passed bounds, spawn clearance, road clearance and inter-group separation checks; prior version of planner also tested complete groups. Heavy-mech 20-unit grid reachability on 240 maps before final fuel-yard adjustment: all road centerlines reachable, worst free-area coverage forest 93.98%, desert 99.99%, city 99.86%, remaining 100%. Forest can still contain small isolated pockets. All prior embedded sprite data unchanged. Actual gameplay difficulty, objectives, device performance and Pages unverified. Distribution/density changes can alter difficulty despite unchanged enemy stats.
+- Next: owner evaluates layouts in gameplay, then refine density, district composition, road shapes and infrastructure if desired. Keep mortar pivot on deferred polish list.
 
 ## v0.11.26 — Mortar assembly
 

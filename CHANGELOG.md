@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.27 — District-based map composition
+
+- Planned complete building footprints, rural settlements and groves, urban blocks, industrial yards and bunker compounds inside existing roads. Preserved spawn clearance, coast boundary, eight industrial fuel hazards and existing destruction mechanics. No enemy/weapon changes.
+- 480 final seeded geometry checks; 240 coarse heavy-chassis reachability tests before final fuel-yard adjustment. Both scripts parse; actual gameplay/mobile/Pages unverified.
+
 ## v0.11.26 — Mortar equipment art
 
 - Adds isolated mortar assembly next to existing operator in setup/firing phases, shared Asset Lab preview. No changes to artillery behavior or stats. 1,728 mock render cases passed; both scripts parse; existing sprites preserved. Actual browser/mobile/Pages unverified.

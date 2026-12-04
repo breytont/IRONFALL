@@ -192,3 +192,7 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ## Workshop structures (v0.11.25)
 
 `drawWorkshop` uses 116×116 embedded atlas for `workshop` when decoded, otherwise procedural fallback. Original footprint and neighbor masks, deterministic props and shared warehouse equipment. Stage 1 gunfire uses punched roof, heat uses burn overlay; both omitted at stage 2. Two structural breach variants and ruin/rubble. `?inspect=workshop` uses shared combat renderer. Both scripts parse; 11,520 mock cases and 33,024 raster draws passed; prior embedded images unchanged. No simulation changes. Live browser/mobile and Pages unverified.
+
+## Map composition phase one (v0.11.27)
+
+`composeBattlefield(map,sectorIndex,width,height,road,rng)` returns props, terrain and district bounds; complete building groups accepted atomically. Final `makeWorld` resets sector props/terrain/wrecks/strikes, assigns vegetation families and calls `initStructures`; original road coordinates and terrain cache identity retained. District pads rendered in cached terrain. 480 seeded final geometry cases; 240 coarse heavy-chassis reachability cases before fuel adjustment, all road centerlines connected, forest worst free area 93.98%. No real browser/mobile playtest. Density and objective/AI interactions need actual playtesting.
