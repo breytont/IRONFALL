@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.20 — Urban office and apartment structures
+
+- Integrated 22 urban raster components, including concrete roofing, perimeter, glass skylights, rooftop housing/terraces, canopies, spalling, concrete breaches, collapsed frames and rubble. Shared warehouse effects and HVAC reused. All five destruction states, deterministic placement and edge-aware collapse; no gameplay or prior warehouse art changes.
+- Added direct office/apartment previews in the unified Asset Lab. Added a defensive removal of old APC Review 01 and duplicate lab buttons on hangar rendering; legacy APC URL still redirects to Units.
+- Both scripts compile; 19,200 mock section render cases, 81,452 draw calls and 521,919 assertions passed. Existing raster data preserved; actual live browser, mobile performance and Pages publication unverified.
+
 ## v0.11.19 — Hangar and Asset Lab cleanup
 
 - Single Asset Lab entry; Units, Vegetation and Structures share navigation and a Hangar return. Units use grouped selection; only relevant controls show, technical overlays and sprite parts are collapsed by default.
