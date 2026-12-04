@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.30 — Fuel and industrial props
+
+- Overhead fuel tank roofs with damaged/wreck variants; ventilation, pipework and machinery yard props with debris. Existing fuel explosion and crate collision behavior retained. Industrial props Asset Lab.
+- 360 geometry maps and 480 mock render cases passed. 12 equipment props, 8 fuel tanks and 12 containers in applicable sampled maps. Actual browser/mobile/Pages unverified.
+
 ## v0.11.29 — Environmental storage sprites
 
 - Integrates overhead shipping containers, pallets and crates in dedicated yards, with damaged and destroyed art. Twelve containers on applicable maps in samples; eight fuel tanks preserved. Existing crate physics retained. Storage Asset Lab tab and direct link.
