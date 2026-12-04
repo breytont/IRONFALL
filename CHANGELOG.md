@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.23 — Rural houses
+
+- Nine overhead components extracted from corrected concept; shared ridge/eave geometry, terracotta roof, timber breach, masonry ruin and rubble. All five stages; surface decals only at stage one. No gameplay changes.
+- Direct house/rural Asset Lab links; compact atlas 3,186 bytes. 11,520 mock section cases, 33,648 raster draws validated before final wall dimension correction; final scripts parse. Actual browser/mobile/Pages unverified.
+
 ## v0.11.22 — Structure decal layering
 
 - Gunfire punctures and laser burns render only in stage 1; structural breaches replace them at stage 2. Applied across raster structure families and procedural fallback. Blast/impact visuals, damage mechanics and all sprite data retained.
