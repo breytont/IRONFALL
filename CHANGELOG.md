@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.26 — Mortar equipment art
+
+- Adds isolated mortar assembly next to existing operator in setup/firing phases, shared Asset Lab preview. No changes to artillery behavior or stats. 1,728 mock render cases passed; both scripts parse; existing sprites preserved. Actual browser/mobile/Pages unverified.
+
 ## v0.11.25 — Industrial workshops
 
 - Twelve archived overhead components, eleven used by renderer; connected rusted metal roofs, skylights, steel platforms, shared warehouse equipment, two major roof breaches, ruined floor and rubble. Stage-one-only gunfire/heat decals. All seven building families have raster art. Gameplay unchanged.

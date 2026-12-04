@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.25 COMBINED ARMS  
+**Playable build:** v0.11.26 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.26 — Mortar assembly
+
+- Owner requested mortar equipment only, retaining approved operator. Extracted one assembly from approved sheet, masked background, rotated native +X, 42×31 alpha WebP archived in assets/mortar-assembly.json and embedded. Shared infantry renderer adds equipment beside operator in phases 1 and 2, not while moving; no independent collision, hitbox, wreck, firing origin or gameplay changes. Slight source perspective and provisional visual scale/offset remain; assembly turns with operator aim. Asset Lab mortar direct link defaults to setup mode; idle/turn also show assembly, walking hides it.
+- [Mortar preview](https://breytont.github.io/IRONFALL/?inspect=mortar&v=0.11.26). Both scripts parse; 1,728 mock assembly cases (432 draws) passed, all 17 prior embedded raster data strings unchanged; checked simulation function lines preserved. Actual browser/mobile/Pages and combined visual appearance unverified.
+- Next: owner review mortar, then map composition per owner direction.
 
 ## v0.11.25 — Industrial workshop completion
 
