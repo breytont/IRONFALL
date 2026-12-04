@@ -152,3 +152,7 @@ Use independent overhead plaster fields, parapets, dome, access hatch and stairs
 ## Industrial workshops — v0.11.25
 
 Use independent overhead corrugated rusted roof, thin steel perimeter, skylight, exposed steel platforms and matching torn metal damage. Reuse warehouse equipment rather than duplicating it. Twelve archived components in `assets/workshop-atlas.json`, eleven used; gray roof crop held in reserve to avoid mismatch with rusty destruction. No oblique façades or extra scenery. Surface decal rule applies. All seven building families now have raster art; gameplay review still pending.
+
+## Environmental storage (v0.11.29)
+
+Use roof-only overhead container crops, not oblique complete boxes. Six components archived in `assets/storage-atlas.json`. Red intact/damaged roof; collapsed source wreck differs in color; pallet/crate darkened damage and generic rubble provisional. Existing circular crate collision. Finish fuel/equipment, barriers/fences, utilities and vehicles before combat VFX and projectiles.

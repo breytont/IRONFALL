@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.28 COMBINED ARMS  
+**Playable build:** v0.11.29 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.29 — Environmental storage kit
+
+- Owner asked to finish environmental infrastructure before explosions/impacts, then projectiles. Stop broad concept-only iterations. Six cropped sprites in compact 84×58 alpha WebP archived in assets/storage-atlas.json: overhead red container roof, damaged roof, collapsed wreck, pallet, crate and generic rubble. Existing crate collision/crush behavior retained; no separate crushed state for storage. Container HP set to 3.1 times radius, 25-unit radius. Pallet/crate damage uses darkening before generic rubble. Wreck color differs from intact red due to source artwork. Smaller crops and circular collision are provisional.
+- Twelve containers in dedicated yards on each sampled coast/industrial/fort map; eight existing fuel tanks retained. No road/footprint overlaps, no combat effect or projectile changes. [Storage Asset Lab](https://breytont.github.io/IRONFALL/?inspect=storage&v=0.11.29) uses shared combat renderer for all three states. 360 seeded geometry maps and 384 mock rendering cases passed; both scripts parse, previous embedded images retained. Actual browser/mobile/Pages and gameplay unverified.
+- Next: fuel tanks and industrial equipment, then barriers/fences/gates, utilities and parked vehicles. Finish environment before explosions/impacts and then bullets/missiles/projectiles/lasers. Mortar pivot remains deferred.
 
 ## v0.11.28 — Environment-specific roads and facility access
 
