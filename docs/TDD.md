@@ -180,3 +180,7 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ## Surface decals (v0.11.22)
 
 `structureSurfaceDecals(stage)` returns true only at stage 1. Warehouse, urban, bunker and procedural render paths use it to gate gunfire/heat surface marks; stage 2 keeps severe damage art. No simulation edits. 5,376 mock checks passed, both scripts parse, embedded images unchanged; actual browser/mobile/Pages unverified.
+
+## Rural house structures (v0.11.23)
+
+`drawRural` uses the 116×88 embedded atlas when ready for `house` only. Ridge follows footprint row count; perimeter masks and live-neighbor state determine eaves and ruined edges. `?inspect=house` / `?inspect=rural` selects shared renderer. Stage 1 only surface decals; unchanged physics. 11,520 mock cases before final wall dimension correction; final scripts parse. Browser/mobile/Pages unverified.
