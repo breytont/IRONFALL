@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.29 COMBINED ARMS  
+**Playable build:** v0.11.30 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.30 — Fuel tanks and industrial equipment
+
+- Seven overhead crops in 84×62 alpha WebP archived in assets/industrial-props-atlas.json: intact, punctured and wrecked circular fuel tank roofs, ventilation, pipework, machinery and debris. Equipment uses existing crate collision/crush rules, darkened intermediate state and generic debris; no distinct crushed sprite. Tank radius, HP and explosion behavior unchanged. Compact crops may look soft when zoomed.
+- Twelve equipment props added to dedicated yards per sampled coast/industrial/fort map; eight existing fuel tanks and twelve containers retained. Shared combat/Asset Lab renderer, [preview](https://breytont.github.io/IRONFALL/?inspect=industrialProps&v=0.11.30). 360 seeded geometry maps and 480 mock rendering cases passed, both scripts parse, previous embedded art retained. Actual browser/mobile/Pages and gameplay unverified.
+- Next: barriers, fences and gates; utilities; parked vehicles; only then explosions/impacts and projectiles. Mortar pivot remains deferred.
 
 ## v0.11.29 — Environmental storage kit
 
