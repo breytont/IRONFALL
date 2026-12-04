@@ -1453,7 +1453,7 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
    &&!road.xs.some(v=>Math.abs(q.x-v)<roadX+q.r+5)&&!road.ys.some(v=>Math.abs(q.y-v)<roadY+q.r+5)
    &&!props.some(v=>Math.hypot(v.x-q.x,v.y-q.y)<v.r+q.r+margin);
  }
- function prop(x,y,type,r,a=0,detail){const q={x,y,type,r,a,hp:type==='fuel'?65:type==='tree'?r*2.7:type==='crate'?Math.round(r*2.3):12,dead:false};if(detail)q.detail=detail;if(!valid(q))return false;props.push(q);return true}
+ function prop(x,y,type,r,a=0,detail){const q={x,y,type,r,a,hp:type==='fuel'?65:type==='tree'?r*2.7:type==='crate'?Math.round(r*2.3):12,dead:false};if(detail)q.detail=detail;if(!valid(q,type==='tree'?30:8))return false;props.push(q);return true}
  function building(x,y,kind,cols,rows,sz,box){
   const tiles=[],group=serial+1,r=sz*.65,hp=Math.round((kind==='bunker'?2.9:kind==='warehouse'?2.15:1.9)*sz);
   for(let iy=0;iy<rows;iy++)for(let ix=0;ix<cols;ix++){
@@ -1484,8 +1484,8 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
     if(n)districts.push({...hamlet,type:'settlement'});
    }
    const groves=[{x1,y1,x2:x1+w*.48,y2:y1+h*.48},{x1:x1+w*.52,y1:y1+h*.52,x2,y2}];
-   for(const g of groves){cluster(g,'tree',map==='forest'?16:2,12,27);cluster(g,'bush',map==='forest'?7:4,7,13)}
-   if(map==='forest')cluster(box,'tree',8,12,25);
+   for(const g of groves){cluster(g,'tree',map==='forest'?10:2,12,27);cluster(g,'bush',map==='forest'?7:4,7,13)}
+   if(map==='forest')cluster(box,'tree',4,12,25);
    continue
   }
   const pattern=(i+2*j)%4,kind=map==='city'?(pattern===0?'office':'apartments'):map==='fort'?'bunker':pattern===1?'workshop':'warehouse';
@@ -1497,8 +1497,7 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
   let count=0;for(const half of [upper,lower]){if(half.y2-half.y1<85)continue;count+=lots(half,kind,specs,map==='city'?190:220,155,3)}
   if(!count)count=lots(box,kind,[[2,1,38],[1,1,40]],210,200,2);
   if(count)districts.push({...box,type:map==='city'?'block':map==='fort'?'compound':'industrial'});
-  if(map==='city'){cluster({x1,y1:y1+h/2-19,x2,y2:y1+h/2+19},'bush',2,7,10)}
-  else yard({x1,y1:y1+h/2-25,x2,y2:y1+h/2+25},true);
+  // Leave the interior access lane free of solid yard objects.
  }
  for(let i=0;i<260;i++){const x=random(10,xmax-10),y=random(10,height-10);terrain.push({x,y,r:random(3,25),kind:map==='desert'?'dirt':map==='forest'?(rng()<.4?'grass':'dirt'):map==='city'||map==='fort'?'crack':'stain',a:random(0,Math.PI*2)})}
  return {props,terrain,districts}
