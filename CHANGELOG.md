@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.19 — Hangar and Asset Lab cleanup
+
+- Single Asset Lab entry; Units, Vegetation and Structures share navigation and a Hangar return. Units use grouped selection; only relevant controls show, technical overlays and sprite parts are collapsed by default.
+- Hangar sound, volume, graphics, diagnostics and shake settings grouped under Settings; removed obsolete audio-test button and decorative concept banner. Research and deployment remain intact.
+- Retired separate APC Review 01; legacy URL redirects to live APC inspection. Structure direct-impact tests are expandable. Prior direct preview links retained.
+- Both scripts compile, 172 mock UI/source assertions passed across 17 units; embedded artwork unchanged. Browser/mobile and Pages verification pending.
+
 ## v0.11.18 — Warehouse modular art
 - Integrated 40 prepared warehouse components into the existing connected structure renderer: continuous roof, perimeter, corners, roof equipment, entrances, light/heavy damage, standing ruins, torn edges and flattened rubble.
 - Neighbor-aware and deterministic rendering, impact direction and damage type (including laser heat), equipment removed at heavy damage; original mechanics and other families preserved. Single embedded 17,876-byte WebP atlas, 256×347; runtime components at most 40 px, FNV-1a fc3ae553.
