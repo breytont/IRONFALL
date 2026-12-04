@@ -2,9 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.20 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.20)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.21 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.21)**
 
-[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.20) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.20) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.20) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.20)
+[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.21) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.21) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.21) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.21) · [Bunker](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.21)
 
 ## Start here — project continuity
 
