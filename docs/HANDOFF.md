@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-03  
-**Playable build:** v0.11.17 COMBINED ARMS  
+**Playable build:** v0.11.18 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.18 — Warehouse modular sprite kit integrated
+- Owner authorized integration of the prepared warehouse assets and requested interactive asset preview. 40 named source components (including 4 directional torn edges) packed as a single WebP atlas, 256×347, 17,876 bytes, FNV-1a fc3ae553; exact archive `assets/warehouse-atlas.json` embedded in `index.html`. Runtime tiles max 40 px; higher-resolution originals remain in originating conversation. At high zoom compression and square rubble boundaries are visible. Do not claim high-resolution originals are archived in repo.
+- `drawWarehouse` shares combat/Structure Lab state and footprint; contiguous corrugated fields, original perimeter strips and mitered corners, deterministic sparse roof props and south-facing loading/entry attachments. Attachments are visual, no new collisions. State 1 decals by cause; state 2 removes equipment and canopies and adds directional edge/corner/cave-in sprites; state 3 standing ruin bases and wall remnants with torn edges only adjacent to living roof; state 4 deterministic rotated flattened rubble variants. Laser records heat cause, damage amount and simulation unchanged. All other structure families retain procedural fallback. No changes to HP, collision, ramming, integrity, map generation, objective mechanics or other artwork.
+- [Warehouse preview](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.18) / Structure Lab: choose footprint, damage type/side, set selected or all states, direct damage buttons, laser, zoom/rotation, auto-fit. Atlas failure uses previous procedural renderer. Both scripts parse, 12,000 renderer cases, 71,390 mock draw calls and 485,418 assertions; atlas transfer hash and previous raster preservation verified. Local atlas decoded and representative draw-command composition inspected; browser launch timed out / browser executable unavailable. No real gameplay, mobile performance or Pages publication verification yet.
+- Next: owner review in public build and Structure Lab, refine seams/readability as requested, then urban office/apartments kit. Retain other family placeholders and approved warehouse unless revision requested.
 
 ## v0.11.17 — Connected structures, phase one
 

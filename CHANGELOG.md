@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.18 — Warehouse modular art
+- Integrated 40 prepared warehouse components into the existing connected structure renderer: continuous roof, perimeter, corners, roof equipment, entrances, light/heavy damage, standing ruins, torn edges and flattened rubble.
+- Neighbor-aware and deterministic rendering, impact direction and damage type (including laser heat), equipment removed at heavy damage; original mechanics and other families preserved. Single embedded 17,876-byte WebP atlas, 256×347; runtime components at most 40 px, FNV-1a fc3ae553.
+- Structure Lab now offers warehouse preview, seven footprints, selected/all state presets, cause, side, laser, zoom and rotation. Existing direct damage controls retained.
+- Both scripts compile; 12,000 mock renderer cases and 71,390 draw calls validated; prior embedded art unchanged. Local atlas decode and raster composition visually checked, not full browser gameplay. Browser launch failed locally; live publication and mobile performance pending verification.
+
 ## v0.11.17 — Connected structures, phase one
 
 - Building sections now share a parent footprint, perimeter/exposed-edge masks, integrity and local stress. Continuous provisional roofs and five damage states replace repeated standalone roof blocks.
