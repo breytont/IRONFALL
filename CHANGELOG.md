@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.22 — Structure decal layering
+
+- Gunfire punctures and laser burns render only in stage 1; structural breaches replace them at stage 2. Applied across raster structure families and procedural fallback. Blast/impact visuals, damage mechanics and all sprite data retained.
+- Both scripts parse; 5,376 mock cases passed; live browser/mobile/Pages unverified.
+
 ## v0.11.21 — Military bunker kit
 
 - Integrated 14 raster components from approved bunker concept: connected roofs, armored perimeter, entry, firing slits, equipment, concrete cracks/breaches, ruins and rubble. Directional trim breaks and neighbor-aware ruin boundaries; five states; existing gameplay unchanged.

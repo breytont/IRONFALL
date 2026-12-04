@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.21 COMBINED ARMS  
+**Playable build:** v0.11.22 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.22 — Structure decal layering fix
+
+- Owner reported gunfire and laser decals looked wrong on second-level damaged structures. A shared `structureSurfaceDecals(stage)` rule limits bullet punctures and heat/burn surface decals to stage 1 (Damaged). Applied to warehouse, office, apartments, bunker and procedural fallback. Stage 2 (Heavily damaged) retains structural cracks, breaches and exposed interiors; blast and impact effects unchanged. No damage/HP/physics or sprite data changes.
+- Both inline scripts parse; 5,376 mock cases across seven structure families, three stages, four causes, 16 masks and four directions verified decal gating and retained heavy raster damage. All 14 embedded raster data strings unchanged. Actual browser/mobile and Pages not independently verified.
+- Next: owner checks fixed decal appearance in Structure Lab; proceed with rural houses when requested.
 
 ## v0.11.21 — Military bunker artwork
 
