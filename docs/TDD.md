@@ -184,3 +184,7 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ## Rural house structures (v0.11.23)
 
 `drawRural` uses the 116×88 embedded atlas when ready for `house` only. Ridge follows footprint row count; perimeter masks and live-neighbor state determine eaves and ruined edges. `?inspect=house` / `?inspect=rural` selects shared renderer. Stage 1 only surface decals; unchanged physics. 11,520 mock cases before final wall dimension correction; final scripts parse. Browser/mobile/Pages unverified.
+
+## Adobe structures (v0.11.24)
+
+`drawAdobe` uses the 116×104 embedded atlas when decoded for `adobe` only. Existing desert house conversion retained; masks, sparse deterministic equipment and neighbor-aware ruin edges. `?inspect=adobe` selects shared renderer. Stage-one-only surface decals, no simulation changes. Both scripts parse; 11,520 mock cases and 35,520 raster calls passed. Real browser/mobile/Pages unverified.
