@@ -1,13 +1,21 @@
 # IRONFALL — current handoff
 
-**Last updated:** 2026-12-03  
-**Playable build:** v0.11.19 COMBINED ARMS  
+**Last updated:** 2026-12-04  
+**Playable build:** v0.11.20 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.20 — Urban office and apartment artwork
+
+- Owner approved proceeding with prepared 22-component urban kit, and reported APC Review 01 still visible in public hangar after v0.11.19. Main source already lacked obsolete button; prior Pages build could not be reached by web/container checks, so cause remains unknown. Added defensive legacy-control removal on hangar render and retained single Asset Lab navigation/redirect. Do not claim the public issue resolved without verifying actual site.
+- Source kit is `ironfall_urban_sprite_kit.zip` in originating conversation. Runtime 176×170 alpha WebP atlas, max 32px per new sprite, 9,878 bytes, FNV-1a 837e207b, embedded and archived in `assets/urban-atlas.json`. Source resolution remains available separately; zoomed runtime art softer than source. Urban roof/perimeter, elevator housing, skylights, planters, terrace, canopies/paving, concrete spalling, four breaches, ruin frame/debris join and rubble variants. Reuses existing warehouse HVAC, damage overlays and loose debris only. Offices emphasize glass and HVAC; apartments have warmer roof tint and optional terraces. Renderer uses original footprint masks, all five stages and directional cause-dependent breaches; stage 2 removes rooftop equipment. Ruin joins only on exterior or adjacent live roof; grid seams may remain. Procedural fallback on atlas load failure. No map generation, damage, collision, physics or economy changes.
+- Direct previews: [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.20), [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.20). Same combat renderer, structure controls and selected initial family. Existing links retained.
+- Both scripts parse; 19,200 mock section renders across two kinds/seven footprints/five stages/five causes/four directions/two rotations, 81,452 raster draws, 521,919 assertions, archive exact and previous embedded artwork unchanged. Actual browser/mobile gameplay and live Pages unverified.
+- Next: owner evaluates urban artwork and verifies actual public hangar version. Then bunker/fortified structures, retaining independent components and material-specific destruction.
 
 ## v0.11.19 — Hangar and Asset Lab cleanup
 
