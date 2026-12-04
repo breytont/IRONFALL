@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.22 COMBINED ARMS  
+**Playable build:** v0.11.23 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.23 — Rural house kit
+
+- Owner approved extracting overhead components rather than using oblique full-building sprites. Nine sampled roof/interior components from corrected concept, compact 116×88 alpha WebP atlas (3,186 bytes, base64 FNV-1a b1e80a22), archived and embedded. Terracotta only to match destruction art; no full facades, extra scenery or alternate roof materials integrated. Small crops and repeating texture may appear soft/seamed at high zoom.
+- Shared house renderer uses continuous east-west ridge, shaded slopes, perimeter eaves, deterministic chimney, stage-one surface decals, exposed timber roof breach, neighbor-aware ruined walls and crushed brick/timber rubble. No simulation changes; procedural fallback retained.
+- [Rural house preview](https://breytont.github.io/IRONFALL/?inspect=house&v=0.11.23). Both scripts parse; 11,520 mock section cases and 33,648 raster draws validated before final broken-wall dimension correction; final scripts parse. Prior embedded images preserved. Actual browser/mobile and Pages publication unverified.
+- Next: owner reviews rural house; adobe/desert and industrial workshop remain provisional.
 
 ## v0.11.22 — Structure decal layering fix
 
