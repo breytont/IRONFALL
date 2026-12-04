@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.24 COMBINED ARMS  
+**Playable build:** v0.11.25 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.25 — Industrial workshop completion
+
+- Owner approved independent overhead extraction from workshop concept. Twelve archived crops in 116×116 alpha WebP (base64 FNV-1a 25814253); rusted roof, perimeter, skylight, punched roof, two breach variants, ruined floor, rubble, broken wall and steel platform. Gray roof crop retained in atlas but not used so heavy damage matches the rusted roof. Existing warehouse HVAC/duct assets reused. No new scenery or angled façades. Compact crops may look soft and show seams at high zoom.
+- All seven existing building families now have raster renderers and share the structure damage system. Gunfire/heat surface decals limited to stage one; stage two has roof breaches, stage three exposed floor and broken walls, stage four rubble. Simulation unchanged; procedural fallback preserved.
+- [Workshop preview](https://breytont.github.io/IRONFALL/?inspect=workshop&v=0.11.25). Two scripts parse; 11,520 mock section cases and 33,024 raster draw calls passed; all 16 prior embedded images unchanged. Actual browser/mobile and Pages unverified.
+- Next: owner reviews workshop; evaluate all seven structures in actual gameplay, especially footprint seams, performance, stage readability and collisions before choosing further art or gameplay work. Do not infer additional scope from this checkpoint.
 
 ## v0.11.24 — Adobe/desert buildings
 

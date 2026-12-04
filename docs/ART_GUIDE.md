@@ -148,3 +148,7 @@ Use extracted overhead roof fields and interior samples, never the oblique compl
 ## Adobe/desert buildings — v0.11.24
 
 Use independent overhead plaster fields, parapets, dome, access hatch and stairs from approved concept, not angled complete buildings. Cracked plaster, exposed timber and earthen masonry rubble distinguish adobe from concrete and tile. Eleven compact components archived in `assets/adobe-atlas.json`. Market scenery not integrated. Surface decal rule applies. Workshop remains provisional.
+
+## Industrial workshops — v0.11.25
+
+Use independent overhead corrugated rusted roof, thin steel perimeter, skylight, exposed steel platforms and matching torn metal damage. Reuse warehouse equipment rather than duplicating it. Twelve archived components in `assets/workshop-atlas.json`, eleven used; gray roof crop held in reserve to avoid mismatch with rusty destruction. No oblique façades or extra scenery. Surface decal rule applies. All seven building families now have raster art; gameplay review still pending.

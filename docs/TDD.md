@@ -188,3 +188,7 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ## Adobe structures (v0.11.24)
 
 `drawAdobe` uses the 116×104 embedded atlas when decoded for `adobe` only. Existing desert house conversion retained; masks, sparse deterministic equipment and neighbor-aware ruin edges. `?inspect=adobe` selects shared renderer. Stage-one-only surface decals, no simulation changes. Both scripts parse; 11,520 mock cases and 35,520 raster calls passed. Real browser/mobile/Pages unverified.
+
+## Workshop structures (v0.11.25)
+
+`drawWorkshop` uses 116×116 embedded atlas for `workshop` when decoded, otherwise procedural fallback. Original footprint and neighbor masks, deterministic props and shared warehouse equipment. Stage 1 gunfire uses punched roof, heat uses burn overlay; both omitted at stage 2. Two structural breach variants and ruin/rubble. `?inspect=workshop` uses shared combat renderer. Both scripts parse; 11,520 mock cases and 33,024 raster draws passed; prior embedded images unchanged. No simulation changes. Live browser/mobile and Pages unverified.
