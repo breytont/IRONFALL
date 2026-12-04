@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.29 — Environmental storage sprites
+
+- Integrates overhead shipping containers, pallets and crates in dedicated yards, with damaged and destroyed art. Twelve containers on applicable maps in samples; eight fuel tanks preserved. Existing crate physics retained. Storage Asset Lab tab and direct link.
+- 360 seeded map checks and 384 mock rendering cases passed; scripts parse, prior art unchanged. Actual browser/mobile/Pages unverified.
+
 ## v0.11.28 — Road networks and district access
 
 - Different road coordinates and widths per environment, winding rural roads, district service lanes and hamlet tracks, marked parking/yard pads. Placement and cached terrain use the same road geometry; no combat or asset changes.
