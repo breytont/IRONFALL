@@ -95,6 +95,10 @@ The current Asset Lab previews all five player chassis, standard enemy and Siege
 
 Single Asset Lab entry and shared category navigation (Units / Vegetation / Structures / Hangar). Grouped unit selector preserves all 17 existing units; irrelevant controls hidden; advanced inspection and sprite components expandable. Structure direct-impact tests expandable; all prior damage controls retained. Direct `?inspect=assets` and existing preview links supported, with `apc-review.html` redirecting to `?inspect=apc`. Hangar Settings groups existing control nodes and preserves their handlers/storage; research and deployment untouched. No art or simulation changes. 172 mock UI/source checks passed; real browser/mobile and Pages verification pending.
 
+## Urban structures (v0.11.20)
+
+`drawUrban` is selected for office/apartments if the 176×170 urban atlas is decoded, otherwise prior procedural drawing; no simulation changes. New atlas has 22 named regions, shared warehouse effects/props guarded by warehouse readiness. Existing neighbor masks and stage determine trim, breach direction, equipment removal and rubble. `openStructureLab(initialKind)` supports `?inspect=office`, `?inspect=apartments`, `?inspect=urban`; load redraw guarded by connected canvas. Hangar defensively removes obsolete duplicate lab buttons and APC Review 01; live deployment issue reported by owner still requires live confirmation. 19,200 mock render cases, 521,919 assertions, two scripts parse. Real browser/mobile/Pages not verified.
+
 ## 8. Testing and deployment
 
 Minimum checks for any change:
