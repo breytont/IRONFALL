@@ -174,3 +174,10 @@ Seven overhead crops in `assets/industrial-props-atlas.json`. Tank roof intact/p
 - Sparse utilities at district edges and settlement corners; existing roads, parking, prior props, terrain and district layouts unchanged in all 360 seeded comparisons. 9045 utility clearance checks and 216 mock render cases passed, both scripts parse, prior image payloads preserved, atlas transfer hash 43af2633. Real browser/mobile/Pages unverified. Shared Asset Lab: ?inspect=utilities.
 - Next: parked vehicles and wrecks, then explosions/impacts, then projectiles. Mortar pivot deferred.
 
+
+## v0.11.33 — Parked vehicles and wrecks
+
+- Seven separately cropped sprites from the existing environmental sheet: pickup, sedan, van, cargo truck and three civilian wreck variants. Native +X, 88×72 alpha WebP atlas archived in assets/vehicles-atlas.json and embedded. Existing city parking props gain varied art; 22 new static vehicle props per six-map seed (7 coast, 7 industrial, 8 fort) on marked parking. Existing crate HP, destruction and crushing rules; dead props are nonblocking. Intermediate damage uses darkening; civilian wrecks share generic car shells; cargo truck wreck is a darkened intact truck pending matching destroyed art. No pre-wreck placement occurred in tested city seeds because existing cars occupy clearance space.
+- Both scripts parse; 360 seeded comparisons preserve roads, terrain, districts, parking and original prop geometry/state; 1320 additional vehicle clearance/placement checks and 48 mock renderer cases passed. All 29 existing embedded image strings preserved. Actual browser/Android/Pages not verified; visual approval pending. Shared Asset Lab: ?inspect=vehicles.
+- Next: explosion and impact art, then projectile art; mortar pivot remains deferred.
+
