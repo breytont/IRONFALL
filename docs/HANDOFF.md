@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.33 COMBINED ARMS  
+**Playable build:** v0.11.34 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.34 — Explosions and impact effects
+
+- Extracted 31 frames from the existing v0.11.28 environmental effects sheet: 9 large blast, 8 small blast, 7 bullet/energy impact, 7 explosive ground impact. Removed charcoal background, aligned each family on a common anchor, and packed a compact 288×108 indexed-alpha PNG in assets/effects-atlas.json and the standalone game. Source effects are projected billboards, not independently generated true overhead animation; limited resolution/palette is provisional.
+- Existing fireball draws use the raster sequence with procedural fallback; existing shockwaves, particles, smoke, damage, warnings, shake, collision and timings retained. Supplemental impact animations use actual swept projectile/laser contact coordinates, explosive impact centers and collapsing structure centers; direct infantry damage art unchanged. Ground craters are transient visual frames, not new persistent decals. Supplemental effects cap on current FX array length (180/300/450 by graphics preset), no new random draws. Asset Lab includes playback, slow motion and replay using shared renderer.
+- Both scripts parse, 484 mock render cases pass, 3 cap checks pass, all 30 prior embedded images preserved, exact atlas transfer hash 4654df39, scoped source round-trip passes. Real browser/Android/GPU performance and Pages deployment not verified; live visual approval pending. Preview: ?inspect=effects.
+- Next: bullet tracers, lasers, missiles/rockets and artillery projectiles. Mortar pivot deferred.
 
 ## v0.11.33 — Parked vehicles and wrecks
 
