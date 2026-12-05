@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.32 COMBINED ARMS  
+**Playable build:** v0.11.33 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.33 — Parked vehicles and wrecks
+
+- Seven separately cropped sprites from the existing environmental sheet: pickup, sedan, van, cargo truck and three civilian wreck variants. Native +X, 88×72 alpha WebP atlas archived in assets/vehicles-atlas.json and embedded. Existing city parking props gain varied art; 22 new static vehicle props per six-map seed (7 coast, 7 industrial, 8 fort) on marked parking. Existing crate HP, destruction and crushing rules; dead props are nonblocking. Intermediate damage uses darkening; civilian wrecks share generic car shells; cargo truck wreck is a darkened intact truck pending matching destroyed art. No pre-wreck placement occurred in tested city seeds because existing cars occupy clearance space.
+- Both scripts parse; 360 seeded comparisons preserve roads, terrain, districts, parking and original prop geometry/state; 1320 additional vehicle clearance/placement checks and 48 mock renderer cases passed. All 29 existing embedded image strings preserved. Actual browser/Android/Pages not verified; visual approval pending. Shared Asset Lab: ?inspect=vehicles.
+- Next: explosion and impact art, then projectile art; mortar pivot remains deferred.
 
 ## v0.11.32 — Utilities and infrastructure
 
