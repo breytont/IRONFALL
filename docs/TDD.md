@@ -200,3 +200,10 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ## Map composition phase two (v0.11.28)
 
 `battlefieldRoadPlan(map,width,height)` supplies primary polylines, road widths and axis setback bands. `composeBattlefield` reserves primary and accepted local lanes using `roadDistance`, returns road/parking descriptors along with props/terrain/districts. `drawStaticTerrain` paints shoulders, pavement, clipped raster texture, main-road centerlines and parking marks once per existing terrain cache rebuild. Existing collision, AI, combat and sector persistence unchanged. Roads have fixed map-specific topology; city/industrial blocks are still orthogonal. 360 seeded geometry maps and 180 grid reachability maps passed; forest worst free-area coverage 96.49%; no sampled road centerline inaccessible. No actual browser/mobile/Pages test. Prop density and balance need playtesting.
+
+## v0.11.31 — Barriers, fences and gates
+
+- Eleven independently cropped, depth-compressed sprites from the existing environmental sheet, 116×88 alpha WebP, archived in assets/barriers-atlas.json and embedded. Concrete, sandbags, HESCO, fence and static gate panels with damage/wreck variants. Sandbag/HESCO destroyed states reuse darkened damaged crops; fences/gates use darkening for intermediate damage. Compact artwork and circular crate collision remain provisional; no opening gate mechanic or continuous fence collision.
+- Discrete cover runs in urban/industrial/fort districts, existing roads and prior props preserved. 360 seeded map comparisons, 6548 new prop clearance checks, 60 mock renderer cases; both scripts parse. Actual browser/mobile/Pages not verified. Asset Lab: ?inspect=barriers.
+- Next: utilities/infrastructure, parked vehicles, then explosions/impacts, then projectiles. Mortar pivot deferred.
+
