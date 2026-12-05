@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.36 — Continuous road corners and junctions
+
+- Rounded forest/desert centerline bends using sampled quadratic fillets (105-unit maximum trim, endpoints and conservative district bands unchanged). Placement, access-lane connections and rendering use the same sampled polyline. Urban primary geometry unchanged.
+- Road shoulder, secondary pavement and primary pavement each use a nonzero-winding union of segment corridors and interior vertex disks. The pavement texture is clipped to the combined road network once, removing double-blended texture overlaps and untextured corner wedges. Primary pavement is continuous at secondary junctions; paved main-road centerline markings stop at crossing streets and entrances. Rendering remains in the static terrain cache.
+- Road-network Asset Lab (?inspect=roads) uses shared road painting, deterministic sample map, map/close-up views and optional schematic building footprints and texture. This is not a live combat preview.
+- Both inline scripts parse; 360 seeded map-generation checks, 240 exact unchanged urban worlds, 1,187,643 prop-to-road clearance checks, 18 mock render passes (one texture clip and texture call each), 29,205 lane-marking segment checks pass. Maximum sampled rural centerline displacement 5.94 world units; all 32 prior image strings retained. Browser rendering, Android performance and Pages publication not verified.
+- Next: continue district/map composition, improving intentional parking access, varied settlement and yard layouts and realistic cover without obstructing combat lanes. Mortar pivot remains deferred.
+
 ## v0.11.35 — Projectile sprites and laser beams
 
 - Seven isolated alpha-bearing textures cropped from the original environmental effects atlas, packed into 128×80 indexed PNG in assets/projectiles-atlas.json and embedded. Warm machine-gun and autocannon tracers, recolored cool railgun tracer, guided missile, exhaust-heavy rocket, mortar shell and blue beam glow. Native +X, nose anchored at simulation projectile position. Enemy ballistic families map to shorter warm tracers or medium rounds; enemy rocket infantry uses rocket art.
