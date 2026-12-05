@@ -214,3 +214,12 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 - Sparse utilities at district edges and settlement corners; existing roads, parking, prior props, terrain and district layouts unchanged in all 360 seeded comparisons. 9045 utility clearance checks and 216 mock render cases passed, both scripts parse, prior image payloads preserved, atlas transfer hash 43af2633. Real browser/mobile/Pages unverified. Shared Asset Lab: ?inspect=utilities.
 - Next: parked vehicles and wrecks, then explosions/impacts, then projectiles. Mortar pivot deferred.
 
+
+## v0.11.36 — Continuous road corners and junctions
+
+- Rounded forest/desert centerline bends using sampled quadratic fillets (105-unit maximum trim, endpoints and conservative district bands unchanged). Placement, access-lane connections and rendering use the same sampled polyline. Urban primary geometry unchanged.
+- Road shoulder, secondary pavement and primary pavement each use a nonzero-winding union of segment corridors and interior vertex disks. The pavement texture is clipped to the combined road network once, removing double-blended texture overlaps and untextured corner wedges. Primary pavement is continuous at secondary junctions; paved main-road centerline markings stop at crossing streets and entrances. Rendering remains in the static terrain cache.
+- Road-network Asset Lab (?inspect=roads) uses shared road painting, deterministic sample map, map/close-up views and optional schematic building footprints and texture. This is not a live combat preview.
+- Both inline scripts parse; 360 seeded map-generation checks, 240 exact unchanged urban worlds, 1,187,643 prop-to-road clearance checks, 18 mock render passes (one texture clip and texture call each), 29,205 lane-marking segment checks pass. Maximum sampled rural centerline displacement 5.94 world units; all 32 prior image strings retained. Browser rendering, Android performance and Pages publication not verified.
+- Next: continue district/map composition, improving intentional parking access, varied settlement and yard layouts and realistic cover without obstructing combat lanes. Mortar pivot remains deferred.
+
