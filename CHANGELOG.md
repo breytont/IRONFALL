@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.32 — Utilities and infrastructure
+
+- Six extracted utility types plus a fallen-pole crop, 100×64 alpha WebP, archived in assets/utilities-atlas.json and embedded. Source tall fixtures are near-frontal, compressed to short projected silhouettes rather than true overhead art; compact sprites are provisional. Intermediate damage darkens art, dead poles lie sideways and other dead fixtures use existing industrial debris. Existing crate HP, crushing and collision rules; no power network, electrical hazards or lighting mechanic changes.
+- Sparse utilities at district edges and settlement corners; existing roads, parking, prior props, terrain and district layouts unchanged in all 360 seeded comparisons. 9045 utility clearance checks and 216 mock render cases passed, both scripts parse, prior image payloads preserved, atlas transfer hash 43af2633. Real browser/mobile/Pages unverified. Shared Asset Lab: ?inspect=utilities.
+- Next: parked vehicles and wrecks, then explosions/impacts, then projectiles. Mortar pivot deferred.
+
 ## v0.11.31 — Barriers, fences and gates
 
 - Eleven independently cropped, depth-compressed sprites from the existing environmental sheet, 116×88 alpha WebP, archived in assets/barriers-atlas.json and embedded. Concrete, sandbags, HESCO, fence and static gate panels with damage/wreck variants. Sandbag/HESCO destroyed states reuse darkened damaged crops; fences/gates use darkening for intermediate damage. Compact artwork and circular crate collision remain provisional; no opening gate mechanic or continuous fence collision.
