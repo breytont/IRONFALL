@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.34 — Explosions and impact effects
+
+- Extracted 31 frames from the existing v0.11.28 environmental effects sheet: 9 large blast, 8 small blast, 7 bullet/energy impact, 7 explosive ground impact. Removed charcoal background, aligned each family on a common anchor, and packed a compact 288×108 indexed-alpha PNG in assets/effects-atlas.json and the standalone game. Source effects are projected billboards, not independently generated true overhead animation; limited resolution/palette is provisional.
+- Existing fireball draws use the raster sequence with procedural fallback; existing shockwaves, particles, smoke, damage, warnings, shake, collision and timings retained. Supplemental impact animations use actual swept projectile/laser contact coordinates, explosive impact centers and collapsing structure centers; direct infantry damage art unchanged. Ground craters are transient visual frames, not new persistent decals. Supplemental effects cap on current FX array length (180/300/450 by graphics preset), no new random draws. Asset Lab includes playback, slow motion and replay using shared renderer.
+- Both scripts parse, 484 mock render cases pass, 3 cap checks pass, all 30 prior embedded images preserved, exact atlas transfer hash 4654df39, scoped source round-trip passes. Real browser/Android/GPU performance and Pages deployment not verified; live visual approval pending. Preview: ?inspect=effects.
+- Next: bullet tracers, lasers, missiles/rockets and artillery projectiles. Mortar pivot deferred.
+
 ## v0.11.33 — Parked vehicles and wrecks
 
 - Seven separately cropped sprites from the existing environmental sheet: pickup, sedan, van, cargo truck and three civilian wreck variants. Native +X, 88×72 alpha WebP atlas archived in assets/vehicles-atlas.json and embedded. Existing city parking props gain varied art; 22 new static vehicle props per six-map seed (7 coast, 7 industrial, 8 fort) on marked parking. Existing crate HP, destruction and crushing rules; dead props are nonblocking. Intermediate damage uses darkening; civilian wrecks share generic car shells; cargo truck wreck is a darkened intact truck pending matching destroyed art. No pre-wreck placement occurred in tested city seeds because existing cars occupy clearance space.
