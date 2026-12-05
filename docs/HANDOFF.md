@@ -1,13 +1,19 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.30 COMBINED ARMS  
+**Playable build:** v0.11.31 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.31 — Barriers, fences and gates
+
+- Eleven independently cropped, depth-compressed sprites from the existing environmental sheet, 116×88 alpha WebP, archived in assets/barriers-atlas.json and embedded. Concrete, sandbags, HESCO, fence and static gate panels with damage/wreck variants. Sandbag/HESCO destroyed states reuse darkened damaged crops; fences/gates use darkening for intermediate damage. Compact artwork and circular crate collision remain provisional; no opening gate mechanic or continuous fence collision.
+- Discrete cover runs in urban/industrial/fort districts, existing roads and prior props preserved. 360 seeded map comparisons, 6548 new prop clearance checks, 60 mock renderer cases; both scripts parse. Actual browser/mobile/Pages not verified. Asset Lab: ?inspect=barriers.
+- Next: utilities/infrastructure, parked vehicles, then explosions/impacts, then projectiles. Mortar pivot deferred.
 
 ## v0.11.30 — Fuel tanks and industrial equipment
 

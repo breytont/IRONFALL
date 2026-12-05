@@ -160,3 +160,10 @@ Use roof-only overhead container crops, not oblique complete boxes. Six componen
 ## Fuel and industrial equipment (v0.11.30)
 
 Seven overhead crops in `assets/industrial-props-atlas.json`. Tank roof intact/punctured/wreck; equipment ventilation, pipe and machinery, darkened intermediate state and shared debris. Existing fuel hazards and circular crate collision. No combat effect changes. Next barriers/fences/gates, utilities and parked vehicles.
+
+## v0.11.31 — Barriers, fences and gates
+
+- Eleven independently cropped, depth-compressed sprites from the existing environmental sheet, 116×88 alpha WebP, archived in assets/barriers-atlas.json and embedded. Concrete, sandbags, HESCO, fence and static gate panels with damage/wreck variants. Sandbag/HESCO destroyed states reuse darkened damaged crops; fences/gates use darkening for intermediate damage. Compact artwork and circular crate collision remain provisional; no opening gate mechanic or continuous fence collision.
+- Discrete cover runs in urban/industrial/fort districts, existing roads and prior props preserved. 360 seeded map comparisons, 6548 new prop clearance checks, 60 mock renderer cases; both scripts parse. Actual browser/mobile/Pages not verified. Asset Lab: ?inspect=barriers.
+- Next: utilities/infrastructure, parked vehicles, then explosions/impacts, then projectiles. Mortar pivot deferred.
+
