@@ -1,13 +1,21 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.35 COMBINED ARMS  
+**Playable build:** v0.11.36 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.36 — Continuous road corners and junctions
+
+- Rounded forest/desert centerline bends using sampled quadratic fillets (105-unit maximum trim, endpoints and conservative district bands unchanged). Placement, access-lane connections and rendering use the same sampled polyline. Urban primary geometry unchanged.
+- Road shoulder, secondary pavement and primary pavement each use a nonzero-winding union of segment corridors and interior vertex disks. The pavement texture is clipped to the combined road network once, removing double-blended texture overlaps and untextured corner wedges. Primary pavement is continuous at secondary junctions; paved main-road centerline markings stop at crossing streets and entrances. Rendering remains in the static terrain cache.
+- Road-network Asset Lab (?inspect=roads) uses shared road painting, deterministic sample map, map/close-up views and optional schematic building footprints and texture. This is not a live combat preview.
+- Both inline scripts parse; 360 seeded map-generation checks, 240 exact unchanged urban worlds, 1,187,643 prop-to-road clearance checks, 18 mock render passes (one texture clip and texture call each), 29,205 lane-marking segment checks pass. Maximum sampled rural centerline displacement 5.94 world units; all 32 prior image strings retained. Browser rendering, Android performance and Pages publication not verified.
+- Next: continue district/map composition, improving intentional parking access, varied settlement and yard layouts and realistic cover without obstructing combat lanes. Mortar pivot remains deferred.
 
 ## v0.11.35 — Projectile sprites and laser beams
 
