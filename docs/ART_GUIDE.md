@@ -189,3 +189,11 @@ Seven overhead crops in `assets/industrial-props-atlas.json`. Tank roof intact/p
 - Both scripts parse, 484 mock render cases pass, 3 cap checks pass, all 30 prior embedded images preserved, exact atlas transfer hash 4654df39, scoped source round-trip passes. Real browser/Android/GPU performance and Pages deployment not verified; live visual approval pending. Preview: ?inspect=effects.
 - Next: bullet tracers, lasers, missiles/rockets and artillery projectiles. Mortar pivot deferred.
 
+
+## v0.11.35 — Projectile sprites and laser beams
+
+- Seven isolated alpha-bearing textures cropped from the original environmental effects atlas, packed into 128×80 indexed PNG in assets/projectiles-atlas.json and embedded. Warm machine-gun and autocannon tracers, recolored cool railgun tracer, guided missile, exhaust-heavy rocket, mortar shell and blue beam glow. Native +X, nose anchored at simulation projectile position. Enemy ballistic families map to shorter warm tracers or medium rounds; enemy rocket infantry uses rocket art.
+- Shared combat and Asset Lab renderer; laser retains continuous core from actual muzzle to raycast endpoint, mortar sprite rotates along existing projected trajectory with warning circle unchanged. Missile and rocket trails are baked, short and rotate with projectile rather than leaving persistent smoke; no new particles, random draws, changes to damage/range/speed/homing/collisions or source-death behavior. Existing rendering fallback retained while atlas unavailable. Preview: ?inspect=projectiles with pause, replay, rotation and scale controls.
+- Both scripts parse; 540 mock sprite/beam render checks (36 angles), 7 enemy/legacy classification checks, prior 31 embedded image strings preserved, scoped source round-trip checked before preview-only layout refinement, source transfer hash b9de4fd2. Low-resolution compact crops provisional; real browser, Android performance, Pages publication and owner visual approval not verified.
+- Environmental asset and projectile pass complete provisionally. Next: evaluate overall visual integration and map composition in actual play; mortar pivot correction remains deferred. Confirm next scope with owner rather than expanding features.
+
