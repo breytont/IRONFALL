@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.35 — Projectile sprites and laser beams
+
+- Seven isolated alpha-bearing textures cropped from the original environmental effects atlas, packed into 128×80 indexed PNG in assets/projectiles-atlas.json and embedded. Warm machine-gun and autocannon tracers, recolored cool railgun tracer, guided missile, exhaust-heavy rocket, mortar shell and blue beam glow. Native +X, nose anchored at simulation projectile position. Enemy ballistic families map to shorter warm tracers or medium rounds; enemy rocket infantry uses rocket art.
+- Shared combat and Asset Lab renderer; laser retains continuous core from actual muzzle to raycast endpoint, mortar sprite rotates along existing projected trajectory with warning circle unchanged. Missile and rocket trails are baked, short and rotate with projectile rather than leaving persistent smoke; no new particles, random draws, changes to damage/range/speed/homing/collisions or source-death behavior. Existing rendering fallback retained while atlas unavailable. Preview: ?inspect=projectiles with pause, replay, rotation and scale controls.
+- Both scripts parse; 540 mock sprite/beam render checks (36 angles), 7 enemy/legacy classification checks, prior 31 embedded image strings preserved, scoped source round-trip checked before preview-only layout refinement, source transfer hash b9de4fd2. Low-resolution compact crops provisional; real browser, Android performance, Pages publication and owner visual approval not verified.
+- Environmental asset and projectile pass complete provisionally. Next: evaluate overall visual integration and map composition in actual play; mortar pivot correction remains deferred. Confirm next scope with owner rather than expanding features.
+
 ## v0.11.34 — Explosions and impact effects
 
 - Extracted 31 frames from the existing v0.11.28 environmental effects sheet: 9 large blast, 8 small blast, 7 bullet/energy impact, 7 explosive ground impact. Removed charcoal background, aligned each family on a common anchor, and packed a compact 288×108 indexed-alpha PNG in assets/effects-atlas.json and the standalone game. Source effects are projected billboards, not independently generated true overhead animation; limited resolution/palette is provisional.
