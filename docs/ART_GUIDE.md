@@ -181,3 +181,11 @@ Seven overhead crops in `assets/industrial-props-atlas.json`. Tank roof intact/p
 - Both scripts parse; 360 seeded comparisons preserve roads, terrain, districts, parking and original prop geometry/state; 1320 additional vehicle clearance/placement checks and 48 mock renderer cases passed. All 29 existing embedded image strings preserved. Actual browser/Android/Pages not verified; visual approval pending. Shared Asset Lab: ?inspect=vehicles.
 - Next: explosion and impact art, then projectile art; mortar pivot remains deferred.
 
+
+## v0.11.34 — Explosions and impact effects
+
+- Extracted 31 frames from the existing v0.11.28 environmental effects sheet: 9 large blast, 8 small blast, 7 bullet/energy impact, 7 explosive ground impact. Removed charcoal background, aligned each family on a common anchor, and packed a compact 288×108 indexed-alpha PNG in assets/effects-atlas.json and the standalone game. Source effects are projected billboards, not independently generated true overhead animation; limited resolution/palette is provisional.
+- Existing fireball draws use the raster sequence with procedural fallback; existing shockwaves, particles, smoke, damage, warnings, shake, collision and timings retained. Supplemental impact animations use actual swept projectile/laser contact coordinates, explosive impact centers and collapsing structure centers; direct infantry damage art unchanged. Ground craters are transient visual frames, not new persistent decals. Supplemental effects cap on current FX array length (180/300/450 by graphics preset), no new random draws. Asset Lab includes playback, slow motion and replay using shared renderer.
+- Both scripts parse, 484 mock render cases pass, 3 cap checks pass, all 30 prior embedded images preserved, exact atlas transfer hash 4654df39, scoped source round-trip passes. Real browser/Android/GPU performance and Pages deployment not verified; live visual approval pending. Preview: ?inspect=effects.
+- Next: bullet tracers, lasers, missiles/rockets and artillery projectiles. Mortar pivot deferred.
+
