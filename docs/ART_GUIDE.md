@@ -167,3 +167,10 @@ Seven overhead crops in `assets/industrial-props-atlas.json`. Tank roof intact/p
 - Discrete cover runs in urban/industrial/fort districts, existing roads and prior props preserved. 360 seeded map comparisons, 6548 new prop clearance checks, 60 mock renderer cases; both scripts parse. Actual browser/mobile/Pages not verified. Asset Lab: ?inspect=barriers.
 - Next: utilities/infrastructure, parked vehicles, then explosions/impacts, then projectiles. Mortar pivot deferred.
 
+
+## v0.11.32 — Utilities and infrastructure
+
+- Six extracted utility types plus a fallen-pole crop, 100×64 alpha WebP, archived in assets/utilities-atlas.json and embedded. Source tall fixtures are near-frontal, compressed to short projected silhouettes rather than true overhead art; compact sprites are provisional. Intermediate damage darkens art, dead poles lie sideways and other dead fixtures use existing industrial debris. Existing crate HP, crushing and collision rules; no power network, electrical hazards or lighting mechanic changes.
+- Sparse utilities at district edges and settlement corners; existing roads, parking, prior props, terrain and district layouts unchanged in all 360 seeded comparisons. 9045 utility clearance checks and 216 mock render cases passed, both scripts parse, prior image payloads preserved, atlas transfer hash 43af2633. Real browser/mobile/Pages unverified. Shared Asset Lab: ?inspect=utilities.
+- Next: parked vehicles and wrecks, then explosions/impacts, then projectiles. Mortar pivot deferred.
+
