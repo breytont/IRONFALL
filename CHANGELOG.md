@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.40 — Enemy collision optimization
+
+- Replace both ordered enemy movement separation scans (normal and specialist/death movement) with a shared per-pass dynamic 128-unit center-cell index at 32 or more enemies; retain exhaustive scans for smaller forces. Query conservatively using the largest ground radius plus a 32-unit drift margin. Candidates sorted in original array order; if a push exceeds the margin, resume the full original scan strictly after the last candidate. Relocate units after each sequential turn, including ingress and early continue; synchronize newly appended APC passengers before the next query; preserve active-combat snapshot and death-sequence live-array iteration. Reset the index on early exit. Exclude aircraft only as separation candidates, as before; preserve radii, formulas, random draws, prop/projectile broadphases, pathfinding and combat behavior.
+- FPS diagnostics show separation candidate visits / equivalent full-scan visits and drift fallbacks over the existing half-second sample. These count candidates, not CPU time; allocation/sorting costs and crowded-cell density still matter.
+- Both scripts compile and all 32 image literals are unchanged. 224 seeded synthetic sequential movement scenarios (8–300 units, 12 steps, dispersed, clustered, dense pile and map-edge positions, both actual separation formulas, snapshot/live iteration, mixed radii, dead/air/ingress units and appended infantry) matched exhaustive trajectories exactly; 276,864 initial-unit turns, 3,187 drift fallbacks, early break/exception cleanup passed. Aggregate visits 13,700,814 vs 44,099,951 (68.9% fewer); for indexed cases alone: dispersed 97.7%, formations 82.7%, pile 29.9%, edge 65.5% fewer candidates. Synthetic workload only; no browser/mobile FPS claim, no full gameplay validation, Pages publication unverified.
+
 ## v0.11.39 — Arrival and crash corrections
 
 - Clip entering enemies to the 2400×1800 battlefield rectangle during ingress, including aircraft; the minimap omits off-map and dead enemy centers and clips markers to its frame. Reinforcement paths, timing, targeting, and formation logic are unchanged. Existing non-ingress rendering and attack warning markers are preserved.
