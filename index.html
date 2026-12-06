@@ -271,10 +271,11 @@ function farDeliverySite(pickup,player,objects,map,width,height){
  const limit=map==='coast'?width-184:width,margin=85,choices=[];
  for(let y=margin;y<=height-margin;y+=70)for(let x=margin;x<=limit-margin;x+=70){
   const d=Math.hypot(x-pickup.x,y-pickup.y),pdist=Math.hypot(x-player.x,y-player.y);
-  if(d<950||pdist<900||objects.some(o=>!o.dead&&Math.hypot(x-o.x,y-o.y)<o.r+35))continue;
-  choices.push({x,y,score:Math.abs(d-1350)+Math.abs(pdist-1350)*.25})
+  if(d<950||pdist<900)continue;choices.push({x,y,score:Math.abs(d-1350)+Math.abs(pdist-1350)*.25})
  }
- choices.sort((a,b)=>a.score-b.score);const q=choices[0];return q?{x:q.x,y:q.y}:null
+ choices.sort((a,b)=>a.score-b.score);
+ for(const q of choices){if(!objects.some(o=>{if(o.dead)return false;const r=o.r+35,dx=q.x-o.x,dy=q.y-o.y;return Math.abs(dx)<r&&Math.abs(dy)<r&&dx*dx+dy*dy<r*r}))return {x:q.x,y:q.y}}
+ return null
 }
 function objectiveSite(min,max,clearance,from=p){
  const limitX=route[sector]==='coast'?W-184:W,margin=Math.max(85,clearance+10);
