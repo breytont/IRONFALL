@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
-**Last updated:** 2026-12-05  
-**Playable build:** v0.11.40 COMBINED ARMS  
+**Last updated:** 2026-12-06  
+**Playable build:** v0.11.41 COMBINED ARMS  
+**Latest FX source:** [b3afcde](https://github.com/breytont/IRONFALL/commit/b3afcdef186717e7fbf564473f59c5f1fd233813) — supplemental FX budgets and pooling; source checks passed, browser/device and Pages pending.
 **Latest optimization source:** [b12920c](https://github.com/breytont/IRONFALL/commit/b12920cb0f4701b49c00f1732baccdb95ea5ea19) — dynamic ordered enemy separation; source checks passed, browser/device and Pages pending.
 **Latest gameplay source:** [dd46cba](https://github.com/breytont/IRONFALL/commit/dd46cbac93a74961b8cfe9cfcaad9be9c6559bce) — ingress visibility and VTOL crash corrections; Pages verification pending.
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
@@ -11,13 +12,21 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.41 — Particle and memory optimization
+
+- Global supplemental FX budgets across every dot, incidental smoke and raster-impact producer: Performance 230 total (150 dots, 64 smoke, 48 raster), Balanced 420 (280/112/80), High 650 (440/176/120). The shared total and per-type limits both apply; switching presets immediately trims excess optional visuals in original order. Fireballs, rings, beams, jets, text, muzzle flashes, strike warnings and all 24 puffs of player tactical smoke retain their original behavior. Smoke damage mitigation, strikes and all other mechanics unchanged. Supplemental smoke and debris may be less dense in crowded scenes; the existing shared random stream may diverge when optional burst admissions differ (no combat formula changes).
+- Pool short-lived dots, smoke and supplemental raster impacts (up to 700 inactive objects retained); initialize all fields on reuse. Expire effects via stable in-place compaction rather than allocating a filtered array every simulation step. Recycle on run/sector reset and temporary Structure Lab cleanup; preserve the old active array during preview. Protected nonpooled visuals remain allocated normally. Diagnostics show reuse/new/drop counts per half-second and inactive pool size.
+- Both scripts compile, all 32 embedded images identical, and no raw dot/smoke/raster push sites remain. Synthetic saturation tests hit totals 230/420/650, retained all 24 tactical smoke and six protected effect types, verified expiry/order, preset downgrade, preview isolation and cross-type field reset; 674 pooled objects allocated and 1,549 reuses in that sequence, with zero new allocations during the final 200 sequential reuse operations. Nine individual class-cap tests and 18,000 randomized admission/expiry/preset operations passed with exact counts, no active/pool aliases. These are isolated source tests, not a measured browser memory or FPS gain. Browser/mobile and Pages verification pending.
+
+**Next atomic task:** v0.11.42 candidate: Asset Lab actual-gameplay-size comparison, proportional audit and targeted infantry/vehicle/wreck visual adjustments. Keep collision radii unchanged unless separately authorized. Review Android FPS diagnostics before further speculative performance tuning.
+
 ## v0.11.40 — Enemy collision optimization
 
 - Replace both ordered enemy movement separation scans (normal and specialist/death movement) with a shared per-pass dynamic 128-unit center-cell index at 32 or more enemies; retain exhaustive scans for smaller forces. Query conservatively using the largest ground radius plus a 32-unit drift margin. Candidates sorted in original array order; if a push exceeds the margin, resume the full original scan strictly after the last candidate. Relocate units after each sequential turn, including ingress and early continue; synchronize newly appended APC passengers before the next query; preserve active-combat snapshot and death-sequence live-array iteration. Reset the index on early exit. Exclude aircraft only as separation candidates, as before; preserve radii, formulas, random draws, prop/projectile broadphases, pathfinding and combat behavior.
 - FPS diagnostics show separation candidate visits / equivalent full-scan visits and drift fallbacks over the existing half-second sample. These count candidates, not CPU time; allocation/sorting costs and crowded-cell density still matter.
 - Both scripts compile and all 32 image literals are unchanged. 224 seeded synthetic sequential movement scenarios (8–300 units, 12 steps, dispersed, clustered, dense pile and map-edge positions, both actual separation formulas, snapshot/live iteration, mixed radii, dead/air/ingress units and appended infantry) matched exhaustive trajectories exactly; 276,864 initial-unit turns, 3,187 drift fallbacks, early break/exception cleanup passed. Aggregate visits 13,700,814 vs 44,099,951 (68.9% fewer); for indexed cases alone: dispersed 97.7%, formations 82.7%, pile 29.9%, edge 65.5% fewer candidates. Synthetic workload only; no browser/mobile FPS claim, no full gameplay validation, Pages publication unverified.
 
-**Next atomic task:** v0.11.41 candidate: global supplemental smoke/particle budgets and allocation reduction, keeping all attack warnings and existing effects readable. Profile the current separation diagnostics on Android before tuning the threshold or grid cell size. Infantry building navigation remains deferred to the AI pass.
+**Previous next task (now completed):** v0.11.41 candidate: global supplemental smoke/particle budgets and allocation reduction, keeping all attack warnings and existing effects readable. Profile the current separation diagnostics on Android before tuning the threshold or grid cell size. Infantry building navigation remains deferred to the AI pass.
 
 ## v0.11.39 — Arrival and crash corrections
 
@@ -28,7 +37,7 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 ### Approved follow-up sequence (2026-12-05)
 
 1. v0.11.40: dynamic enemy-separation spatial index implemented; synthetic sequential regression checks passed; real-device profiling pending.
-2. v0.11.41 candidate: global supplemental FX/smoke budgets, allocation reduction and pooling; protect all danger telegraphs. Profile audio, target lookup, terrain builds and DPR only where diagnostics justify it.
+2. v0.11.41: global supplemental FX/smoke budgets and pooling implemented; synthetic tests passed; device profiling pending. Profile audio, target lookup, terrain builds and DPR only where diagnostics justify it.
 3. v0.11.42 candidate: actual gameplay-size comparison in Asset Lab; audit infantry (too large relative to civilian cars), vehicles, mechs, buildings, vegetation, equipment, objectives and wrecks. Change visuals independently of physical sizes unless explicitly approved; assess visible/collision mismatch.
 4. v0.11.43 candidate: subtle alternating 4–7% leg/foot lift scaling tied to movement gait, preserve hip anchors, torso, mounts, footstep timing and collision; fix mortar equipment pivot at baseplate.
 5. Complete missing physical-object sprites: staged capture antenna, cargo and parachute/delivery gear, destruction target and rocket delivery system, deployment thrusters/landing assets, airstrike aircraft and any remaining procedural placeholders; preserve intentional warning/targeting graphics. Use existing art workflow and shared renderer.
