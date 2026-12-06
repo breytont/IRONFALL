@@ -1899,7 +1899,14 @@ function parkedVehicleKind(o){return parkedKinds.includes(o.vehicleKind)?o.vehic
 function parkedBounds(o){const kind=parkedVehicleKind(o),g=parkedVehicleGeometry(kind,kind);return {left:-g.w/2,right:g.w/2,top:-g.h/2,bottom:g.h/2}}
 function parkedExtent(o){const g=parkedBounds(o);return Math.hypot(g.right,g.bottom)}
 function parkedContact(o,unit){const g=parkedBounds(o),r=unit.r,q=structureLocal(o,unit.x,unit.y),cx=clamp(q.x,g.left,g.right),cy=clamp(q.y,g.top,g.bottom),dx=q.x-cx,dy=q.y-cy,d=Math.hypot(dx,dy);if(d>=r)return null;let nx,ny,depth;if(d>1e-7){nx=dx/d;ny=dy/d;depth=r-d}else{const ds=[q.y-g.top,g.right-q.x,g.bottom-q.y,q.x-g.left];let side=0;for(let i=1;i<4;i++)if(ds[i]<ds[side])side=i;[nx,ny]=STRUCTURE_DIRS[side];depth=r+ds[side]}return {nx:nx*q.c-ny*q.s,ny:nx*q.s+ny*q.c,depth:depth+.001}}
-function parkedLineHit(x,y,a,len,o,pad){const g=parkedBounds(o),q=structureLocal(o,x,y),p=Math.max(0,pad),dx=Math.cos(a)*q.c+Math.sin(a)*q.s,dy=-Math.cos(a)*q.s+Math.sin(a)*q.c;let lo=0,hi=len;for(const [v,d,min,max] of [[q.x,dx,g.left-p,g.right+p],[q.y,dy,g.top-p,g.bottom+p]]){if(Math.abs(d)<1e-10){if(v<min||v>max)return Infinity;continue}const t1=(min-v)/d,t2=(max-v)/d;lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));if(lo>hi)return Infinity}return lo}
+function parkedLineHit(x,y,a,len,o,pad){
+ const g=parkedBounds(o),q=structureLocal(o,x,y),p=Math.max(0,pad),dx=Math.cos(a)*q.c+Math.sin(a)*q.s,dy=-Math.cos(a)*q.s+Math.sin(a)*q.c;
+ function slab(l,r,t,b){let lo=0,hi=len;for(const [v,d,min,max] of [[q.x,dx,l,r],[q.y,dy,t,b]]){if(Math.abs(d)<1e-10){if(v<min||v>max)return Infinity;continue}const t1=(min-v)/d,t2=(max-v)/d;lo=Math.max(lo,Math.min(t1,t2));hi=Math.min(hi,Math.max(t1,t2));if(lo>hi)return Infinity}return lo}
+ let best=Math.min(slab(g.left-p,g.right+p,g.top,g.bottom),slab(g.left,g.right,g.top-p,g.bottom+p));if(!p||best===0)return best;
+ // Round the padded corners: swept projectile circle against the actual rectangle.
+ for(const cx of [g.left,g.right])for(const cy of [g.top,g.bottom]){const xx=cx-q.x,yy=cy-q.y,t=xx*dx+yy*dy,side=-xx*dy+yy*dx;if(Math.abs(side)>p)continue;const h=Math.sqrt(Math.max(0,p*p-side*side));if(t+h>=0&&t-h<=len)best=Math.min(best,Math.max(0,t-h))}
+ return best
+}
 function drawParkedVehicle(c,o){
  if(!isParkedVehicle(o)||!vehicleReady())return false;
  const kind=parkedVehicleKind(o);
