@@ -223,3 +223,11 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 - Both inline scripts parse; 360 seeded map-generation checks, 240 exact unchanged urban worlds, 1,187,643 prop-to-road clearance checks, 18 mock render passes (one texture clip and texture call each), 29,205 lane-marking segment checks pass. Maximum sampled rural centerline displacement 5.94 world units; all 32 prior image strings retained. Browser rendering, Android performance and Pages publication not verified.
 - Next: continue district/map composition, improving intentional parking access, varied settlement and yard layouts and realistic cover without obstructing combat lanes. Mortar pivot remains deferred.
 
+
+## v0.11.37 — District composition and connected parking
+
+- Parking now has reserved, wider stalls and an 82-unit street-connected aisle; nonvehicle props cannot occupy stalls. Vehicles fill alternate stalls, including occasional civilian wrecks. Cargo and fuel yards share this access rather than duplicating parallel roads.
+- Coast favors cargo/fuel yards, industry differentiates processing from storage, city office and residential block sizes differ, fortress motorpools and open-ended cover revetments, rural unequal groves and open fields. Yard equipment is constrained to its district. Cached district surface tints and parking marks use the same drawing functions as map preview.
+- Road Network preview has seeded layout variation, district/parking close-ups and schematic footprints. Primary road geometry and all 32 image strings preserved. No changes to combat mechanics, enemy behavior, or weapons.
+- 360 seeded maps, 1,405,086 prop-to-road clearance checks and 1,200 parking connections passed; both scripts parse. Average prop counts forest 185, desert 85, city 291, coast 240, industrial 246, fort 278. City/fort somewhat less dense than prior build, intentional for maneuvering; gameplay balance and actual visuals require review. Real browser, mobile and Pages publication unverified. Mortar pivot remains deferred.
+

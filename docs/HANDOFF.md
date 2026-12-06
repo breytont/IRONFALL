@@ -1,13 +1,20 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-04  
-**Playable build:** v0.11.36 COMBINED ARMS  
+**Playable build:** v0.11.37 COMBINED ARMS  
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.37 — District composition and connected parking
+
+- Parking now has reserved, wider stalls and an 82-unit street-connected aisle; nonvehicle props cannot occupy stalls. Vehicles fill alternate stalls, including occasional civilian wrecks. Cargo and fuel yards share this access rather than duplicating parallel roads.
+- Coast favors cargo/fuel yards, industry differentiates processing from storage, city office and residential block sizes differ, fortress motorpools and open-ended cover revetments, rural unequal groves and open fields. Yard equipment is constrained to its district. Cached district surface tints and parking marks use the same drawing functions as map preview.
+- Road Network preview has seeded layout variation, district/parking close-ups and schematic footprints. Primary road geometry and all 32 image strings preserved. No changes to combat mechanics, enemy behavior, or weapons.
+- 360 seeded maps, 1,405,086 prop-to-road clearance checks and 1,200 parking connections passed; both scripts parse. Average prop counts forest 185, desert 85, city 291, coast 240, industrial 246, fort 278. City/fort somewhat less dense than prior build, intentional for maneuvering; gameplay balance and actual visuals require review. Real browser, mobile and Pages publication unverified. Mortar pivot remains deferred.
 
 ## v0.11.36 — Continuous road corners and junctions
 
