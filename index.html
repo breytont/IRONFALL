@@ -1535,23 +1535,32 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
   if(network.primary.some(r=>roadDistance(x+pw/2,y+ph/2,r)<r.width/2+ph/2))return;
   access.push(lane);parking.push(p);return p
  }
- function yard(box,role){
+ function yard(box,role,park){
   const w=box.x2-box.x1,h=box.y2-box.y1;if(w<110||h<100)return;
-  // Cargo rows, processing equipment and fuel storage occupy different work zones.
-  const cy=box.y1+h*.61,lane=laneFor(box,cy,82,'yard');
-  const low=lane?cy+65:box.y1+h*.68,high=box.y1+h*.25;
+  // Share the parking aisle with loading traffic instead of duplicating parallel roads.
+  let lane=park&&access.find(r=>r.type==='parking'&&r.points[0][0]===park.entryX&&r.points[0][1]===park.aisleY);
+  const cy=lane?park.aisleY:box.y1+h*.50;
+  if(lane){
+   const crossings=network.primary.slice(0,network.xb.length).map(r=>roadAxisAt(r,cy));
+   const left=park.entryX<(box.x1+box.x2)/2,far=left?(crossings.find(x=>x>box.x2)??box.x2):(crossings.filter(x=>x<box.x1).pop()??box.x1);
+   const extended={...lane,points:[lane.points[0],[far,cy]]};
+   if(!props.some(o=>roadDistance(o.x,o.y,extended)<extended.width/2+o.r+5))lane.points=extended.points
+  }else lane=laneFor(box,cy,82,'yard');
+  const bottom=box.y2,low=cy+74;
+  function item(x,y,type,r,detail,a=0){if(x-r<box.x1||x+r>box.x2||y-r<box.y1||y+r>box.y2)return false;return prop(x,y,type,r,a,detail)}
   if(role==='cargo'){
-   for(let j=0;j<4;j++){const x=box.x1+(j+1)*w/5;prop(x,low,'crate',25,0,'container');prop(x,low+59,'crate',25,0,'container')}
-   for(let j=0;j<3;j++)prop(box.x1+(j+1)*w/4,high,'crate',13,0,j===1?'pallet':'storageCrate')
+   for(let j=0;j<4;j++){const x=box.x1+(j+1)*w/5;item(x,low,'crate',25,'container');item(x,low+59,'crate',25,'container')}
+   for(let j=0;j<3;j++)item(box.x1+(j+1)*w/4,box.y1+30,'crate',13,j===1?'pallet':'storageCrate')
   }else if(role==='fuel'){
-   for(let j=0;j<3;j++)prop(box.x1+(j+1)*w/4,low,'fuel',17,0);
-   prop(box.x1+w*.22,high,'crate',12,0,'yardPipe');prop(box.x1+w*.77,high,'crate',14,0,'yardMachine')
+   for(let j=0;j<3;j++)item(box.x1+(j+1)*w/4,low,'fuel',17);
+   item(box.x1+w*.22,box.y1+30,'crate',12,'yardPipe');item(box.x1+w*.77,box.y1+30,'crate',14,'yardMachine')
   }else if(role==='motorpool'){
-   for(let j=0;j<3;j++)prop(box.x1+(j+1)*w/4,low,'crate',15,0,'storageCrate');
-   for(let j=0;j<3;j++)prop(box.x1+(j+1)*w/4,high,'crate',17,0,j===1?'hesco':'sandbag')
+   for(let j=0;j<3;j++)item(box.x1+(j+1)*w/4,low,'crate',15,'storageCrate');
+   for(let j=0;j<3;j++)item(box.x1+(j+1)*w/4,box.y1+28,'crate',17,j===1?'hesco':'sandbag')
   }else{
-   for(let j=0;j<3;j++)prop(box.x1+(j+1)*w/4,low,'crate',25,0,'container');
-   for(const [i,detail] of ['yardFan','yardPipe','yardMachine'].entries())prop(box.x1+w*(.24+i*.22),high,'crate',13,i===1?Math.PI/2:0,detail)
+   // Processing machinery sits in a row beside stored material, not in the driving lane.
+   for(const [i,detail] of ['yardFan','yardPipe','yardMachine'].entries())item(box.x1+w*(.19+i*.31),low,'crate',13,detail,i===1?Math.PI/2:0);
+   for(let j=0;j<3;j++)item(box.x1+(j+1)*w/4,low+54,'crate',25,'container')
   }
  }
  for(let j=0;j<ys.length;j++)for(let i=0;i<xs.length;i++){
@@ -1575,8 +1584,8 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
   const pattern=(i+2*j+(map==='coast'?1:map==='industrial'?2:0))%4,kind=map==='city'?(pattern===0?'office':'apartments'):map==='fort'?'bunker':pattern===1?'workshop':'warehouse';
   if(pattern===3||(map==='coast'&&pattern===1)){
    const role=map==='city'?'park':map==='fort'?'motorpool':map==='coast'?(j%2?'fuel':'cargo'):(j%2?'processing':'cargo');
-   districts.push({...box,type:map==='city'?'park':'yard',role});markParking(box);
-   if(map==='city'){cluster({...box,y1:y1+155},'tree',7,13,24);cluster({...box,y1:y1+155},'bush',5,7,13)}else yard(box,role);
+   districts.push({...box,type:map==='city'?'park':'yard',role});const park=markParking(box);
+   if(map==='city'){cluster({...box,y1:y1+155},'tree',7,13,24);cluster({...box,y1:y1+155},'bush',5,7,13)}else yard(box,role,park);
    continue
   }
   // Buildings face the same way and occupy organized lots, leaving a clear interior access lane.
