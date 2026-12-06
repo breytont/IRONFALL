@@ -531,11 +531,20 @@ function ingressGeometry(port,r,index,extra=0){
  return {start:{x:x-nx*depth+sideX*col,y:y-ny*depth+sideY*col},goal:{x:x+nx*inner+sideX*col,y:y+ny*inner+sideY*col}}
 }
 function makeIngress(id,packet){
- const r=ENEMIES[id].r,extra=Math.max(0,vw/scale-W,vh/scale-H);
- // Space units by their diameter, including across mixed detachments.
- const serial=packet.serial++;const geom=ingressGeometry(packet.port,r,serial,extra);
- if(packet.depth>0){geom.start.x-=packet.port.nx*packet.depth;geom.start.y-=packet.port.ny*packet.depth}
- packet.depth+=Math.max(18,r*.9);return geom
+ const r=ENEMIES[id].r,extra=Math.max(0,vw/scale-W,vh/scale-H),port=packet.port,serial=packet.serial++;
+ // Offset by cumulative radii rather than multiplying every prior slot by
+ // the current unit's size. A late heavy vehicle won't begin miles behind.
+ const geom=ingressGeometry(port,r,serial%2,extra);
+ if(serial>0)packet.depth+=(packet.lastRadius||r)+r+9;
+ packet.lastRadius=r;
+ geom.start.x-=port.nx*packet.depth;geom.start.y-=port.ny*packet.depth;
+ // Other packets can use the same entry; queue behind their nearby units.
+ for(let pass=0;pass<enemies.length;pass++){
+  const conflict=enemies.find(e=>e.hp>0&&e.ingress&&Math.hypot(e.x-geom.start.x,e.y-geom.start.y)<e.r+r+8);
+  if(!conflict)break;
+  geom.start.x-=port.nx*(conflict.r+r+10);geom.start.y-=port.ny*(conflict.r+r+10)
+ }
+ return geom
 }
 function advanceIngress(e,dt){
  if(!e.ingress)return false;
