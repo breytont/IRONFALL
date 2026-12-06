@@ -638,7 +638,7 @@ const world08=makeWorld;makeWorld=function(){world08();buildingSerial=0;let sour
  // Smaller physical objects populate yards, not roads. All can be demolished or crushed.
  for(let i=0,n=0;i<240&&n<35;i++){let r=rand(9,17),q={x:rand(45,W-45),y:rand(45,H-45),r,type:'crate',a:Math.random()<.5?0:Math.PI/2,hp:Math.round(r*2.3),dead:false,detail:['barrier','parked','pallet'][n%3]};if(dist(q,{x:W/2,y:H/2})<160||!clearRoad(q.x,q.y,r)||route[sector]==='coast'&&q.x+r>W-184||props.some(o=>dist(o,q)<o.r+r+7))continue;props.push(q);n++}
 };
-function vtolAirframeGeometry(r){const h=r*2.6,w=h*100/61;return {w,h,x:-w*.363,hubX:w*(.401-.363),hubY:h*.323,rotor:h*.238}}
+function vtolAirframeGeometry(r){const h=r*2.6,w=h*61/100;return {w,h,x:-w*.363,hubX:w*(.401-.363),hubY:h*.323,rotor:h*.238}}
 function vtolWreckBounds(w){const g=vtolAirframeGeometry(w.r),f=w.renderScale??VTOL_GROUND_SCALE;return {left:g.x*f,right:(g.x+g.w)*f,top:-g.h*f/2,bottom:g.h*f/2}}
 function wreckContact(w,unit){if(w.id!=='vtol')return dist(w,unit)<=unit.r+w.r*.72;const g=vtolWreckBounds(w),a=w.a||0,co=Math.cos(a),si=Math.sin(a),dx=unit.x-w.x,dy=unit.y-w.y,x=dx*co+dy*si,y=-dx*si+dy*co,nx=clamp(x,g.left,g.right),ny=clamp(y,g.top,g.bottom);return (x-nx)**2+(y-ny)**2<=unit.r**2}
 function wreckThreshold(w){return {light:1,apc:2,tank:3,vtol:2,turret:3,mech:3,boss:4}[w.id]||99}
