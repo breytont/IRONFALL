@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.39 — Arrival and crash corrections
+
+- Clip entering enemies to the 2400×1800 battlefield rectangle during ingress, including aircraft; the minimap omits off-map and dead enemy centers and clips markers to its frame. Reinforcement paths, timing, targeting, and formation logic are unchanged. Existing non-ingress rendering and attack warning markers are preserved.
+- VTOL crashes level their bank as they descend; the persistent wreck, including debris and procedural fallback, inherits the final 0.38 visual scale. Wreck collision radius, weight, salvage, crash damage and other units are unchanged. The VTOL wreck's physical radius remains larger than its visible silhouette until the general scale/collision audit. The crash preview uses the same scale constant.
+- Both inline scripts compile; 1,560 mock ingress draw/bounds cases (four directions, 65 positions, repeated for six environment labels), 16 mock VTOL transform/radius cases, ordinary enemy and tank bypass checks, and exact preservation of all 32 embedded image literals passed. These are isolated source/mocked rendering checks, not real browser, pixel, gameplay, Android, or Pages verification.
+
 ## v0.11.38 — Deployment, long-range delivery, and combat performance
 
 - Cargo delivery chooses clear destinations around 1,350 units away (minimum 950 from pickup and 900 from player); minimum delivery time 40 seconds, distance shown in HUD, post-wave grace extends during delivery. If no safe destination exists, objective cancels instead of placing cargo nearby.
