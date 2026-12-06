@@ -1,13 +1,32 @@
 # IRONFALL — current handoff
 
-**Last updated:** 2026-12-04  
-**Playable build:** v0.11.38 COMBINED ARMS  
+**Last updated:** 2026-12-05  
+**Playable build:** v0.11.39 COMBINED ARMS  
+**Latest gameplay source:** [dd46cba](https://github.com/breytont/IRONFALL/commit/dd46cbac93a74961b8cfe9cfcaad9be9c6559bce) — ingress visibility and VTOL crash corrections; Pages verification pending.
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
 **Previous combined-arms gameplay change:** [e7b0924](https://github.com/breytont/IRONFALL/commit/e7b0924faffb826cd0bc49d915931aa74c9036c3)  
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.39 — Arrival and crash corrections
+
+- Clip entering enemies to the 2400×1800 battlefield rectangle during ingress, including aircraft; the minimap omits off-map and dead enemy centers and clips markers to its frame. Reinforcement paths, timing, targeting, and formation logic are unchanged. Existing non-ingress rendering and attack warning markers are preserved.
+- VTOL crashes level their bank as they descend; the persistent wreck, including debris and procedural fallback, inherits the final 0.38 visual scale. Wreck collision radius, weight, salvage, crash damage and other units are unchanged. The VTOL wreck's physical radius remains larger than its visible silhouette until the general scale/collision audit. The crash preview uses the same scale constant.
+- Both inline scripts compile; 1,560 mock ingress draw/bounds cases (four directions, 65 positions, repeated for six environment labels), 16 mock VTOL transform/radius cases, ordinary enemy and tank bypass checks, and exact preservation of all 32 embedded image literals passed. These are isolated source/mocked rendering checks, not real browser, pixel, gameplay, Android, or Pages verification.
+
+### Approved follow-up sequence (2026-12-05)
+
+1. v0.11.40 candidate: dynamic enemy-separation spatial index; preserve sequential collision behavior and validate with dense formation regressions, then profile real devices.
+2. v0.11.41 candidate: global supplemental FX/smoke budgets, allocation reduction and pooling; protect all danger telegraphs. Profile audio, target lookup, terrain builds and DPR only where diagnostics justify it.
+3. v0.11.42 candidate: actual gameplay-size comparison in Asset Lab; audit infantry (too large relative to civilian cars), vehicles, mechs, buildings, vegetation, equipment, objectives and wrecks. Change visuals independently of physical sizes unless explicitly approved; assess visible/collision mismatch.
+4. v0.11.43 candidate: subtle alternating 4–7% leg/foot lift scaling tied to movement gait, preserve hip anchors, torso, mounts, footstep timing and collision; fix mortar equipment pivot at baseplate.
+5. Complete missing physical-object sprites: staged capture antenna, cargo and parachute/delivery gear, destruction target and rocket delivery system, deployment thrusters/landing assets, airstrike aircraft and any remaining procedural placeholders; preserve intentional warning/targeting graphics. Use existing art workflow and shared renderer.
+6. Dedicated enemy AI pass: infantry trapped by buildings, navigation/stuck recovery and alternate routes, road/cover use, armored obstacle handling, combined-arms coordination and boss attacks. Avoid speculative balance changes before testing.
+7. Tactical objective consequences, battlefield evolution, full-run balance/progression, UX/audio/maintainability and v1.0 device reliability. No engine migration or new chassis/weapon classes without owner approval. Version labels are provisional.
+
+Owner agreed to this sequence. Latest public build is to be tested in normal gameplay; do not claim Pages publication or visual approval without verification.
 
 ## v0.11.38 — Deployment, long-range delivery, and combat performance
 
