@@ -2,9 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.41 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.41)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.42 (Combined Arms)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.42)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.42)**
 
-[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.41) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.41) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.41) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.41) · [Bunker](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.41) · [Rural house](https://breytont.github.io/IRONFALL/?inspect=house&v=0.11.41) · [Adobe](https://breytont.github.io/IRONFALL/?inspect=adobe&v=0.11.41) · [Workshop](https://breytont.github.io/IRONFALL/?inspect=workshop&v=0.11.41) · [Mortar](https://breytont.github.io/IRONFALL/?inspect=mortar&v=0.11.41)
+[Warehouse / structures](https://breytont.github.io/IRONFALL/?inspect=warehouse&v=0.11.42) · [Vegetation](https://breytont.github.io/IRONFALL/?inspect=vegetation&v=0.11.42) · [Office](https://breytont.github.io/IRONFALL/?inspect=office&v=0.11.42) · [Apartments](https://breytont.github.io/IRONFALL/?inspect=apartments&v=0.11.42) · [Bunker](https://breytont.github.io/IRONFALL/?inspect=bunker&v=0.11.42) · [Rural house](https://breytont.github.io/IRONFALL/?inspect=house&v=0.11.42) · [Adobe](https://breytont.github.io/IRONFALL/?inspect=adobe&v=0.11.42) · [Workshop](https://breytont.github.io/IRONFALL/?inspect=workshop&v=0.11.42) · [Mortar](https://breytont.github.io/IRONFALL/?inspect=mortar&v=0.11.42)
 
 ## Start here — project continuity
 
@@ -36,18 +36,18 @@ Desktop: WASD/arrows, Space dash, Q class ability, E auxiliary, M aim toggle, Es
 Read AGENTS.md; use a scoped branch and PR, validate the actual game, obtain owner approval for final art, merge and check deployment when possible. Keep research saves, approved visuals and mobile performance intact. Update the living documentation, particularly HANDOFF, before switching conversations.
 
 
-[Storage Asset Lab](https://breytont.github.io/IRONFALL/?inspect=storage&v=0.11.41)
+[Storage Asset Lab](https://breytont.github.io/IRONFALL/?inspect=storage&v=0.11.42)
 
-[Industrial props Asset Lab](https://breytont.github.io/IRONFALL/?inspect=industrialProps&v=0.11.41)
+[Industrial props Asset Lab](https://breytont.github.io/IRONFALL/?inspect=industrialProps&v=0.11.42)
 
-[Barriers Asset Lab](https://breytont.github.io/IRONFALL/?inspect=barriers&v=0.11.41)
+[Barriers Asset Lab](https://breytont.github.io/IRONFALL/?inspect=barriers&v=0.11.42)
 
-[Utilities Asset Lab](https://breytont.github.io/IRONFALL/?inspect=utilities&v=0.11.41)
+[Utilities Asset Lab](https://breytont.github.io/IRONFALL/?inspect=utilities&v=0.11.42)
 
-[Parked vehicles Asset Lab](https://breytont.github.io/IRONFALL/?inspect=vehicles&v=0.11.41)
+[Parked vehicles Asset Lab](https://breytont.github.io/IRONFALL/?inspect=vehicles&v=0.11.42)
 
-[Explosions and impacts Asset Lab](https://breytont.github.io/IRONFALL/?inspect=effects&v=0.11.41)
+[Explosions and impacts Asset Lab](https://breytont.github.io/IRONFALL/?inspect=effects&v=0.11.42)
 
-[Projectile Asset Lab](https://breytont.github.io/IRONFALL/?inspect=projectiles&v=0.11.41)
+[Projectile Asset Lab](https://breytont.github.io/IRONFALL/?inspect=projectiles&v=0.11.42)
 
-[Road network Asset Lab](https://breytont.github.io/IRONFALL/?inspect=roads&v=0.11.41)
+[Road network Asset Lab](https://breytont.github.io/IRONFALL/?inspect=roads&v=0.11.42)
