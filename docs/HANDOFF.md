@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-06  
-**Playable build:** v0.11.41 COMBINED ARMS  
+**Playable build:** v0.11.42 COMBINED ARMS  
+**Latest scale source:** [2fc8dd9](https://github.com/breytont/IRONFALL/commit/2fc8dd9dc0c0d11c4637b8a96017ebcfb36e044d) — scale comparison and targeted visual sizing; source checks passed, visual approval/Pages pending.
 **Latest FX source:** [b3afcde](https://github.com/breytont/IRONFALL/commit/b3afcdef186717e7fbf564473f59c5f1fd233813) — supplemental FX budgets and pooling; source checks passed, browser/device and Pages pending.
 **Latest optimization source:** [b12920c](https://github.com/breytont/IRONFALL/commit/b12920cb0f4701b49c00f1732baccdb95ea5ea19) — dynamic ordered enemy separation; source checks passed, browser/device and Pages pending.
 **Latest gameplay source:** [dd46cba](https://github.com/breytont/IRONFALL/commit/dd46cbac93a74961b8cfe9cfcaad9be9c6559bce) — ingress visibility and VTOL crash corrections; Pages verification pending.
@@ -12,13 +13,21 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.42 — Gameplay scale and visual consistency
+
+- Approved scale-audit scope: infantry art uses 0.68 of its original linear dimensions, including the existing casualty renderer and Unit Lab muzzle/anchor display; deployed mortar equipment and offset use 0.85. Rifleman upper art width (including equipment) changes 26 → 17.68 world units. Parked vehicles use fixed art lengths by kind (sedan 25, pickup 27, van 29, cargo truck 36), independent of placement radius. City sedan previously 19.5; city/industrial pickups now share visual dimensions. Civilian wrecks preserve source aspect ratio and fit inside the intact vehicle's width and length. Player wrecks preserve actual chassis and world scale using existing mech assembly sprites; VTOL final crash/wreck scale remains 0.38. No new art, physical radii, placement, movement, weapon ranges, damage, or targeting changes. Smaller infantry and enlarged cars intentionally introduce visual/physical differences; assess in play before considering collision revisions. Temporary fallback infantry art retains old size if approved textures fail to load.
+- New [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.42) Asset Lab page: 47 examples (23 unit/civilian, 9 wrecks, 12 environment, 3 objective placeholders), same world scale and shared runtime draw functions, group selector, 1/1.5/2× zoom, optional physical-radius overlay, ruler, refresh and async art redraw. Building/vegetation specimens use representative dimensions; this is not a universal real-world meter calibration. Preview context restored after enemy/wreck draws; neutral preview player state. Objective sprites, mortar pivot, gait lift and AI navigation remain deferred. No broad resizing of approved mechs, military vehicles, buildings or trees without live feedback.
+- Both scripts compile; all 32 original image payloads preserved; 16 vehicle aspect/bounds checks, 30 mocked infantry render cases, 8 wreck cases, 30 group/zoom/radius preview configurations (780 shared-renderer dispatch calls) passed; all preview mock context/state cleanup passed. Static source and mocked rendering only, not real browser pixel inspection, actual Android legibility, collision feel, or Pages verification. The scale values are provisional until owner playtests.
+
+**Next atomic task:** v0.11.43 candidate: subtle alternating leg/foot lift size changes synchronized with existing movement-based gait, preserve hip pivots and combat geometry; correct mortar baseplate pivot. Owner to evaluate scale comparison and live legibility. Keep missing objective art and infantry stuck navigation on the established backlog.
+
 ## v0.11.41 — Particle and memory optimization
 
 - Global supplemental FX budgets across every dot, incidental smoke and raster-impact producer: Performance 230 total (150 dots, 64 smoke, 48 raster), Balanced 420 (280/112/80), High 650 (440/176/120). The shared total and per-type limits both apply; switching presets immediately trims excess optional visuals in original order. Fireballs, rings, beams, jets, text, muzzle flashes, strike warnings and all 24 puffs of player tactical smoke retain their original behavior. Smoke damage mitigation, strikes and all other mechanics unchanged. Supplemental smoke and debris may be less dense in crowded scenes; the existing shared random stream may diverge when optional burst admissions differ (no combat formula changes).
 - Pool short-lived dots, smoke and supplemental raster impacts (up to 700 inactive objects retained); initialize all fields on reuse. Expire effects via stable in-place compaction rather than allocating a filtered array every simulation step. Recycle on run/sector reset and temporary Structure Lab cleanup; preserve the old active array during preview. Protected nonpooled visuals remain allocated normally. Diagnostics show reuse/new/drop counts per half-second and inactive pool size.
 - Both scripts compile, all 32 embedded images identical, and no raw dot/smoke/raster push sites remain. Synthetic saturation tests hit totals 230/420/650, retained all 24 tactical smoke and six protected effect types, verified expiry/order, preset downgrade, preview isolation and cross-type field reset; 674 pooled objects allocated and 1,549 reuses in that sequence, with zero new allocations during the final 200 sequential reuse operations. Nine individual class-cap tests and 18,000 randomized admission/expiry/preset operations passed with exact counts, no active/pool aliases. These are isolated source tests, not a measured browser memory or FPS gain. Browser/mobile and Pages verification pending.
 
-**Next atomic task:** v0.11.42 candidate: Asset Lab actual-gameplay-size comparison, proportional audit and targeted infantry/vehicle/wreck visual adjustments. Keep collision radii unchanged unless separately authorized. Review Android FPS diagnostics before further speculative performance tuning.
+**Previous next task (now implemented):** v0.11.42 candidate: Asset Lab actual-gameplay-size comparison, proportional audit and targeted infantry/vehicle/wreck visual adjustments. Keep collision radii unchanged unless separately authorized. Review Android FPS diagnostics before further speculative performance tuning.
 
 ## v0.11.40 — Enemy collision optimization
 
