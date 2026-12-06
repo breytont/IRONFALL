@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.37 — District composition and connected parking
+
+- Parking now has reserved, wider stalls and an 82-unit street-connected aisle; nonvehicle props cannot occupy stalls. Vehicles fill alternate stalls, including occasional civilian wrecks. Cargo and fuel yards share this access rather than duplicating parallel roads.
+- Coast favors cargo/fuel yards, industry differentiates processing from storage, city office and residential block sizes differ, fortress motorpools and open-ended cover revetments, rural unequal groves and open fields. Yard equipment is constrained to its district. Cached district surface tints and parking marks use the same drawing functions as map preview.
+- Road Network preview has seeded layout variation, district/parking close-ups and schematic footprints. Primary road geometry and all 32 image strings preserved. No changes to combat mechanics, enemy behavior, or weapons.
+- 360 seeded maps, 1,405,086 prop-to-road clearance checks and 1,200 parking connections passed; both scripts parse. Average prop counts forest 185, desert 85, city 291, coast 240, industrial 246, fort 278. City/fort somewhat less dense than prior build, intentional for maneuvering; gameplay balance and actual visuals require review. Real browser, mobile and Pages publication unverified. Mortar pivot remains deferred.
+
 ## v0.11.36 — Continuous road corners and junctions
 
 - Rounded forest/desert centerline bends using sampled quadratic fillets (105-unit maximum trim, endpoints and conservative district bands unchanged). Placement, access-lane connections and rendering use the same sampled polyline. Urban primary geometry unchanged.
