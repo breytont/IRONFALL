@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-05  
-**Playable build:** v0.11.39 COMBINED ARMS  
+**Playable build:** v0.11.40 COMBINED ARMS  
+**Latest optimization source:** [b12920c](https://github.com/breytont/IRONFALL/commit/b12920cb0f4701b49c00f1732baccdb95ea5ea19) — dynamic ordered enemy separation; source checks passed, browser/device and Pages pending.
 **Latest gameplay source:** [dd46cba](https://github.com/breytont/IRONFALL/commit/dd46cbac93a74961b8cfe9cfcaad9be9c6559bce) — ingress visibility and VTOL crash corrections; Pages verification pending.
 **Latest mobile UI change:** [dd3a1c4](https://github.com/breytont/IRONFALL/commit/dd3a1c43ea80c4eb2d9b9148c67e87b31511fdcd) — dash on left; source-only validation, device and Pages checks pending.
 **Latest air support change:** [7669c19](https://github.com/breytont/IRONFALL/commit/7669c1986d6f4cfafe5b09a8770c3fefb77338ca) — independent radio requests and increased frequency.
@@ -9,6 +10,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.40 — Enemy collision optimization
+
+- Replace both ordered enemy movement separation scans (normal and specialist/death movement) with a shared per-pass dynamic 128-unit center-cell index at 32 or more enemies; retain exhaustive scans for smaller forces. Query conservatively using the largest ground radius plus a 32-unit drift margin. Candidates sorted in original array order; if a push exceeds the margin, resume the full original scan strictly after the last candidate. Relocate units after each sequential turn, including ingress and early continue; synchronize newly appended APC passengers before the next query; preserve active-combat snapshot and death-sequence live-array iteration. Reset the index on early exit. Exclude aircraft only as separation candidates, as before; preserve radii, formulas, random draws, prop/projectile broadphases, pathfinding and combat behavior.
+- FPS diagnostics show separation candidate visits / equivalent full-scan visits and drift fallbacks over the existing half-second sample. These count candidates, not CPU time; allocation/sorting costs and crowded-cell density still matter.
+- Both scripts compile and all 32 image literals are unchanged. 224 seeded synthetic sequential movement scenarios (8–300 units, 12 steps, dispersed, clustered, dense pile and map-edge positions, both actual separation formulas, snapshot/live iteration, mixed radii, dead/air/ingress units and appended infantry) matched exhaustive trajectories exactly; 276,864 initial-unit turns, 3,187 drift fallbacks, early break/exception cleanup passed. Aggregate visits 13,700,814 vs 44,099,951 (68.9% fewer); for indexed cases alone: dispersed 97.7%, formations 82.7%, pile 29.9%, edge 65.5% fewer candidates. Synthetic workload only; no browser/mobile FPS claim, no full gameplay validation, Pages publication unverified.
+
+**Next atomic task:** v0.11.41 candidate: global supplemental smoke/particle budgets and allocation reduction, keeping all attack warnings and existing effects readable. Profile the current separation diagnostics on Android before tuning the threshold or grid cell size. Infantry building navigation remains deferred to the AI pass.
 
 ## v0.11.39 — Arrival and crash corrections
 
@@ -18,7 +27,7 @@ Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) a
 
 ### Approved follow-up sequence (2026-12-05)
 
-1. v0.11.40 candidate: dynamic enemy-separation spatial index; preserve sequential collision behavior and validate with dense formation regressions, then profile real devices.
+1. v0.11.40: dynamic enemy-separation spatial index implemented; synthetic sequential regression checks passed; real-device profiling pending.
 2. v0.11.41 candidate: global supplemental FX/smoke budgets, allocation reduction and pooling; protect all danger telegraphs. Profile audio, target lookup, terrain builds and DPR only where diagnostics justify it.
 3. v0.11.42 candidate: actual gameplay-size comparison in Asset Lab; audit infantry (too large relative to civilian cars), vehicles, mechs, buildings, vegetation, equipment, objectives and wrecks. Change visuals independently of physical sizes unless explicitly approved; assess visible/collision mismatch.
 4. v0.11.43 candidate: subtle alternating 4–7% leg/foot lift scaling tied to movement gait, preserve hip anchors, torso, mounts, footstep timing and collision; fix mortar equipment pivot at baseplate.
