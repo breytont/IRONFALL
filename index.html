@@ -2107,7 +2107,7 @@ function scaleLabEntries(){
  const entries=[],add=(name,group,r,paint,detail='')=>entries.push({name,group,r,paint,detail});
  const inf=(id,name,deployed=false)=>add(name,'Units',ENEMIES[id].r,c=>drawInfantry(c,infantryPose(0,0,0,0,null),true,id,ENEMIES[id].r,false,deployed),'r '+ENEMIES[id].r);
  const car=(kind,name,r,dead=false)=>add(name,dead?'Wrecks':'Units',r,c=>drawParkedVehicle(c,{x:0,y:0,a:0,r,type:'crate',detail:'parked',vehicleKind:kind,vehicleWreck:1,hp:dead?0:100,maxhp:100,dead}),PARKED_VISUAL_LENGTH[kind]+' wu intact length');
- const enemy=(id,name)=>add(name,'Units',ENEMIES[id].r,c=>{const old=ctx;ctx=c;try{drawEnemy({x:0,y:0,r:ENEMIES[id].r,id,a:0,body:0,hp:100,phase:0,age:0,uid:1,flash:0,action:0,bob:0,bank:0},false)}finally{ctx=old}},'r '+ENEMIES[id].r);
+ const enemy=(id,name)=>add(name,'Units',ENEMIES[id].r,c=>{const old=ctx,oldPlayer=p;ctx=c;p=null;try{drawEnemy({x:0,y:0,r:ENEMIES[id].r,id,a:0,body:0,hp:100,phase:0,age:0,uid:1,flash:0,action:0,bob:0,bank:0},false)}finally{ctx=old;p=oldPlayer}},'r '+ENEMIES[id].r);
  const wreck=(id,name,r,chassis=null)=>add(name,'Wrecks',r,c=>{const old=ctx;ctx=c;try{drawWreck({x:0,y:0,r,id,a:0,spots:[],crushed:false,chassis,renderScale:id==='vtol'?VTOL_GROUND_SCALE:undefined})}finally{ctx=old}},'r '+r+' physical');
  inf('inf','Rifleman');car('sedan','Civilian sedan',10);enemy('light','Light recon');
  inf('leader','Squad leader');inf('rocketInf','Rocket infantry');inf('radio','Radio operator');
@@ -2141,7 +2141,8 @@ function openScaleLab(){
   $('scale-note').textContent=items.length+' examples · same '+z+'× world scale · yellow circles show existing physical radii, not artwork bounds.'
  }
  for(const id of ['scale-group','scale-zoom','scale-hit'])$(id).onchange=render;$('scale-refresh').onclick=render;render();
- for(const im of [...Object.values(RASTER10.images),...Object.values(rifleReviewImages),...Object.values(vegetationImages),mortarAssembly,vehicleAtlas,warehouseAtlas,urbanAtlas,bunkerAtlas,ruralAtlas,storageAtlas,industrialAtlas,barrierAtlas])if(im&&!im.complete)im.addEventListener('load',render,{once:true});
+ for(const im of [...Object.values(RASTER10.images),...Object.values(rifleReviewImages),...Object.values(vegetationImages),...Object.values(emplacementImages),mortarAssembly,vehicleAtlas,warehouseAtlas,urbanAtlas,bunkerAtlas,ruralAtlas,storageAtlas,industrialAtlas,barrierAtlas])if(im&&!im.complete)im.addEventListener('load',render,{once:true});
+ Promise.all([RASTER10.hostileParts,RASTER10.bossParts]).then(render);
 }
 
 function openStructureLab(initialKind='warehouse'){
