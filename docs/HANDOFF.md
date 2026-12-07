@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-07  
-**Playable build:** v0.11.46 COMBINED ARMS (source; Pages publication unverified)  
+**Playable build:** v0.11.47 COMBINED ARMS (source; Pages publication unverified)  
+**Latest radar/audit source:** [4b5e101](https://github.com/breytont/IRONFALL/commit/4b5e10116897bf039bbcfb7069649ab112f2b949) — three matching radar states, civilian wreck preview fix and asset inventory; browser/Pages pending.
 **Latest objective hardware source:** [7ead999](https://github.com/breytont/IRONFALL/commit/7ead99925fdaff9efee2702fa45a8381f1c63c97) — five transparent objective hardware sprites; browser/Pages pending.
 **Latest casualty-art source:** [c894e5e](https://github.com/breytont/IRONFALL/commit/c894e5e843440157b3d4fb0071bcc664ab34bd4e) — role-specific casualty sprites, partial missing-art pass; browser/Pages pending.
 **Latest mechanical source:** [9bf3749](https://github.com/breytont/IRONFALL/commit/9bf37494abd30a917962c4c5960526be90e1e29b) — geometry tests passed; live browser/Pages pending.
@@ -16,6 +17,15 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.47 — Radar damage states and asset audit
+
+- Three matched 54×64 transparent WebP radar installation states (intact, damaged, destroyed), 6,690 decoded bytes; archived in assets/radar-installation.json, full-resolution PNGs in originating conversation. All use identical source crop, width 1.56×radius (37.44 wu at r=24), aspect-preserved height and shared (.5,.56) pivot. Existing HP<90 damaged threshold and dead/zero-HP destroyed dispatch; crushed uses darkened destroyed art, not a separate flattened sprite. Preserve objective placement, hitpoints, collision, jamming/rewards and load-failure legacy renderer. The new raster dish is static (old procedural dish graphic rotated); capture antenna remains independently animated.
+- Corrected four mislabeled Scale Lab wreck samples (sedan, pickup, van, cargo) to pass dead=true and display in Wrecks. Added four radar state samples via the actual drawProp path.
+- Source audit: six environments × ten seeded maps, 13,211 generated props across 31 type/detail/kind categories; all observed categories have existing raster renderers. Seven building families, approved living infantry/mechs/vehicles, bomber, turret with dedicated wreck, vegetation, objective hardware, storage/industrial/barrier/utility/parked props, impacts and projectile art are implemented. This is coverage, not full art approval. No duplicate art required. Remaining actual gaps: depot states, delivery/extraction equipment, dedicated cargo truck wreck, military vehicle wrecks (light/APC/tank/VTOL currently darkened hull/airframe), seven mech wrecks using original assemblies, generic shared crushed wreck art; minor shared debris for storage, industrial, utilities and barrier states. Inspect whether unique minor prop debris materially improves readability before making more. Procedural UI rings, telegraphs, lines, scrap markers, terrain paths and particle FX are intentional, not missing physical sprites by default.
+- Validation: both inline scripts parse, all 123 pre-existing long base64-like payloads retained in order, 3 WebP counts and FNV-1a hashes verified, 672 radar readiness/HP/heading/geometry mock cases, 2 unrelated-type bypass checks and 4 corrected preview flags (678 checks total). Static alpha and contact sheet inspected. Live browser, Android and Pages publication unverified. Two depot generation attempts returned unrelated labeled boards; discarded. No depot sprites integrated.
+
+**Next atomic task:** independently generate a single true overhead supply depot with matched damage states (intact, damaged, destroyed), then physical supply extraction equipment. Do not regenerate the new radar, approved hardware or existing seven modular structure families. Generate single isolated assets, reject infographic/side-view output. Then dedicated cargo wreck, military vehicle wrecks and chassis-matched destroyed/crushed mech variants; review minor shared debris only if worthwhile. Keep mechanics unchanged and AI deferred until this pass is complete.
 
 ## v0.11.46 — Objective delivery hardware (partial missing-art pass)
 

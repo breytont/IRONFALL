@@ -289,3 +289,8 @@ The CASUALTY45 archive is embedded in index.html and separately stored in assets
 ### v0.11.46 objective hardware rendering
 
 OBJECTIVE_ART46 embeds five images, mirrored in assets/objective-hardware.json. objectiveSpriteReady checks expected dimensions; drawObjectiveSprite preserves aspect ratio and independent pivot rotation. objectiveAntenna draws base and head only when both are ready, otherwise the previous complete fallback. objectiveCrate, objectivePod and drawSupplyCanopy use the same image-ready fallback pattern. Existing drawObjectiveWorld phase logic and drawObjectiveMarker carried-cargo rendering are unchanged except canopy render dispatch. The Scale Lab uses the shared renderers and refreshes on image load. No changes to simulation or collision. Source/mock tests and static contact sheet only; no live browser or Pages verification.
+
+
+### v0.11.47 radar installation
+
+RADAR_ART47 embeds three matched transparent WebPs, mirrored in assets/radar-installation.json. drawRadarInstallation runs first in the final drawProp wrapper, matches building objective radar only, checks sprite readiness and uses a shared world-size/base pivot. radarState preserves the legacy HP<90 damage threshold. Crushed state is a darkened destroyed image; other objective graphics remain unchanged. Scale Lab exercises the shared drawProp path and fixes dead flags for four parked wreck examples. No simulation or collision changes. Mock/source checks and static image review only.
