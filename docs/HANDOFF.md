@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-07  
-**Playable build:** v0.11.45 COMBINED ARMS (source; Pages publication unverified)  
+**Playable build:** v0.11.46 COMBINED ARMS (source; Pages publication unverified)  
+**Latest objective hardware source:** [7ead999](https://github.com/breytont/IRONFALL/commit/7ead99925fdaff9efee2702fa45a8381f1c63c97) — five transparent objective hardware sprites; browser/Pages pending.
 **Latest casualty-art source:** [c894e5e](https://github.com/breytont/IRONFALL/commit/c894e5e843440157b3d4fb0071bcc664ab34bd4e) — role-specific casualty sprites, partial missing-art pass; browser/Pages pending.
 **Latest mechanical source:** [9bf3749](https://github.com/breytont/IRONFALL/commit/9bf37494abd30a917962c4c5960526be90e1e29b) — geometry tests passed; live browser/Pages pending.
 **Previous scale/gait source:** [b32d28f](https://github.com/breytont/IRONFALL/commit/b32d28fdce84ba65e13e325a2a880b15fbd537c4) — expanded scale review; source checks passed, browser/Pages pending.
@@ -15,6 +16,15 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.46 — Objective delivery hardware (partial missing-art pass)
+
+- Five new transparent overhead WebP textures: fixed antenna pedestal (80×80), rotating antenna head (80×27), strapped supply crate (64×44), parachute canopy (95×96), four-thruster delivery pod (79×80). Runtime archive assets/objective-hardware.json, 16,084 decoded bytes; full-resolution extracted PNGs retained in the originating conversation. The antenna base/head are independently rendered using existing deployment scaling and head rotation t × .8; base/head pivot fractions (.5,.49)/(.5,.46) are provisional visual measurements. Crate 28 wu wide; base 36 wu; head 34 wu; open canopy 50 wu wide; pod maximum 38 wu. Preserve aspect ratios, so canopy is circular instead of the old flattened ellipse. Pod maintains animated warm thruster flicker; shadow, suspension lines, objective rings, capture progress, carried-cargo marker and loading fallbacks remain.
+- No change to objective selection, landing, blocked-site rerouting, capture time, rewards, delivery logic, collision, damage, or unit/structure art. Scale Lab Objectives has six samples, including two antenna headings and actual supply incoming-phase renderer; all shared combat functions.
+- Both inline scripts compile; all 118 previous long base64-like strings preserved byte-for-byte in sequence; five WebP byte counts and FNV-1a checksums verified. 441 mock renderer tests passed across asset readiness, partial antenna loading, deployment sizes, phases, headings and arrival times. Extracted alpha-bearing art was visually reviewed at a static 3× world-scale contact sheet, not a live browser. Actual browser/Android, in-game readability and Pages publishing remain unverified.
+- Remaining objective assets: physical delivery/extraction hardware, enemy radar and supply depot intact/damaged/destroyed states. Two attempted structure generations produced labeled angled concept boards and were rejected; no content from either was used. Cargo truck and additional vehicle/mech wrecks and the remaining provisional-art audit are still pending.
+
+**Next atomic task:** produce true 90° overhead isolated radar and supply depot sprites with consistent intact, damaged and destroyed geometry, plus separate physical supply delivery/extraction hardware. Generate each installation independently if the image tool keeps producing unrelated labeled concept boards; reject angled/UI composites. Then cargo truck wreck, vehicle/mech crushed/destroyed variants, and audit remaining physical placeholders. Preserve accepted objective sprites and all mechanics. AI remains deferred until missing physical art is complete.
 
 ## v0.11.45 — Infantry casualty artwork (partial missing-art pass)
 

@@ -284,3 +284,8 @@ Single large HTML file, historical overrides, base64 payload and all-in-one simu
 ### v0.11.45 casualty rendering
 
 The CASUALTY45 archive is embedded in index.html and separately stored in assets/infantry-casualties.json. drawInfantryCasualty(c,w,spots) selects a ready role-specific texture; drawWreck retains the previous fallback. Mortar wreck equipment uses the recorded world base position and existing mortarGeometry width, with a provisional pivot. Scale Lab and Unit Lab use shared renderers; no changes to collision or simulation. Source checks only; no real browser or device validation.
+
+
+### v0.11.46 objective hardware rendering
+
+OBJECTIVE_ART46 embeds five images, mirrored in assets/objective-hardware.json. objectiveSpriteReady checks expected dimensions; drawObjectiveSprite preserves aspect ratio and independent pivot rotation. objectiveAntenna draws base and head only when both are ready, otherwise the previous complete fallback. objectiveCrate, objectivePod and drawSupplyCanopy use the same image-ready fallback pattern. Existing drawObjectiveWorld phase logic and drawObjectiveMarker carried-cargo rendering are unchanged except canopy render dispatch. The Scale Lab uses the shared renderers and refreshes on image load. No changes to simulation or collision. Source/mock tests and static contact sheet only; no live browser or Pages verification.
