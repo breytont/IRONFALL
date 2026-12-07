@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.45 — Infantry casualty artwork (partial missing-art pass)
+
+- Six independent alpha-bearing 64px-max WebP casualty textures: rifleman, squad leader, rocket infantry, radio operator, mortar crew, and disabled mortar. Role-specific artwork is selected from the preserved wreck record; older/unknown roles use rifleman. Retain legacy procedural fallback until the image is ready and preserve blood spots. Casualties draw at 31 × (unit radius / 9) × .62 world-unit length, aspect preserved, native head +X; existing unit art and gameplay radii are unchanged.
+- Deployed mortar equipment appears at the recorded world baseplate; the new wreck image has a provisional measured pivot (26% width, 63% height) and +.73 rad heading correction. No equipment is spawned for undeployed crews. Existing mortar timing, attacks and collision are unchanged.
+- Five role-specific casualties are included in Scale Lab using the combat wreck renderer; Unit Lab wreck mode uses the same casualty helper. Runtime archive: assets/infantry-casualties.json (six WebPs, 13,980 bytes total; FNV-1a verified against the extracted source). Source PNGs preserved in the originating conversation.
+- Validation: both inline scripts compile; all 112 original long base64-like payloads preserved exactly and in sequence; all six WebP byte counts/checksums matched; 144 mock draw dispatch cases across roles/headings/radii/deployment and one loading fallback check passed. No real browser, Android, or Pages verification; combat-scale readability and disabled mortar pivot are provisional.
+- Scope is partial: objective generation twice returned unrelated side-scrolling artwork and both results were rejected. No objective graphics, cargo truck wreck, vehicle/mech wreck variants, or remaining provisional props were changed. Finish these before AI work.
+
 ## v0.11.44 — Mechanical refinement and physical footprints
 
 - Mortar deployment records the world baseplate position at the phase-0 → phase-1 transition. The baseplate center was inspected in the actual 42 × 31 WebP (approximately 12.5, 15.5 px). Rotate around that point rather than the operator; the first deployment pose preserves the old placement. Movement/aim of the operator no longer moves deployed art. Fleeing operators do not render a portable deployed mortar. Mortar timing, shell origin, targeting, damage, and warning behavior are unchanged. Wreck records now preserve infantry role and mortar base position for the subsequent death-sprite pass.
