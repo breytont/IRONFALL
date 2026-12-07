@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
-**Last updated:** 2026-12-06  
-**Playable build:** v0.11.44 COMBINED ARMS  
+**Last updated:** 2026-12-07  
+**Playable build:** v0.11.45 COMBINED ARMS (source; Pages publication unverified)  
+**Latest casualty-art source:** [c894e5e](https://github.com/breytont/IRONFALL/commit/c894e5e843440157b3d4fb0071bcc664ab34bd4e) — role-specific casualty sprites, partial missing-art pass; browser/Pages pending.
 **Latest mechanical source:** [9bf3749](https://github.com/breytont/IRONFALL/commit/9bf37494abd30a917962c4c5960526be90e1e29b) — geometry tests passed; live browser/Pages pending.
 **Previous scale/gait source:** [b32d28f](https://github.com/breytont/IRONFALL/commit/b32d28fdce84ba65e13e325a2a880b15fbd537c4) — expanded scale review; source checks passed, browser/Pages pending.
 **Previous scale source:** [2fc8dd9](https://github.com/breytont/IRONFALL/commit/2fc8dd9dc0c0d11c4637b8a96017ebcfb36e044d) — scale comparison and targeted visual sizing; source checks passed, visual approval/Pages pending.
@@ -14,6 +15,16 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.45 — Infantry casualty artwork (partial missing-art pass)
+
+- Six independent alpha-bearing 64px-max WebP casualty textures: rifleman, squad leader, rocket infantry, radio operator, mortar crew, and disabled mortar. Role-specific artwork is selected from the preserved wreck record; older/unknown roles use rifleman. Retain legacy procedural fallback until the image is ready and preserve blood spots. Casualties draw at 31 × (unit radius / 9) × .62 world-unit length, aspect preserved, native head +X; existing unit art and gameplay radii are unchanged.
+- Deployed mortar equipment appears at the recorded world baseplate; the new wreck image has a provisional measured pivot (26% width, 63% height) and +.73 rad heading correction. No equipment is spawned for undeployed crews. Existing mortar timing, attacks and collision are unchanged.
+- Five role-specific casualties are included in Scale Lab using the combat wreck renderer; Unit Lab wreck mode uses the same casualty helper. Runtime archive: assets/infantry-casualties.json (six WebPs, 13,980 bytes total; FNV-1a verified against the extracted source). Source PNGs preserved in the originating conversation.
+- Validation: both inline scripts compile; all 112 original long base64-like payloads preserved exactly and in sequence; all six WebP byte counts/checksums matched; 144 mock draw dispatch cases across roles/headings/radii/deployment and one loading fallback check passed. No real browser, Android, or Pages verification; combat-scale readability and disabled mortar pivot are provisional.
+- Scope is partial: objective generation twice returned unrelated side-scrolling artwork and both results were rejected. No objective graphics, cargo truck wreck, vehicle/mech wreck variants, or remaining provisional props were changed. Finish these before AI work.
+
+**Next atomic task:** objective artwork first: independently produce true overhead transparent capture antenna base/head, supply crate and separate parachute, delivery hardware, rocket pod, radar/depot intact/damaged/destroyed sprites. Reject any composite UI or side-scrolling image. Then complete dedicated cargo truck wreck, vehicle/mech crushed/destroyed variants, and audit remaining physical placeholders. Preserve mechanics and existing art; do not proceed to infantry navigation/combined-arms AI until this pass is finished.
 
 ## v0.11.44 — Mechanical refinement and physical footprints
 
