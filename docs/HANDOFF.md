@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-07  
-**Playable build:** v0.11.48 COMBINED ARMS (source; Pages publication unverified)  
+**Playable build:** v0.11.49 COMBINED ARMS (source; Pages publication unverified)  
+**Latest recon wreck source:** [35b2fbf](https://github.com/breytont/IRONFALL/commit/35b2fbf36979699daa04fc845f82c2021cd80e10) — matched destroyed and crushed textures; static checks passed; browser/Pages pending.  
 **Latest depot/extraction/vehicle continuity source:** [4df53f4](https://github.com/breytont/IRONFALL/commit/4df53f4005c1fa3326771831c86d987f2a966a99) — source validation passed; static objective art checked; browser/Pages pending.  
 **Latest radar/audit source:** [4b5e101](https://github.com/breytont/IRONFALL/commit/4b5e10116897bf039bbcfb7069649ab112f2b949) — three matching radar states, civilian wreck preview fix and asset inventory; browser/Pages pending.
 **Latest objective hardware source:** [7ead999](https://github.com/breytont/IRONFALL/commit/7ead99925fdaff9efee2702fa45a8381f1c63c97) — five transparent objective hardware sprites; browser/Pages pending.
@@ -18,6 +19,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.49 — Light recon wrecks
+
+- Three source-derived transparent WebP sprites in assets/light-recon-wrecks.json (4,664 decoded bytes; FNV-1a verified): breached 72×42 hull, broken 52×34 turret, and buckled 72×42 crushed hull. Derived directly from the approved intact components, not independently regenerated; static comparison inspected. Geometry remains the intact hull's 2r width and 42/72 aspect ratio, turret width r/.67 and original .33 horizontal pivot. Destroyed turret retains stored relative heading; crushed hull replaces the whole wreck. Existing debris, weight, movement/crushing mechanics and loading fallback preserved.
+- Combat and Unit Lab share drawReconWreck49; Unit Lab offers Destroyed and Crushed plus parts inspection; Scale Lab includes rotated turret and crushed samples.
+- Both inline scripts compile, all 136 previous long payloads retained in order, 3 WebP hashes/sizes verified, 247 mock dispatch, geometry, readiness and unrelated-unit checks passed. Static source-derived art is provisional; live browser, Android, Pages and owner visual approval unverified.
+
+**Next atomic task:** APC wreck and crushed state, followed by tank and VTOL, then mech wrecks. Match approved source components and preserve turret pivots, wreck heading and VTOL final ground scale. No AI changes.
 
 ## v0.11.48 — Depot, extraction and parked vehicle continuity
 

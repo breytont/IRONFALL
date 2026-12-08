@@ -250,3 +250,7 @@ Scale rule: judge proportional consistency using the shared-world-scale comparis
 ### v0.11.48 — Destruction continuity
 
 Damage states must retain the living model's source crop, heading, pivot and world-unit dimensions unless a deliberately modeled crushed state is authorized. Never pick an unrelated donor wreck based on map position. The depot uses matched source-derived roof breaches; its extraction pad is provisional textured artwork. Parked wrecks are source-derived, alpha-preserving, and cached by model; dedicated physical collapse artwork remains provisional/pending visual review. For military wrecks match each accepted intact design and existing draw geometry, including grounded VTOL scale. Preserve living sprites and collision.
+
+### v0.11.49 — Light recon wrecks
+
+Source-derived hull and turret breach artwork preserves the approved 72×42 and 52×34 crops, native +X heading and turret pivot. The crushed state retains the hull footprint with buckled plates and no separate upright turret. These are provisional art pending live visual review. Use existing components as the reference for APC and tank wrecks; preserve their geometry and turret heading.

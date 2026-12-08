@@ -298,3 +298,7 @@ RADAR_ART47 embeds three matched transparent WebPs, mirrored in assets/radar-ins
 ### v0.11.48 — Depot and parked wreck continuity
 
 `DEPOT_ART48` embeds four verified WebPs, with matching depot crop, preserved HP threshold and loading fallback. `drawExtraction48` renders a 46 wu non-blocking pad only in the supply delivery phase; the existing marker remains a fallback. `drawParkedVehicle` uses `parkedVehicleGeometry(kind,kind)` in every state. `parkedWreckTexture48` lazily caches the four tiny model-specific charred canvases using `parkedDamagePixels48`, preserving source alpha; no per-frame pixel work or collision changes. Legacy shared wreck atlas retained but no longer selected. Military wrecks unchanged. Browser/device performance remains unverified.
+
+### v0.11.49 — Recon wrecks
+
+`RECON_WRECK49` embeds three static WebPs; `drawReconWreck49` handles only light recon wrecks and otherwise delegates to the previous renderer. Separate hull and turret share the living draw dimensions and stored relative turret angle. Crushed uses a single matched hull texture. Combat and Unit Lab use the same helper. No simulation or collision changes; live browser/device validation pending.
