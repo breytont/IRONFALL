@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-07  
-**Playable build:** v0.11.52 COMBINED ARMS (source; Pages publication unverified)  
+**Playable build:** v0.11.53 COMBINED ARMS (source; Pages publication unverified)
+**Latest UI source:** [8e045d4](https://github.com/breytont/IRONFALL/commit/8e045d4ae13105faa338d9664a62d95a93124546) — command interface; syntax and asset preservation checks passed; browser/Pages pending.  
 **Latest tank wreck source:** [cd6fe20](https://github.com/breytont/IRONFALL/commit/cd6fe20210dafdcbd3c5e4a3fb949e31c380fe43) — source-derived tank wrecks; static checks passed; browser/Pages pending.
 **Latest APC wreck source:** [14b6905](https://github.com/breytont/IRONFALL/commit/14b69057141f129b729ffc92dbd785c3610c7066) — source-derived APC wrecks; static checks passed; browser/Pages pending.
 **Latest recon wreck source:** [35b2fbf](https://github.com/breytont/IRONFALL/commit/35b2fbf36979699daa04fc845f82c2021cd80e10) — matched destroyed and crushed textures; static checks passed; browser/Pages pending.  
@@ -21,6 +22,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.53 — Command interface overhaul
+
+- Hangar now separates chassis selection, deployment, research and settings/Asset Lab into keyboard-navigable tabs. Chassis availability, selected chassis, destination and research balance are visible; deployment stays accessible. Existing key art and renderers are reused; map swatches represent terrain palette rather than actual map layouts.
+- Refit separates weapons, modifications, chassis upgrades and auxiliary/experimental systems; equipped weapon previews, scrap/hull summary, repair and advance actions remain accessible. Active tabs persist during purchases; a new wave resets refit to weapons. Pause adds abort confirmation. Route, results and Asset Lab share the revised industrial visual theme, responsive grids, focus styling and larger touch targets.
+- No changes to combat, research costs, save schema, progression, approved sprites or simulation. Both inline scripts compile; all 145 existing long embedded asset payloads preserved in order; original source unchanged apart from version labels and menu-only additions. Browser/device visual and interaction verification not completed; attempted mock harness did not complete. Pages publication unverified.
+
+**Next atomic task:** resume chassis-matched destroyed/crushed mech artwork after menu review; then combat-scale wreck review and infantry navigation/combined-arms AI.
 
 ## v0.11.52 — VTOL ground wrecks
 
