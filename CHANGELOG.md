@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.56 — Wraith wrecks (provisional)
+
+- Wraith-specific destroyed/crushed torso and independently damaged left/right legs derive from approved scout source pixels. Localized torso puncture, torn foot, asymmetric collapse and retained palette; original r/20 scale and stored independent torso heading. Six lazily cached canvases maximum. Shared combat, Unit Lab components and Scale Lab, with a direct Wraith preview. Crushed player art is preview-only under unchanged crush thresholds. Weapon debris remains deferred; living sprites, equipment, collision and gameplay unchanged.
+- 47 source/isolated mock assertions passed (including both inline script syntax checks and 138 unchanged long embedded asset payloads). No real browser visual review, Android benchmark or Pages verification performed. Source-derived provisional art, not new standalone PNG/WebP files.
+
+**Next atomic task:** Longbow destroyed/crushed art, then Vanguard, Kodiak and Bastion; revisit weapon debris and review all wrecks at combat scale before AI work.
+
 ## v0.11.55 — Siege Colossus wrecks (provisional)
 
 - Two source-matched damaged sets (body, left/right legs, shortened siege gun) use original Colossus artwork and original 1.85 scale. Localized reactor breach, fractured armor, asymmetric leg failures and broken guns; crushed stance folds inward. Eight cached canvases maximum. Body/torso heading retained. No changes to living art, weapon behavior, collision, salvage or weight. Boss crush threshold remains 4, above current player weights, so crushed boss is preview-only under existing rules.
