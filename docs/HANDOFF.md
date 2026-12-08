@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-07  
-**Playable build:** v0.11.49 COMBINED ARMS (source; Pages publication unverified)  
+**Playable build:** v0.11.50 COMBINED ARMS (source; Pages publication unverified)  
+**Latest APC wreck source:** [14b6905](https://github.com/breytont/IRONFALL/commit/14b69057141f129b729ffc92dbd785c3610c7066) — source-derived APC wrecks; static checks passed; browser/Pages pending.
 **Latest recon wreck source:** [35b2fbf](https://github.com/breytont/IRONFALL/commit/35b2fbf36979699daa04fc845f82c2021cd80e10) — matched destroyed and crushed textures; static checks passed; browser/Pages pending.  
 **Latest depot/extraction/vehicle continuity source:** [4df53f4](https://github.com/breytont/IRONFALL/commit/4df53f4005c1fa3326771831c86d987f2a966a99) — source validation passed; static objective art checked; browser/Pages pending.  
 **Latest radar/audit source:** [4b5e101](https://github.com/breytont/IRONFALL/commit/4b5e10116897bf039bbcfb7069649ab112f2b949) — three matching radar states, civilian wreck preview fix and asset inventory; browser/Pages pending.
@@ -19,6 +20,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.50 — APC wrecks
+
+- Three transparent, source-derived WebP textures in assets/apc-wrecks.json (4,802 decoded bytes, FNV-1a verified): breached 84×44 hull, broken 60×38 turret, and collapsed 84×44 hull. Original hull alpha and dimensions are preserved; the broken turret has a shortened barrel. The destroyed APC retains its recorded turret angle and the intact 0.32 horizontal turret pivot. Hull width 2.14r; turret width r/.68; height follows original aspect ratios. The crushed variant replaces the whole assembly without changing contact, crush eligibility, salvage or combat mechanics.
+- Combat and Unit Lab share drawAPCWreck50. Unit Lab exposes Destroyed and Crushed and component inspection; Scale Lab includes the APC with rotated turret and crushed hull. Existing loading fallback is retained.
+- Both inline scripts compile; all 139 pre-existing long base64-like strings retained in sequence; all 3 archived WebP byte counts and checksums matched the locally decoded/edited source outputs; 183 isolated mock draw, geometry, readiness and unrelated-unit cases passed. Static source-derived art inspected, provisional pending owner visual approval. No actual browser, Android or Pages validation.
+
+**Next atomic task:** tank destroyed hull/turret and crushed variant, then VTOL final ground-scale wreck/crushed art, then chassis-matched mech wrecks. Preserve approved living artwork and existing mechanics. AI remains deferred.
 
 ## v0.11.49 — Light recon wrecks
 
