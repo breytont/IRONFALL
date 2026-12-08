@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-07  
-**Playable build:** v0.11.47 COMBINED ARMS (source; Pages publication unverified)  
+**Playable build:** v0.11.48 COMBINED ARMS (source; Pages publication unverified)  
+**Latest depot/extraction/vehicle continuity source:** [4df53f4](https://github.com/breytont/IRONFALL/commit/4df53f4005c1fa3326771831c86d987f2a966a99) — source validation passed; static objective art checked; browser/Pages pending.  
 **Latest radar/audit source:** [4b5e101](https://github.com/breytont/IRONFALL/commit/4b5e10116897bf039bbcfb7069649ab112f2b949) — three matching radar states, civilian wreck preview fix and asset inventory; browser/Pages pending.
 **Latest objective hardware source:** [7ead999](https://github.com/breytont/IRONFALL/commit/7ead99925fdaff9efee2702fa45a8381f1c63c97) — five transparent objective hardware sprites; browser/Pages pending.
 **Latest casualty-art source:** [c894e5e](https://github.com/breytont/IRONFALL/commit/c894e5e843440157b3d4fb0071bcc664ab34bd4e) — role-specific casualty sprites, partial missing-art pass; browser/Pages pending.
@@ -17,6 +18,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.48 — Depot, extraction and parked vehicle continuity
+
+- Four transparent WebPs in assets/depot-extraction.json (4,512 decoded bytes, verified FNV-1a): matched 64×34 depot intact/damaged/destroyed states, and a 64×64 low-profile cargo transfer platform. Depot uses a shared crop and center pivot at 1.85×radius (55.5 × 29.48 wu at r=30), existing HP<90 damage threshold and dead/zero-HP destroyed dispatch; crushed darkens destroyed art. The intact depot was generated overhead; the damage variants were derived from the exact original texture by localized roof breaches, rubble and scorch. The extraction platform is a provisional hand-composed textured asset, 46×46 wu, rendered under units during the existing supply delivery phase, retaining the objective ring and loading fallback. No changes to placement, HP, collision, objective completion/reward, or other approved assets.
+- Parked pickups, sedans, vans and cargo trucks now always draw the original vehicle family's width, height and heading (30/28/32/40 wu lengths). Each destroyed variant derives from its own intact atlas crop with deterministic char, rust and roof damage; exact alpha preserved. Up to four small canvases are cached lazily; a canvas failure falls back to the same original crop darkened, not a shared wreck. Existing legacy atlas and vehicleWreck fields retained for compatibility, no longer used in selection. This is a continuity fix, not final independently generated collapsed vehicle artwork. Collision unchanged.
+- Scale Lab includes all depot states and actual cargo extraction phase. Vehicle Lab uses the shared combat renderer and explains same-model wrecks. Both scripts compile; all 132 previous long payloads retained in order; four WebP sizes/hashes checked; 288 mocked vehicle state/heading/old wreck-ID cases, four alpha-preservation/cache cases per kind, two fallback checks and 83 mocked depot/extraction dispatch/geometry checks passed. Static objective contact sheet inspected; actual browser, Android, combat-scale wreck appearance and Pages publication not verified. Two unrelated infographic generation results rejected. No military wrecks changed.
+
+**Next atomic task:** create dedicated wrecks matched to the existing light recon, APC, tank and VTOL designs (preserve final VTOL ground scale and orientation), then chassis-matched destroyed/crushed mech variants. Review provisional parked wrecks and depot/extraction visuals at combat scale; refine physical damage art if necessary. Do not redesign approved intact assets or change mechanics. AI remains deferred.
 
 ## v0.11.47 — Radar damage states and asset audit
 
