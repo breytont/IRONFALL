@@ -302,3 +302,12 @@ RADAR_ART47 embeds three matched transparent WebPs, mirrored in assets/radar-ins
 ### v0.11.49 — Recon wrecks
 
 `RECON_WRECK49` embeds three static WebPs; `drawReconWreck49` handles only light recon wrecks and otherwise delegates to the previous renderer. Separate hull and turret share the living draw dimensions and stored relative turret angle. Crushed uses a single matched hull texture. Combat and Unit Lab use the same helper. No simulation or collision changes; live browser/device validation pending.
+
+## v0.11.50 — APC wrecks
+
+- Three transparent, source-derived WebP textures in assets/apc-wrecks.json (4,802 decoded bytes, FNV-1a verified): breached 84×44 hull, broken 60×38 turret, and collapsed 84×44 hull. Original hull alpha and dimensions are preserved; the broken turret has a shortened barrel. The destroyed APC retains its recorded turret angle and the intact 0.32 horizontal turret pivot. Hull width 2.14r; turret width r/.68; height follows original aspect ratios. The crushed variant replaces the whole assembly without changing contact, crush eligibility, salvage or combat mechanics.
+- Combat and Unit Lab share drawAPCWreck50. Unit Lab exposes Destroyed and Crushed and component inspection; Scale Lab includes the APC with rotated turret and crushed hull. Existing loading fallback is retained.
+- Both inline scripts compile; all 139 pre-existing long base64-like strings retained in sequence; all 3 archived WebP byte counts and checksums matched the locally decoded/edited source outputs; 183 isolated mock draw, geometry, readiness and unrelated-unit cases passed. Static source-derived art inspected, provisional pending owner visual approval. No actual browser, Android or Pages validation.
+
+**Next atomic task:** tank destroyed hull/turret and crushed variant, then VTOL final ground-scale wreck/crushed art, then chassis-matched mech wrecks. Preserve approved living artwork and existing mechanics. AI remains deferred.
+
