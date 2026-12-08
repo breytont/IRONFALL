@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.53 — Command interface overhaul
+
+- Hangar now separates chassis selection, deployment, research and settings/Asset Lab into keyboard-navigable tabs. Chassis availability, selected chassis, destination and research balance are visible; deployment stays accessible. Existing key art and renderers are reused; map swatches represent terrain palette rather than actual map layouts.
+- Refit separates weapons, modifications, chassis upgrades and auxiliary/experimental systems; equipped weapon previews, scrap/hull summary, repair and advance actions remain accessible. Active tabs persist during purchases; a new wave resets refit to weapons. Pause adds abort confirmation. Route, results and Asset Lab share the revised industrial visual theme, responsive grids, focus styling and larger touch targets.
+- No changes to combat, research costs, save schema, progression, approved sprites or simulation. Both inline scripts compile; all 145 existing long embedded asset payloads preserved in order; original source unchanged apart from version labels and menu-only additions. Browser/device visual and interaction verification not completed; attempted mock harness did not complete. Pages publication unverified.
+
+**Next atomic task:** resume chassis-matched destroyed/crushed mech artwork after menu review; then combat-scale wreck review and infantry navigation/combined-arms AI.
+
 ## v0.11.52 — VTOL ground wrecks
 
 - Two lazily cached 61×100 transparent source-derived canvas textures use the approved airframe and original duct centers, shortened stationary rotor silhouettes, localized scorch/breach and crushed creases. The existing .38 ground-scale factor is applied exactly once using the original airframe pivot/aspect ratio and stored heading. No flight, crash, contact, salvage, crushing eligibility or combat mechanics changed. This is provisional pixel-derived artwork, not independently generated or a new archived WebP. Cache is bounded to two canvases; the original renderer remains the failure/loading fallback.
