@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.55 — Siege Colossus wrecks (provisional)
+
+- Two source-matched damaged sets (body, left/right legs, shortened siege gun) use original Colossus artwork and original 1.85 scale. Localized reactor breach, fractured armor, asymmetric leg failures and broken guns; crushed stance folds inward. Eight cached canvases maximum. Body/torso heading retained. No changes to living art, weapon behavior, collision, salvage or weight. Boss crush threshold remains 4, above current player weights, so crushed boss is preview-only under existing rules.
+- Combat and Unit Lab share the renderer; Destroyed/Crushed component tiles and Scale Lab added. Legacy fallback retained. Gun damage uses the existing heavy sprite, not a newly generated texture.
+- 2 inline scripts compile; 145 existing long payloads preserved; 105 isolated mock pixel, cache, geometry and dispatch assertions passed. Live visual inspection, browser, Android, and Pages publication unverified.
+
+**Next atomic task:** Wraith destroyed/crushed art, then Longbow, Vanguard, Kodiak and Bastion. Revisit hostile gun debris and review all wrecks at combat scale before AI work.
+
 ## v0.11.54 — Standard enemy mech wrecks (provisional)
 
 - Source-derived destroyed and crushed torso/leg textures, cached in two sets (six canvases maximum) using the approved hostile body and leg images. Localized breach, scorched armor, fractured leg silhouette, splayed or inward-collapsed pose; original assembly scale and stored body/torso headings retained. No gameplay or living art changes. Weapon debris is not yet included; physical damage styling is provisional.
