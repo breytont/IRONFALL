@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.54 — Standard enemy mech wrecks (provisional)
+
+- Source-derived destroyed and crushed torso/leg textures, cached in two sets (six canvases maximum) using the approved hostile body and leg images. Localized breach, scorched armor, fractured leg silhouette, splayed or inward-collapsed pose; original assembly scale and stored body/torso headings retained. No gameplay or living art changes. Weapon debris is not yet included; physical damage styling is provisional.
+- Shared combat, Unit Lab Destroyed/Crushed modes, component tiles and Scale Lab. Existing renderer remains fallback while source assets are loading or unavailable.
+- 2 inline scripts compile; 145 existing long payloads preserved; 51 isolated pixel/dispatch/cache/geometry assertions passed. Live visual inspection, browser, Android and Pages publishing unverified.
+
+**Next atomic task:** Siege Colossus destroyed/crushed artwork, followed by five player chassis. Review at actual combat scale before AI work.
+
 ## v0.11.53 — Command interface overhaul
 
 - Hangar now separates chassis selection, deployment, research and settings/Asset Lab into keyboard-navigable tabs. Chassis availability, selected chassis, destination and research balance are visible; deployment stays accessible. Existing key art and renderers are reused; map swatches represent terrain palette rather than actual map layouts.
