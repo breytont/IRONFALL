@@ -294,3 +294,7 @@ OBJECTIVE_ART46 embeds five images, mirrored in assets/objective-hardware.json. 
 ### v0.11.47 radar installation
 
 RADAR_ART47 embeds three matched transparent WebPs, mirrored in assets/radar-installation.json. drawRadarInstallation runs first in the final drawProp wrapper, matches building objective radar only, checks sprite readiness and uses a shared world-size/base pivot. radarState preserves the legacy HP<90 damage threshold. Crushed state is a darkened destroyed image; other objective graphics remain unchanged. Scale Lab exercises the shared drawProp path and fixes dead flags for four parked wreck examples. No simulation or collision changes. Mock/source checks and static image review only.
+
+### v0.11.48 — Depot and parked wreck continuity
+
+`DEPOT_ART48` embeds four verified WebPs, with matching depot crop, preserved HP threshold and loading fallback. `drawExtraction48` renders a 46 wu non-blocking pad only in the supply delivery phase; the existing marker remains a fallback. `drawParkedVehicle` uses `parkedVehicleGeometry(kind,kind)` in every state. `parkedWreckTexture48` lazily caches the four tiny model-specific charred canvases using `parkedDamagePixels48`, preserving source alpha; no per-frame pixel work or collision changes. Legacy shared wreck atlas retained but no longer selected. Military wrecks unchanged. Browser/device performance remains unverified.
