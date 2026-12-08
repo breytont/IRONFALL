@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.52 — VTOL ground wrecks
+
+- Two lazily cached 61×100 transparent source-derived canvas textures use the approved airframe and original duct centers, shortened stationary rotor silhouettes, localized scorch/breach and crushed creases. The existing .38 ground-scale factor is applied exactly once using the original airframe pivot/aspect ratio and stored heading. No flight, crash, contact, salvage, crushing eligibility or combat mechanics changed. This is provisional pixel-derived artwork, not independently generated or a new archived WebP. Cache is bounded to two canvases; the original renderer remains the failure/loading fallback.
+- Combat, Unit Lab (Destroyed/Crushed ground modes and component inspection) and Scale Lab share drawVTOLWreck52. Unit Lab ground contact overlay matches existing vtolWreckBounds.
+- 2 inline scripts compile; 145 prior long base64-like strings preserved in order; 297 isolated mock/pixel/geometry assertions passed. Actual rendered visual inspection, browser, Android, owner approval and Pages publication are unverified.
+
+**Next atomic task:** chassis-matched destroyed and crushed mech variants, preserving individual silhouettes and geometry; then review provisional wreck art at combat scale before infantry navigation/combined-arms AI.
+
 ## v0.11.51 — Tank wrecks
 
 - Three transparent source-derived WebP textures in assets/tank-wrecks.json (3,016 decoded bytes, FNV-1a verified): breached 88×68 hull, broken-barrel 68×43 turret and buckled 88×68 crushed hull. Original hull alpha, dimensions, 0.488 horizontal hull origin and 0.345 turret pivot are retained. Hull width 2r; turret width r/.655; aspect ratios unchanged. Destroyed turret uses recorded relative heading. Crushed state replaces both components. No living art, collision, crushing eligibility, salvage or combat mechanics changed.

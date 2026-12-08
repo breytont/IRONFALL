@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-07  
-**Playable build:** v0.11.51 COMBINED ARMS (source; Pages publication unverified)  
+**Playable build:** v0.11.52 COMBINED ARMS (source; Pages publication unverified)  
 **Latest tank wreck source:** [cd6fe20](https://github.com/breytont/IRONFALL/commit/cd6fe20210dafdcbd3c5e4a3fb949e31c380fe43) — source-derived tank wrecks; static checks passed; browser/Pages pending.
 **Latest APC wreck source:** [14b6905](https://github.com/breytont/IRONFALL/commit/14b69057141f129b729ffc92dbd785c3610c7066) — source-derived APC wrecks; static checks passed; browser/Pages pending.
 **Latest recon wreck source:** [35b2fbf](https://github.com/breytont/IRONFALL/commit/35b2fbf36979699daa04fc845f82c2021cd80e10) — matched destroyed and crushed textures; static checks passed; browser/Pages pending.  
@@ -21,6 +21,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.52 — VTOL ground wrecks
+
+- Two lazily cached 61×100 transparent source-derived canvas textures use the approved airframe and original duct centers, shortened stationary rotor silhouettes, localized scorch/breach and crushed creases. The existing .38 ground-scale factor is applied exactly once using the original airframe pivot/aspect ratio and stored heading. No flight, crash, contact, salvage, crushing eligibility or combat mechanics changed. This is provisional pixel-derived artwork, not independently generated or a new archived WebP. Cache is bounded to two canvases; the original renderer remains the failure/loading fallback.
+- Combat, Unit Lab (Destroyed/Crushed ground modes and component inspection) and Scale Lab share drawVTOLWreck52. Unit Lab ground contact overlay matches existing vtolWreckBounds.
+- 2 inline scripts compile; 145 prior long base64-like strings preserved in order; 297 isolated mock/pixel/geometry assertions passed. Actual rendered visual inspection, browser, Android, owner approval and Pages publication are unverified.
+
+**Next atomic task:** chassis-matched destroyed and crushed mech variants, preserving individual silhouettes and geometry; then review provisional wreck art at combat scale before infantry navigation/combined-arms AI.
 
 ## v0.11.51 — Tank wrecks
 
