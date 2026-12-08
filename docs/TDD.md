@@ -318,3 +318,13 @@ RADAR_ART47 embeds three matched transparent WebPs, mirrored in assets/radar-ins
 - Both inline scripts compile, all 142 prior long base64-like strings retained in sequence, all three archived byte counts and FNV-1a hashes matched local outputs; 118 isolated mock dispatch/geometry/readiness cases passed. Original and source-derived art inspected statically; physical damage styling is provisional. Browser, Android, owner approval and Pages publication unverified.
 
 **Next atomic task:** VTOL final ground-scale destroyed and crushed textures, then chassis-matched mech wrecks. Preserve existing mechanics and approved live artwork; AI deferred.
+
+
+## v0.11.52 — VTOL ground wrecks
+
+- Two lazily cached 61×100 transparent source-derived canvas textures use the approved airframe and original duct centers, shortened stationary rotor silhouettes, localized scorch/breach and crushed creases. The existing .38 ground-scale factor is applied exactly once using the original airframe pivot/aspect ratio and stored heading. No flight, crash, contact, salvage, crushing eligibility or combat mechanics changed. This is provisional pixel-derived artwork, not independently generated or a new archived WebP. Cache is bounded to two canvases; the original renderer remains the failure/loading fallback.
+- Combat, Unit Lab (Destroyed/Crushed ground modes and component inspection) and Scale Lab share drawVTOLWreck52. Unit Lab ground contact overlay matches existing vtolWreckBounds.
+- 2 inline scripts compile; 145 prior long base64-like strings preserved in order; 297 isolated mock/pixel/geometry assertions passed. Actual rendered visual inspection, browser, Android, owner approval and Pages publication are unverified.
+
+**Next atomic task:** chassis-matched destroyed and crushed mech variants, preserving individual silhouettes and geometry; then review provisional wreck art at combat scale before infantry navigation/combined-arms AI.
+
