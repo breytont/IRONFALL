@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.49 — Light recon wrecks
+
+- Three source-derived transparent WebP sprites in assets/light-recon-wrecks.json (4,664 decoded bytes; FNV-1a verified): breached 72×42 hull, broken 52×34 turret, and buckled 72×42 crushed hull. Derived directly from the approved intact components, not independently regenerated; static comparison inspected. Geometry remains the intact hull's 2r width and 42/72 aspect ratio, turret width r/.67 and original .33 horizontal pivot. Destroyed turret retains stored relative heading; crushed hull replaces the whole wreck. Existing debris, weight, movement/crushing mechanics and loading fallback preserved.
+- Combat and Unit Lab share drawReconWreck49; Unit Lab offers Destroyed and Crushed plus parts inspection; Scale Lab includes rotated turret and crushed samples.
+- Both inline scripts compile, all 136 previous long payloads retained in order, 3 WebP hashes/sizes verified, 247 mock dispatch, geometry, readiness and unrelated-unit checks passed. Static source-derived art is provisional; live browser, Android, Pages and owner visual approval unverified.
+
+**Next atomic task:** APC wreck and crushed state, followed by tank and VTOL, then mech wrecks. Match approved source components and preserve turret pivots, wreck heading and VTOL final ground scale. No AI changes.
+
 ## v0.11.48 — Depot, extraction and parked vehicle continuity
 
 - Four transparent WebPs in assets/depot-extraction.json (4,512 decoded bytes, verified FNV-1a): matched 64×34 depot intact/damaged/destroyed states, and a 64×64 low-profile cargo transfer platform. Depot uses a shared crop and center pivot at 1.85×radius (55.5 × 29.48 wu at r=30), existing HP<90 damage threshold and dead/zero-HP destroyed dispatch; crushed darkens destroyed art. The intact depot was generated overhead; the damage variants were derived from the exact original texture by localized roof breaches, rubble and scorch. The extraction platform is a provisional hand-composed textured asset, 46×46 wu, rendered under units during the existing supply delivery phase, retaining the objective ring and loading fallback. No changes to placement, HP, collision, objective completion/reward, or other approved assets.
