@@ -2,6 +2,14 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.51 — Tank wrecks
+
+- Three transparent source-derived WebP textures in assets/tank-wrecks.json (3,016 decoded bytes, FNV-1a verified): breached 88×68 hull, broken-barrel 68×43 turret and buckled 88×68 crushed hull. Original hull alpha, dimensions, 0.488 horizontal hull origin and 0.345 turret pivot are retained. Hull width 2r; turret width r/.655; aspect ratios unchanged. Destroyed turret uses recorded relative heading. Crushed state replaces both components. No living art, collision, crushing eligibility, salvage or combat mechanics changed.
+- Combat and Unit Lab share drawTankWreck51; Unit Lab exposes Destroyed and Crushed and component inspection; Scale Lab includes turned turret and crushed footprint. Existing loading fallback retained.
+- Both inline scripts compile, all 142 prior long base64-like strings retained in sequence, all three archived byte counts and FNV-1a hashes matched local outputs; 118 isolated mock dispatch/geometry/readiness cases passed. Original and source-derived art inspected statically; physical damage styling is provisional. Browser, Android, owner approval and Pages publication unverified.
+
+**Next atomic task:** VTOL final ground-scale destroyed and crushed textures, then chassis-matched mech wrecks. Preserve existing mechanics and approved live artwork; AI deferred.
+
 ## v0.11.50 — APC wrecks
 
 - Three transparent, source-derived WebP textures in assets/apc-wrecks.json (4,802 decoded bytes, FNV-1a verified): breached 84×44 hull, broken 60×38 turret, and collapsed 84×44 hull. Original hull alpha and dimensions are preserved; the broken turret has a shortened barrel. The destroyed APC retains its recorded turret angle and the intact 0.32 horizontal turret pivot. Hull width 2.14r; turret width r/.68; height follows original aspect ratios. The crushed variant replaces the whole assembly without changing contact, crush eligibility, salvage or combat mechanics.
