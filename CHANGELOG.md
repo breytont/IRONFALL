@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.58 — Vanguard wrecks (provisional)
+
+- Vanguard destroyed/crushed torso and independent leg textures derive from the approved assault source artwork. Localized shoulder breach, torn left foot and asymmetrical collapse; preserve original r/20 geometry and stored torso heading. Six lazily cached canvases, shared combat renderer, Unit Lab components, direct Vanguard preview and Scale Lab. Crushed player art remains preview-only under existing crush rules. Equipped weapon wreckage deferred; living art and gameplay unchanged.
+- 35 source and isolated mock assertions passed, including both inline script syntax checks and preservation of all 144 long source strings (500+ characters). Mock textures, not real browser rendering; Android performance and Pages publication unverified.
+
+**Next atomic task:** Kodiak destroyed/crushed art, then Bastion; revisit weapon debris and gameplay-scale wreck review before AI work.
+
 ## v0.11.57 — Longbow wrecks (provisional)
 
 - Longbow-specific destroyed/crushed torso and independent leg textures derived from the approved marksman sprites; narrow blue-gray hull, localized forward armor breach, sheared right-leg joint and asymmetric collapsed pose. Original r/20 scale, torso heading and six-canvas cache. Shared combat renderer, Unit Lab components, direct Longbow preview and Scale Lab. Crushed player art is preview-only under existing rules; equipped weapon wreckage remains deferred. Living art and gameplay unchanged.
