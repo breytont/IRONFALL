@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.57 — Longbow wrecks (provisional)
+
+- Longbow-specific destroyed/crushed torso and independent leg textures derived from the approved marksman sprites; narrow blue-gray hull, localized forward armor breach, sheared right-leg joint and asymmetric collapsed pose. Original r/20 scale, torso heading and six-canvas cache. Shared combat renderer, Unit Lab components, direct Longbow preview and Scale Lab. Crushed player art is preview-only under existing rules; equipped weapon wreckage remains deferred. Living art and gameplay unchanged.
+- 56 source and isolated mock assertions passed including two inline script syntax checks and 138 unchanged long payloads. No real browser visual review or Android benchmark; Pages verification pending. Wraith v0.11.56 Pages workflow succeeded before this change.
+
+**Next atomic task:** Vanguard destroyed/crushed art, then Kodiak and Bastion; revisit weapon debris and combat-scale wreck review before AI work.
+
 ## v0.11.56 — Wraith wrecks (provisional)
 
 - Wraith-specific destroyed/crushed torso and independently damaged left/right legs derive from approved scout source pixels. Localized torso puncture, torn foot, asymmetric collapse and retained palette; original r/20 scale and stored independent torso heading. Six lazily cached canvases maximum. Shared combat, Unit Lab components and Scale Lab, with a direct Wraith preview. Crushed player art is preview-only under unchanged crush thresholds. Weapon debris remains deferred; living sprites, equipment, collision and gameplay unchanged.
