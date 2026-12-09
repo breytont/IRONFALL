@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.64 — AI phase 3: persistent combined-arms coordination (provisional)
+
+- Arrival packets retain a shared identity after ingress; APC passengers inherit their packet on unloading. Live active members are refreshed before movement. Infantry in mixed packets advance toward offset positions ahead of their own tank/mech/light-vehicle anchor when that moves them closer to the player. They release to individual tactics in firing range or when the anchor is unavailable; charge, morale, retreat, cover, flanking and specialist windups retain priority.
+- Mortar squads screen their own living mortar on the threat-facing side with distinct lateral offsets; commander stays nearer the mortar, and rocket infantry can hold a screen position. Existing battery strike coordination is retained. VTOLs bias distant approach toward a still-loaded carrier in their own packet, but normal warning, firing and breakaway remain untouched. After their existing withdrawal, APCs can close toward rear support positions behind their packet's advancing infantry when useful.
+- Group membership is per packet object, not a reused wave packet number. Ingress, dead and fleeing units are excluded. No new spatial searches; existing infantry navigation and vehicle steering budgets, roster, spawn delays, stats, attack cadence, rewards, assets and boss weapons are unchanged. Coordination is movement guidance rather than strict formation locking, synchronized volleys or a full squad command AI.
+- Both inline scripts compile; long quoted embedded base64-like strings preserved exactly (119 under the strict quote-delimited scan). Isolated source harnesses pass: 23 group assertions, 32 vehicle assertions, 175 infantry tactical assertions, 16,650 navigation assertions. No actual browser combat, Android benchmark or verified Pages publication yet.
+
 ## v0.11.63 — AI phase 2B: individual vehicle tactics (provisional)
 
 - Light vehicles alternate approach, lateral attack pass and breakaway; tanks hold clear firing lanes, shift when obstructed and reverse with their hull front toward the threat. Standard enemy mechs strafe and perform short committed lateral dashes (0.38s, 2.05x movement, staggered cooldown, clearance probe, no invulnerability or damage bonus), then recover. Siege Colossus alternates advance, siege hold, lateral shift and close pressure.
