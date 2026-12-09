@@ -373,3 +373,8 @@ The second script's commandDeck67 wrapper composes the already-bound base menu/s
 ## Audio foundation (v0.11.70)
 
 `assets/audio-engine.js` is a shared, standalone Web Audio module for gameplay and Sound Lab. Legacy profiles are rendered to 24 kHz mono PCM buffers on first use; the cache holds at most 96 variants. Every playback uses a new buffer source and gain, with optional low-pass filter and stereo panner, disconnected on end/steal/stop. A common dynamics compressor receives existing effects and music buses. Voice limits are provisional coarse-pointer 24 / other 48, effects only; the old score still schedules oscillators. Priority and gain determine stealing. Existing distance attenuation remains; selected combat hooks add direction/filtering. Sample-bank registration accepts decoded buffers; recorded sources and loading are future work. The old synthesized path remains available if module initialization fails. Preserve localStorage keys and browser gesture unlock. No external samples or paid assets in this version. Run `node tests/audio-foundation.test.js` for isolated mock coverage; real browser and device listening/profiling are required before final approval.
+
+
+## v0.11.71 — combat bank (provisional)
+
+`IronfallAudio.play` resolves registered samples first, then original combat PCM, then legacy presets. Nine combat IDs, three deterministic variants each, lazily rendered at 24 kHz into the existing bounded cache. Each report consumes one voice; bus, priority, mute and voice limit retained. Blast and enemy distance gain applied once in new path. Legacy layers remain as compatibility fallback. Sound Lab uses the same IDs. No third-party recordings or music. Browser/device listening and performance unverified.

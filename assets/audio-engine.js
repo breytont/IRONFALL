@@ -26,7 +26,46 @@ function render(ctx,profile,seed){
   const env=Math.min(1,t/.002)*Math.exp(-5.5*q)*Math.min(1,(1-q)*30);
   data[i]=clamp((tone*.55+lp*noise*.85)*env,-1,1);
  }
+ data[0]=data[n-1]=0;
  return buffer;
+}
+// Original layered PCM, not recorded or third-party audio.
+// duration, crack, body, Hz, decay, metal, jet, reflections, class gain
+const combat={
+ machine:[.17,1,.32,155,.028,.38,0,.12,.20],
+ cannon:[.36,.83,.85,84,.065,.25,0,.19,.34],
+ heavy:[.72,.95,1,48,.13,.20,0,.28,.49],
+ laser:[.24,0,0,0,.08,.07,0,.06,.17],
+ missile:[.54,.42,.48,95,.065,.12,.86,.11,.27],
+ rocket:[.42,.80,.63,76,.05,.16,.55,.15,.33],
+ explosion:[.92,.72,1,46,.19,.28,0,.34,.47],
+ enemy:[.14,.86,.23,190,.022,.15,0,.09,.12],
+ enemyHeavy:[.31,.75,.72,104,.055,.15,0,.18,.23]
+};
+function renderCombat(ctx,id,variant=0){
+ const [duration,crack,body,hz,decay,metal,jet,echo]=combat[id],rate=24000,n=Math.ceil(duration*rate);
+ const buffer=ctx.createBuffer(1,n,rate),d=buffer.getChannelData(0);
+ let seed=(73217+variant*93187+id.length*1013)|0,lo=0,mid=0,slow=0,phase=0,laserPhase=0,peak=0;
+ const tuning=[.95,1,1.045][variant%3]||1, delay=id==='explosion'?.09:.026+variant*.004;
+ for(let i=0;i<n;i++){
+  seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+  const t=i/rate,w=(seed>>>0)/2147483648-1;
+  lo+=.055*(w-lo);mid+=.38*(w-mid);slow+=.012*(w-slow);
+  const bright=w-mid,rough=mid-lo;
+  const hit=crack*(bright*.84+rough*.72+lo*.8)*Math.exp(-t/(decay*.42));
+  phase+=2*Math.PI*hz*tuning*(.55+.95*Math.exp(-t/.045))/rate;
+  const mass=body*(Math.sin(phase)*.38+lo*1.55+slow*.65)*Math.exp(-t/decay);
+  const action=t>delay?metal*(rough*.7+Math.sin(2*Math.PI*1137*t*tuning)*.12+Math.sin(2*Math.PI*1749*t)*.07)*Math.exp(-(t-delay)/(id==='explosion'?.16:.018)):0;
+  const plume=jet*(rough*.7+lo*.85)*(1-Math.exp(-t/.008))*Math.exp(-t/(duration*.31))*(.8+.2*Math.sin(2*Math.PI*47*t));
+  laserPhase+=2*Math.PI*(1950*Math.exp(-t*15)+290)*tuning/rate;
+  const beam=id==='laser'?(Math.sin(laserPhase+1.4*Math.sin(2*Math.PI*91*t))*.52+rough*.12)*Math.exp(-t/.062):0;
+  let v=hit+mass+action+plume+beam;
+  if(i>=1032)v+=d[i-1032]*echo*.22;if(i>=2088)v+=d[i-2088]*echo*.13;if(i>=3624)v+=d[i-3624]*echo*.08;
+  v*=Math.min(1,i/12,(n-1-i)/240);d[i]=v;peak=Math.max(peak,Math.abs(v));
+ }
+ const scale=Math.min(3,.88/Math.max(peak,.001));
+ for(let i=0;i<n;i++)d[i]*=scale;
+ d[0]=d[n-1]=0;return buffer;
 }
 function spatial(x,y,r=1000){
  const d=Math.hypot(x,y),q=clamp(d/Math.max(1,r),0,1);
@@ -36,7 +75,7 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
  const output=ctx.createDynamicsCompressor();
  output.threshold.value=-14;output.knee.value=18;output.ratio.value=5;output.attack.value=.004;output.release.value=.18;output.connect(ctx.destination);
  const cache=new Map(),samples=new Map(),voices=new Set();
- let muted=false,serial=0,variationSeed=82731,peak=0,dropped=0;
+ let muted=false,serial=0,variationSeed=82731,peak=0,dropped=0;const sequence=new Map();
  function remove(v,stop=false){if(!voices.delete(v))return;if(stop)try{v.source.stop()}catch(_){}for(const n of v.nodes)try{n.disconnect()}catch(_){}}
  function playBuffer(buffer,{bus=output,gain=1,pan=0,cutoff=18000,priority=1,rate=1}={}){
   if(muted||ctx.state!=='running'||!buffer||!Number.isFinite(gain)||gain<=.001)return false;
@@ -65,10 +104,18 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
   else{cache.delete(key);cache.set(key,buffer)}
   return playBuffer(buffer,{...options,gain:vol*(options.gain??1),rate:options.rate??[.97,1,1.035][variant]});
  }
+ function playCombat(id,opts={}){
+  if(muted||ctx.state!=='running'||!Number.isFinite(opts.gain??1)||(opts.gain??1)<=.001)return false;
+  const variant=sequence.get(id)||0;sequence.set(id,(variant+1)%3);
+  const key='combat/'+id+'/'+variant;let buffer=cache.get(key);
+  if(!buffer){buffer=renderCombat(ctx,id,variant);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
+  else{cache.delete(key);cache.set(key,buffer)}
+  return playBuffer(buffer,{...opts,gain:combat[id][8]*(opts.gain??1),rate:opts.rate??1});
+ }
  return {output,legacy,spatial,playBuffer,register(id,buffers){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,buffers.slice())},
- play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):presets[id]?legacy(presets[id],opts):false},
+ play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):combat[id]?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
  setMuted(value){muted=!!value;if(muted)this.stopAll()},stopAll(){for(const v of [...voices])remove(v,true)},
  stats(){return {active:voices.size,peak,dropped,cache:cache.size,maxVoices}}};
 }
-root.IronfallAudio={create,spatial,presets,render};
+root.IronfallAudio={create,spatial,presets,render,combat,renderCombat};
 })(typeof globalThis!=='undefined'?globalThis:this);

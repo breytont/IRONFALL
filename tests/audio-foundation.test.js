@@ -10,3 +10,16 @@ assert.ok(m.play('machine',{priority:3}));assert.ok(m.play('cannon',{priority:3}
 const live=nodes.filter(n=>n.onended&&!n.stopped);live[0].onended();assert.equal(m.stats().active,1);
 m.setMuted(true);assert.equal(m.stats().active,0);assert.equal(m.play('machine'),false);m.setMuted(false);ctx.state='suspended';assert.equal(m.play('machine'),false);ctx.state='running';m.register('custom',[ctx.createBuffer(1,200,24000)]);assert.ok(m.play('custom'));m.stopAll();assert.equal(m.stats().active,0);
 console.log('Audio foundation: spatial, PCM, cache, priority, cleanup, mute, suspension and custom sample tests passed.');
+
+for(const id of Object.keys(A.combat)){
+ const variants=[0,1,2].map(v=>A.renderCombat(ctx,id,v).getChannelData(0));
+ for(const a of variants){
+  assert.ok(a.every(x=>Number.isFinite(x)&&Math.abs(x)<=.881));assert.ok(a.some(x=>Math.abs(x)>.05));
+  assert.equal(a[0],0);assert.equal(a[a.length-1],0);
+ }
+ assert.notDeepEqual(variants[0],variants[1]);assert.deepEqual(variants[0],A.renderCombat(ctx,id,0).getChannelData(0));
+ const mix=A.create(ctx,{maxVoices:2,maxCache:3});assert.ok(mix.play(id));
+ assert.equal(nodes.filter(n=>n.onended).at(-1).buffer.duration,variants[0].length/24000);
+ mix.stopAll();assert.equal(mix.stats().active,0);
+}
+console.log('Combat bank: 9 effects, 27 variations, deterministic PCM and dispatch passed.');
