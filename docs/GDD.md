@@ -90,6 +90,12 @@ Desktop: WASD/arrows movement, Space dash, Q chassis ability, E auxiliary, M tog
 
 A grounded, weathered military visual family and layered audio are already established. See [ART_GUIDE](ART_GUIDE.md) for mandatory image workflow and visual constraints.
 
+## Approved development direction (2026-12-08)
+
+AI phases: (1) reliable infantry navigation and congestion handling, (2) distinct role tactics and individual behavior, (3) persistent combined-arms coordination after arrival, (4) encounter variety, elite units, bosses and difficulty, (5) meaningful battlefield composition. Preserve the accessible mech power fantasy; tactical pressure rather than stat inflation should drive difficulty. Validate mobile performance as AI grows. Phase 1 starts with v0.11.61; local routing is provisional pending live validation.
+
+Owner accepted the proposed broader roadmap: v0.12 enemy intelligence and battlefield dynamics; v0.13 campaign/missions/environments; v0.14 weapons/equipment/build diversity; v0.15 persistent progression/replayability; v0.16 audio/presentation; v0.17 comprehensive balance and optimization; v0.20 feature-rich alpha. Versions are planning milestones, not release promises.
+
 ## 9. Direction and non-goals
 
 Current priority: both enemy mech assemblies are provisionally accepted; owner likes the current aiming and balance. Combined-arms arrival formations are implemented in v0.11.1. Next: playtest their variety, cohesion and pressure without speculative balance changes. Final balancing, performance, polish and playability lead toward v1.0. The exact ordering of later refinements is not locked.
