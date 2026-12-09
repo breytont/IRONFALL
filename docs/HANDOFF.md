@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.59 COMBINED ARMS (source; Pages publication unverified)
+**Playable build:** v0.11.60 COMBINED ARMS (source; Pages publication unverified)
+**Latest artwork source:** [0077477](https://github.com/breytont/IRONFALL/commit/0077477023f5898bc28358e8f9227dc3f7038f01) — final cleanup, source/mock validation passed; live visual/Pages pending.
 **Latest wreck source:** [e273c1c](https://github.com/breytont/IRONFALL/commit/e273c1cd6db44157191ba729f12a178d43adeefa) — Kodiak and Bastion, source and mock validation passed; live visual/Pages pending.
 **Latest UI source:** [8e045d4](https://github.com/breytont/IRONFALL/commit/8e045d4ae13105faa338d9664a62d95a93124546) — command interface; syntax and asset preservation checks passed; browser/Pages pending.  
 **Latest tank wreck source:** [cd6fe20](https://github.com/breytont/IRONFALL/commit/cd6fe20210dafdcbd3c5e4a3fb949e31c380fe43) — source-derived tank wrecks; static checks passed; browser/Pages pending.
@@ -23,6 +24,15 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.60 — Final artwork cleanup (provisional)
+
+- Owner explicitly deferred equipped weapon wreckage. Five cached 32×32 salvage icons retain exact existing drop values, tier colors, nominal radii, label thresholds and pickup mechanics.
+- Twenty bounded, lazily cached source-derived damage textures: crushed fixed emplacement, radar and depot; sandbags/HESCO; crates/pallets; three industrial equipment types; five non-pole utility types; five vegetation variants (including snow preview). Original transparent crops and pivots retained; the fixed gun contracts to 90% of its destroyed footprint. Vegetation retains approved debris and adds a family-matched damaged canopy fragment. Original renderer remains the readiness/failure fallback. No new independently generated PNG/WebP source files; procedural pixel damage and hand-composed cached salvage art remain provisional.
+- Scale Lab now defaults to 1× CSS-pixel gameplay scale, supports 0.5×, 0.75×, 1.18× and inspection zooms, horizontal scrolling without CSS rescaling, and 12 entries per page. Added fixed gun and tank wrecks, all vegetation families, environmental prop wrecks, seven structure families in heavy damage/collapsed/flattened states and five salvage tiers. Unit Lab exposes crushed gun, casualty modes, and Kodiak/Bastion destruction selectors. Corrected Colossus crushed label: weight 3 plus dash can meet threshold 4; player wreck crush remains preview-only. No changes to crush rules.
+- Two inline scripts compile; all 144 prior long embedded payloads preserved in order; 51 isolated mock assertions passed (dimensions, transparency, dispatch, caching, tier sizes and labels). No live browser rendering, visual owner approval, Android benchmark or verified Pages publication. Minor procedural FX and terrain details are intentional and not part of a blanket art replacement.
+
+**Next atomic task:** verify live wreck/salvage rendering at combat scale and address only actual visual defects; then infantry navigation around structures. Continue combined-arms AI afterward. Weapon debris deferred by owner.
 
 ## v0.11.59 — Kodiak and Bastion wrecks (provisional)
 
