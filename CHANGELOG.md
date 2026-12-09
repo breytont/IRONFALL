@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.68 — mobile command deck (provisional)
+
+- Independent landscape menu panes; 44px minimum touch targets, fixed footer, compact zone choices and two-column wide-landscape selectors. Compact portrait chassis grid and footer.
+- Preserve active detail scroll during repeat purchases and repairs; sticky landscape weapon/modification tabs. No gameplay or asset changes.
+- Representative Chromium layout fixture: seven menu scenarios at eight viewports; tested mobile footer visibility, horizontal overflow and touch target sizes. Full-source browser harness added but not executed; physical Android and Pages verification remain pending.
+
 ## v0.11.67 — compact command deck (provisional)
 
 - Hangar Operation combines all five chassis and both starting zones on one page, with a focused chassis dossier, locked chassis preview, explicit deployment target and fixed action bar. Research and Settings/Asset Lab remain separate secondary views.

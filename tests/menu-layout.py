@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Full-source Chromium menu regression. Run: python tests/menu-layout.py
+Requires Python playwright + Chromium (playwright install chromium).
+No test hooks or save changes are written to the production game.
+"""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import os
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = (ROOT / "index.html").read_text(encoding="utf-8")
+ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
+assert SOURCE.count(ANCHOR) == 1, "Update the test-only insertion anchor"
+HOOK = """});
+window.__menuTest={
+ openRefit(){
+  startRun();p.weapons=['machine','heavy','missile'].map(id=>({id,lv:6,cd:0}));
+  wave=8;scrap=2000;p.hp=Math.max(1,p.maxhp-50);
+  meta.perks.aps=1;meta.perks.smoke=1;meta.perks.repairKit=1;meta.perks.jammer=1;
+  objectiveRewards=2;offerWave=-1;shop();
+ },
+ stats(){return {selected,startMap,state,scrap,hp:p?.hp,level:p?.weapons.find(w=>w.id==='heavy')?.lv,cores:meta.cores}}
+};
+menu();const inspectID=new URLSearchParams(location.search).get('inspect');"""
+HTML = SOURCE.replace(ANCHOR, HOOK)
+ACTIVE = ".cd-view:not([hidden])"
+SIZES = [(856,384),(740,360),(640,320),(568,320),(390,844),(360,640),(320,568),(1280,720)]
+MEASURE = """() => {
+ const panel=document.querySelector('#panel'),body=panel.querySelector('.cd-body'),
+ footer=panel.querySelector('.cd-footer'),view=body.querySelector('.cd-view:not([hidden])');
+ const shown=e=>e.getClientRects().length>0;
+ const buttons=[...panel.querySelectorAll('button')].filter(shown);
+ const panes=[...view.querySelectorAll('.cd-browser>.cd-index,.cd-browser>.cd-detail,.cd-zone')].filter(shown);
+ return {footer:footer.getBoundingClientRect().bottom,
+ minButton:Math.min(...buttons.map(e=>e.getBoundingClientRect().height)),
+ horizontal:Math.max(...[panel,body,view,...panes].map(e=>e.scrollWidth-e.clientWidth)),
+ outerScroll:body.scrollHeight-body.clientHeight};
+}"""
+
+def run():
+ server=ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+ Thread(target=server.serve_forever,daemon=True).start()
+ url=f"http://127.0.0.1:{server.server_port}/index.html?menu-test=1"
+ try:
+  with sync_playwright() as pw:
+   exe=os.environ.get("CHROMIUM_EXECUTABLE")
+   browser=pw.chromium.launch(**({"executable_path":exe} if exe else {}))
+   for w,h in SIZES:
+    mobile=w<1000
+    context=browser.new_context(viewport={"width":w,"height":h},has_touch=mobile,is_mobile=mobile)
+    page=context.new_page()
+    errors=[]
+    page.on("pageerror",lambda err: errors.append(str(err)))
+    page.route(url,lambda route: route.fulfill(status=200,content_type="text/html",body=HTML))
+    page.add_init_script("localStorage.setItem('ironfall.v1', JSON.stringify({cores:100,best:0,perks:{}}))")
+    page.goto(url)
+    page.locator(".cd-nav").wait_for()
+    def tap(selector):
+     target=page.locator(selector)
+     if mobile: target.tap()
+     else: target.click()
+    def nav(name):
+     tap(f".cd-nav button:text-is('{name}')")
+    def check(name):
+     m=page.evaluate(MEASURE)
+     assert m["footer"]<=h+1,(w,h,name,m)
+     assert m["horizontal"]<=1,(w,h,name,m)
+     if mobile: assert m["minButton"]>=43.5,(w,h,name,m)
+     if 560<=w and h<=530: assert m["outerScroll"]<=1,(w,h,name,m)
+     assert not errors,(w,h,name,errors)
+    def stats(): return page.evaluate("window.__menuTest.stats()")
+    check("operation")
+    tap(ACTIVE+" [data-cd-item=scout]"); assert stats()["selected"]=="scout"
+    tap(ACTIVE+" [data-cd-item=marksman]"); assert stats()["selected"]=="scout"
+    tap(ACTIVE+" [data-startmap=desert]"); assert stats()["startMap"]=="desert"
+    nav("Research");check("research")
+    tap(ACTIVE+" [data-tab=Technology]");check("technology")
+    tap(ACTIVE+" [data-cd-item=marksman]")
+    tap(ACTIVE+" [data-meta=marksman]")
+    nav("Operation");tap(ACTIVE+" [data-cd-item=marksman]");assert stats()["selected"]=="marksman"
+    nav("Settings");check("settings")
+    page.evaluate("window.__menuTest.openRefit()");check("weapons")
+    tap(ACTIVE+" [data-cd-item=heavy]")
+    previous=stats()["level"];tap(ACTIVE+" [data-weapon=heavy]")
+    assert stats()["level"]==previous+1
+    assert page.locator(ACTIVE+" [data-cd-item=heavy]").get_attribute("aria-pressed")=="true"
+    tap(ACTIVE+" .cd-browser>.cd-detail>div:not([hidden]) .cd-weapon-tabs button:text-is('Modifications')")
+    check("mods")
+    tap(ACTIVE+" [data-mod='heavy:cycle']")
+    assert page.locator(ACTIVE+" .cd-browser>.cd-detail>div:not([hidden]) .cd-weapon-tabs button:text-is('Modifications')").get_attribute("aria-pressed")=="true"
+    nav("Chassis");check("chassis")
+    tap(ACTIVE+" [data-cd-item=hull]");tap(ACTIVE+" [data-up=hull]")
+    nav("Auxiliary & R&D");check("support")
+    tap(ACTIVE+" [data-cd-item=aps]");tap(ACTIVE+" [data-aux=aps]")
+    assert not errors,errors
+    before=stats()["hp"];tap("#repair");assert stats()["hp"]>before
+    tap("#next");assert stats()["state"]=="route"
+    print(f"PASS {w}x{h}")
+    context.close()
+   browser.close()
+ finally:
+  server.shutdown();server.server_close()
+
+if __name__=="__main__": run()

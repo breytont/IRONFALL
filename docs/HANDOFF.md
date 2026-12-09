@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.67 COMMAND DECK (source; Pages publication unverified)
+**Playable build:** v0.11.68 MOBILE COMMAND DECK (source; Pages publication unverified)
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -29,6 +29,16 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.68 — mobile command deck (provisional)
+
+- Short landscape: independent scroll panes for selectors, details and deployment zones; navigation and primary actions stay fixed. Wider landscape refit/research selectors use two columns. Weapon/modification tabs remain accessible while reading long details. All command deck button targets are at least 44 CSS px on tested mobile fixture sizes.
+- Deployment choices are full-card buttons with map names, descriptions and reward/selection status. Portrait chassis selector uses three columns, compact art and a single vertical content scroll. Mobile refit footer keeps scrap, HP, mounts and salvage policy; weapon names remain in the Weapons selector (desktop footer retains names). Preserve current view/item/mode scroll on purchases and repairs, reset detail scroll on item or mode change. No gameplay, art, save format or simulation changes.
+- Validation: both source scripts compile; all 138 embedded payloads unchanged in the UI change. Local Chromium/Playwright representative DOM/CSS layout fixture: 7 menu scenarios × 8 viewports (856×384, 740×360, 640×320, 568×320, 390×844, 360×640, 320×568, 1280×720), before/after. In the revised fixture, all mobile buttons ≥44px, footer visible, no horizontal overflow, no whole-body scrolling on tested landscape screens. Long details and narrow portrait still scroll. The fixture approximates the actual rendered markup; the full production game could not be downloaded into the browser runtime (network unavailable). No real Android touch or FPS test and no live Pages verification.
+- Added full-source Chromium regression harness `python tests/menu-layout.py` (requires Playwright + Chromium), including locked/unlocked chassis, map selection, research, three mounts, modification, hull upgrade, auxiliary, repair and next sector. Harness has not been executed against the production source in this environment; treat it as unverified until run.
+- UI source: [ae5011d](https://github.com/breytont/IRONFALL/commit/ae5011d5fce07729b4187973e99197d674f446e0).
+
+**Next atomic task:** run the full-source browser harness and Android landscape/portrait smoke test; verify actual settings, maximum loadout, research and purchase scroll retention and adjust observed issues. Then resume phase 5 live combat evaluation. Do not treat layout fixture results as full-game or physical-device validation.
 
 ## v0.11.67 — compact command deck (provisional)
 
