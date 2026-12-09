@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
-**Last updated:** 2026-12-08  
-**Playable build:** v0.11.66 BATTLEFIELD TACTICS (source; Pages publication unverified)
+**Last updated:** 2026-12-09  
+**Playable build:** v0.11.67 COMMAND DECK (source; Pages publication unverified)
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -29,6 +29,17 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.67 — compact command deck (provisional)
+
+- Hangar Operation combines all five chassis and both starting zones on one page, with a focused chassis dossier, locked chassis preview, explicit deployment target and fixed action bar. Research and Settings/Asset Lab remain separate secondary views.
+- Field refit shows equipped weapons first, one focused weapon at a time, with overview and modification paths together; chassis and auxiliary/experimental systems use the same index/detail pattern. Scrap, hull, equipped mounts, salvage policy, repair and next wave/sector remain visible. Selection survives purchases and resets for a new wave. Original purchase, refund, repair, research and deployment handlers remain in use except chassis selection, which retains the same unlock guard and directly updates the selected ID.
+- Responsive compact landscape layout; only the content area can scroll as a fallback for unusually small viewports, long content or portrait. No balance, art, simulation or persistence changes.
+- Validation: both inline scripts compile; all 138 contiguous base64-like payloads of 1,000+ characters match main byte-for-byte; isolated mocked-DOM UI integration passed 24 assertions for selection, locked chassis, deployment, research, refund, Asset Lab, weapon/modification selection persistence and purchase/repair/advance callbacks. Actual browser layout, mobile touch, gameplay and Pages publication not verified.
+
+**Source:** compact command deck commit [48e271a](https://github.com/breytont/IRONFALL/commit/48e271af0bd74e01143ade6804cb03b877ba1251).
+
+**Next atomic task:** verify the new menu layout on desktop and Android landscape/portrait, including long weapon detail, locked chassis, maximum loadout, research and auxiliary/experimental purchases. Continue the existing AI phase 5 live combat verification after the interface pass. Adjust measured overflow before expanding scope.
 
 ## v0.11.66 — AI phase 5: tactical battlefield composition (provisional)
 
