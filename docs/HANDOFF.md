@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.64 COMBINED ARMS (source; Pages publication unverified)
+**Playable build:** v0.11.65 COMBINED ARMS (source; Pages publication unverified)
+**Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
 **Latest infantry tactics source:** [b39c88a](https://github.com/breytont/IRONFALL/commit/b39c88a399a9966d5fa762add47fac0a0acbc56a) — phase 2A; both isolated regression suites passed; browser/device/Pages pending.
@@ -28,6 +29,15 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.65 — AI phase 4: encounter diversity, veterans and boss escorts (provisional)
+
+- Waves 8 and 12 reserve existing armored units, a non-charge infantry squad and light/air support for separate boss-led packets. The Colossus now qualifies as a phase 3 armor anchor. The second final-wave boss gets a mech and VTOL escort when available; no new boss weapons, health, rewards or roster counts.
+- Ordinary wave 5+ plans with sufficient remaining units randomly select one spearhead, rapid-response column or mech counterattack after the standard mixed formations. Special onslaught, mechanized and air-superiority identities and total original scheduled delay budget remain intact.
+- From wave 6, selected individual veterans gain 20% HP for squad leaders or 25% for vehicles and a 12% shorter weapon cooldown; elite air controllers gain 20% HP and request a second marked strike 1.4s later, offset up to 220 units. Second strike is skipped if fewer than 175 units of separation are possible. No change to attack damage, global armor, baseline units or scrap. At most six promotions on wave 12, one per selected descriptor, with provisional painted gold hull/uniform marks rather than overhead labels.
+- Both scripts compile; 119 original long quoted base64-like payloads unchanged. Isolated regression suites: 56,088 encounter checks across 2,160 seeded wave plans, 23 combined-arms, 32 vehicle, 175 infantry tactical and 16,650 navigation assertions. Real combat, visual distinction, balance, Android and Pages publication remain unverified.
+
+**Next atomic task:** verify phases 1–4 in real desktop and Android combat; compare early and late difficulty, veteran readability, air strike overlap and boss escort arrival timing. Tune observed defects before phase 5 battlefield composition (distinct tactical terrain, approach lanes, cover and objective placement). Do not assume synthetic regression tests establish game balance.
 
 ## v0.11.64 — AI phase 3: persistent combined-arms coordination (provisional)
 
