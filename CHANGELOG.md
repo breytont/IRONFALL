@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.62 — AI phase 2A: individual infantry tactics (provisional)
+
+- Non-charge riflemen and leaders now use bounded role-specific movement decisions: different engagement distances, timed lateral flanks, line-of-sight repositioning, temporary low-health disengagement with cover seeking and return to combat. Formation approach remains when distant. Rocket infantry seek firing lanes and preserve the existing 1.25s telegraphed lock; radio operators select concealed, collision-valid cover and retain independent air support, jamming and emergency retreat. Charge squads and mortar screen formation movement retain their previous intent; deployed mortar timing is unchanged.
+- Direct infantry fire checks current projectile geometry (including rotated buildings and parked vehicles), with staggered retry delay when obstructed; destroyed props and bushes do not block enemy fire. Cover targets invalidate on destruction. Five tactical evaluations per simulation step, staggered decisions and bounded candidate sets; existing phase 1 path budget remains independent. No weapon, enemy-stat, spawn, reward or artwork changes.
+- Source scripts compile and 144 embedded artwork payloads preserved. Isolated JS harnesses: 175 tactical assertions, 16,650 navigation assertions, including 24/24 crowd clearance. Browser/device balance, mobile performance and Pages publication unverified. Further individual vehicle/mech behavior and mortar escort coordination remain open.
+
 ## v0.11.61 — AI phase 1: infantry navigation (provisional)
 
 - Shared infantry navigation intercepts ordinary squad movement and specialist groundMove, including retreat/death-sequence movement. Existing role movement intent, attack timing, stats, formation composition and non-infantry movement are retained. Uses a local 24-unit eight-neighbor A* grid (11 cells from origin), exact swept-circle/rounded oriented rectangle tests for structures and parked cars, original .8 radius for other solid props, and existing prop collision grid. Dead props/bushes are nonblocking; valid cached detours can be abandoned when a direct route opens. Ordered enemy separation retains each original path's radius/strength but rejects pushes into obstacles.
