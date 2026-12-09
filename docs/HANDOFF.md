@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.62 COMBINED ARMS (source; Pages publication unverified)
+**Playable build:** v0.11.63 COMBINED ARMS (source; Pages publication unverified)
+**Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
 **Latest infantry tactics source:** [b39c88a](https://github.com/breytont/IRONFALL/commit/b39c88a399a9966d5fa762add47fac0a0acbc56a) — phase 2A; both isolated regression suites passed; browser/device/Pages pending.
 **Latest navigation source:** [5c5da18](https://github.com/breytont/IRONFALL/commit/5c5da18c998abf7657b043b0fbf4bd6b745c7c99) — shared infantry obstacle navigation; isolated tests passed, browser/device/Pages pending.
 **Latest artwork source:** [0077477](https://github.com/breytont/IRONFALL/commit/0077477023f5898bc28358e8f9227dc3f7038f01) — final cleanup, source/mock validation passed; live visual/Pages pending.
@@ -26,6 +27,15 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.63 — AI phase 2B: individual vehicle tactics (provisional)
+
+- Light vehicles alternate approach, lateral attack pass and breakaway; tanks hold clear firing lanes, shift when obstructed and reverse with their hull front toward the threat. Standard enemy mechs strafe and perform short committed lateral dashes (0.38s, 2.05x movement, staggered cooldown, clearance probe, no invulnerability or damage bonus), then recover. Siege Colossus alternates advance, siege hold, lateral shift and close pressure.
+- APCs prefer a clear rear deployment location, with a 5.6s maximum approach before unloading; retain the original squad makeup and unload timing, then withdraw briefly and return to fire support. VTOLs retain warning and attack duration and add a short breakaway and alternate approach sides inside the original randomized cooldown. Light vehicles, tanks and APCs check direct-fire obstruction before firing; enemy mech/boss mount aiming and volleys remain unchanged.
+- Four shared vehicle tactical probe slots per simulation step, with staggered cached local steering. Existing physical contact, prop damage, spawn schedules, enemy stats, rewards and artwork remain unchanged. Local steering is not global vehicle pathfinding, and movement/armor facing changes can affect effective difficulty. No additional boss weapons or abilities introduced.
+- Both inline scripts compile; 144 embedded art payloads unchanged. Isolated JS harnesses: 32 vehicle assertions (including mocked APC and VTOL transitions), 175 infantry tactical and 16,650 navigation assertions. Browser combat, Android frame rate, visual acceptance and Pages publication remain unverified.
+
+**Next atomic task:** live-test phase 1 and 2 combat in open/urban terrain and on Android; address actual defects. Then phase 3 persistent combined-arms coordination (armor/infantry escort, APC/VTOL support, mortar screens). Avoid new stat changes until behavior is evaluated. Boss encounter variety remains phase 4.
 
 ## v0.11.62 — AI phase 2A: individual infantry tactics (provisional)
 
