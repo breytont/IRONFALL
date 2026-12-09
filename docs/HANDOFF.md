@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.60 COMBINED ARMS (source; Pages publication unverified)
+**Playable build:** v0.11.61 COMBINED ARMS (source; Pages publication unverified)
+**Latest AI source:** [5c5da18](https://github.com/breytont/IRONFALL/commit/5c5da18c998abf7657b043b0fbf4bd6b745c7c99) — shared infantry obstacle navigation; isolated tests passed, browser/device/Pages pending.
 **Latest artwork source:** [0077477](https://github.com/breytont/IRONFALL/commit/0077477023f5898bc28358e8f9227dc3f7038f01) — final cleanup, source/mock validation passed; live visual/Pages pending.
 **Latest wreck source:** [e273c1c](https://github.com/breytont/IRONFALL/commit/e273c1cd6db44157191ba729f12a178d43adeefa) — Kodiak and Bastion, source and mock validation passed; live visual/Pages pending.
 **Latest UI source:** [8e045d4](https://github.com/breytont/IRONFALL/commit/8e045d4ae13105faa338d9664a62d95a93124546) — command interface; syntax and asset preservation checks passed; browser/Pages pending.  
@@ -24,6 +25,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.61 — AI phase 1: infantry navigation (provisional)
+
+- Shared infantry navigation intercepts ordinary squad movement and specialist groundMove, including retreat/death-sequence movement. Existing role movement intent, attack timing, stats, formation composition and non-infantry movement are retained. Uses a local 24-unit eight-neighbor A* grid (11 cells from origin), exact swept-circle/rounded oriented rectangle tests for structures and parked cars, original .8 radius for other solid props, and existing prop collision grid. Dead props/bushes are nonblocking; valid cached detours can be abandoned when a direct route opens. Ordered enemy separation retains each original path's radius/strength but rejects pushes into obstacles.
+- Three searches maximum per simulation step, 180 expanded nodes per search, staggered ~0.2–0.3s checks, 0.45s+ retry and 5s path lifetime. Local horizon and grid granularity can still fail on very large or narrow routes; this is not global navigation or a measured mobile speedup. Formation goals inside obstacles and units deliberately holding fire behind cover still need tactical work.
+- Both inline scripts compile; all 144 long embedded payloads unchanged. 16,650 isolated geometry/movement assertions passed, including clear movement, rotated and connected structures, U-shaped enclosure, parked vehicles, bushes, map edges, destruction, separation and a 24/24 soldier congestion case. Regression harness: `node tests/infantry-navigation.cjs` (same extracted source/test logic executed in isolated JS; not a full browser run). No Android or browser gameplay test. Pages publication unverified. Artwork visual validation remains open.
+
+**Next atomic task:** live-test infantry navigation under dense urban combat and check prior wreck/salvage visuals; fix actual defects. Then begin phase 2 with distinct infantry tactics (cover, flanking and line-of-sight-aware repositioning), followed by other roles and persistent combined-arms coordination. Do not increase enemy stats as a substitute for AI. Weapon debris deferred by owner.
 
 ## v0.11.60 — Final artwork cleanup (provisional)
 
