@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.58 COMBINED ARMS (source; Pages publication unverified)
+**Playable build:** v0.11.59 COMBINED ARMS (source; Pages publication unverified)
+**Latest wreck source:** [e273c1c](https://github.com/breytont/IRONFALL/commit/e273c1cd6db44157191ba729f12a178d43adeefa) — Kodiak and Bastion, source and mock validation passed; live visual/Pages pending.
 **Latest UI source:** [8e045d4](https://github.com/breytont/IRONFALL/commit/8e045d4ae13105faa338d9664a62d95a93124546) — command interface; syntax and asset preservation checks passed; browser/Pages pending.  
 **Latest tank wreck source:** [cd6fe20](https://github.com/breytont/IRONFALL/commit/cd6fe20210dafdcbd3c5e4a3fb949e31c380fe43) — source-derived tank wrecks; static checks passed; browser/Pages pending.
 **Latest APC wreck source:** [14b6905](https://github.com/breytont/IRONFALL/commit/14b69057141f129b729ffc92dbd785c3610c7066) — source-derived APC wrecks; static checks passed; browser/Pages pending.
@@ -22,6 +23,13 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.59 — Kodiak and Bastion wrecks (provisional)
+
+- Both remaining player chassis now have separate destroyed/crushed torso and independent leg textures derived from their approved source art. Kodiak has a forward breach and torn right foot; Bastion has a central armor rupture and failed left joint. Retain original component proportions and r/20 geometry, with stored torso heading and chassis-specific collapsed poses. Twelve lazily cached canvases maximum across both chassis and states; combat, Unit Lab component inspection and Scale Lab share the renderer. Direct Kodiak and Bastion previews added. Crushed player states are preview-only under existing crush rules. Equipped weapon debris remains deferred. No living art, stats, collision or mechanics changes.
+- 96 source and isolated mock assertions passed, including both inline script syntax checks, exact preservation of all 144 long embedded payloads, readiness fallback, cache bounds, alpha, body geometry and dispatch. No live browser, visual approval, Android benchmark or verified Pages publication; source-derived procedural damage is provisional, not new standalone artwork.
+
+**Next atomic task:** audit and integrate equipped weapon wreckage where appropriate, then review all wrecks at combat scale before infantry navigation and combined-arms AI.
 
 ## v0.11.58 — Vanguard wrecks (provisional)
 
