@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.69 — terrain continuity (provisional)
+
+- Replaced the live ground and road repeating textures with deterministic non-periodic world-space noise, retaining biome colors. Ground has bounded subtle luminance variation; road grain is a low-alpha neutral overlay clipped to the original road geometry. District rectangles and outline strokes are replaced with feathered elliptical tints; parking, road markings, tactical composition, props, lighting and gameplay are unchanged. The Road Lab shares the revised renderer. Two half-resolution surface canvases are reused; the existing preset-scaled terrain cache remains the only per-frame terrain draw.
+- Both inline scripts compile; all 138 existing long embedded payloads unchanged. Isolated pixel tests passed 1,216,812 assertions across six biomes at 360×260 samples (opacity, bounded contrast, deterministic red channel, mean tone, old 192-world-unit offset non-repetition) and road alpha. No browser pixel review, physical Android benchmark or live Pages verification.
+
 ## v0.11.68 — mobile command deck (provisional)
 
 - Independent landscape menu panes; 44px minimum touch targets, fixed footer, compact zone choices and two-column wide-landscape selectors. Compact portrait chassis grid and footer.

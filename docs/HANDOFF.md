@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.68 MOBILE COMMAND DECK (source; Pages publication unverified)
+**Playable build:** v0.11.69 TERRAIN CONTINUITY (source; Pages publication unverified)
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -29,6 +29,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.69 — terrain continuity (provisional)
+
+- Replaced the live ground and road repeating textures with deterministic non-periodic world-space noise, retaining biome colors. Ground has bounded subtle luminance variation; road grain is a low-alpha neutral overlay clipped to the original road geometry. District rectangles and outline strokes are replaced with feathered elliptical tints; parking, road markings, tactical composition, props, lighting and gameplay are unchanged. The Road Lab shares the revised renderer. Two half-resolution surface canvases are reused; the existing preset-scaled terrain cache remains the only per-frame terrain draw.
+- Both inline scripts compile; all 138 existing long embedded payloads unchanged. Isolated pixel tests passed 1,216,812 assertions across six biomes at 360×260 samples (opacity, bounded contrast, deterministic red channel, mean tone, old 192-world-unit offset non-repetition) and road alpha. No browser pixel review, physical Android benchmark or live Pages verification.
+- Source: [4f07438](https://github.com/breytont/IRONFALL/commit/4f074381633cb2ae673f105f12ebeca9a7dbc801).
+
+**Next atomic task:** inspect forest, desert and urban terrain in actual combat at normal zoom and mobile Performance mode; check camera movement, district transitions, and road readability. Then resume pending menu/AI live validation.
 
 ## v0.11.68 — mobile command deck (provisional)
 
