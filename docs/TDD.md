@@ -378,3 +378,11 @@ The second script's commandDeck67 wrapper composes the already-bound base menu/s
 ## v0.11.71 — combat bank (provisional)
 
 `IronfallAudio.play` resolves registered samples first, then original combat PCM, then legacy presets. Nine combat IDs, three deterministic variants each, lazily rendered at 24 kHz into the existing bounded cache. Each report consumes one voice; bus, priority, mute and voice limit retained. Blast and enemy distance gain applied once in new path. Legacy layers remain as compatibility fallback. Sound Lab uses the same IDs. No third-party recordings or music. Browser/device listening and performance unverified.
+
+
+## v0.11.72 — mechanical audio (provisional)
+
+- Six original mechanical effects (light/medium/heavy footsteps, crush debris, dash thrusters and structure ram), 18 deterministic PCM variants. Weight-specific impact and actuator layers, movement-linked gait events, spatial enemy footsteps without double distance attenuation, bounded mixer and fallback retained. Sound Lab auditions the same bank. No gameplay or art changes; no paid assets.
+- Isolated JS validation: 326 assertions using mock AudioContext, 3 inline scripts compile, 138 long embedded spans unchanged. No real audio audition, physical Android profiling or Pages verification.
+
+Mechanical bank shares the 24 kHz cache and voice pool. Gait contact is still displacement-driven; player contact priority 3, spatial enemy contact priority 1. Structure ram uses existing damage cadence and plays only for the player during combat; crushing aggregates within a movement update. Legacy fallback retained for gait, crush and dash. No continuous movement loops yet.

@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.72 — mechanical audio (provisional)
+
+- Six original mechanical effects (light/medium/heavy footsteps, crush debris, dash thrusters and structure ram), 18 deterministic PCM variants. Weight-specific impact and actuator layers, movement-linked gait events, spatial enemy footsteps without double distance attenuation, bounded mixer and fallback retained. Sound Lab auditions the same bank. No gameplay or art changes; no paid assets.
+- Isolated JS validation: 326 assertions using mock AudioContext, 3 inline scripts compile, 138 long embedded spans unchanged. No real audio audition, physical Android profiling or Pages verification.
+
 ## v0.11.71 — combat sound bank (provisional)
 
 - Original layered PCM for six player weapons, explosions, enemy rifles and armor fire: 27 deterministic variations, per-class gain, transient/body/action/exhaust layers and short reflections. One cached voice per report; existing priority cap, settings and fallback remain. Spatial blast/enemy attenuation applied once. Sound Lab uses the same bank. No paid or third-party audio; these are synthesized, not recordings. Music and movement effects unchanged.
