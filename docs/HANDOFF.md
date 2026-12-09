@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.70 AUDIO FOUNDATION (source; Pages publication unverified)
-**Latest audio source:** [62113aeb](https://github.com/breytont/IRONFALL/commit/62113aeb4d60442c50197b7e6cb11b350bf1b74c) — phases 1–2 provisional; isolated tests passed; actual browser audio and Pages pending.
+**Playable build:** v0.11.71 COMBAT AUDIO (source; Pages publication unverified)
+**Latest audio source:** [cb7c6cf](https://github.com/breytont/IRONFALL/commit/cb7c6cf4abfdf3c691db01ee0e8e41a1733e84c7) — phase 3 provisional; isolated tests passed; actual browser audio and Pages pending.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -30,6 +30,13 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.71 — combat sound bank (provisional)
+
+- Original layered PCM for six player weapons, explosions, enemy rifles and armor fire: 27 deterministic variations, per-class gain, transient/body/action/exhaust layers and short reflections. One cached voice per report; existing priority cap, settings and fallback remain. Spatial blast/enemy attenuation applied once. Sound Lab uses the same bank. No paid or third-party audio; these are synthesized, not recordings. Music and movement effects unchanged.
+- Isolated JS validation: 220 checks, including existing mixer and new PCM assertions; game and Sound Lab scripts compile; 138 long embedded spans unchanged. Browser listening, Android performance and Pages publication pending.
+
+**Next atomic task:** audition weapon differentiation, blast weight, relative levels and mobile voice behavior; tune against recorded/CC0 alternatives if needed. Then phase 4 mechanical movement and environmental impacts; original adaptive metalcore remains a later phase. No actual playback audition in this session.
 
 ## v0.11.70 — audio foundation and Sound Lab (provisional)
 

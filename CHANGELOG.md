@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.71 — combat sound bank (provisional)
+
+- Original layered PCM for six player weapons, explosions, enemy rifles and armor fire: 27 deterministic variations, per-class gain, transient/body/action/exhaust layers and short reflections. One cached voice per report; existing priority cap, settings and fallback remain. Spatial blast/enemy attenuation applied once. Sound Lab uses the same bank. No paid or third-party audio; these are synthesized, not recordings. Music and movement effects unchanged.
+- Isolated JS validation: 220 checks, including existing mixer and new PCM assertions; game and Sound Lab scripts compile; 138 long embedded spans unchanged. Browser listening, Android performance and Pages publication pending.
+
 ## v0.11.70 — audio foundation (provisional)
 
 - Shared bounded PCM effect mixer, sample-bank API, spatial filtering/panning, priority stealing, common compressor and existing mute/volume compatibility. Legacy fallback retained; old adaptive music remains for now.
