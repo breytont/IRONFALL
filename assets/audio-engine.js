@@ -36,7 +36,7 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
  const output=ctx.createDynamicsCompressor();
  output.threshold.value=-14;output.knee.value=18;output.ratio.value=5;output.attack.value=.004;output.release.value=.18;output.connect(ctx.destination);
  const cache=new Map(),samples=new Map(),voices=new Set();
- let muted=false,serial=0,peak=0,dropped=0;
+ let muted=false,serial=0,variationSeed=82731,peak=0,dropped=0;
  function remove(v,stop=false){if(!voices.delete(v))return;if(stop)try{v.source.stop()}catch(_){}for(const n of v.nodes)try{n.disconnect()}catch(_){}}
  function playBuffer(buffer,{bus=output,gain=1,pan=0,cutoff=18000,priority=1,rate=1}={}){
   if(muted||ctx.state!=='running'||!buffer||!Number.isFinite(gain)||gain<=.001)return false;
@@ -58,7 +58,7 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
  function legacy(profile,options={}){
   if(muted||ctx.state!=='running')return false;
   const [f,end,len,vol,noise,cut,type='triangle']=profile;
-  const variant=serial++%3;
+  variationSeed^=variationSeed<<13;variationSeed^=variationSeed>>>17;variationSeed^=variationSeed<<5;const variant=(variationSeed>>>0)%3;
   const key=[f,end,len,noise,cut,type,variant].join('/');
   let buffer=cache.get(key);
   if(!buffer){buffer=render(ctx,profile,123457+variant*74891);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
