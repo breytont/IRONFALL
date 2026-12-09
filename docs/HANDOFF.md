@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-09  
 **Playable build:** v0.11.72 MECHANICAL AUDIO (source; Pages publication unverified)
-**Latest audio source:** [cb7c6cf](https://github.com/breytont/IRONFALL/commit/cb7c6cf4abfdf3c691db01ee0e8e41a1733e84c7) — phase 3 provisional; isolated tests passed; actual browser audio and Pages pending.
+**Latest audio source:** [0661662](https://github.com/breytont/IRONFALL/commit/06616629777a58408d7c15a140b6f61f90aee412) — phase 4 mechanical audio; isolated tests passed; actual browser audio and Pages pending.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
