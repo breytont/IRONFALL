@@ -469,8 +469,8 @@ function vehLane(e,h,len){
 }
 function vehSteer(e,h,mode){
  const t=e.veh63||(e.veh63={next:-Infinity}),len=e.id==='boss'?82:70;
- if(elapsed>=(t.steerAt??-Infinity)&&vehTacSlot()){
-  t.steerAt=elapsed+.32+(e.uid%5)*.045;t.steer=0;
+ if((elapsed>=(t.steerAt??-Infinity)||t.steerMode!==mode||Math.cos(h-(t.steerHeading??h))<.7)&&vehTacSlot()){
+  t.steerAt=elapsed+.32+(e.uid%5)*.045;t.steer=0;t.steerMode=mode;t.steerHeading=h;
   if(!vehLane(e,h,len)){
    const side=e.flank||1;
    for(const offset of [side*.55,-side*.55,side*1.05,-side*1.05,side*1.55,-side*1.55]){
@@ -479,7 +479,7 @@ function vehSteer(e,h,mode){
    // No clear local route: let the existing collision/structure damage system handle contact.
   }
  }
- return h+(t.steer||0);
+ return h+(t.steerMode===mode&&Math.cos(h-(t.steerHeading??h))>=.7?(t.steer||0):0);
 }
 function vehOrder(e,b,d,a,dt){
  const t=e.veh63||(e.veh63={next:-Infinity}),side=e.flank||1;
@@ -497,12 +497,12 @@ function vehOrder(e,b,d,a,dt){
    else if(vehTacSlot()){t.mode=infTacLOS(e,p,4)?'hold':'shift';t.next=elapsed+.7}
    else t.next=elapsed+.08;
   }else if(e.id==='mech'){
-   if(d>b.range*1.05){t.mode='approach';t.next=elapsed+.65}
+   if(t.mode==='dash'){t.mode='recover';t.next=elapsed+.75}
+   else if(d>b.range*1.05){t.mode='approach';t.next=elapsed+.65}
    else if(d<b.range*.52){t.mode='evade';t.next=elapsed+.85}
-   else if(t.mode==='dash'){t.mode='recover';t.next=elapsed+.75}
    else if(elapsed>=t.dashReady&&vehTacSlot()){
     const sign=(e.uid+t.cycle)%2?side:-side,h=a+sign*(d<b.range*.70?1.9:1.30);
-    if(vehLane(e,h,Math.min(140,b.speed*1.4))){t.mode='dash';t.dashHeading=h;t.next=elapsed+.38;t.dashReady=elapsed+4.8+(e.uid%5)*.43}
+    if(vehLane(e,h,b.speed*2.05*.38*1.4*(e.aggression||1)+e.r)){t.mode='dash';t.dashHeading=h;t.next=elapsed+.38;t.dashReady=elapsed+4.8+(e.uid%5)*.43}
     else {t.mode='strafe';t.next=elapsed+.7;t.dashReady=elapsed+.8}
    }else {t.mode='strafe';t.next=elapsed+.95+(e.uid%5)*.15;if(t.cycle%2===0)e.flank=-side}
   }else if(e.id==='boss'){
