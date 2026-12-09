@@ -118,7 +118,7 @@
 #panel .cd-footer .cd-status strong{color:#f3ce8b;font-size:15px}
 #panel .cd-footer button{flex-shrink:0}
 #panel .cd-footer .primary{min-width:145px}
-#panel .cd-weapon-tabs{display:flex;gap:5px}#panel .cd-weapon-tabs button{flex:1}
+#panel .cd-weapon-tabs{display:flex;gap:5px;margin-bottom:6px}#panel .cd-weapon-tabs button{flex:1}
 #panel .cd-detail .modgroup{padding:8px}
 #panel .cd-detail .modgroup h3{font-size:14px;margin:0 0 6px}
 #panel .cd-detail .modgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -147,7 +147,7 @@
  #panel .cd-detail .mech .stats span{padding:2px 4px}
  #panel .cd-zone .ui53-map{display:none}
  #panel .cd-zone .tile button,#panel .cd-detail .tile button,#panel .cd-detail .modtile button{min-height:31px;padding:4px 7px;font-size:12px}
- #panel .cd-detail .ui53-weapon{height:39px}
+ #panel .cd-detail .ui53-weapon{height:32px}#panel .cd-weapon-tabs{margin-bottom:3px}#panel .cd-detail .tile .cost{font-size:11px}#panel .cd-detail .tile .small{line-height:1.2}#panel .cd-footer .cd-minor:last-child{font-size:10px}
  #panel .cd-detail .modtile{padding:5px;gap:3px}#panel .cd-detail .modtile p{font-size:11px}
  #panel .cd-footer{padding-top:5px;gap:5px}#panel .cd-footer button{min-height:38px;padding:5px 9px;font-size:12px}
  #panel .cd-footer .primary{min-width:112px}#panel .cd-footer .cd-status{font-size:11px}#panel .cd-footer .cd-status strong{font-size:13px}
@@ -3631,8 +3631,8 @@ const base=menu;menu=function(){
   const deck=make('div','cd-deploy'),mechSide=make('div'),zone=make('div','cd-zone');deck.append(mechSide,zone);mechSide.append(label('01 / Combat chassis'));zone.append(label('02 / Deployment zone'));
   const summary=make('div','cd-status'),action=make('div','cd-footer'),deploy=footer.querySelector('#deploy');action.append(summary,deploy);
   const mechCards=Array.from(grid.querySelectorAll('[data-mech]'));
-  function updateSummary(){const m=MECHS.find(x=>x.id===selected),map=MAPS[startMap];summary.replaceChildren(make('strong','',m.name+' / '+map.name),make('div','cd-minor',meta.cores+' research cores · Best wave '+meta.best+' · 12-wave operation'))}
-  const mechItems=mechCards.map(card=>{const m=MECHS.find(x=>x.id===card.dataset.mech),locked=!!(m.unlock&&!rank(m.unlock));card.style.opacity='1';card.classList.remove('selected');card.removeAttribute('tabindex');const status=make('div','ui53-status',locked?'LOCKED / Research → Technology':'READY FOR DEPLOYMENT');card.prepend(status);return {id:m.id,name:m.name,note:locked?'LOCKED · Technology':m.role,node:card,locked,ready:!locked}});
+  function updateSummary(){const m=MECHS.find(x=>x.id===selected),map=MAPS[startMap];summary.replaceChildren(make('strong','',m.name+' / '+map.name),make('div','cd-minor',meta.cores+' research cores · Best wave '+meta.best+' · 12-wave operation'));deploy.textContent='DEPLOY '+m.name}
+  const mechItems=mechCards.map(card=>{const m=MECHS.find(x=>x.id===card.dataset.mech),locked=!!(m.unlock&&!rank(m.unlock));card.style.opacity='1';card.classList.remove('selected');card.removeAttribute('tabindex');card.onclick=null;card.onkeydown=null;const status=make('div','ui53-status',locked?'LOCKED / Research → Technology':'READY FOR DEPLOYMENT');card.prepend(status);return {id:m.id,name:m.name,note:locked?'LOCKED · Technology':m.role,node:card,locked,ready:!locked}});
   const mechBrowser=indexBrowser(mechItems,selected,(id,user)=>{const item=mechItems.find(x=>x.id===id);if(user&&!item.locked){selected=id;updateSummary()}for(const entry of mechItems){const status=entry.node.querySelector('.ui53-status');if(!entry.locked)status.textContent=entry.id===selected?'SELECTED FOR DEPLOYMENT':'AVAILABLE'}});
   mechSide.append(mechBrowser);updateSummary();
   const maps=parts[0].querySelector('.grid');for(const b of maps.querySelectorAll('[data-startmap]')){const map=MAPS[b.dataset.startmap],card=b.closest('.tile'),preview=make('div','ui53-map');preview.style.setProperty('--map-ground',map.ground);preview.style.setProperty('--map-road',map.road);preview.style.setProperty('--map-grid',map.grid);preview.setAttribute('aria-hidden','true');card.prepend(preview);b.setAttribute('aria-pressed',String(b.dataset.startmap===startMap));b.textContent=b.dataset.startmap===startMap?'Selected':('Select'+(map.reward?' · +'+map.reward+' scrap':''))}
@@ -3649,7 +3649,7 @@ const base=menu;menu=function(){
   screen();const footer=direct('.footer'),parts=sections();if(!footer||parts.length<3)return;
   if(refitWave!==wave){refitWave=wave;refitView='armory';weaponFocus=p.weapons[0]?.id;weaponMode='overview';chassisFocus=null;supportFocus=null}
   const armory=make('div'),chassis=make('div'),support=make('div'),action=make('div','cd-footer'),summary=make('div','cd-status');
-  summary.append(make('strong','',scrap+' scrap'),make('div','',Math.ceil(p.hp)+' / '+p.maxhp+' HP · '+p.weapons.length+'/3 mounts'),make('div','cd-minor',p.weapons.map(w=>WEAPONS[w.id].name+' L'+w.lv).join(' / ')));
+  summary.append(make('strong','',scrap+' scrap'),make('div','',Math.ceil(p.hp)+' / '+p.maxhp+' HP · '+p.weapons.length+'/3 mounts'),make('div','cd-minor',p.weapons.map(w=>WEAPONS[w.id].name+' L'+w.lv).join(' / ')),make('div','cd-minor',wave%4===0?(30+rank('recovery')*5)+'% field salvage recovered on transfer':'Uncollected salvage stays in the field'));
   action.append(summary,footer.querySelector('#repair'),footer.querySelector('#next'));
   const upcoming=SPECIAL_WAVES[wave+1];if(upcoming)armory.append(make('div','cd-encounter','NEXT / '+upcoming.name+' · '+upcoming.brief));
   const cards=Array.from(parts[0].querySelectorAll('[data-weapon]')).map(b=>{
@@ -3661,7 +3661,7 @@ const base=menu;menu=function(){
    showMode('overview',false);
    return {id,name:weapon.name,note:(installed?'LV '+installed.lv+' · ':'')+b.textContent,ready:!b.disabled,node:slot,showMode};
   });
-  armory.append(indexBrowser(cards,weaponFocus,(id,user)=>{if(user&&id!==weaponFocus)weaponMode='overview';weaponFocus=id;cards.find(x=>x.id===id).showMode(weaponMode)}));
+  cards.sort((a,b)=>Number(p.weapons.some(w=>w.id===b.id))-Number(p.weapons.some(w=>w.id===a.id)));armory.append(indexBrowser(cards,weaponFocus,(id,user)=>{if(user&&id!==weaponFocus)weaponMode='overview';weaponFocus=id;cards.find(x=>x.id===id).showMode(weaponMode)}));
   chassis.append(make('div','cd-notice','Hull, armor, movement, damage and recovery · '+MAX_UP+' ranks per system.'),indexBrowser(shopItems(parts[2],'data-up'),chassisFocus,id=>chassisFocus=id));
   const supportItems=parts.slice(3).flatMap(part=>[...shopItems(part,'data-aux'),...shopItems(part,'data-experiment').map(x=>({...x,id:'experiment-'+x.id}))]);
   support.append(make('div','cd-notice','One auxiliary slot · E to activate. Experimental refits use objective rewards.'),indexBrowser(supportItems,supportFocus,id=>supportFocus=id));
