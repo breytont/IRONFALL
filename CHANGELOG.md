@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.67 — compact command deck (provisional)
+
+- Hangar Operation combines all five chassis and both starting zones on one page, with a focused chassis dossier, locked chassis preview, explicit deployment target and fixed action bar. Research and Settings/Asset Lab remain separate secondary views.
+- Field refit shows equipped weapons first, one focused weapon at a time, with overview and modification paths together; chassis and auxiliary/experimental systems use the same index/detail pattern. Scrap, hull, equipped mounts, salvage policy, repair and next wave/sector remain visible. Selection survives purchases and resets for a new wave. Original purchase, refund, repair, research and deployment handlers remain in use except chassis selection, which retains the same unlock guard and directly updates the selected ID.
+- Responsive compact landscape layout; only the content area can scroll as a fallback for unusually small viewports, long content or portrait. No balance, art, simulation or persistence changes.
+- Validation: both inline scripts compile; all 138 contiguous base64-like payloads of 1,000+ characters match main byte-for-byte; isolated mocked-DOM UI integration passed 24 assertions for selection, locked chassis, deployment, research, refund, Asset Lab, weapon/modification selection persistence and purchase/repair/advance callbacks. Actual browser layout, mobile touch, gameplay and Pages publication not verified.
+
 ## v0.11.66 — AI phase 5: tactical battlefield composition (provisional)
 
 - Six map-specific open tactical pockets replace a minority of normal lots: woodland clearing, forward outpost, civic plaza, cargo apron, loading court and defensive position. Destructible cover banks flank a clear access road. No new art, collision rules or stat changes. Road Lab shows site preferences and a pocket close-up.
