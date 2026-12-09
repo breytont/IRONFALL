@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.65 — AI phase 4: encounter diversity, veterans and boss escorts (provisional)
+
+- Waves 8 and 12 reserve existing armored units, a non-charge infantry squad and light/air support for separate boss-led packets. The Colossus now qualifies as a phase 3 armor anchor. The second final-wave boss gets a mech and VTOL escort when available; no new boss weapons, health, rewards or roster counts.
+- Ordinary wave 5+ plans with sufficient remaining units randomly select one spearhead, rapid-response column or mech counterattack after the standard mixed formations. Special onslaught, mechanized and air-superiority identities and total original scheduled delay budget remain intact.
+- From wave 6, selected individual veterans gain 20% HP for squad leaders or 25% for vehicles and a 12% shorter weapon cooldown; elite air controllers gain 20% HP and request a second marked strike 1.4s later, offset up to 220 units. Second strike is skipped if fewer than 175 units of separation are possible. No change to attack damage, global armor, baseline units or scrap. At most six promotions on wave 12, one per selected descriptor, with provisional painted gold hull/uniform marks rather than overhead labels.
+- Both scripts compile; 119 original long quoted base64-like payloads unchanged. Isolated regression suites: 56,088 encounter checks across 2,160 seeded wave plans, 23 combined-arms, 32 vehicle, 175 infantry tactical and 16,650 navigation assertions. Real combat, visual distinction, balance, Android and Pages publication remain unverified.
+
 ## v0.11.64 — AI phase 3: persistent combined-arms coordination (provisional)
 
 - Arrival packets retain a shared identity after ingress; APC passengers inherit their packet on unloading. Live active members are refreshed before movement. Infantry in mixed packets advance toward offset positions ahead of their own tank/mech/light-vehicle anchor when that moves them closer to the player. They release to individual tactics in firing range or when the anchor is unavailable; charge, morale, retreat, cover, flanking and specialist windups retain priority.
