@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.66 — AI phase 5: tactical battlefield composition (provisional)
+
+- Six map-specific open tactical pockets replace a minority of normal lots: woodland clearing, forward outpost, civic plaza, cargo apron, loading court and defensive position. Destructible cover banks flank a clear access road. No new art, collision rules or stat changes. Road Lab shows site preferences and a pocket close-up.
+- Objectives favor clear prepared sites when within the existing distance/clearance rules, avoid repeating the last site where possible, and reroute away from a blocked landing. Supply delivery favors a different prepared site at the existing minimum distance; all objectives retain the original bounded search fallback. Existing rewards, timings and wave plans unchanged.
+- Arrival packet ingress scoring discourages repeatedly using the same entry and favors wider roads for armor; same packet remains together. No guarantee of a flank or global vehicle path. No new per-frame searches.
+- Both inline scripts compile; 119 long quoted embedded payloads unchanged. Isolated source test results: battlefield: {"checks":204610,"worlds":240,"sites":1040,"counts":{"forest":2,"desert":2,"city":6,"coast":5,"industrial":5,"fort":6},"initial":{"forest":2,"desert":2,"city":2,"coast":1,"industrial":1,"fort":2}}; encounters: { "plans": 2160, "checks": 56088, "variants": [ "RAPID RESPONSE COLUMN", "ARMORED SPEARHEAD", "MECH COUNTERATTACK" ] }; combined-arms: { "assertions": 23 }; vehicle-tactics: { "assertions": 32 }; infantry-tactics: { "assertions": 175, "scenarios": 11 }; infantry-navigation: { "count": 16650, "scenarios": [ { "name": "clear", "remaining": 3, "steps": 208 }, { "name": "square", "remaining": 5, "steps": 231 }, { "name": "rotated square", "remaining": 4, "steps": 232 }, { "name": "connected wall", "remaining": 4, "steps": 283 }, { "name": "parked vehicle", "remaining": 4, . Actual combat, Android performance, balance, visual review and Pages publication remain unverified.
+
 ## v0.11.65 — AI phase 4: encounter diversity, veterans and boss escorts (provisional)
 
 - Waves 8 and 12 reserve existing armored units, a non-charge infantry squad and light/air support for separate boss-led packets. The Colossus now qualifies as a phase 3 armor anchor. The second final-wave boss gets a mech and VTOL escort when available; no new boss weapons, health, rewards or roster counts.

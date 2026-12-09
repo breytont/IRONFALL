@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.65 COMBINED ARMS (source; Pages publication unverified)
+**Playable build:** v0.11.66 BATTLEFIELD TACTICS (source; Pages publication unverified)
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -29,6 +29,17 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.66 — AI phase 5: tactical battlefield composition (provisional)
+
+- Six map-specific open tactical pockets replace a minority of normal lots: woodland clearing, forward outpost, civic plaza, cargo apron, loading court and defensive position. Destructible cover banks flank a clear access road. No new art, collision rules or stat changes. Road Lab shows site preferences and a pocket close-up.
+- Objectives favor clear prepared sites when within the existing distance/clearance rules, avoid repeating the last site where possible, and reroute away from a blocked landing. Supply delivery favors a different prepared site at the existing minimum distance; all objectives retain the original bounded search fallback. Existing rewards, timings and wave plans unchanged.
+- Arrival packet ingress scoring discourages repeatedly using the same entry and favors wider roads for armor; same packet remains together. No guarantee of a flank or global vehicle path. No new per-frame searches.
+- Both inline scripts compile; 119 long quoted embedded payloads unchanged. Isolated source test results: battlefield: {"checks":204610,"worlds":240,"sites":1040,"counts":{"forest":2,"desert":2,"city":6,"coast":5,"industrial":5,"fort":6},"initial":{"forest":2,"desert":2,"city":2,"coast":1,"industrial":1,"fort":2}}; encounters: { "plans": 2160, "checks": 56088, "variants": [ "RAPID RESPONSE COLUMN", "ARMORED SPEARHEAD", "MECH COUNTERATTACK" ] }; combined-arms: { "assertions": 23 }; vehicle-tactics: { "assertions": 32 }; infantry-tactics: { "assertions": 175, "scenarios": 11 }; infantry-navigation: { "count": 16650, "scenarios": [ { "name": "clear", "remaining": 3, "steps": 208 }, { "name": "square", "remaining": 5, "steps": 231 }, { "name": "rotated square", "remaining": 4, "steps": 232 }, { "name": "connected wall", "remaining": 4, "steps": 283 }, { "name": "parked vehicle", "remaining": 4, . Actual combat, Android performance, balance, visual review and Pages publication remain unverified.
+
+**Owner feedback:** phases 1–4 were not strongly noticeable in initial play; further testing planned. Phase 5 explicitly authorized without waiting for additional validation.
+
+**Next atomic task:** verify desktop and Android live combat, including tactical pockets, objective accessibility, repeated arrival directions, infantry and vehicle tactical readability, boss escorts and late-wave difficulty. Tune actual observed issues before expanding AI scope. Do not treat source harnesses as evidence of balance or frame rate.
 
 ## v0.11.65 — AI phase 4: encounter diversity, veterans and boss escorts (provisional)
 
