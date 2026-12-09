@@ -449,7 +449,7 @@ function infTacOrder(e,b,d,a){
  if(radio)return null;
  if(t.mode==='reposition'&&!t.target&&d<b.range*1.25)return {x:e.x+Math.cos(a+e.flank*1.05)*80,y:e.y+Math.sin(a+e.flank*1.05)*80};
  const screen=ca64Screen(e,e.squad?.mortar);
- if(screen&&dist(e,screen)>12&&d>safe)return screen;
+ if(screen&&d>safe)return dist(e,screen)>12?screen:null;
  const escort=ca64Escort(e,b,d);if(escort)return escort;
  const desired=b.range*(leader?.91:rocket?.86:.81);
  if(d>desired){
@@ -472,7 +472,7 @@ function ca64Refresh(units){
   if(!seen.has(g)){seen.add(g);g.armor=[];g.carriers=[];g.soldiers=[]}
   if(!ca64Alive(e))continue;
   if(e.id==='tank'||e.id==='mech'||e.id==='light')g.armor.push(e);
-  else if(e.id==='apc')g.carriers.push(e);
+  else if(e.id==='apc'&&e.passengers)g.carriers.push(e);
   else if((e.id==='inf'||e.id==='leader'||e.id==='rocketInf')&&!e.squad?.broken&&!e.squad?.charge)g.soldiers.push(e);
  }
 }
@@ -484,7 +484,7 @@ function ca64Point(anchor,forward,side,r){
 function ca64Anchor(e,list){
  if(!list?.length){e.caAnchor64=null;return null}
  // Stable slot; never borrow from another packet. Lists contain only active units at refresh.
- if(ca64Alive(e.caAnchor64)&&e.caAnchor64.ca64===e.ca64)return e.caAnchor64;
+ if(ca64Alive(e.caAnchor64)&&e.caAnchor64.ca64===e.ca64&&list.includes(e.caAnchor64))return e.caAnchor64;
  return e.caAnchor64=list[(e.caSlot64||0)%list.length];
 }
 function ca64Escort(e,b,d){
