@@ -1,8 +1,9 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.61 COMBINED ARMS (source; Pages publication unverified)
-**Latest AI source:** [5c5da18](https://github.com/breytont/IRONFALL/commit/5c5da18c998abf7657b043b0fbf4bd6b745c7c99) — shared infantry obstacle navigation; isolated tests passed, browser/device/Pages pending.
+**Playable build:** v0.11.62 COMBINED ARMS (source; Pages publication unverified)
+**Latest infantry tactics source:** [b39c88a](https://github.com/breytont/IRONFALL/commit/b39c88a399a9966d5fa762add47fac0a0acbc56a) — phase 2A; both isolated regression suites passed; browser/device/Pages pending.
+**Latest navigation source:** [5c5da18](https://github.com/breytont/IRONFALL/commit/5c5da18c998abf7657b043b0fbf4bd6b745c7c99) — shared infantry obstacle navigation; isolated tests passed, browser/device/Pages pending.
 **Latest artwork source:** [0077477](https://github.com/breytont/IRONFALL/commit/0077477023f5898bc28358e8f9227dc3f7038f01) — final cleanup, source/mock validation passed; live visual/Pages pending.
 **Latest wreck source:** [e273c1c](https://github.com/breytont/IRONFALL/commit/e273c1cd6db44157191ba729f12a178d43adeefa) — Kodiak and Bastion, source and mock validation passed; live visual/Pages pending.
 **Latest UI source:** [8e045d4](https://github.com/breytont/IRONFALL/commit/8e045d4ae13105faa338d9664a62d95a93124546) — command interface; syntax and asset preservation checks passed; browser/Pages pending.  
@@ -25,6 +26,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.62 — AI phase 2A: individual infantry tactics (provisional)
+
+- Non-charge riflemen and leaders now use bounded role-specific movement decisions: different engagement distances, timed lateral flanks, line-of-sight repositioning, temporary low-health disengagement with cover seeking and return to combat. Formation approach remains when distant. Rocket infantry seek firing lanes and preserve the existing 1.25s telegraphed lock; radio operators select concealed, collision-valid cover and retain independent air support, jamming and emergency retreat. Charge squads and mortar screen formation movement retain their previous intent; deployed mortar timing is unchanged.
+- Direct infantry fire checks current projectile geometry (including rotated buildings and parked vehicles), with staggered retry delay when obstructed; destroyed props and bushes do not block enemy fire. Cover targets invalidate on destruction. Five tactical evaluations per simulation step, staggered decisions and bounded candidate sets; existing phase 1 path budget remains independent. No weapon, enemy-stat, spawn, reward or artwork changes.
+- Source scripts compile and 144 embedded artwork payloads preserved. Isolated JS harnesses: 175 tactical assertions, 16,650 navigation assertions, including 24/24 crowd clearance. Browser/device balance, mobile performance and Pages publication unverified. Further individual vehicle/mech behavior and mortar escort coordination remain open.
+
+**Next atomic task:** live-test infantry behavior in dense urban and open terrain, especially low-health retreat and rocket windups; continue phase 2 with individual vehicle/mech behavior and specialist positioning. Preserve distinct charge waves, then tackle combined-arms coordination in phase 3.
 
 ## v0.11.61 — AI phase 1: infantry navigation (provisional)
 
