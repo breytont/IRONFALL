@@ -1,0 +1,28 @@
+// Run: node tests/infantry-tactics.cjs. Extract actual runtime helpers from index.html.
+const fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),lines=html.split('\n');
+function extract(n){const i=lines.findIndex(l=>l.startsWith('function '+n+'('));if(i<0)throw Error(n);if(lines[i].endsWith('}'))return lines[i];let j=i+1;while(lines[j]!=='}'&&j<lines.length)j++;return lines.slice(i,j+1).join('\n')}
+const geom=['structureLocal','structureContact','structureLineHit','lineHit','parkedContact','parkedLineHit','buildCollisionGrid','queryCollisionGrid'].map(extract).join('\n');
+const helpers=html.slice(html.indexOf('// v0.11.61: shared infantry navigation'),html.indexOf('function groundMove('));
+const env=`const W=2400,H=1800,COLLISION_CELL=128,STRUCTURE_DIRS=[[0,-1],[1,0],[0,1],[-1,0]],clamp=(n,a,b)=>Math.max(a,Math.min(b,n));let props=[],p,elapsed=0,enemies=[];const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),dispersalRadius=()=>70+p.r*1.7;const isParkedVehicle=o=>o.detail==='parked',parkedBounds=o=>({left:-o.w/2,right:o.w/2,top:-o.h/2,bottom:o.h/2}),parkedExtent=o=>Math.hypot(o.w/2,o.h/2);let grid;const getPropCollisionGrid=()=>grid;const nearbyMovementEnemies=()=>enemies;`;
+const cases=`
+let count=0;function check(v,m){count++;if(!v)throw Error(m)}
+function setup(items=[]){props=items;grid=buildCollisionGrid(items);p={x:500,y:500,r:20};elapsed=0;enemies=[];infTacTick=-Infinity;infNavTick=-Infinity}
+function unit(x,y,id='inf',uid=1){return {x,y,r:9,id,uid,hp:25,maxhp:25,cd:1.3,flank:uid%2?1:-1}}
+function block(x,y,sz,a=0){return {x,y,sz,a,r:sz*.707,type:'building',structure:{},structureExtent:sz/2*(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)))}}
+const rifle={range:150},rocket={range:350},radio={range:930};
+function order(e,b){return infTacOrder(e,b,dist(e,p),angle(e,p))}
+function tick(e,b){elapsed+=1/60;const q=order(e,b);let dx=0,dy=0;if(q){const d=dist(e,q),v=Math.min(95/60,d)/Math.max(.0001,d);dx=(q.x-e.x)*v;dy=(q.y-e.y)*v}infNavStep(e,e.x,e.y,dx,dy,1/60,.85,.32)}
+setup([block(570,500,36,.5)]);let e=unit(625,500);check(!infTacLOS(e,p),'rotated building blocks fire');check(!infTacCanFire(e),'blocked fire');props[0].dead=true;check(infTacLOS(e,p),'destroyed cover opens ray');check(!infTacCanFire(e),'blocked retry throttled');elapsed=.4;check(infTacCanFire(e),'fire resumes');
+setup([{x:570,y:500,r:50,type:'bush'}]);check(infTacLOS(unit(625,500),p),'bush not enemy bullet cover');
+setup([{x:570,y:500,r:35,w:60,h:30,a:.65,type:'crate',detail:'parked'}]);check(!infTacLOS(unit(625,500),p),'parked car blocks fire');
+setup([block(570,500,36)]);e=unit(625,500);let q=order(e,rifle);check(e.tac62.mode==='reposition','blocked rifle repositions');check(q&&infTacLOS(q,p),'reposition seeks clear shot');check(infNavPoint(q.x,q.y,e.r,props),'reposition point valid');for(let i=0;i<150;i++){tick(e,rifle);check(infNavPoint(e.x,e.y,e.r,props),'movement collision')}check(infTacLOS(e,p),'rifle reaches firing lane');
+setup();e=unit(625,500);order(e,rifle);elapsed=4;q=order(e,rifle);check(e.tac62.mode==='flank'&&q&&Math.abs(q.y-e.y)>20,'flank is lateral');const target=q;elapsed+=.4;check(order(e,rifle)===target,'flank persists between decisions');
+setup();e=unit(545,500);q=order(e,rifle);check(e.tac62.mode==='retreat'&&dist(q,p)>dist(e,p),'close rifle disengages');
+setup();e=unit(625,500);e.hp=8;q=order(e,rifle);check(e.tac62.mode==='retreat'&&q.x>e.x,'wounded rifle retreat');elapsed=3;order(e,rifle);check(e.tac62.retreated&&e.tac62.retreatUntil<elapsed&&e.tac62.mode!=='retreat','retreat time bounded');
+setup();e=unit(635,500,'leader');check(order(e,rifle)===null,'leader holds farther back');e=unit(635,500,'inf',2);check(order(e,rifle)===p,'rifle advances closer than leader');
+setup();e=unit(790,500,'rocketInf');check(order(e,rocket)===null,'rocket holds stand-off');
+setup([block(940,500,70,.6)]);e=unit(1020,500,'radio');q=infTacChoose(e,'cover',radio.range,radio.range*.39);check(q&&!infTacLOS(q,p),'radio candidate concealed');check(infNavPoint(q.x,q.y,e.r,props),'radio cover point clear');order(e,radio);check(e.coverTarget&&e.coverTarget.cover===props[0],'radio tracks cover source');props[0].dead=true;elapsed=.01;order(e,radio);check(!e.coverTarget,'destroyed cover invalidated');
+setup();for(let i=0;i<20;i++)order(unit(625,500,'inf',i+1),rifle);check(infTacPlans===INF_TAC_BUDGET,'decision budget');elapsed=.02;order(unit(625,500,'inf',21),rifle);check(infTacPlans===1,'budget resets each simulation step');
+return {assertions:count,scenarios:11};`;
+console.log(JSON.stringify(new Function(env+'\n'+geom+'\n'+helpers+'\n'+cases)(),null,2));
