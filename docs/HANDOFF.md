@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-08  
-**Playable build:** v0.11.63 COMBINED ARMS (source; Pages publication unverified)
+**Playable build:** v0.11.64 COMBINED ARMS (source; Pages publication unverified)
+**Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
 **Latest infantry tactics source:** [b39c88a](https://github.com/breytont/IRONFALL/commit/b39c88a399a9966d5fa762add47fac0a0acbc56a) — phase 2A; both isolated regression suites passed; browser/device/Pages pending.
 **Latest navigation source:** [5c5da18](https://github.com/breytont/IRONFALL/commit/5c5da18c998abf7657b043b0fbf4bd6b745c7c99) — shared infantry obstacle navigation; isolated tests passed, browser/device/Pages pending.
@@ -27,6 +28,15 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.64 — AI phase 3: persistent combined-arms coordination (provisional)
+
+- Arrival packets retain a shared identity after ingress; APC passengers inherit their packet on unloading. Live active members are refreshed before movement. Infantry in mixed packets advance toward offset positions ahead of their own tank/mech/light-vehicle anchor when that moves them closer to the player. They release to individual tactics in firing range or when the anchor is unavailable; charge, morale, retreat, cover, flanking and specialist windups retain priority.
+- Mortar squads screen their own living mortar on the threat-facing side with distinct lateral offsets; commander stays nearer the mortar, and rocket infantry can hold a screen position. Existing battery strike coordination is retained. VTOLs bias distant approach toward a still-loaded carrier in their own packet, but normal warning, firing and breakaway remain untouched. After their existing withdrawal, APCs can close toward rear support positions behind their packet's advancing infantry when useful.
+- Group membership is per packet object, not a reused wave packet number. Ingress, dead and fleeing units are excluded. No new spatial searches; existing infantry navigation and vehicle steering budgets, roster, spawn delays, stats, attack cadence, rewards, assets and boss weapons are unchanged. Coordination is movement guidance rather than strict formation locking, synchronized volleys or a full squad command AI.
+- Both inline scripts compile; long quoted embedded base64-like strings preserved exactly (119 under the strict quote-delimited scan). Isolated source harnesses pass: 23 group assertions, 32 vehicle assertions, 175 infantry tactical assertions, 16,650 navigation assertions. No actual browser combat, Android benchmark or verified Pages publication yet.
+
+**Next atomic task:** live-test phases 1–3 in open and urban combat on desktop and Android; examine escort cohesion, mortar screening and air-supported convoys; correct observed defects. Then phase 4: encounter diversity, elite roles and boss support/difficulty. Avoid speculative stat increases before validation.
 
 ## v0.11.63 — AI phase 2B: individual vehicle tactics (provisional)
 
