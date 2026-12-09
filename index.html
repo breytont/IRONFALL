@@ -220,11 +220,11 @@
 @media (max-height:530px) and (min-width:560px){
  #panel .cd-weapon-tabs{position:sticky;top:0;z-index:1;background:#15232a;padding-bottom:3px}
  #panel .cd-zone .tile{padding:0;border:0;background:none}
- #panel .cd-zone .cd-map-choice{min-height:70px;padding:6px 8px}
+ #panel .cd-zone .tile button.cd-map-choice{min-height:70px;padding:6px 8px}
 }
 @media (max-width:559px){
  #panel .cd-zone .tile{padding:0;border:0;background:none}
- #panel .cd-zone .cd-map-choice{min-height:76px;padding:6px 8px}
+ #panel .cd-zone .tile button.cd-map-choice{min-height:76px;padding:6px 8px}
  #panel .cd-deploy .cd-index{grid-template-columns:repeat(3,minmax(0,1fr))}
  #panel .cd-deploy .cd-index button{padding:5px;font-size:11px}
  #panel .cd-deploy .cd-detail .mech canvas{height:70px}
@@ -3678,7 +3678,7 @@ const base=menu;menu=function(){
  function scrollState(){
   const body=panel.querySelector('.cd-body'),view=body?.querySelector('.cd-view:not([hidden])');if(!view)return null;
   const index=view.querySelector('.cd-browser>.cd-index'),detail=view.querySelector('.cd-browser>.cd-detail'),zone=view.querySelector('.cd-zone');
-  return {view:view.id,item:index?.querySelector('[aria-pressed=true]')?.dataset.cdItem,mode:view.querySelector('.cd-weapon-tabs button[aria-pressed=true]')?.textContent,positions:[body,index,detail,zone,view].map(n=>n?.scrollTop||0)};
+  return {view:view.id,item:index?.querySelector('[aria-pressed=true]')?.dataset.cdItem,mode:view.querySelector('.cd-browser>.cd-detail>div:not([hidden]) .cd-weapon-tabs button[aria-pressed=true]')?.textContent,positions:[body,index,detail,zone,view].map(n=>n?.scrollTop||0)};
  }
  function restoreScroll(previous){
   if(!previous)return;const current=scrollState();if(!current||current.view!==previous.view||current.item!==previous.item||current.mode!==previous.mode)return;
