@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.63 — AI phase 2B: individual vehicle tactics (provisional)
+
+- Light vehicles alternate approach, lateral attack pass and breakaway; tanks hold clear firing lanes, shift when obstructed and reverse with their hull front toward the threat. Standard enemy mechs strafe and perform short committed lateral dashes (0.38s, 2.05x movement, staggered cooldown, clearance probe, no invulnerability or damage bonus), then recover. Siege Colossus alternates advance, siege hold, lateral shift and close pressure.
+- APCs prefer a clear rear deployment location, with a 5.6s maximum approach before unloading; retain the original squad makeup and unload timing, then withdraw briefly and return to fire support. VTOLs retain warning and attack duration and add a short breakaway and alternate approach sides inside the original randomized cooldown. Light vehicles, tanks and APCs check direct-fire obstruction before firing; enemy mech/boss mount aiming and volleys remain unchanged.
+- Four shared vehicle tactical probe slots per simulation step, with staggered cached local steering. Existing physical contact, prop damage, spawn schedules, enemy stats, rewards and artwork remain unchanged. Local steering is not global vehicle pathfinding, and movement/armor facing changes can affect effective difficulty. No additional boss weapons or abilities introduced.
+- Both inline scripts compile; 144 embedded art payloads unchanged. Isolated JS harnesses: 32 vehicle assertions (including mocked APC and VTOL transitions), 175 infantry tactical and 16,650 navigation assertions. Browser combat, Android frame rate, visual acceptance and Pages publication remain unverified.
+
 ## v0.11.62 — AI phase 2A: individual infantry tactics (provisional)
 
 - Non-charge riflemen and leaders now use bounded role-specific movement decisions: different engagement distances, timed lateral flanks, line-of-sight repositioning, temporary low-health disengagement with cover seeking and return to combat. Formation approach remains when distant. Rocket infantry seek firing lanes and preserve the existing 1.25s telegraphed lock; radio operators select concealed, collision-valid cover and retain independent air support, jamming and emergency retreat. Charge squads and mortar screen formation movement retain their previous intent; deployed mortar timing is unchanged.
