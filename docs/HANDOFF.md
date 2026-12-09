@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.69 TERRAIN CONTINUITY (source; Pages publication unverified)
+**Playable build:** v0.11.70 AUDIO FOUNDATION (source; Pages publication unverified)
+**Latest audio source:** [62113aeb](https://github.com/breytont/IRONFALL/commit/62113aeb4d60442c50197b7e6cb11b350bf1b74c) — phases 1–2 provisional; isolated tests passed; actual browser audio and Pages pending.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -29,6 +30,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.70 — audio foundation and Sound Lab (provisional)
+
+- Owner approved a zero-cost hybrid audio system and original industrial metalcore inspired by the energy of DOOM (2016), not its compositions or recordings. No paid sound assets. Prioritize original/CC0 material with redistribution rights appropriate for a public repository.
+- Added `assets/audio-engine.js`: bounded effect voices (24 coarse-pointer / 48 other), priority stealing, cleanup, shared compressor, three deterministic PCM variations per legacy profile, bounded cache, stereo panning/distance filtering, and reusable sample-bank registration. Existing effects/music settings and gesture unlocking remain. Legacy oscillator effects fall back when the module cannot load. Music continues to use the existing procedural score; the voice cap applies only to effects.
+- Added `sound-lab.html` and a hangar Settings link. Audition 12 provisional synthesized references, vary distance/direction/volume, play a combat burst and stop playback. These are not final recordings or exact combined gameplay weapon mixes.
+- Source [62113aeb](https://github.com/breytont/IRONFALL/commit/62113aeb4d60442c50197b7e6cb11b350bf1b74c). Isolated mock audio assertions passed (PCM bounds, spatial function, voice cap/priority, cache, cleanup, mute/suspension, sample registration). Both game inline scripts compile; all 145 matched long encoded spans preserved. No actual audio audition, real browser integration, Android profiling, or live Pages verification.
+- Next atomic task: audition this foundation on desktop and Android, then phase 3 replace weapon/impact sounds with original or explicitly redistributable CC0 recorded/layered samples. Maintain asset provenance; later phase 6 compose and mix original adaptive metalcore stems (low-tuned guitars, industrial bass, drums, percussion, synth atmosphere, tension and breakdowns). Do not use existing copyrighted tracks. Terrain polish remains deferred for a later pass.
 
 ## v0.11.69 — terrain continuity (provisional)
 
