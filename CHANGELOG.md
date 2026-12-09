@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.59 — Kodiak and Bastion wrecks (provisional)
+
+- Both remaining player chassis now have separate destroyed/crushed torso and independent leg textures derived from their approved source art. Kodiak has a forward breach and torn right foot; Bastion has a central armor rupture and failed left joint. Retain original component proportions and r/20 geometry, with stored torso heading and chassis-specific collapsed poses. Twelve lazily cached canvases maximum across both chassis and states; combat, Unit Lab component inspection and Scale Lab share the renderer. Direct Kodiak and Bastion previews added. Crushed player states are preview-only under existing crush rules. Equipped weapon debris remains deferred. No living art, stats, collision or mechanics changes.
+- 96 source and isolated mock assertions passed, including both inline script syntax checks, exact preservation of all 144 long embedded payloads, readiness fallback, cache bounds, alpha, body geometry and dispatch. No live browser, visual approval, Android benchmark or verified Pages publication; source-derived procedural damage is provisional, not new standalone artwork.
+
+**Next atomic task:** audit and integrate equipped weapon wreckage where appropriate, then review all wrecks at combat scale before infantry navigation and combined-arms AI.
+
 ## v0.11.58 — Vanguard wrecks (provisional)
 
 - Vanguard destroyed/crushed torso and independent leg textures derive from the approved assault source artwork. Localized shoulder breach, torn left foot and asymmetrical collapse; preserve original r/20 geometry and stored torso heading. Six lazily cached canvases, shared combat renderer, Unit Lab components, direct Vanguard preview and Scale Lab. Crushed player art remains preview-only under existing crush rules. Equipped weapon wreckage deferred; living art and gameplay unchanged.
