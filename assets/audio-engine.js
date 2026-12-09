@@ -67,6 +67,46 @@ function renderCombat(ctx,id,variant=0){
  for(let i=0;i<n;i++)d[i]*=scale;
  d[0]=d[n-1]=0;return buffer;
 }
+// Phase 4: mass, actuators, metal strain and environmental contact.
+const mechanical={
+ lightStep:[.23,105,.55,.36,.30,.10,.15],
+ mediumStep:[.29,75,.80,.48,.43,.10,.21],
+ heavyStep:[.40,46,1,.63,.57,.12,.29],
+ debris:[.46,68,.64,.96,.70,.36,.30],
+ dash:[.44,92,.37,.36,.78,.85,.28],
+ ram:[.29,70,.88,.75,.39,.07,.26]
+};
+// duration, impact pitch, weight, grit, actuator, exhaust, mix gain
+function renderMechanical(ctx,id,variant=0){
+ const [len,hz,weight,grit,servo,jet]=mechanical[id],rate=24000,n=Math.ceil(len*rate);
+ const b=ctx.createBuffer(1,n,rate),d=b.getChannelData(0),tuning=[.94,1,1.055][variant%3]||1;
+ let seed=(27491+variant*91333+Object.keys(mechanical).indexOf(id)*17389)|0,lo=0,mid=0,slow=0,phase=0,peak=0;
+ const dash=id==='dash',debris=id==='debris',ram=id==='ram';
+ for(let i=0;i<n;i++){
+  seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+  const t=i/rate,w=(seed>>>0)/2147483648-1;
+  lo+=.045*(w-lo);mid+=.29*(w-mid);slow+=.008*(w-slow);
+  const rough=mid-lo,bright=w-mid;
+  phase+=2*Math.PI*hz*tuning*(.72+.55*Math.exp(-t/.032))/rate;
+  const hit=weight*(Math.sin(phase)*.42+lo*1.4+slow*.48)*Math.exp(-t/(len*.24));
+  const scrape=grit*(rough*.70+bright*.22)*Math.exp(-t/(debris?.15:.035));
+  const a=Math.max(0,t-(dash?.008:.026)),engage=t>(dash?.008:.026)?Math.min(1,a/.009)*Math.exp(-a/(dash?.15:.072)):0;
+  const hydraulic=servo*engage*(Math.sin(2*Math.PI*(390*a+85*a*a)*tuning+1.2*Math.sin(2*Math.PI*39*a))*.12+rough*.48);
+  let metal=0;
+  for(let k=0;k<(debris?4:2);k++){
+   const q=t-(.018+k*(debris?.052:.031)+variant*.003);
+   if(q>0)metal+=(Math.sin(2*Math.PI*(790+331*k)*q*tuning)*.16+bright*.22)*Math.exp(-q/(debris?.035:.015));
+  }
+  const thrust=jet*(rough*.75+lo*.85)*Math.min(1,t/.023)*Math.exp(-t/(len*.35))*(.8+.2*Math.sin(2*Math.PI*54*t));
+  let v=(dash?.5:1)*hit+scrape+hydraulic+metal*(debris||ram?1:.55)+thrust;
+  if(i>936)v+=d[i-936]*(debris?.12:.055);
+  v*=Math.min(1,i/18,(n-1-i)/360);d[i]=v;peak=Math.max(peak,Math.abs(v));
+ }
+ const scale=Math.min(2.7,.86/Math.max(peak,.001));
+ for(let i=0;i<n;i++)d[i]*=scale;
+ d[0]=d[n-1]=0;return b;
+}
+function stepId(weight){return weight>=3?'heavyStep':weight>=2?'mediumStep':'lightStep'}
 function spatial(x,y,r=1000){
  const d=Math.hypot(x,y),q=clamp(d/Math.max(1,r),0,1);
  return {gain:(1-q)*(1-q*.45),pan:clamp(x/Math.max(150,r*.55),-.85,.85),cutoff:18000*Math.pow(.075,q)};
@@ -107,15 +147,15 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
  function playCombat(id,opts={}){
   if(muted||ctx.state!=='running'||!Number.isFinite(opts.gain??1)||(opts.gain??1)<=.001)return false;
   const variant=sequence.get(id)||0;sequence.set(id,(variant+1)%3);
-  const key='combat/'+id+'/'+variant;let buffer=cache.get(key);
-  if(!buffer){buffer=renderCombat(ctx,id,variant);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
+  const isMechanical=!!mechanical[id],key=(isMechanical?'mechanical/':'combat/')+id+'/'+variant;let buffer=cache.get(key);
+  if(!buffer){buffer=isMechanical?renderMechanical(ctx,id,variant):renderCombat(ctx,id,variant);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
   else{cache.delete(key);cache.set(key,buffer)}
-  return playBuffer(buffer,{...opts,gain:combat[id][8]*(opts.gain??1),rate:opts.rate??1});
+  return playBuffer(buffer,{...opts,gain:(isMechanical?mechanical[id][6]:combat[id][8])*(opts.gain??1),rate:opts.rate??1});
  }
  return {output,legacy,spatial,playBuffer,register(id,buffers){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,buffers.slice())},
- play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):combat[id]?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
+ play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):(combat[id]||mechanical[id])?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
  setMuted(value){muted=!!value;if(muted)this.stopAll()},stopAll(){for(const v of [...voices])remove(v,true)},
  stats(){return {active:voices.size,peak,dropped,cache:cache.size,maxVoices}}};
 }
-root.IronfallAudio={create,spatial,presets,render,combat,renderCombat};
+root.IronfallAudio={create,spatial,presets,render,combat,renderCombat,mechanical,renderMechanical,stepId};
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.71 COMBAT AUDIO (source; Pages publication unverified)
+**Playable build:** v0.11.72 MECHANICAL AUDIO (source; Pages publication unverified)
 **Latest audio source:** [cb7c6cf](https://github.com/breytont/IRONFALL/commit/cb7c6cf4abfdf3c691db01ee0e8e41a1733e84c7) — phase 3 provisional; isolated tests passed; actual browser audio and Pages pending.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -30,6 +30,13 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.72 — mechanical audio (provisional)
+
+- Six original mechanical effects (light/medium/heavy footsteps, crush debris, dash thrusters and structure ram), 18 deterministic PCM variants. Weight-specific impact and actuator layers, movement-linked gait events, spatial enemy footsteps without double distance attenuation, bounded mixer and fallback retained. Sound Lab auditions the same bank. No gameplay or art changes; no paid assets.
+- Isolated JS validation: 326 assertions using mock AudioContext, 3 inline scripts compile, 138 long embedded spans unchanged. No real audio audition, physical Android profiling or Pages verification.
+
+**Next atomic task:** phase 5 battlefield ambience and distinct tactical warning cues; then original adaptive industrial metalcore. Audition phases 3–4 on desktop/mobile before final mix approval. Existing score unchanged; no recordings or live listening yet.
 
 ## v0.11.71 — combat sound bank (provisional)
 
