@@ -61,6 +61,12 @@ Enemy movement still scans props and other enemies but rejects non-nearby candid
 
 Damage, armor/penetration, unit weight, objectives, death and salvage are gameplay systems. Visual culling or particle reductions must never skip actual simulation, remove resources, change hit chance or delete gameplay-relevant wrecks. Keep damage/spawn constants stable during art-only changes.
 
+## v0.11.61 — AI phase 1: infantry navigation (provisional)
+
+- Shared infantry navigation intercepts ordinary squad movement and specialist groundMove, including retreat/death-sequence movement. Existing role movement intent, attack timing, stats, formation composition and non-infantry movement are retained. Uses a local 24-unit eight-neighbor A* grid (11 cells from origin), exact swept-circle/rounded oriented rectangle tests for structures and parked cars, original .8 radius for other solid props, and existing prop collision grid. Dead props/bushes are nonblocking; valid cached detours can be abandoned when a direct route opens. Ordered enemy separation retains each original path's radius/strength but rejects pushes into obstacles.
+- Three searches maximum per simulation step, 180 expanded nodes per search, staggered ~0.2–0.3s checks, 0.45s+ retry and 5s path lifetime. Local horizon and grid granularity can still fail on very large or narrow routes; this is not global navigation or a measured mobile speedup. Formation goals inside obstacles and units deliberately holding fire behind cover still need tactical work.
+- Both inline scripts compile; all 144 long embedded payloads unchanged. 16,650 isolated geometry/movement assertions passed, including clear movement, rotated and connected structures, U-shaped enclosure, parked vehicles, bushes, map edges, destruction, separation and a 24/24 soldier congestion case. Regression harness: `node tests/infantry-navigation.cjs` (same extracted source/test logic executed in isolated JS; not a full browser run). No Android or browser gameplay test. Pages publication unverified. Artwork visual validation remains open.
+
 ## 5. Mobile performance contract
 
 | Preset | Canvas DPR cap | Render target | Burst particles | Terrain cache scale |
