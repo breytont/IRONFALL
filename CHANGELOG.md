@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.70 — audio foundation (provisional)
+
+- Shared bounded PCM effect mixer, sample-bank API, spatial filtering/panning, priority stealing, common compressor and existing mute/volume compatibility. Legacy fallback retained; old adaptive music remains for now.
+- Added Sound Lab with 12 provisional reference sounds, distance and direction controls, volume, combat audition and stop; link in hangar Settings. No paid assets or new recordings.
+- Isolated mock audio tests and inline JavaScript syntax checks passed; embedded art unchanged. Browser audio, Android performance and Pages publication unverified.
+
 ## v0.11.69 — terrain continuity (provisional)
 
 - Replaced the live ground and road repeating textures with deterministic non-periodic world-space noise, retaining biome colors. Ground has bounded subtle luminance variation; road grain is a low-alpha neutral overlay clipped to the original road geometry. District rectangles and outline strokes are replaced with feathered elliptical tints; parking, road markings, tactical composition, props, lighting and gameplay are unchanged. The Road Lab shares the revised renderer. Two half-resolution surface canvases are reused; the existing preset-scaled terrain cache remains the only per-frame terrain draw.
