@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.81 FIELD ENGINEERING PHASE 2 (source; Pages publication unverified)
-**Latest weapon overhaul source:** [dd324fc](https://github.com/breytont/IRONFALL/commit/dd324fcdee2323005867557d26bb5e83d8eb5485) · [component regression](../tests/field-engineering.cjs) · [foundations regression](../tests/weapon-foundations.cjs) · owner approved roadmap in GDD.
+**Playable build:** v0.11.82 FIELD ENGINEERING PHASE 3 (source; Pages publication unverified)
+**Latest weapon overhaul source:** [0474e2b](https://github.com/breytont/IRONFALL/commit/0474e2bcbdd64e4ee237dac3424ee23a3936cf28) · [offer regression](../tests/field-offers.cjs) · [component regression](../tests/field-engineering.cjs) · [foundations regression](../tests/weapon-foundations.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -32,13 +32,21 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.82 — Field Engineering phase 3 (provisional)
+
+- Three distinct eligible attribute offers per mounted weapon, sampled without replacement using weapon-specific role weights. All applicable attributes remain reachable. Standard/Advanced/Military-grade/Prototype weights are 65/25/8/2 when uncapped; additive single-attribute budgets are 1/1.5/2/2.5 standard units. Near caps, grade selection is restricted to fitting budgets; a final half-unit is explicitly shown as Standard. Fewer than three offers if fewer attributes remain. One level per installation regardless of rarity, maximum LV 16, unchanged attribute ceilings.
+- Per-refit offer book keyed by weapon type survives menu refresh, repair, route return and same-refit salvage/repurchase; only the installed weapon refreshes after use. New cleared-wave refit refreshes all offers. Unique wave/batch/attribute tokens reject stale or cross-weapon selections. Each card displays grade and exact effect; rank units may be fractional. Retains one included and up to two paid installations shared across mounts. Current costs are rarity-neutral; no reroll yet. Existing objective experimental refits remain unchanged until phase 5.
+- Isolated actual-source validation: 201,866 offer assertions (72,000 generated offers and 240 simulated max-level progressions), 494 component assertions, 5,502 weapon foundation assertions, both inline scripts parse. No actual browser/mobile playthrough, wave economy balance or Pages publication verification. Grade budgets, role weights and prices remain provisional.
+
+**Next atomic task:** Phase 4: polish mobile-friendly Field Engineering cards and installed-component overview, add explicit paid rerolls with stable allowances and bounded costs, and tune shared refit economy against repair, weapon and chassis purchases. Preserve current offer tokens, caps, rarity and objective rewards; verify live desktop/Android and late-wave combat if available. Phase 5 handles specialized objective components.
+
 ## v0.11.81 — Field Engineering phase 2 (provisional)
 
 - Stock weapons start at LV 1; each installed single-attribute component adds one level, up to LV 16 (15 installations). Removed automatic multi-stat growth, level 5/10 milestones and legacy independent mod trees. All component effects are additive relative to stock; frequency uses inverse cooldown, spread has five ranks, other attributes six, penetration clamps to 100%. Laser excludes irrelevant velocity/spread, guided missile alone gets tracking, explosives alone get blast; rocket remains four unguided staggered rounds. Existing chassis power, abilities, research and experimental rewards unchanged.
 - Transitional deterministic component picker retains the existing armory layout, with one included and up to two paid installations per cleared-wave refit across all mounts. Refits remember the shared allowance through repairs, purchases, salvage and route return. Paid costs provisionally 42 + 8 × attribute rank + 4 × installed count, adjusted by research discount. No new permanent save fields. Phase 3 replaces direct selections with randomized weapon-specific offers; phase 4 finalizes interface and economy. These values are not balance-approved.
 - Source checks: 488 component assertions, 5,502 weapon foundation assertions, both inline scripts parse. No interactive browser or physical-device playthrough, no live combat/economy balance or Pages publication verification. Reduced late-run weapon growth is intentional but may require enemy/economy adjustments; test before final tuning.
 
-**Next atomic task:** Phase 3: randomized per-weapon distinct offers and rarity budgets (65/25/8/2 provisional); preserve allowance, relevant attributes, caps, installation count and stable choices across refit refreshes, repair and route return. Phase 4 handles rerolls, polished UI and final scrap costs. Run live combat and mobile smoke tests as access permits.
+**Historical checkpoint:** Phase 3: randomized per-weapon distinct offers and rarity budgets (65/25/8/2 provisional); preserve allowance, relevant attributes, caps, installation count and stable choices across refit refreshes, repair and route return. Phase 4 handles rerolls, polished UI and final scrap costs. Run live combat and mobile smoke tests as access permits.
 
 ## v0.11.80 — weapon foundations / phase 1 (provisional)
 
