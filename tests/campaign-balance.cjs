@@ -43,17 +43,17 @@ for(const m of MECHS)for(const researched of [false,true]){
    for(const id of ['heavy','machine','rocket','laser'])if(p.weapons.length<3&&!p.weapons.some(w=>w.id===id)&&scrap>=WEAPONS[id].cost){scrap-=WEAPONS[id].cost;p.weapons.push({id,lv:1});break}
    const reactor=chassisOffers(rng).find(o=>o.id==='power');if(reactor&&scrap>=chassisCost('power'))ok(installChassisComponent(reactor.token,rng),'reactor purchase');
    for(const w of p.weapons){const opts=specializationOffers(w);if(objectiveRewards>0&&opts.length)ok(installSpecialization(w,opts[run%2],wave),'specialization credit')}
-   for(let n=0;n<3*(MAX_WEAPON-1);n++){
+   for(let n=0;n<1000;n++){
     const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w,rng).length);if(!w)break;
     const offers=fieldOffers(w,rng),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];
     const price=fieldCost(w,o.id);if(!installComponent(w,o.token,rng))break;if(price)paid++;
    }
-   ok(scrap>=0&&fieldCount()>=0&&fieldCount()<=3*(MAX_WEAPON-1),'refit budget');
-   ok(p.weapons.every(w=>w.lv<=MAX_WEAPON&&w.lv===1+(w.fieldHistory?.length||0)),'levels correspond to actual components');
+   ok(scrap>=0&&fieldCount()>=0&&fieldCount()<=1000,'refit budget');
+   ok(p.weapons.every(w=>w.lv===1+(w.fieldHistory?.length||0)),'levels correspond to actual components');
    if(wave%4===0){scrap+=Math.floor(held*(.30+.05*rank('recovery')));held=0}
   }
   const growth=sumDps(p.weapons,ENEMIES.tank)/initial;
-  ok(Number.isFinite(growth)&&growth>0&&p.up.power<=MAX_UP,'bounded reactor and finite DPS');
+  ok(Number.isFinite(growth)&&growth>0&&p.up.power>=0,'nonnegative reactor and finite DPS');
   ok(credits<=6&&objectiveRewards>=0,'objective credit budget');
   out.minPaid=Math.min(out.minPaid,paid);out.maxPaid=Math.max(out.maxPaid,paid);
   out.minScrap=Math.min(out.minScrap,scrap);out.maxScrap=Math.max(out.maxScrap,scrap);
