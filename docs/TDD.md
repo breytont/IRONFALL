@@ -3,7 +3,7 @@
 **Baseline:** v0.10.7, commit [68cd4a28](https://github.com/breytont/IRONFALL/commit/68cd4a28f33b178bf69ba0fc96db4de9f5904c8d), 2026-12-02.  
 See [GDD](GDD.md) for intended gameplay and [HANDOFF](HANDOFF.md) for current task. This describes existing architecture, not an aspirational rewrite.
 
-## Independent hostile tracking (v0.11.94)
+## Wave cleanup tracking (v0.11.95)
 
 After all scheduled spawns and ingress finish, the hostile cleanup cue requires five continuous simulation seconds with no living enemy visible and either only turrets/mortar teams remaining or at most three living enemies of any type. Any visible contact, new arrival, pending spawn, or no survivors resets the delay. The nearest remaining enemy receives one edge arrow with HOSTILE(S) LEFT and distance; the cue is not a combat radar. No changes to targeting, spawning or wave-clear rules. Source-isolated 1,400 assertions passed, including 12 enemy roles, spawn/ingress and visibility gates, support groups, 648 arrow geometries and mock labels; script bodies compiled and all 138 long embedded payloads preserved. Browser/Android playtest and Pages publication unverified. Historical v0.11.94 and v0.11.92 behavior is superseded.
 
