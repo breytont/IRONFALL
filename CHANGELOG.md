@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.92 — Playtest refinement phase 5 (provisional)
+
+- After all queued arrivals and active ingress finish, five continuous simulation seconds with no living hostile overlapping the viewport reveal one coral edge arrow to the nearest surviving off-screen hostile, with remaining hostile count and distance. All enemy types are eligible. Cue resets on visible contact, new wave, pending arrival or no living enemy; hidden during deployment, pause and refit. No targeting, spawn or wave-clear rules changed. Chassis hull, armor, engine, power and salvage pickup ranks now have no ceiling: offers always draw three distinct role-weighted attributes from the full pool with full rarity units; rank/per-refit price escalation, token validity, rerolls and weapon caps remain. Installed view uses cumulative units rather than capped meters.
+- Both inline scripts compile; 138 embedded payloads unchanged. Isolated chassis regression: 3,280 assertions, 800 additional purchases across five chassis, every attribute exceeds old cap; cumulative stats and costs checked. Hostile regression: 12 roles, delay/reset, nearest-target selection, 648 arrow geometries and mock canvas. Actual desktop/Android layout, objective marker overlap, late-game balance and Pages publication unverified.
+
 ## v0.11.91 — Playtest refinement phase 4 (provisional)
 
 - Active chassis class abilities suspended on all five chassis; Q and its HUD control removed, hangar and settings no longer advertise active modes. No temporary movement, armor, weapon or bunker-crush bonuses. Normal dash, base chassis roles/stats, auxiliary systems, weapon/chassis components and other research remain unchanged. Power management ranks retained but new purchases disabled; existing all-research refund still works. No save migration or new passive bonuses. Original ability configuration/audio assets retained for reassessment; compatibility activation is inert.
