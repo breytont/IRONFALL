@@ -78,11 +78,42 @@ const mechanical={
  hullHit:[.22,65,.68,.95,.18,0,.25],salvage:[.16,160,.16,.34,.64,0,.11],
  cargoLatch:[.31,86,.55,.62,.69,0,.19],systems:[.29,130,.20,.33,.85,.48,.14],
  intercept:[.21,90,.55,1,.24,.15,.24],
+ rotor:[1.15,21,.85,.80,.48,0,.105],tankDrive:[1.15,42,1,.70,.44,0,.10],lightDrive:[1.15,84,.60,.68,.30,0,.075],apcDrive:[1.15,54,.85,.65,.40,0,.09],
+ vectorThrust:[.45,100,.35,.55,.45,.85,.19],overdrive:[.47,150,.42,.50,.90,.35,.17],fireControl:[.38,210,.22,.30,.85,.10,.14],breachCharge:[.42,75,.70,.65,.60,.70,.21],siegeStance:[.58,48,.95,.75,.85,.10,.22],
+ repairAct:[.51,95,.35,.50,.90,.15,.16],smokeAct:[.44,65,.22,.95,.20,1,.16],jammerAct:[.40,125,.25,.65,.70,.20,.15],collapse:[.84,34,1,1,.80,0,.21],reactorFail:[.95,58,.55,.90,.75,.60,.21],menuClick:[.075,165,.24,.45,.40,0,.065],equipLatch:[.30,85,.62,.75,.70,0,.16],
  cargoLand:[.37,90,.64,.80,.30,0,.23],mechLandLight:[.48,70,.8,.70,.44,.07,.33],
  mechLandMedium:[.58,53,.93,.81,.46,.07,.39],mechLandHeavy:[.70,38,1,.96,.50,.08,.45]
 };
 // duration, impact pitch, weight, grit, actuator, exhaust, mix gain
+const driveIds=['rotor','tankDrive','lightDrive','apcDrive'];
+const extraIds=['vectorThrust','overdrive','fireControl','breachCharge','siegeStance','repairAct','smokeAct','jammerAct','collapse','reactorFail','menuClick','equipLatch'];
+function renderExtra(ctx,id,variant=0){
+ const [len,hz,weight,grit,servo,jet]=mechanical[id],rate=24000,n=Math.ceil(len*rate),b=ctx.createBuffer(1,n,rate),d=b.getChannelData(0);
+ const drive=driveIds.includes(id),collapse=id==='collapse',reactor=id==='reactorFail',menu=id==='menuClick',fire=id==='fireControl'||id==='jammerAct';
+ let seed=75391+variant*82931+[...driveIds,...extraIds].indexOf(id)*49157,lo=0,mid=0,slow=0,phase=0,peak=0;
+ const offsets=collapse?[0,.075,.19,.32,.47]:reactor?[0,.12,.28,.48,.69]:menu?[0]:id==='overdrive'?[0,.065,.13,.23]:id==='siegeStance'?[0,.16,.30]:[0,len*.24,len*.43];
+ for(let i=0;i<n;i++){
+  seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+  const t=i/rate,w=(seed>>>0)/2147483648-1;lo+=.045*(w-lo);mid+=.24*(w-mid);slow+=.008*(w-slow);
+  phase+=2*Math.PI*hz*(1+variant*.035+.025*Math.sin(2*Math.PI*1.2*t))/rate;
+  const pulse=.48+.52*Math.pow(.5+.5*Math.sin(phase),3),rough=mid-lo,bright=w-mid;
+  let v=0;
+  if(drive){
+   v=id==='rotor'?pulse*(rough*2+lo*2.6+slow*1.1)+.12*Math.sin(phase*.5):weight*(lo*2.5+slow*1.5+.14*Math.sin(phase)+.10*Math.sin(phase*2))+grit*rough*(.32+servo*pulse);
+   v*=Math.max(0,Math.min(1,t/.20,(len-t)/.20));
+  }else{
+   for(const offset of offsets){const q=t-offset;if(q<0)continue;v+=(weight*(lo*2+slow*1.4)+grit*(rough*.9+bright*.30))*Math.exp(-q/(collapse?.105:reactor?.055:.018))}
+   const a=Math.min(1,t/.025)*Math.exp(-t/(len*.38));v+=a*(jet*(rough*1.2+lo*1.4)+servo*rough*.55);
+   if(fire)v+=a*servo*.09*Math.sin(2*Math.PI*(hz*t+45*t*t));
+   if(reactor)v+=(rough*.8+lo*.75)*Math.pow(.5+.5*Math.sin(2*Math.PI*(17*t-5*t*t)),3)*Math.min(1,t/.04)*Math.exp(-t/.42);
+   v*=Math.max(0,Math.min(1,t/.003,(len-t)/.02));
+  }
+  d[i]=v;peak=Math.max(peak,Math.abs(v));
+ }
+ const scale=Math.min(4,(drive?.76:.84)/Math.max(peak,.001));for(let i=0;i<n;i++)d[i]*=scale;d[0]=d[n-1]=0;return b;
+}
 function renderMechanical(ctx,id,variant=0){
+ if(driveIds.includes(id)||extraIds.includes(id))return renderExtra(ctx,id,variant);
  const [len,hz,weight,grit,servo,jet]=mechanical[id],rate=24000,n=Math.ceil(len*rate);
  const b=ctx.createBuffer(1,n,rate),d=b.getChannelData(0),tuning=[.94,1,1.055][variant%3]||1;
  let seed=(27491+variant*91333+Object.keys(mechanical).indexOf(id)*17389)|0,lo=0,mid=0,slow=0,phase=0,peak=0;
@@ -120,11 +151,11 @@ const ambience={
 };
 // Duration, pulse offsets in seconds, pitch, class gain.
 const warnings={
- rocketLock:[.42,[0,.16],920,.13],vtolWarning:[.65,[0,.23],490,.15],
- radioSignal:[.56,[0,.09,.25],760,.12],airWarning:[.92,[0,.29,.58],620,.15],
- mortarWarning:[.64,[0,.13,.26],920,.13],airFlyby:[2.2,[],0,.62],
+ rocketLock:[.42,[0,.16],920,.10],vtolWarning:[.65,[0,.23],490,.12],
+ radioSignal:[.56,[0,.09,.25],760,.12],airWarning:[.92,[0,.29,.58],620,.095],
+ mortarWarning:[.64,[0,.13,.26],920,.10],airFlyby:[2.2,[],0,.62],
  objectiveIn:[.55,[0,.19],420,.11],objectiveComplete:[.62,[0,.20],540,.13],
- lowHull:[.58,[0,.21],330,.14],waveClear:[.48,[0,.17],390,.12]
+ lowHull:[.58,[0,.21],330,.12],waveClear:[.48,[0,.17],390,.12]
 };
 function renderBattlefield(ctx,id,variant=0){
  const isBed=!!ambience[id],p=(isBed?ambience:warnings)[id],rate=24000,n=Math.ceil(p[0]*rate);

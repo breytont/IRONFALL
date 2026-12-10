@@ -422,3 +422,7 @@ The aircraft cue is triggered on the 1.5-second countdown crossing per strike, n
 - No changes to AI, damage, objectives, economy, score arrangements or art. Source/mock tests and actual device listening are distinct; browser listening and Pages verification pending.
 
 `feedback78` uses the existing effects bus and AudioContext clock; only successful mixer plays set the per-ID cooldown. No persistent sources or new timers. Low hull plays only on crossing 25% while alive; salvage coalesces pickups in a simulation step. Touchdown keeps the old legacy fallback. Keep noncritical alerts below critical priority and preserve independent aircraft flyby triggers.
+
+### Phase 10 vehicle and mechanical audio (v0.11.79)
+
+Four 1.15 s original rotor/engine beds are scheduled per vehicle family at most once per 0.93 s, with 0.20 s scans, 0.20 s fades, nearest living in-bounds non-ingress vehicle only, distance/pan/filter and idle/motion gain. They use priority 0 and the existing bounded voice mixer. No extra persistent audio nodes. Five chassis and three active auxiliary cues, structure destruction, enemy reactor failure and menu/refit feedback use original deterministic PCM. Refits confirm after actual scrap/reward changes. Five threat cue gains and collapse/reactor gains were reduced after measured PCM RMS review. Existing flyby and score unchanged. Mock PCM/mixer and scheduler tests passed; real audio output, browser and mobile listening still pending.
