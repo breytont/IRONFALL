@@ -2,6 +2,13 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.87 — Campaign playtest instrumentation (provisional)
+
+- Routine HUD refresh now runs at 10 Hz during fixed-step combat instead of 60 Hz; explicit calls outside simulation and state, wave or player changes refresh immediately. Simulation step, enemy strength, weapon stats, economy and permanent saves unchanged.
+- Local operation report JSON export on the results screen. Records chassis/research/graphics, per-wave starting, pre-clear-reward, ending and post-refit snapshots (including route bonus if already selected), kills, hull, loadout/component ranks, optional objective result, field salvage, repair spend, net hull losses and outcome. Emergency restoration can mask some lethal-hit loss. Combat-only animation callback gaps, CPU update/draw totals and peaks, draw counts and peak enemy/projectile/FX counts are bounded per wave. Callback gaps are not drawn-frame intervals; report has no external transmission or persistent storage. Actual export interaction and browser/device timings not verified.
+- Source-runtime pilot (tests/campaign-runtime.cjs): actual fixed-step update loop, mock DOM/canvas/audio, camera geometry reproduced, direct refit purchases and deterministic input heuristic. Ten seed-1 runs: Wraith fresh/max cleared 5/8, Vanguard 5/7, Bastion 7/7, Kodiak 7/8, Longbow 7/7. All ended in defeat; no run reached wave 10. Fresh uses reactor-first purchases; max research uses diversified purchases, so research and purchasing effects are confounded. Bot does not deliberately complete objectives or use auxiliary equipment; unlocked chassis forced in fresh smoke runs. No human difficulty or FPS conclusions. Initial exploratory pilot had a static camera and is superseded.
+- 236,625 existing weapon/campaign assertions plus 17 report/HUD assertions passed in source-isolated JavaScript execution; 10 runtime smoke scenarios completed, two inline scripts parse, 144 long embedded asset spans unchanged. No live browser, Android GPU benchmark or Pages publication verification.
+
 ## v0.11.86 — Campaign balance phase 7 (partial, provisional)
 
 - Factory Refit grants one Standard damage component per purchased starting rank (up to two), with matching level and installation history. Previously research consumed weapon capacity without granting any attribute. Existing permanent research saves remain unchanged.
