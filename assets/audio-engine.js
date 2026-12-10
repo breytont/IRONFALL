@@ -69,9 +69,9 @@ function renderCombat(ctx,id,variant=0){
 }
 // Phase 4: mass, actuators, metal strain and environmental contact.
 const mechanical={
- lightStep:[.23,105,.55,.36,.30,.10,.15],
- mediumStep:[.29,75,.80,.48,.43,.10,.21],
- heavyStep:[.40,46,1,.63,.57,.12,.29],
+ lightStep:[.23,105,.55,.36,.30,.10,.105],
+ mediumStep:[.29,75,.80,.48,.43,.10,.145],
+ heavyStep:[.40,46,1,.63,.57,.12,.20],
  debris:[.46,68,.64,.96,.70,.36,.30],
  dash:[.44,92,.37,.36,.78,.85,.28],
  ram:[.29,70,.88,.75,.39,.07,.26]
@@ -81,25 +81,25 @@ function renderMechanical(ctx,id,variant=0){
  const [len,hz,weight,grit,servo,jet]=mechanical[id],rate=24000,n=Math.ceil(len*rate);
  const b=ctx.createBuffer(1,n,rate),d=b.getChannelData(0),tuning=[.94,1,1.055][variant%3]||1;
  let seed=(27491+variant*91333+Object.keys(mechanical).indexOf(id)*17389)|0,lo=0,mid=0,slow=0,phase=0,peak=0;
- const dash=id==='dash',debris=id==='debris',ram=id==='ram';
+ const dash=id==='dash',debris=id==='debris',ram=id==='ram',crush=debris||ram;
  for(let i=0;i<n;i++){
   seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
   const t=i/rate,w=(seed>>>0)/2147483648-1;
   lo+=.045*(w-lo);mid+=.29*(w-mid);slow+=.008*(w-slow);
   const rough=mid-lo,bright=w-mid;
   phase+=2*Math.PI*hz*tuning*(.72+.55*Math.exp(-t/.032))/rate;
-  const hit=weight*(Math.sin(phase)*.42+lo*1.4+slow*.48)*Math.exp(-t/(len*.24));
-  const scrape=grit*(rough*.70+bright*.22)*Math.exp(-t/(debris?.15:.035));
+  const hit=weight*((crush?0:Math.sin(phase)*.42)+lo*(crush?2.8:1.4)+slow*(crush?1.2:.48))*Math.exp(-t/(len*.24));
+  const scrape=grit*(rough*(crush?1.25:.70)+bright*(crush?.48:.22))*Math.exp(-t/(debris?.15:.035));
   const a=Math.max(0,t-(dash?.008:.026)),engage=t>(dash?.008:.026)?Math.min(1,a/.009)*Math.exp(-a/(dash?.15:.072)):0;
-  const hydraulic=servo*engage*(Math.sin(2*Math.PI*(390*a+85*a*a)*tuning+1.2*Math.sin(2*Math.PI*39*a))*.12+rough*.48);
+  const hydraulic=servo*engage*((crush?0:Math.sin(2*Math.PI*(390*a+85*a*a)*tuning+1.2*Math.sin(2*Math.PI*39*a))*.12)+rough*(crush?.85:.48));
   let metal=0;
   for(let k=0;k<(debris?4:2);k++){
-   const q=t-(.018+k*(debris?.052:.031)+variant*.003);
-   if(q>0)metal+=(Math.sin(2*Math.PI*(790+331*k)*q*tuning)*.16+bright*.22)*Math.exp(-q/(debris?.035:.015));
+   const q=t-(crush?[.012,.041,.103,.191][k]*(.88+.12*variant):.018+k*.031+variant*.003);
+   if(q>0)metal+=(crush?(bright*.80+rough*.55+lo*.65)*Math.exp(-q/.012):(Math.sin(2*Math.PI*(790+331*k)*q*tuning)*.16+bright*.22))*Math.exp(-q/(debris?.035:.015));
   }
-  const thrust=jet*(rough*.75+lo*.85)*Math.min(1,t/.023)*Math.exp(-t/(len*.35))*(.8+.2*Math.sin(2*Math.PI*54*t));
+  const thrust=jet*(rough*.75+lo*.85)*Math.min(1,t/.023)*Math.exp(-t/(len*.35))*(crush?1:(.8+.2*Math.sin(2*Math.PI*54*t)));
   let v=(dash?.5:1)*hit+scrape+hydraulic+metal*(debris||ram?1:.55)+thrust;
-  if(i>936)v+=d[i-936]*(debris?.12:.055);
+  if(!crush&&i>936)v+=d[i-936]*.055;
   v*=Math.min(1,i/18,(n-1-i)/360);d[i]=v;peak=Math.max(peak,Math.abs(v));
  }
  const scale=Math.min(2.7,.86/Math.max(peak,.001));
@@ -109,15 +109,15 @@ function renderMechanical(ctx,id,variant=0){
 // Phase 5: original battlefield beds and tactical cues (mono PCM, no recordings).
 // Bed duration, wind, low industrial rumble, metallic resonance, gain.
 const ambience={
- forest:[4,.68,.19,.04,.095],desert:[4,1,.22,.02,.105],
- city:[4,.35,.45,.24,.09],coast:[4,.84,.37,.12,.10],
- industrial:[4,.32,.65,.55,.095],fort:[4,.48,.57,.21,.09]
+ forest:[4,.68,.19,.04,.043],desert:[4,1,.22,.02,.047],
+ city:[4,.35,.45,.24,.040],coast:[4,.84,.37,.12,.045],
+ industrial:[4,.32,.65,.55,.043],fort:[4,.48,.57,.21,.040]
 };
 // Duration, pulse offsets in seconds, pitch, class gain.
 const warnings={
  rocketLock:[.42,[0,.16],920,.30],vtolWarning:[.65,[0,.23],490,.32],
  radioSignal:[.56,[0,.09,.25],760,.22],airWarning:[.92,[0,.29,.58],620,.41],
- mortarWarning:[.64,[0,.13,.26],1120,.35],airFlyby:[1.35,[],0,.23],
+ mortarWarning:[.64,[0,.13,.26],1120,.35],airFlyby:[2.2,[],0,.62],
  objectiveIn:[.55,[0,.19],420,.23],objectiveComplete:[.62,[0,.20],540,.24]
 };
 function renderBattlefield(ctx,id,variant=0){
@@ -137,9 +137,11 @@ function renderBattlefield(ctx,id,variant=0){
    const ring=(Math.sin(2*Math.PI*97*t)+.5*Math.sin(2*Math.PI*146*t))*.06;
    v=(wind*p[1]*swell+rumble*p[2]+ring*p[3]*(.7+.3*Math.sin(2*Math.PI*.43*t)))*Math.min(1,t/.4,(p[0]-t)/.4);
   }else if(id==='airFlyby'){
-   const q=t/p[0],env=Math.pow(Math.sin(Math.PI*q),2);
-   phase+=2*Math.PI*(125-68*q)/rate;
-   v=env*((mid-lo)*1.1+lo*.9+Math.sin(phase)*.25+Math.sin(phase*2)*.09);
+   const q=t/p[0],env=Math.pow(Math.sin(Math.PI*Math.pow(q,1.25)),1.5);
+   // Broadband turbine wash, peaking near the bomb run.
+   const flutter=.86+.09*Math.sin(2*Math.PI*(23*t-3*t*t))+.05*Math.sin(2*Math.PI*41*t);
+   const approach=1-.55/(1+Math.exp(-20*(q-.60)));
+   v=env*flutter*((mid-lo)*1.8+lo*2.4+slow*2.2+(w-mid)*.42*approach);
   }else{
    for(let k=0;k<p[1].length;k++){
     const q=t-p[1][k],len=id==='airWarning'?.26:id==='objectiveComplete'?.27:.12;

@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.74 ADAPTIVE SCORE (source; Pages publication unverified)
-**Latest audio source:** phase 6 score; see latest main commit and changelog.
+**Playable build:** v0.11.75 BATTLEFIELD MIX (source; Pages publication unverified)
+**Latest audio source:** phase 7 battlefield mix feedback; see latest main commit and changelog.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -30,6 +30,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.75 — battlefield mix feedback (provisional)
+
+- Reduced six ambience class gains by approximately 55%, and mech step gains by approximately 30%, preserving chassis mass hierarchy and gait timing. Same-map wave changes no longer restart the ambience bed clock.
+- Replaced pitched debris/ram components with irregular broadband impacts, grit and low noise; fallback crush uses noise only. Bomber flyby now uses a longer, louder broad turbine/engine wash, starts with the visible approach, and uses priority 4 (critical warning priority 5), wider audible radius and clearer filtering. Paired strikes have independent crossing triggers. Score, gameplay and art unchanged.
+- Isolated PCM/mixer tests and inline compilation passed; actual listening, mobile profiling and Pages publication unverified. Mix values provisional pending owner feedback.
+
+**Next atomic task:** owner listening pass for ambience, footsteps, crush/ram and bomber flyby on desktop/mobile. Defer soundtrack expansion until owner requests it.
 
 ## v0.11.74 — original adaptive score (provisional)
 
