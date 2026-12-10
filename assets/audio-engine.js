@@ -80,7 +80,7 @@ const mechanical={
  intercept:[.21,90,.55,1,.24,.15,.24],
  rotor:[1.15,21,.85,.80,.48,0,.105],tankDrive:[1.15,42,1,.70,.44,0,.10],lightDrive:[1.15,84,.60,.68,.30,0,.075],apcDrive:[1.15,54,.85,.65,.40,0,.09],
  vectorThrust:[.45,100,.35,.55,.45,.85,.19],overdrive:[.47,150,.42,.50,.90,.35,.17],fireControl:[.38,210,.22,.30,.85,.10,.14],breachCharge:[.42,75,.70,.65,.60,.70,.21],siegeStance:[.58,48,.95,.75,.85,.10,.22],
- repairAct:[.51,95,.35,.50,.90,.15,.16],smokeAct:[.44,65,.22,.95,.20,1,.16],jammerAct:[.40,125,.25,.65,.70,.20,.15],collapse:[.84,34,1,1,.80,0,.29],reactorFail:[.95,58,.55,.90,.75,.60,.24],menuClick:[.075,165,.24,.45,.40,0,.065],equipLatch:[.30,85,.62,.75,.70,0,.16],
+ repairAct:[.51,95,.35,.50,.90,.15,.16],smokeAct:[.44,65,.22,.95,.20,1,.16],jammerAct:[.40,125,.25,.65,.70,.20,.15],collapse:[.84,34,1,1,.80,0,.21],reactorFail:[.95,58,.55,.90,.75,.60,.21],menuClick:[.075,165,.24,.45,.40,0,.065],equipLatch:[.30,85,.62,.75,.70,0,.16],
  cargoLand:[.37,90,.64,.80,.30,0,.23],mechLandLight:[.48,70,.8,.70,.44,.07,.33],
  mechLandMedium:[.58,53,.93,.81,.46,.07,.39],mechLandHeavy:[.70,38,1,.96,.50,.08,.45]
 };
@@ -151,11 +151,11 @@ const ambience={
 };
 // Duration, pulse offsets in seconds, pitch, class gain.
 const warnings={
- rocketLock:[.42,[0,.16],920,.13],vtolWarning:[.65,[0,.23],490,.15],
- radioSignal:[.56,[0,.09,.25],760,.12],airWarning:[.92,[0,.29,.58],620,.15],
- mortarWarning:[.64,[0,.13,.26],920,.13],airFlyby:[2.2,[],0,.62],
+ rocketLock:[.42,[0,.16],920,.10],vtolWarning:[.65,[0,.23],490,.12],
+ radioSignal:[.56,[0,.09,.25],760,.12],airWarning:[.92,[0,.29,.58],620,.095],
+ mortarWarning:[.64,[0,.13,.26],920,.10],airFlyby:[2.2,[],0,.62],
  objectiveIn:[.55,[0,.19],420,.11],objectiveComplete:[.62,[0,.20],540,.13],
- lowHull:[.58,[0,.21],330,.14],waveClear:[.48,[0,.17],390,.12]
+ lowHull:[.58,[0,.21],330,.12],waveClear:[.48,[0,.17],390,.12]
 };
 function renderBattlefield(ctx,id,variant=0){
  const isBed=!!ambience[id],p=(isBed?ambience:warnings)[id],rate=24000,n=Math.ceil(p[0]*rate);
