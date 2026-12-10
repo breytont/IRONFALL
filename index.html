@@ -1512,7 +1512,10 @@ function vehicleAudio79(){
  }
 }
 function menuAudio79(id){
- if(!['menu','shop','route','pause','end'].includes(state)||document.hidden||muted09||!audio09||audio09.state!=='running'||!mixer70)return;
+ if(!['menu','shop','route','pause','end'].includes(state)||document.hidden||muted09)return;
+ if(!audio09||audio09.state!=='running')unlock09();
+ if(!audio09||!mixer70)return;
+ if(audio09.state!=='running'){if(audio09.state==='suspended')audio09.resume().then(()=>{if(audio09.state==='running')menuAudio79(id)}).catch(()=>{});return;}
  const t=audio09.currentTime;if(t-(feedbackTimes78.get(id)??-Infinity)<.065)return;
  if(mixer70.play(id,{bus:master09,priority:2}))feedbackTimes78.set(id,t);
 }
@@ -1520,7 +1523,7 @@ panel.addEventListener('click',event=>{
  const button=event.target.closest('button');if(!button||button.disabled||!['menu','shop','route','pause','end'].includes(state)||button.matches('#audio09,#soundHud09,#deploy,#next'))return;
  const equipment=button.matches('[data-weapon],[data-mod],[data-up],[data-aux],[data-experiment],#repair');
  if(!equipment){menuAudio79('menuClick');return}
- const beforeScrap=scrap,beforeRewards=objectiveRewards;
+ const beforeScrap=scrap,beforeRewards=objectiveRewards;unlock09();
  queueMicrotask(()=>{if(scrap<beforeScrap||objectiveRewards<beforeRewards)menuAudio79('equipLatch')});
 },true);
 function tickBattlefield73(){
