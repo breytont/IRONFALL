@@ -2,7 +2,7 @@
 
 **Status:** Living design reference; reconciled with v0.10.7 on 2026-12-02.  
 **Audience:** Owner, designers, developers, AI collaborators.  
-**Implementation details:** [TDD](TDD.md) | [Art guide](ART_GUIDE.md) | [Current checkpoint](HANDOFF.md)
+**Implementation details:** [TDD](TDD.md) | [Art guide](ART_GUIDE.md) | [Current checkpoint](HANDOFF.md) | [Active development roadmap](ROADMAP.md)
 
 ## 1. Concept and pillars
 
@@ -108,7 +108,7 @@ A grounded, weathered military visual family and layered audio are already estab
 
 AI phases: (1) reliable infantry navigation and congestion handling, (2) distinct role tactics and individual behavior, (3) persistent combined-arms coordination after arrival, (4) encounter variety, elite units, bosses and difficulty, (5) meaningful battlefield composition. Preserve the accessible mech power fantasy; tactical pressure rather than stat inflation should drive difficulty. Validate mobile performance as AI grows. Phase 1 starts with v0.11.61; local routing is provisional pending live validation. Phase 4 (v0.11.65) adds finite boss escort packets and randomized reserve compositions using existing roster budgets, plus bounded veteran and air-controller promotions. Their exact tuning is provisional pending gameplay evaluation. No blanket enemy stat increases.
 
-Owner accepted the proposed broader roadmap: v0.12 enemy intelligence and battlefield dynamics; v0.13 campaign/missions/environments; v0.14 weapons/equipment/build diversity; v0.15 persistent progression/replayability; v0.16 audio/presentation; v0.17 comprehensive balance and optimization; v0.20 feature-rich alpha. Versions are planning milestones, not release promises.
+The owner-approved [2026-12-10 development roadmap](ROADMAP.md) is the authoritative phase/task sequence and supersedes earlier scheduling; proposed mechanics remain provisional until implemented and validated. Earlier milestone outline: v0.12 enemy intelligence and battlefield dynamics; v0.13 campaign/missions/environments; v0.14 weapons/equipment/build diversity; v0.15 persistent progression/replayability; v0.16 audio/presentation; v0.17 comprehensive balance and optimization; v0.20 feature-rich alpha. Versions are planning milestones, not release promises.
 
 ## 9. Direction and non-goals
 
