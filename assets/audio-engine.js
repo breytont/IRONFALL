@@ -39,7 +39,7 @@ const combat={
  missile:[.54,.42,.48,95,.065,.12,.86,.11,.27],
  rocket:[.42,.80,.63,76,.05,.16,.55,.15,.33],
  explosion:[.92,.72,1,46,.19,.28,0,.34,.47],
- enemy:[.14,.86,.23,190,.022,.15,0,.09,.12],
+ enemy:[.14,.86,.23,190,.022,.15,0,.09,.14],
  enemyHeavy:[.31,.75,.72,104,.055,.15,0,.18,.23]
 };
 function renderCombat(ctx,id,variant=0){
@@ -74,14 +74,19 @@ const mechanical={
  heavyStep:[.40,46,1,.63,.57,.12,.20],
  debris:[.46,68,.64,.96,.70,.36,.30],
  dash:[.44,92,.37,.36,.78,.85,.28],
- ram:[.29,70,.88,.75,.39,.07,.26]
+ ram:[.29,70,.88,.75,.39,.07,.26],
+ hullHit:[.22,65,.68,.95,.18,0,.25],salvage:[.16,160,.16,.34,.64,0,.11],
+ cargoLatch:[.31,86,.55,.62,.69,0,.19],systems:[.29,130,.20,.33,.85,.48,.14],
+ intercept:[.21,90,.55,1,.24,.15,.24],
+ cargoLand:[.37,90,.64,.80,.30,0,.23],mechLandLight:[.48,70,.8,.70,.44,.07,.33],
+ mechLandMedium:[.58,53,.93,.81,.46,.07,.39],mechLandHeavy:[.70,38,1,.96,.50,.08,.45]
 };
 // duration, impact pitch, weight, grit, actuator, exhaust, mix gain
 function renderMechanical(ctx,id,variant=0){
  const [len,hz,weight,grit,servo,jet]=mechanical[id],rate=24000,n=Math.ceil(len*rate);
  const b=ctx.createBuffer(1,n,rate),d=b.getChannelData(0),tuning=[.94,1,1.055][variant%3]||1;
  let seed=(27491+variant*91333+Object.keys(mechanical).indexOf(id)*17389)|0,lo=0,mid=0,slow=0,phase=0,peak=0;
- const dash=id==='dash',debris=id==='debris',ram=id==='ram',crush=debris||ram;
+ const dash=id==='dash',debris=id==='debris',ram=id==='ram',crush=debris||ram||id==='hullHit'||id==='intercept'||id.endsWith('Land')||id.startsWith('mechLand');
  for(let i=0;i<n;i++){
   seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
   const t=i/rate,w=(seed>>>0)/2147483648-1;
@@ -115,10 +120,11 @@ const ambience={
 };
 // Duration, pulse offsets in seconds, pitch, class gain.
 const warnings={
- rocketLock:[.42,[0,.16],920,.30],vtolWarning:[.65,[0,.23],490,.32],
- radioSignal:[.56,[0,.09,.25],760,.22],airWarning:[.92,[0,.29,.58],620,.41],
- mortarWarning:[.64,[0,.13,.26],1120,.35],airFlyby:[2.2,[],0,.62],
- objectiveIn:[.55,[0,.19],420,.23],objectiveComplete:[.62,[0,.20],540,.24]
+ rocketLock:[.42,[0,.16],920,.13],vtolWarning:[.65,[0,.23],490,.15],
+ radioSignal:[.56,[0,.09,.25],760,.12],airWarning:[.92,[0,.29,.58],620,.15],
+ mortarWarning:[.64,[0,.13,.26],920,.13],airFlyby:[2.2,[],0,.62],
+ objectiveIn:[.55,[0,.19],420,.11],objectiveComplete:[.62,[0,.20],540,.13],
+ lowHull:[.58,[0,.21],330,.14],waveClear:[.48,[0,.17],390,.12]
 };
 function renderBattlefield(ctx,id,variant=0){
  const isBed=!!ambience[id],p=(isBed?ambience:warnings)[id],rate=24000,n=Math.ceil(p[0]*rate);
@@ -147,7 +153,7 @@ function renderBattlefield(ctx,id,variant=0){
     const q=t-p[1][k],len=id==='airWarning'?.26:id==='objectiveComplete'?.27:.12;
     if(q<0||q>=len)continue;
     const pitch=p[2]*(id==='objectiveComplete'?1+k*.33:id==='rocketLock'?1+k*.15:id==='vtolWarning'?1-k*.21:1);
-    const f=pitch*(1+variant*.012),env=Math.min(1,q/.012,(len-q)/.035);
+    const f=pitch*(1+variant*.012),env=Math.min(1,q/.022,(len-q)/.045);
     const tone=Math.sin(2*Math.PI*f*q+ .22*Math.sin(2*Math.PI*38*q))+.25*Math.sin(2*Math.PI*f*2*q);
     v+=env*(tone*.55+(id==='radioSignal'?.42:.09)*(mid-lo));
    }

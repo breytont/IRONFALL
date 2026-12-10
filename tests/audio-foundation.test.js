@@ -64,3 +64,10 @@ assert.ok(A.mechanical.lightStep[6]<A.mechanical.mediumStep[6]&&A.mechanical.med
 assert.ok(A.warnings.airFlyby[0]>=2&&A.warnings.airFlyby[3]>.5);
 const fly=A.create(ctx,{maxVoices:2});assert.ok(fly.play('heavy',{priority:3}));assert.ok(fly.play('airWarning',{priority:5}));assert.ok(fly.play('airFlyby',{priority:4}));assert.equal(fly.play('heavy',{priority:3}),false);fly.stopAll();
 console.log('Battlefield mix: bed/step gain bounds and aircraft voice retention passed.');
+
+// Phase 9: warning headroom and new event feedback.
+for(const id of ['rocketLock','vtolWarning','radioSignal','airWarning','mortarWarning','objectiveIn','objectiveComplete','lowHull','waveClear'])assert.ok(A.warnings[id][3]<=.15);
+assert.equal(A.warnings.airFlyby[3],.62);
+for(const id of ['hullHit','salvage','cargoLatch','systems','intercept','cargoLand','mechLandLight','mechLandMedium','mechLandHeavy'])assert.ok(A.mechanical[id]);
+assert.ok(A.mechanical.mechLandLight[6]<A.mechanical.mechLandMedium[6]&&A.mechanical.mechLandMedium[6]<A.mechanical.mechLandHeavy[6]);
+console.log('Phase 9: warning gain ceiling, flyby preservation and feedback/landing profiles passed.');
