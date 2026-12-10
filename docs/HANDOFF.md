@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.91 CLASS ABILITIES SUSPENDED (source; Pages publication unverified)
+**Playable build:** v0.11.92 HOSTILE TRACKING / UNLIMITED CHASSIS (source; Pages publication unverified)
 **Latest weapon overhaul source:** [a8e9c1d](https://github.com/breytont/IRONFALL/commit/a8e9c1db58f292c5605fe4321a88d8abd1de9572) · [runtime pilot](../tests/campaign-runtime.cjs) · [report regression](../tests/operation-report.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
@@ -31,6 +31,12 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.92 — Playtest refinement phase 5 (provisional)
+
+- After all queued arrivals and active ingress finish, five continuous simulation seconds with no living hostile overlapping the viewport reveal one coral edge arrow to the nearest surviving off-screen hostile, with remaining hostile count and distance. All enemy types are eligible. Cue resets on visible contact, new wave, pending arrival or no living enemy; hidden during deployment, pause and refit. No targeting, spawn or wave-clear rules changed. Chassis hull, armor, engine, power and salvage pickup ranks now have no ceiling: offers always draw three distinct role-weighted attributes from the full pool with full rarity units; rank/per-refit price escalation, token validity, rerolls and weapon caps remain. Installed view uses cumulative units rather than capped meters.
+- Both inline scripts compile; 138 embedded payloads unchanged. Isolated chassis regression: 3,280 assertions, 800 additional purchases across five chassis, every attribute exceeds old cap; cumulative stats and costs checked. Hostile regression: 12 roles, delay/reset, nearest-target selection, 648 arrow geometries and mock canvas. Actual desktop/Android layout, objective marker overlap, late-game balance and Pages publication unverified.
+- **Next atomic task:** phase 6 surface-dependent mech footsteps, then phase 7 integrated balance and mobile testing. Owner explicitly requested no chassis attribute caps; earlier phase 2 cap is superseded.
 
 ## v0.11.91 — Playtest refinement phase 4 (provisional)
 
