@@ -5,12 +5,12 @@ function runSuite(source){
  const blocks=[...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(x=>x.trim());for(const js of blocks)new Function(js);
  const line=start=>{const l=source.split("\n").find(x=>x.startsWith(start));if(!l)throw Error(start);return l};
  const extract=(start,end)=>{const i=source.indexOf(start),j=source.indexOf(end,i+start.length);if(i<0||j<0)throw Error(start);return source.slice(i,j)};
- const program=[line("const WEAPONS="),line("const ENEMIES="),"const PENETRATION={};",extract("Object.assign(ENEMIES,{","const isInf="),line("function enemyDamage80"),extract("// Phase 1: simulated","function fire(w,target,a)"),line("function lineHit("),line("function updateBullets("),line("function explode(x,y,b)"),line("function nearestVisibleGround80"),line("function fire(w,target,a)")].join("\n");
+ const program=[line("const WEAPONS="),line("const ENEMIES="),"const PENETRATION={};",extract("Object.assign(ENEMIES,{","const isInf="),line("function enemyDamage80"),extract("// Phase 6: explicit","function fieldCount()"),extract("// Phase 1: simulated","function fire(w,target,a)"),line("function lineHit("),line("function updateBullets("),line("function explode(x,y,b)"),line("function nearestVisibleGround80"),line("function fire(w,target,a)")].join("\n");
  const run=new Function(program+`
  const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),TAU=Math.PI*2;
  const W=2000,H=2000,p={x:100,y:100,r:20,a:0};let seed=17,uid=0;
  const rand=(a,b)=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return a+(b-a)*seed/4294967296};
- let bullets=[],enemies=[],props=[],fx=[],shots=0,shake=0,auto=true,mixer70=null,master09=null,state='play',playerExploded=false;
+ let elapsed=0,bullets=[],enemies=[],props=[],fx=[],shots=0,shake=0,auto=true,mixer70=null,master09=null,state='play',playerExploded=false;
  const mountPosition=()=>({x:100,y:100}),muzzlePoint=q=>q,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),mouseWorld=()=>({x:300,y:100}),sound09=()=>{},onScreen=()=>true,getWeapon=w=>({...WEAPONS[w.id],...w.spec});
  const isParkedVehicle=()=>false,isInf=id=>id==='inf',getPropCollisionGrid=()=>props,buildCollisionGrid=e=>e,queryCollisionGrid=g=>g;
  const queueRasterImpact=()=>{},burst=()=>{},playerDamage=()=>{},enemyArea=()=>{};
