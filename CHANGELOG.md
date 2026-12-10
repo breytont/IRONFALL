@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.80 — weapon foundations / phase 1 (provisional)
+
+- Owner approved seven-phase Field Engineering overhaul; GDD records the durable design. First phase strengthens enemy armor differentiation without hidden weapon-class multipliers, nudges machine/autocannon/laser baselines, and introduces four staggered unguided weaving rockets (15 damage and 50 blast each), with independent fuses and bounded trails; guided missile stays single/homing. Legacy rocket milestones now five/six. Air and ground blast layers no longer damage each other. Existing level/mod system deliberately retained for this phase.
+- Source regression: 5,502 assertions and both inline scripts compile; earlier payload comparison preserved all 144 long spans. Raw ideal-hit DPS across seven enemy classes is analytical, not actual wave TTK. No browser playthrough, actual audio audition, mobile performance or Pages publication verified.
+
 ## v0.11.79 — vehicle and mechanical audio (provisional)
 
 - Added 16 original procedural sound profiles: four vehicle beds, five chassis abilities, three auxiliary activations, collapse, enemy reactor failure, menu click and equipment latch. Spatial nearest-per-family vehicle sampling, low priority, short fades and bounded overlap. Sound Lab includes a vehicle/combat audition.
