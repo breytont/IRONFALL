@@ -3,6 +3,10 @@
 **Baseline:** v0.10.7, commit [68cd4a28](https://github.com/breytont/IRONFALL/commit/68cd4a28f33b178bf69ba0fc96db4de9f5904c8d), 2026-12-02.  
 See [GDD](GDD.md) for intended gameplay and [HANDOFF](HANDOFF.md) for current task. This describes existing architecture, not an aspirational rewrite.
 
+## Independent hostile tracking (v0.11.94)
+
+Each living hostile that has entered the map is independently tracked after five continuous simulation seconds outside the viewport. Visible enemies, queued reinforcements and other units entering the map no longer suppress eligible contacts. Returning to view resets only that enemy's timer; death removes the contact. The HUD shows one arrow, aimed at the nearest eligible contact, plus the eligible off-screen count and distance. No targeting, spawning or wave-clear rules change. The existing `hostileSearch92` uses a wave-local WeakMap keyed by unit object to store individual timers, and exact circle/viewport overlap. Dead or visible contacts and active ingress reset their own timers. No global spawn-queue gate remains. Both inline scripts compile; 1,400 isolated assertions passed. Historical v0.11.92 behavior below is superseded.
+
 ## Unlimited weapons and surface-aware footsteps (v0.11.93)
 
 Weapon component ranks and weapon level are unlimited; weapon-specific eligibility, full rarity budgets, one included installation per refit, paid price escalation, three mounts, shared rerolls and one objective specialization per mount remain. Accuracy, penetration, critical/disruption chance and link targeting use diminishing returns beyond earlier balance thresholds; crossfire damage continues increasing, disruption immunity remains. Mech footfalls sample actual road corridors, parking, parks and map ground/coast at contact, selecting soil, sand, gravel, paved, concrete or water sounds at three chassis weights. Existing gait, spatial enemy mix, audio settings and voice cap retained; Sound Lab exposes the variants. No embedded art changes.
