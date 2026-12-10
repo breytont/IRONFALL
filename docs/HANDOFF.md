@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.92 HOSTILE TRACKING / UNLIMITED CHASSIS (source; Pages publication unverified)
+**Playable build:** v0.11.94 INDEPENDENT HOSTILE TRACKING / UNLIMITED UPGRADES (source; Pages publication unverified)
+**Latest tracking fix:** Each living hostile that has entered the map is independently tracked after five continuous simulation seconds outside the viewport. Visible enemies, queued reinforcements and other units entering the map no longer suppress eligible contacts. Returning to view resets only that enemy's timer; death removes the contact. The HUD shows one arrow, aimed at the nearest eligible contact, plus the eligible off-screen count and distance. No targeting, spawning or wave-clear rules change. Source-isolated regression: 1,400 assertions; browser playtest pending.
 **Latest weapon overhaul source:** [a8e9c1d](https://github.com/breytont/IRONFALL/commit/a8e9c1db58f292c5605fe4321a88d8abd1de9572) · [runtime pilot](../tests/campaign-runtime.cjs) · [report regression](../tests/operation-report.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.

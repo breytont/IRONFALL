@@ -314,7 +314,7 @@ function startRun(){let m=MECHS.find(m=>m.id===selected);p={x:W/2,y:H/2,r:m.id==
 const SPECIAL_WAVES={3:{name:'INFANTRY ONSLAUGHT',brief:'Massed infantry and rocket squads. Expect pressure from every direction.'},7:{name:'MECHANIZED ASSAULT',brief:'APC convoy. Destroy loaded carriers before their squads deploy.'},10:{name:'AIR SUPERIORITY',brief:'Gunships only. Stay mobile and prioritize aircraft during their attack runs.'}};
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function wavePlan(n){if(n===3)return shuffle(Array.from({length:18},(_,i)=>({id:'inf',size:6,special:i%4===0?'rocketInf':undefined,charge:true})));if(n===7)return [3,4,4,4,4].map(size=>({id:'apc',size,passengers:5*size}));if(n===10)return Array.from({length:24},()=>({id:'vtol',size:1}));let a=[],inf=32+n*9;const add=(id,k)=>{for(let i=0;i<k;i++)a.push({id,size:1})};if(n>=2){let carriers=1+Math.floor((n-2)/3);for(let i=0;i<carriers;){let size=Math.min(carriers-i,n>=5&&Math.random()<.65?2:1);a.push({id:'apc',size,passengers:5*size});inf-=5*size;i+=size}add('light',Math.max(2,3+(n-2)*3-carriers))}if(n>=3){a.push({id:'inf',size:5,special:'rocketInf'});inf-=5}if(n>=4){a.push({id:'radio',size:1},{id:'inf',size:3,special:'mortar'});inf-=4;if(n>=6){a.push({id:'radio',size:1});inf--}if(n>=9){a.push({id:'radio',size:1});inf--}add('tank',2+(n-4)*2);if(n>=8){a.push({id:'inf',size:3,special:'mortar'});inf-=3}}if(n>=5)add('vtol',1+Math.floor((n-5)/3));if(n>=6)add('mech',2+(n-6)*2);while(inf>0){let size=Math.min(inf,Math.floor(rand(4,7)));a.push({id:'inf',size});inf-=size}for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(n>=4){let ri=a.findIndex(g=>g.id==='radio');if(ri>=0)a.unshift(a.splice(ri,1)[0])}if(n===8)a.push({id:'boss',size:1});if(n===12)a.push({id:'boss',size:1},{id:'boss',size:1});return a}
-function beginWave(){for(const w of p.weapons)w.volley80=null;wave++;let nextSector=sectorFor(wave);if(nextSector!==sector){scrap+=Math.floor(drops.reduce((s,d)=>s+d.value,0)*(.30+.05*rank("recovery")));drops=[];sector=nextSector;p.x=W/2;p.y=H/2;makeWorld();clearEffects();crushed=0}waveTime=0;hostileTrack92={quiet:0,target:null,count:0};intermission=-1;squads=[];activeFormation=null;lastFormationLabel='';spawnQueue=wavePlan(wave);spawnTimer=.5;bullets=[];setState('play');toast(SPECIAL_WAVES[wave]?SPECIAL_WAVES[wave].name+' // '+SPECIAL_WAVES[wave].brief:wave===5||wave===9?'NEW SECTOR // '+SECTORS[sector].name.toUpperCase():wave===2?'LIGHT VEHICLES DETECTED':wave===4?'ARMORED TANKS DETECTED':wave===6?'HOSTILE MECHS DETECTED':wave===8||wave===12?'SIEGE COLOSSUS INBOUND':'WAVE '+wave+' // CONTACT');updateHUD()}
+function beginWave(){for(const w of p.weapons)w.volley80=null;wave++;let nextSector=sectorFor(wave);if(nextSector!==sector){scrap+=Math.floor(drops.reduce((s,d)=>s+d.value,0)*(.30+.05*rank("recovery")));drops=[];sector=nextSector;p.x=W/2;p.y=H/2;makeWorld();clearEffects();crushed=0}waveTime=0;hostileTrack92={timers:new WeakMap(),target:null,count:0};intermission=-1;squads=[];activeFormation=null;lastFormationLabel='';spawnQueue=wavePlan(wave);spawnTimer=.5;bullets=[];setState('play');toast(SPECIAL_WAVES[wave]?SPECIAL_WAVES[wave].name+' // '+SPECIAL_WAVES[wave].brief:wave===5||wave===9?'NEW SECTOR // '+SECTORS[sector].name.toUpperCase():wave===2?'LIGHT VEHICLES DETECTED':wave===4?'ARMORED TANKS DETECTED':wave===6?'HOSTILE MECHS DETECTED':wave===8||wave===12?'SIEGE COLOSSUS INBOUND':'WAVE '+wave+' // CONTACT');updateHUD()}
 function spawn(id,position=null,squad=null,slot=0,near=false){let e=ENEMIES[id],q,entry=null;if(ingressContext&&id!=='turret'){entry=makeIngress(id,ingressContext);q=entry.start}else{let minDist=Math.min(620,Math.hypot(W,H)*.25);for(let i=0;i<30;i++){let a=rand(0,TAU),rad=id==='radio'?rand(650,850):rand(590,800);q={x:clamp(p.x+Math.cos(a)*rad,25,W-25),y:clamp(p.y+Math.sin(a)*rad,25,H-25)};if(dist(p,q)>minDist&&!props.some(o=>!o.dead&&o.type!=='bush'&&dist(o,q)<o.r+e.r))break}if(props.some(o=>!o.dead&&o.type!=='bush'&&dist(o,q)<o.r+e.r)){for(let i=0;i<80;i++){let test={x:rand(30,W-30),y:rand(30,H-30)};if(dist(p,test)>minDist&&!props.some(o=>!o.dead&&o.type!=='bush'&&dist(o,test)<o.r+e.r)){q=test;break}}}if(position){for(let i=0;i<24;i++){let test=i===0?position:{x:clamp(position.x+rand(-65,65),15,W-15),y:clamp(position.y+rand(-65,65),15,H-15)};if(!props.some(o=>!o.dead&&o.type!=='bush'&&dist(o,test)<o.r+e.r)&&!enemies.some(o=>o.hp>0&&dist(o,test)<o.r+e.r+3)&&(near||dist(p,test)>350)){q=test;break}}}}let mult=1+Math.max(0,wave-1)*.115,a=entry?Math.atan2(entry.goal.y-q.y,entry.goal.x-q.x):angle(q,p);let unit={...q,id,uid:++uid,r:e.r,hp:e.hp*mult,maxhp:e.hp*mult,cd:rand(.5,1.8),a,body:a,track:0,flash:0,flank:Math.random()<.5?-1:1,aggression:rand(.8,1.2),squad,slot,phase:0,action:0,age:0,passengers:id==='apc'?5:0,cd:id==='radio'?rand(.6,1.8):id==='mortar'?3:rand(.5,1.8)};if(entry)unit.ingress=entry.goal;enemies.push(unit);return unit}
 function newSquad(charge=false){let sq={id:++uid,heading:0,broken:false,charge};squads.push(sq);return sq}
 function squadOffset(a,back,side){return {x:-Math.cos(a)*back-Math.sin(a)*side,y:-Math.sin(a)*back+Math.cos(a)*side}}
@@ -1497,29 +1497,31 @@ function drawObjectiveMarker(c,o,player,camera,scale,vw,vh,t){
 }
 const objectiveStrikesOriginal=drawStrikes;drawStrikes=function(){objectiveStrikesOriginal();if(state==='play'){for(const site of completedSites)drawCompletedSite(ctx,site,elapsed);drawObjectiveWorld(ctx,objective,elapsed)}};
 
- // v0.11.92: a single delayed last-contact cue, including all hostile types.
+ // v0.11.94: individual off-screen timers; one nearest-contact cue.
  const HOSTILE_SEARCH_DELAY92=5;
- let hostileTrack92={quiet:0,target:null,count:0};
+ let hostileTrack92={timers:new WeakMap(),target:null,count:0};
  function hostileInView92(e,cam,z,width,height){
-  const r=Math.max(0,e.r||0),x=(e.x-cam.x)*z,y=(e.y-cam.y)*z,pad=r*z;
-  return x+pad>=0&&x-pad<=width&&y+pad>=0&&y-pad<=height;
+  const r=Math.max(0,e.r||0)*z,x=(e.x-cam.x)*z,y=(e.y-cam.y)*z;
+  const dx=x<0?-x:x>width?x-width:0,dy=y<0?-y:y>height?y-height:0;
+  return dx*dx+dy*dy<=r*r;
  }
- function hostileSearch92(track,dt,units,queued,player,cam,z,width,height){
-  let target=null,count=0,best=Infinity,blocked=queued>0;
+ function hostileSearch92(track,dt,units,player,cam,z,width,height){
+  let target=null,count=0,best=Infinity;
+  const timers=track.timers,delta=Math.max(0,dt);
   for(const e of units){
-   if(e.hp<=0)continue;
-   if(e.ingress||hostileInView92(e,cam,z,width,height)){blocked=true;break}
+   if(e.hp<=0||e.ingress||hostileInView92(e,cam,z,width,height)){timers.delete(e);continue}
+   const quiet=Math.min(HOSTILE_SEARCH_DELAY92,(timers.get(e)||0)+delta);
+   timers.set(e,quiet);
+   if(quiet+1e-9<HOSTILE_SEARCH_DELAY92)continue;
    count++;
    const d=(e.x-player.x)**2+(e.y-player.y)**2;
    if(d<best){best=d;target=e}
   }
-  if(blocked||!target)return {quiet:0,target:null,count:0};
-  const quiet=Math.min(HOSTILE_SEARCH_DELAY92,track.quiet+Math.max(0,dt));
-  return {quiet,target:quiet>=HOSTILE_SEARCH_DELAY92?target:null,count:quiet>=HOSTILE_SEARCH_DELAY92?count:0};
+  return {timers,target,count};
  }
  function updateHostileTrack92(dt){
   const cam={x:Math.max(0,Math.min(W-vw/scale,p.x-vw/scale/2)),y:Math.max(0,Math.min(H-vh/scale,p.y-vh/scale/2))};
-  hostileTrack92=hostileSearch92(hostileTrack92,dt,enemies,spawnQueue.length,p,cam,scale,vw,vh);
+  hostileTrack92=hostileSearch92(hostileTrack92,dt,enemies,p,cam,scale,vw,vh);
  }
  function hostileArrow92(e,cam,z,width,height){
   const dx=(e.x-cam.x)*z-width/2,dy=(e.y-cam.y)*z-height/2;
@@ -1530,7 +1532,7 @@ const objectiveStrikesOriginal=drawStrikes;drawStrikes=function(){objectiveStrik
  }
  function drawHostileTrack92(c,track,player,cam,z,width,height){
   const e=track.target;if(!e||e.hp<=0||e.ingress||hostileInView92(e,cam,z,width,height))return;
-  const q=hostileArrow92(e,cam,z,width,height),label=track.count===1?'LAST HOSTILE':track.count+' HOSTILES';
+  const q=hostileArrow92(e,cam,z,width,height),label=track.count+' OFFSCREEN';
   c.save();c.translate(q.x,q.y);c.rotate(q.a);c.fillStyle='#ef9980';c.strokeStyle='#18201f';c.lineWidth=3;
   c.beginPath();c.moveTo(10,0);c.lineTo(-7,-7);c.lineTo(-3,0);c.lineTo(-7,7);c.closePath();c.stroke();c.fill();c.restore();
   c.save();c.textAlign='center';c.textBaseline='middle';c.font='bold 10px system-ui';c.lineWidth=3;c.strokeStyle='#18201f';c.fillStyle='#ef9980';
@@ -4317,7 +4319,7 @@ const base=menu;menu=function(){
   if(details)for(const node of Array.from(details.children))if(node.tagName!=='SUMMARY')settings.append(node);
   const controls=make('div');controls.append(label('Controls'),make('p','','WASD / arrows: move · Space: dash · E: auxiliary · M: aim · Esc: pause. Touch: drag to move; use on-screen action buttons.'));settings.append(controls);
   if(lab){lab.textContent='Open Asset Lab';const dev=make('div');const soundLab=make('button','','Open Sound Lab');soundLab.onclick=()=>location.assign('sound-lab.html');dev.append(label('Developer tools'),lab,soundLab);settings.append(dev)}
-  shell('IRONFALL','HANGAR / v0.11.93',[['operation','Operation',deck],['research','Research',research],['settings','Settings',settings]],hangarView,id=>hangarView=id,action);
+  shell('IRONFALL','HANGAR / v0.11.94',[['operation','Operation',deck],['research','Research',research],['settings','Settings',settings]],hangarView,id=>hangarView=id,action);
  }
  function refit(){
   screen();const footer=direct('.footer'),parts=sections();if(!footer||parts.length<3)return;

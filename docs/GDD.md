@@ -23,7 +23,7 @@ A full operation has **12 waves in three sectors** (four waves per sector). Dama
 
 ## 3. Player chassis
 
-As of v0.11.92, all five chassis upgrade attributes are uncapped for the current run. Paid randomized offers retain role weighting, rarity and escalating costs; research limits are unaffected; as of v0.11.93 weapon component ranks and levels are also unlimited. Once pending reinforcements finish, five seconds without any on-screen living hostile reveals a direction and distance cue for the nearest remaining hostile, irrespective of type. The cue is a search aid, not a targeting or combat mechanic.
+As of v0.11.92, all five chassis upgrade attributes are uncapped for the current run. Paid randomized offers retain role weighting, rarity and escalating costs; research limits are unaffected; as of v0.11.93 weapon component ranks and levels are also unlimited. As of v0.11.94, Each living hostile that has entered the map is independently tracked after five continuous simulation seconds outside the viewport. Visible enemies, queued reinforcements and other units entering the map no longer suppress eligible contacts. Returning to view resets only that enemy's timer; death removes the contact. The HUD shows one arrow, aimed at the nearest eligible contact, plus the eligible off-screen count and distance. No targeting, spawning or wave-clear rules change. The cue is a search aid, not a targeting or combat mechanic.
 
 Baseline values before permanent research and refits; speed in world units/second, armor is a mitigation stat (not percent). The five approved names and internal IDs are fixed unless explicitly changed.
 
