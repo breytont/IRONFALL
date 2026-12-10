@@ -2,9 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.83 (Field Engineering Phase 4)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.84 (Weapon Specializations Phase 5)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
 
-v0.11.83 adds compact offer cards, installed-component history, two bounded paid rerolls and progressive component prices. Source regressions and simplified economy scenarios passed; browser/mobile, actual combat economy and Pages publication unverified.
+v0.11.84 replaces experimental refits with objective-funded weapon specializations, two alternatives per weapon. Source-isolated checks: 237 specialization/objective/projectile assertions, 201,866 offer assertions, 2,005 refit assertions; both inline scripts parse. Live desktop/Android, actual combat balance, audio and Pages publication not verified.
 
 v0.11.82 adds three distinct randomized component offers, four rarity grades and weapon-specific weighting; choices persist within a refit. Source validation passed; browser/mobile, economy and Pages publication unverified.
 
