@@ -1175,7 +1175,7 @@ function objectiveEnd(success,notice){
  if(!objective||objective.done)return false;
  objective.done=true;objective.phase=success?'complete':'expired';if(success){scrap+=85+wave*15;objectiveRewards++;if(objective.kind==='hold'||objective.kind==='supply'&&objective.pickup)completedSites.push({kind:objective.kind,x:objective.x,y:objective.y})}
  if(intermission>6)intermission=6;
- toast(notice||(success?'OBJECTIVE COMPLETE // SALVAGE + EXPERIMENTAL REFIT':'OPTIONAL OBJECTIVE EXPIRED'));if(success)cue73('objectiveComplete',null,700,1);return true;
+ toast(notice||(success?'OBJECTIVE COMPLETE // SALVAGE + SPECIALIZATION CREDIT':'OPTIONAL OBJECTIVE EXPIRED'));if(success)cue73('objectiveComplete',null,700,1);return true;
 }
 function completeObjective(){if(!objective||objective.done||!['active','deliver'].includes(objective.phase))return;objectiveEnd(true)}
 function objectiveApproach(o){
