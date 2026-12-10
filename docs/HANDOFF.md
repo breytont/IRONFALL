@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.85 ADVANCED COMBAT PHASE 6 (source; Pages publication unverified)
-**Latest weapon overhaul source:** [31f91c0](https://github.com/breytont/IRONFALL/commit/31f91c0146c6628073c2874645bc763c6a99c419) · [combat regression](../tests/weapon-foundations.cjs) · [component regression](../tests/field-engineering.cjs).
+**Playable build:** v0.11.86 CAMPAIGN BALANCE PHASE 7 (source; Pages publication unverified)
+**Latest weapon overhaul source:** [e11489a](https://github.com/breytont/IRONFALL/commit/e11489ae4282e8ab63a9cb8fe19fb13a160ef904) · [campaign regression](../tests/campaign-balance.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -32,13 +32,22 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.86 — Campaign balance phase 7 (partial, provisional)
+
+- Factory Refit grants one Standard damage component per purchased starting rank (up to two), with matching level and installation history. Previously research consumed weapon capacity without granting any attribute. Existing permanent research saves remain unchanged.
+- Hardened-core belt now trades 5% damage and 5% firing frequency for +28 percentage points penetration; discarding sabot trades 10% damage and 5% firing frequency for +32 percentage points penetration and +25% velocity. Ideal direct-hit DPS versus infantry/tanks/bosses is respectively 90/104/105% and 85/102/105% of stock; prior penalties made both worse than stock against those armored targets.
+- New [campaign regression](../tests/campaign-balance.cjs): 480 twelve-wave analytical scenarios (five chassis, zero/max research excluding unlock gating, 30/65/100% collection, all/no offered objectives, eight seeds across two route patterns), 18,994 assertions. Existing weapon tests passed 217,631 assertions, all inline scripts parse, embedded asset spans unchanged. Simulated 12–22 paid installations, 0–5 credits, peak planned roster 244 descriptor units, all scenarios max reactor under the chosen purchasing policy. Ideal single-target tank DPS grew 5.21–11.09× relative to each scenario's starter. These are not measured combat outcomes.
+- Model assumes wave completion, fixed repair reserves, prioritizes weapons/reactor/components, omits other chassis and auxiliary purchases, uses descriptor-only salvage (excludes passenger/role/turret/prop extras), and excludes actual accuracy, AoE, range uptime, movement, armor facing, incoming damage and frame timing. Ending scrap 2,233–14,047 includes final-wave rewards and is not a live economy surplus measurement. Enemy difficulty, component cost, reactor scaling and mobile performance remain provisional. No actual desktop/Android or Pages verification.
+
+**Next atomic task:** actual twelve-wave playthroughs on desktop and Android with fresh and researched chassis; record clear times, kills, hull/repair spend, objective completions, per-wave scrap, upgrade selections and sustained frame timings during dense late waves. Compare reactor-first vs diversified builds; tune economy and enemy pacing only with measured evidence. Phase 7 is not final balance approval.
+
 ## v0.11.85 — Advanced combat phase 6 (provisional)
 
 Phase 6 adds three role-weighted, single-attribute components, all capped at five rank units. Critical calibration (machine gun, railgun, laser, missile): +5 percentage points per unit to double damage on individual enemy hits, max 25%; zero at stock. Impact disruption (machine gun, autocannon, railgun, rocket): +10 percentage points chance per unit, max 50%, to extend the enemy's attack cooldown by .5s infantry, .32s light/APC/VTOL, .16s heavy/turret, .08s boss; 2s shared per-target recovery across all mounts. No immobilization or cancellation of attacks already underway. Target link (autocannon, laser, missile, rocket): +3% crossfire damage per unit (max 15%) and 5% lower auto-aim squared-distance score (max 25%) against an enemy last hit by a different mounted weapon within 1.25s. Physical range and arcs still enforced. Crit and crossfire bonuses combine additively relative to the shot's damage. No effects on structures or non-player damage, and no stock damage bonus. Existing grades, caps, costs, specialization slots, weapon identities and permanent saves unchanged.
 
 Source-isolated regression: 209,078 offer assertions, 2,005 refit assertions, 237 specialization assertions, 755 component assertions, 5,502 foundation and 54 advanced combat assertions; both inline scripts parse. No live desktop/Android, actual combat balance, audio or Pages publication verified.
 
-**Next atomic task:** Phase 7: twelve-wave balance across all five chassis, fresh and researched, including collection economy, objective credits, component and specialization efficiency, enemy tiers, reactor/permanent scaling, and desktop/Android performance. Use actual gameplay and measured device evidence when available; do not treat simulated checks as a playthrough.
+**Historical checkpoint:** Phase 7: twelve-wave balance across all five chassis, fresh and researched, including collection economy, objective credits, component and specialization efficiency, enemy tiers, reactor/permanent scaling, and desktop/Android performance. Use actual gameplay and measured device evidence when available; do not treat simulated checks as a playthrough.
 
 ## v0.11.84 — Weapon specializations phase 5 (provisional)
 
