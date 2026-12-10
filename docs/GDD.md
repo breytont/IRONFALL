@@ -23,6 +23,8 @@ A full operation has **12 waves in three sectors** (four waves per sector). Dama
 
 ## 3. Player chassis
 
+As of v0.11.92, all five chassis upgrade attributes are uncapped for the current run. Paid randomized offers retain role weighting, rarity and escalating costs; weapon caps and research limits are unaffected. Once pending reinforcements finish, five seconds without any on-screen living hostile reveals a direction and distance cue for the nearest remaining hostile, irrespective of type. The cue is a search aid, not a targeting or combat mechanic.
+
 Baseline values before permanent research and refits; speed in world units/second, armor is a mitigation stat (not percent). The five approved names and internal IDs are fixed unless explicitly changed.
 
 | Chassis | ID | Role / weight | HP | Speed | Armor | Damage multiplier | Starter | Former class ability (suspended) |
@@ -79,7 +81,7 @@ Optional objectives include supply recovery and delivery, depot destruction, rad
 
 ## 7. Progression and economy
 
-- Scrap is earned from enemies, wave completion and optional objectives, collected during runs and spent at refit. Five chassis component attributes (hull, armor, engine, power, magnet) are capped at 10 standard units each. Chassis Field Engineering: three distinct chassis-weighted offers, shared weapon rarity grades (1/1.5/2/2.5 units), 10 units per attribute; Standard hull +8% chassis base HP (rounded cumulative delta, equal heal), armor +5, engine +4% base speed, reactor +5% base damage, pickup +20. All paid; separate escalating chassis purchase count, existing weapon inclusion unchanged, two paid rerolls shared with weapons. Offers stable through refit navigation, refreshed on install/reroll/new wave; rank caps and tokens enforced. No overall installation limit. Component history in operation report. Numerical tuning provisional. Equipment resets each new run.
+- Scrap is earned from enemies, wave completion and optional objectives, collected during runs and spent at refit. Five chassis component attributes (hull, armor, engine, power, magnet) have no per-attribute rank limit. Chassis Field Engineering: three distinct chassis-weighted offers, shared weapon rarity grades (1/1.5/2/2.5 units), unlimited units per attribute; Standard hull +8% chassis base HP (rounded cumulative delta, equal heal), armor +5, engine +4% base speed, reactor +5% base damage, pickup +20. All paid; separate escalating chassis purchase count, existing weapon inclusion unchanged, two paid rerolls shared with weapons. Offers stable through refit navigation, refreshed on install/reroll/new wave; offer tokens enforced. No overall or per-attribute chassis installation limit. Component history in operation report. Numerical tuning provisional. Equipment resets each new run.
 - Permanent research uses cores and is split across Engineering, Weapons, Logistics and Technology. Current RESEARCH table contains 24 paths and 76 total maximum ranks; unlocks include two chassis and four auxiliary systems. Research persists locally; no account/backend is required.
 - One auxiliary slot: active protection (passive interception), smoke, repair module or signal jammer. Additional abilities should justify their input and UI cost rather than stack indefinitely.
 - Avoid gratuitous power creep and economy inflation. Test early and later runs with both fresh and researched chassis.
