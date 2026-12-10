@@ -393,3 +393,10 @@ Mechanical bank shares the 24 kHz cache and voice pool. Gait contact is still di
 - Isolated mock audio: 570 assertions; 3 inline scripts compile; 138 long embedded spans unchanged. No actual audio audition, Android profiling, or verified Pages publication.
 
 Bed scheduling runs from the existing audio update, no new timers or persistent sources. Bed priority 0 can be stolen by combat; warning cooldown is per cue using AudioContext time and is reset on leaving play. All effects stop when leaving play or hiding the document. Existing settings and visual warnings remain authoritative; old oscillator score remains unchanged.
+
+## v0.11.74 — original adaptive score (provisional)
+
+- Original 150 BPM, drop-A-register industrial metal arrangement: two four-bar riff sections, four half-time boss bars, stereo distorted guitar synthesis, bass, drums/metal percussion and atmospheric stem. Quiet hangar/refit and combat-pressure gains; boss section switches at bar boundaries. Four synchronized PCM sources per bar, bounded twelve-bar cache, separate effects voice budget, existing volume/mute controls, stop on pause/end/death/background. Sound Lab provides live arrangement and pressure audition. No external recordings or paid assets.
+- Validation: isolated score PCM/scheduling tests, existing audio foundation tests and inline-script compilation; actual listening, device profiling and Pages publication still pending.
+
+`assets/score.js` renders 24 kHz PCM bars on demand (1.6 s each; max 12 bars; 4 stems, guitar stereo; approximately 9.2 MB PCM plus small instrument cache). It schedules in AudioContext time, prewarms one uncached bar per update when ahead of playback, and uses separate gain nodes for the stems and music level. The master routes to the existing compressor; it does not use SFX voice slots. A delayed update resets the transport rather than replaying a backlog. The previous oscillator score is a fallback if initialization/scheduling fails. No new gameplay timers, enemy changes or sprite modifications.
