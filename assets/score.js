@@ -172,6 +172,7 @@ function targets(mode,pressure){
 }
 // Hysteresis prevents a single dying enemy or brief lull from bouncing between sections.
 function desiredMode(mode,p,section){
+ if(mode==='standard')return 'combat';
  if(mode!=='combat')return arrangements[mode]?mode:'quiet';
  if(section==='heavy'&&p>=.60||p>=.76)return 'heavy';
  if(section==='combat'&&p>=.21||p>=.35)return 'combat';
@@ -201,7 +202,7 @@ function create(ctx,output){
   if(desired!==pending){pending=desired;pendingSince=t}
   // Menu and boss changes are immediate at the next bar. Pressure changes must persist.
   const rank={threat:1,combat:2,heavy:3};
-  const immediate=!section||section==='quiet'||section==='boss'||desired==='quiet'||desired==='boss'||mode==='threat'||mode==='heavy';
+  const immediate=!section||section==='quiet'||section==='boss'||desired==='quiet'||desired==='boss'||mode==='threat'||mode==='heavy'||mode==='standard';
   const dwell=(rank[desired]||0)>(rank[section]||0)?2.5:5;
   const ready=desired!==section&&(immediate||t-pendingSince>=dwell&&t-sectionSince>=3);
   if(next&&next<t-.025){for(const s of [...live])remove(s,true);next=0}
