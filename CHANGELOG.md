@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.89 — Playtest refinement phase 2 (provisional)
+
+- Chassis Field Engineering: three distinct chassis-weighted offers, shared weapon rarity grades (1/1.5/2/2.5 units), 10 units per attribute; Standard hull +8% chassis base HP (rounded cumulative delta, equal heal), armor +5, engine +4% base speed, reactor +5% base damage, pickup +20. All paid; separate escalating chassis purchase count, existing weapon inclusion unchanged, two paid rerolls shared with weapons. Offers stable through refit navigation, refreshed on install/reroll/new wave; rank caps and tokens enforced. No overall installation limit. Component history in operation report. Numerical tuning provisional.
+- Source-isolated chassis regression and script syntax checked; real browser, Android and Pages unverified.
+
 ## v0.11.88 — Playtest refinement phase 1 (provisional)
 
 - Removed the shared three-install ceiling; one free weapon component per refit, unlimited affordable paid installations subject to per-mount LV16 and attribute ceilings. The existing price formula extends unchanged (+15 scrap per successive paid purchase before discount); two paid rerolls remain independent, including after the third install. Offer tokens, equipment, enemy stats, drops and permanent saves unchanged.
