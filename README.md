@@ -2,7 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.80 (Weapon Foundations)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.81 (Field Engineering Phase 2)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
+
+v0.11.81 replaces automatic weapon scaling and mod trees with bounded individual components, using a temporary direct-selection refit. Source tests passed; balance, browser/mobile and Pages publication unverified.
 
 v0.11.80 begins the approved Field Engineering overhaul: differentiated armor, tuned base weapon roles and staggered weaving rocket volleys. Isolated source tests passed; browser/audio/mobile and Pages publication pending.
 

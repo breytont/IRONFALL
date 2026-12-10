@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.81 — Field Engineering phase 2 (provisional)
+
+- Stock weapons start at LV 1; each installed single-attribute component adds one level, up to LV 16 (15 installations). Removed automatic multi-stat growth, level 5/10 milestones and legacy independent mod trees. All component effects are additive relative to stock; frequency uses inverse cooldown, spread has five ranks, other attributes six, penetration clamps to 100%. Laser excludes irrelevant velocity/spread, guided missile alone gets tracking, explosives alone get blast; rocket remains four unguided staggered rounds. Existing chassis power, abilities, research and experimental rewards unchanged.
+- Transitional deterministic component picker retains the existing armory layout, with one included and up to two paid installations per cleared-wave refit across all mounts. Refits remember the shared allowance through repairs, purchases, salvage and route return. Paid costs provisionally 42 + 8 × attribute rank + 4 × installed count, adjusted by research discount. No new permanent save fields. Phase 3 replaces direct selections with randomized weapon-specific offers; phase 4 finalizes interface and economy. These values are not balance-approved.
+- Source checks: 488 component assertions, 5,502 weapon foundation assertions, both inline scripts parse. No interactive browser or physical-device playthrough, no live combat/economy balance or Pages publication verification. Reduced late-run weapon growth is intentional but may require enemy/economy adjustments; test before final tuning.
+
 ## v0.11.80 — weapon foundations / phase 1 (provisional)
 
 - Owner approved seven-phase Field Engineering overhaul; GDD records the durable design. First phase strengthens enemy armor differentiation without hidden weapon-class multipliers, nudges machine/autocannon/laser baselines, and introduces four staggered unguided weaving rockets (15 damage and 50 blast each), with independent fuses and bounded trails; guided missile stays single/homing. Legacy rocket milestones now five/six. Air and ground blast layers no longer damage each other. Existing level/mod system deliberately retained for this phase.

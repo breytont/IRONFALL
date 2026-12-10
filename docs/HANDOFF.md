@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.80 WEAPON FOUNDATIONS (source; Pages publication unverified)
-**Latest weapon overhaul source:** [0dae2b8](https://github.com/breytont/IRONFALL/commit/0dae2b83c66583a3ba0d00eb12ff0e331136c977) · [regression suite](../tests/weapon-foundations.cjs) · owner approved Field Engineering roadmap in GDD.
+**Playable build:** v0.11.81 FIELD ENGINEERING PHASE 2 (source; Pages publication unverified)
+**Latest weapon overhaul source:** [dd324fc](https://github.com/breytont/IRONFALL/commit/dd324fcdee2323005867557d26bb5e83d8eb5485) · [component regression](../tests/field-engineering.cjs) · [foundations regression](../tests/weapon-foundations.cjs) · owner approved roadmap in GDD.
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -32,12 +32,20 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.81 — Field Engineering phase 2 (provisional)
+
+- Stock weapons start at LV 1; each installed single-attribute component adds one level, up to LV 16 (15 installations). Removed automatic multi-stat growth, level 5/10 milestones and legacy independent mod trees. All component effects are additive relative to stock; frequency uses inverse cooldown, spread has five ranks, other attributes six, penetration clamps to 100%. Laser excludes irrelevant velocity/spread, guided missile alone gets tracking, explosives alone get blast; rocket remains four unguided staggered rounds. Existing chassis power, abilities, research and experimental rewards unchanged.
+- Transitional deterministic component picker retains the existing armory layout, with one included and up to two paid installations per cleared-wave refit across all mounts. Refits remember the shared allowance through repairs, purchases, salvage and route return. Paid costs provisionally 42 + 8 × attribute rank + 4 × installed count, adjusted by research discount. No new permanent save fields. Phase 3 replaces direct selections with randomized weapon-specific offers; phase 4 finalizes interface and economy. These values are not balance-approved.
+- Source checks: 488 component assertions, 5,502 weapon foundation assertions, both inline scripts parse. No interactive browser or physical-device playthrough, no live combat/economy balance or Pages publication verification. Reduced late-run weapon growth is intentional but may require enemy/economy adjustments; test before final tuning.
+
+**Next atomic task:** Phase 3: randomized per-weapon distinct offers and rarity budgets (65/25/8/2 provisional); preserve allowance, relevant attributes, caps, installation count and stable choices across refit refreshes, repair and route return. Phase 4 handles rerolls, polished UI and final scrap costs. Run live combat and mobile smoke tests as access permits.
+
 ## v0.11.80 — weapon foundations / phase 1 (provisional)
 
 - Owner approved seven-phase Field Engineering overhaul; GDD records the durable design. First phase strengthens enemy armor differentiation without hidden weapon-class multipliers, nudges machine/autocannon/laser baselines, and introduces four staggered unguided weaving rockets (15 damage and 50 blast each), with independent fuses and bounded trails; guided missile stays single/homing. Legacy rocket milestones now five/six. Air and ground blast layers no longer damage each other. Existing level/mod system deliberately retained for this phase.
 - Source regression: 5,502 assertions and both inline scripts compile; earlier payload comparison preserved all 144 long spans. Raw ideal-hit DPS across seven enemy classes is analytical, not actual wave TTK. No browser playthrough, actual audio audition, mobile performance or Pages publication verified.
 
-**Next atomic task:** Phase 2, replace automatic weapon-level stat growth and independent mod trees with bounded individual attribute accumulation. Preserve current chassis, research saves and new projectile behavior. Coordinate phase 2/3 compatibility so no progression regression is shipped; after source validation, test actual combat pacing and difficulty. Owner can also audition phase 1 rocket launches and sounds on desktop/Android.
+**Historical checkpoint:** Phase 2, replace automatic weapon-level stat growth and independent mod trees with bounded individual attribute accumulation. Preserve current chassis, research saves and new projectile behavior. Coordinate phase 2/3 compatibility so no progression regression is shipped; after source validation, test actual combat pacing and difficulty. Owner can also audition phase 1 rocket launches and sounds on desktop/Android.
 
 ## v0.11.78 — battlefield audio mix (provisional)
 
