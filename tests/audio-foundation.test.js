@@ -83,3 +83,13 @@ const vehiclePeak=driveIds.reduce((sum,id)=>sum+A.mechanical[id][6]*.76,0);
 assert.ok(vehiclePeak<A.combat.heavy[8]*.88);assert.ok(A.mechanical.menuClick[6]<A.mechanical.salvage[6]);
 assert.ok(A.mechanical.collapse[6]<A.combat.explosion[8]);
 console.log('Phase 10 vehicle/event profiles, priority eviction and nominal gain budget passed.');
+
+// Measured PCM: average variant RMS, with class gain, prior to bus/compressor.
+function pcmRms(render,id,gain){let mean=0;for(let v=0;v<3;v++){const a=render(ctx,id,v).getChannelData(0);let sum=0;for(const x of a)sum+=x*x;mean+=Math.sqrt(sum/a.length)*gain/3}return mean}
+const heavyRms=pcmRms(A.renderCombat,'heavy',A.combat.heavy[8]);
+const explosionRms=pcmRms(A.renderCombat,'explosion',A.combat.explosion[8]);
+for(const id of ['rocketLock','vtolWarning','airWarning','mortarWarning','lowHull'])assert.ok(pcmRms(A.renderBattlefield,id,A.warnings[id][3])<heavyRms);
+assert.ok(pcmRms(A.renderMechanical,'collapse',A.mechanical.collapse[6])<explosionRms*.85);
+const engineRms=Math.hypot(...driveIds.map(id=>pcmRms(A.renderMechanical,id,A.mechanical[id][6])));
+assert.ok(engineRms<heavyRms*.8);
+console.log('Phase 10: measured RMS headroom passed (pre-bus, no speaker/device claim).');
