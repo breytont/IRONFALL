@@ -47,7 +47,7 @@ for(const [chassis,researched,runSeed,policy] of config){
    let lv=p.up[id],cost=Math.round(UPGRADES[id].cost*(1+lv*.65));if(lv>=MAX_UP||scrap<cost)continue;scrap-=cost;p.up[id]++;
    if(id==='power')p.power+=p.m.damage*.12;if(id==='armor')p.armor+=12;if(id==='hull'){p.maxhp+=25;p.hp+=25}if(id==='engine')p.speed+=p.m.speed*.09;if(id==='magnet')p.magnet+=45;
   }
-  for(let i=0;i<3;i++){const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w).length);if(!w)break;const offers=fieldOffers(w),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];if(!installComponent(w,o.token))break}
+  for(let i=0;i<3*(MAX_WEAPON-1);i++){const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w).length);if(!w)break;const offers=fieldOffers(w),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];if(!installComponent(w,o.token))break}
   for(const w of p.weapons){const o=specializationOffers(w)[0];if(o&&objectiveRewards)installSpecialization(w,o,wave)}
   if(wave===4||wave===8)applyMap(sectorFor(wave+1),wave===4?'city':'industrial');
   beginWave();

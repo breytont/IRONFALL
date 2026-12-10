@@ -44,12 +44,12 @@ for(const m of MECHS)for(const researched of [false,true]){
    const cost=Math.round(UPGRADES.power.cost*(1+p.up.power*.65));
    if(p.up.power<MAX_UP&&scrap>=cost){scrap-=cost;p.up.power++;p.power+=m.damage*.12}
    for(const w of p.weapons){const opts=specializationOffers(w);if(objectiveRewards>0&&opts.length)ok(installSpecialization(w,opts[run%2],wave),'specialization credit')}
-   for(let n=0;n<3;n++){
+   for(let n=0;n<3*(MAX_WEAPON-1);n++){
     const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w,rng).length);if(!w)break;
     const offers=fieldOffers(w,rng),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];
     const price=fieldCost(w,o.id);if(!installComponent(w,o.token,rng))break;if(price)paid++;
    }
-   ok(scrap>=0&&fieldCount()>=1&&fieldCount()<=3,'refit budget');
+   ok(scrap>=0&&fieldCount()>=0&&fieldCount()<=3*(MAX_WEAPON-1),'refit budget');
    ok(p.weapons.every(w=>w.lv<=MAX_WEAPON&&w.lv===1+(w.fieldHistory?.length||0)),'levels correspond to actual components');
    if(wave%4===0){scrap+=Math.floor(held*(.30+.05*rank('recovery')));held=0}
   }

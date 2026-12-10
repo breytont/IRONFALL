@@ -488,3 +488,7 @@ Phase 6 adds three role-weighted, single-attribute components, all capped at fiv
 - 236,625 existing weapon/campaign assertions plus 17 report/HUD assertions passed in source-isolated JavaScript execution; 10 runtime smoke scenarios completed, two inline scripts parse, 144 long embedded asset spans unchanged. No live browser, Android GPU benchmark or Pages publication verification.
 
 For manual analysis, CPU update average = updateMs/samples; CPU draw average = drawMs/draws; approximate rendered FPS = draws*1000/wallMs. Excludes deployment, intermission, paused and terminal callbacks; no actual GPU duration. Do not use these values without nonzero sample denominators. Export on victory or defeat; new operations replace prior report. No change to research storage.
+
+## Playtest refinement phase 1 (v0.11.88)
+
+Removed the shared three-install ceiling; one free weapon component per refit, unlimited affordable paid installations subject to per-mount LV16 and attribute ceilings. The existing price formula extends unchanged (+15 scrap per successive paid purchase before discount); two paid rerolls remain independent, including after the third install. Offer tokens, equipment, enemy stats, drops and permanent saves unchanged. The simulation harnesses now exercise affordable purchases up to the actual component capacity, rather than stopping at three. Prices are provisional; actual desktop/mobile economy and Pages publication remain unverified.

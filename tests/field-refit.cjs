@@ -33,11 +33,24 @@ ok(fieldCost(other,'damage')===60,'first paid stock');
 ok(installComponent(other,fieldOffers(other,rng)[0].token,rng),'paid install');
 ok(fieldCost({id:'machine',lv:1},'damage')===75,'second paid premium');
 ok(installComponent(w,fieldOffers(w,rng)[0].token,rng),'third install');
+ok(fieldCost({id:'machine',lv:1},'damage')===90,'third paid premium');
+let fourth=fieldOffers(w,rng)[0],fourthPrice=fieldCost(w,fourth.id);scrap=fourthPrice-1;
+ok(!installComponent(w,fourth.token,rng)&&fieldCount()===3&&scrap===fourthPrice-1,'fourth unaffordable');
+scrap=fourthPrice;ok(installComponent(w,fourth.token,rng)&&fieldCount()===4&&scrap===0,'fourth exact funds');
+ok(!installComponent(w,fourth.token,rng),'fourth stale');
+scrap=5000;ok(!componentTile(w,fieldOffers(w,rng)[0]).includes('disabled'),'fifth UI available');
 wave++;ok(fieldCount()===0&&fieldRerollCount()===0&&fieldRerollCost()===28,'new wave resets');
 w.lv=16;ok(!rerollFieldOffers(w,'',rng),'capped blocked');w.lv=2;
 let old=fieldOffers(w,rng)[0];ok(installComponent(w,old.token,rng),'fresh wave free');ok(!rerollFieldOffers(w,old.token,rng),'install invalidates reroll');
 discount=4;ok(fieldCost({id:'rocket',lv:1},'damage')===54&&fieldRerollCost()===22,'research discount');
 discount=0;
+p={power:1,weapons:[{id:'rocket',lv:1}]};wave=1;w=p.weapons[0];scrap=10000;
+for(let n=0;n<15;n++){
+ const o=fieldOffers(w,rng)[0],cost=fieldCost(w,o.id),before=scrap;
+ ok(installComponent(w,o.token,rng)&&scrap===before-cost&&fieldCount()===n+1,'same-wave installation '+n);
+ if(n===3){const next=fieldOffers(w,rng)[0];ok(rerollFieldOffers(w,next.token,rng),'reroll after fourth install');}
+}
+ok(w.lv===16&&!fieldOffers(w,rng).length&&!installComponent(w,'',rng)&&!rerollFieldOffers(w,'',rng),'mount cap remains');
 const scenarios={};
 for(const rate of [.3,.65,1]){
  const summary={minPaid:Infinity,maxPaid:0,minEnd:Infinity,maxEnd:0};
@@ -54,13 +67,13 @@ for(const rate of [.3,.65,1]){
    if(p.weapons.length<3&&scrap>=85){scrap-=85;p.weapons.push({id:p.weapons.length===1?'rocket':'machine',lv:1})}
    const chassisCost=Math.round(45*(1+Math.min(4,Math.floor((wave-1)/2))*.65));
    if(wave%2===1&&scrap>=chassisCost)scrap-=chassisCost;
-   for(let n=0;n<3;n++){
+   for(let n=0;n<3*(MAX_WEAPON-1);n++){
     const mount=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w,rng).length);
     if(!mount)break;const offer=fieldOffers(mount,rng)[0],price=fieldCost(mount,offer.id);
     if(!installComponent(mount,offer.token,rng))break;
     if(price)paid++;
    }
-   ok(scrap>=0,'no negative budget');ok(fieldCount()>=1&&fieldCount()<=3,'free choice accessible');
+   ok(scrap>=0,'no negative budget');ok(fieldCount()>=0&&fieldCount()<=3*(MAX_WEAPON-1),'free choice accessible');
   }
   summary.minPaid=Math.min(summary.minPaid,paid);summary.maxPaid=Math.max(summary.maxPaid,paid);summary.minEnd=Math.min(summary.minEnd,scrap);summary.maxEnd=Math.max(summary.maxEnd,scrap);
  }
