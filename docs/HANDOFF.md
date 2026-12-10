@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.84 WEAPON SPECIALIZATIONS PHASE 5 (source; Pages publication unverified)
-**Latest weapon overhaul source:** [aad978a](https://github.com/breytont/IRONFALL/commit/aad978a32f27262af25587beafddde1e7755c3ba) · [specialization regression](../tests/weapon-specializations.cjs) · [refit regression](../tests/field-refit.cjs).
+**Playable build:** v0.11.85 ADVANCED COMBAT PHASE 6 (source; Pages publication unverified)
+**Latest weapon overhaul source:** [31f91c0](https://github.com/breytont/IRONFALL/commit/31f91c0146c6628073c2874645bc763c6a99c419) · [combat regression](../tests/weapon-foundations.cjs) · [component regression](../tests/field-engineering.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -32,13 +32,21 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.85 — Advanced combat phase 6 (provisional)
+
+Phase 6 adds three role-weighted, single-attribute components, all capped at five rank units. Critical calibration (machine gun, railgun, laser, missile): +5 percentage points per unit to double damage on individual enemy hits, max 25%; zero at stock. Impact disruption (machine gun, autocannon, railgun, rocket): +10 percentage points chance per unit, max 50%, to extend the enemy's attack cooldown by .5s infantry, .32s light/APC/VTOL, .16s heavy/turret, .08s boss; 2s shared per-target recovery across all mounts. No immobilization or cancellation of attacks already underway. Target link (autocannon, laser, missile, rocket): +3% crossfire damage per unit (max 15%) and 5% lower auto-aim squared-distance score (max 25%) against an enemy last hit by a different mounted weapon within 1.25s. Physical range and arcs still enforced. Crit and crossfire bonuses combine additively relative to the shot's damage. No effects on structures or non-player damage, and no stock damage bonus. Existing grades, caps, costs, specialization slots, weapon identities and permanent saves unchanged.
+
+Source-isolated regression: 209,078 offer assertions, 2,005 refit assertions, 237 specialization assertions, 755 component assertions, 5,502 foundation and 54 advanced combat assertions; both inline scripts parse. No live desktop/Android, actual combat balance, audio or Pages publication verified.
+
+**Next atomic task:** Phase 7: twelve-wave balance across all five chassis, fresh and researched, including collection economy, objective credits, component and specialization efficiency, enemy tiers, reactor/permanent scaling, and desktop/Android performance. Use actual gameplay and measured device evidence when available; do not treat simulated checks as a playthrough.
+
 ## v0.11.84 — Weapon specializations phase 5 (provisional)
 
 Successful optional objectives grant one specialization credit; unspent credits carry within the run, and the former automatic sector milestone credits are removed. In Auxiliary & R&D, each installed weapon has two fixed, visible alternatives, with one irreversible specialization per mount for one credit. Salvage destroys it without a refund. Specializations do not consume ordinary component levels, installation allowances, rerolls or scrap; weapon-specific sidegrades retain guided missile and unguided rocket identities. All values provisional pending live play.
 
 Source-isolated checks: 237 specialization/objective/projectile assertions, 201,866 offer assertions, 2,005 refit assertions; both inline scripts parse. Live desktop/Android, actual combat balance, audio and Pages publication not verified.
 
-**Next atomic task:** Phase 6: advanced combat attributes and synergies; prioritize bounded, meaningful effects (critical hits, stagger and acquisition are candidates), preserve specialization tradeoffs and avoid hidden enemy-class multipliers. Phase 7 remains full twelve-wave balance and performance.
+**Historical checkpoint:** Phase 6: advanced combat attributes and synergies; prioritize bounded, meaningful effects (critical hits, stagger and acquisition are candidates), preserve specialization tradeoffs and avoid hidden enemy-class multipliers. Phase 7 remains full twelve-wave balance and performance.
 
 ## v0.11.83 — Field Engineering phase 4 (provisional)
 

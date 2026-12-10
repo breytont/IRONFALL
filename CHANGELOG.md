@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.85 — Advanced combat phase 6 (provisional)
+
+- Phase 6 adds three role-weighted, single-attribute components, all capped at five rank units. Critical calibration (machine gun, railgun, laser, missile): +5 percentage points per unit to double damage on individual enemy hits, max 25%; zero at stock. Impact disruption (machine gun, autocannon, railgun, rocket): +10 percentage points chance per unit, max 50%, to extend the enemy's attack cooldown by .5s infantry, .32s light/APC/VTOL, .16s heavy/turret, .08s boss; 2s shared per-target recovery across all mounts. No immobilization or cancellation of attacks already underway. Target link (autocannon, laser, missile, rocket): +3% crossfire damage per unit (max 15%) and 5% lower auto-aim squared-distance score (max 25%) against an enemy last hit by a different mounted weapon within 1.25s. Physical range and arcs still enforced. Crit and crossfire bonuses combine additively relative to the shot's damage. No effects on structures or non-player damage, and no stock damage bonus. Existing grades, caps, costs, specialization slots, weapon identities and permanent saves unchanged.
+- Source-isolated regression: 209,078 offer assertions, 2,005 refit assertions, 237 specialization assertions, 755 component assertions, 5,502 foundation and 54 advanced combat assertions; both inline scripts parse. No live desktop/Android, actual combat balance, audio or Pages publication verified.
+
 ## v0.11.84 — Weapon specializations phase 5 (provisional)
 
 - Successful optional objectives grant one specialization credit; unspent credits carry within the run, and the former automatic sector milestone credits are removed. In Auxiliary & R&D, each installed weapon has two fixed, visible alternatives, with one irreversible specialization per mount for one credit. Salvage destroys it without a refund. Specializations do not consume ordinary component levels, installation allowances, rerolls or scrap; weapon-specific sidegrades retain guided missile and unguided rocket identities. All values provisional pending live play.
