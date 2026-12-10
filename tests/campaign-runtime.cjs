@@ -32,7 +32,7 @@ for(const [chassis,researched,runSeed,policy] of config){
     if(Math.hypot(p.x-lastX,p.y-lastY)<2&&v!==0)stuck++;else stuck=0;lastX=p.x;lastY=p.y;
     if(stuck>=3){h+=Math.PI/2;v=1;if(stuck>=8)h+=Math.PI/2}
     joy.x=Math.cos(h)*v;joy.y=Math.sin(h)*v;
-    if(e&&d<350&&p.abilityCD<=0)activateClass();if(threat&&p.dashcd<=0)dash();
+    if(threat&&p.dashcd<=0)dash();
    }
    perfInUpdate=true;try{update(1/60)}finally{perfInUpdate=false}
    peak=Math.max(peak,enemies.length);low=Math.min(low,p.hp);
