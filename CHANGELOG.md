@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.76 — adaptive arrangements (provisional)
+
+- Five original eight-bar arrangements: quiet/refit 72 BPM (no percussion), threat 96 BPM, standard combat 120 BPM, heavy assault 150 BPM and boss 84 BPM. Distinct motifs, note lengths, instrumentation and drum patterns, including clean synth and sustained distorted voices. No external recordings or paid audio.
+- Weighted nearby active enemies drive pressure; ingress and distant enemies do not count. Escalation requires 2.5 seconds, de-escalation 5 seconds, with threshold hysteresis and bar-boundary switches. Explicit quiet and boss states switch at the next available boundary. Sound Lab can audition all five independently or use automatic pressure. Effects and gameplay unchanged.
+- Score: 939 assertions passed; five tempos, 40 bars, PCM, state hysteresis, transport, cache, cleanup. Both game inline scripts and Sound Lab script compile; 145 long embedded spans unchanged. Byte-bounded 10 MiB bar cache; real listening, mobile profiling and Pages publication unverified.
+
 ## v0.11.75 — battlefield mix feedback (provisional)
 
 - Reduced six ambience class gains by approximately 55%, and mech step gains by approximately 30%, preserving chassis mass hierarchy and gait timing. Same-map wave changes no longer restart the ambience bed clock.

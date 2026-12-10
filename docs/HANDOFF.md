@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.75 BATTLEFIELD MIX (source; Pages publication unverified)
-**Latest audio source:** phase 7 battlefield mix feedback; see latest main commit and changelog.
+**Playable build:** v0.11.76 ADAPTIVE ARRANGEMENTS (source; Pages publication unverified)
+**Latest audio source:** phase 8 adaptive arrangements; see latest main commit and changelog.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -30,6 +30,14 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.76 — adaptive arrangements (provisional)
+
+- Five original eight-bar arrangements: quiet/refit 72 BPM (no percussion), threat 96 BPM, standard combat 120 BPM, heavy assault 150 BPM and boss 84 BPM. Distinct motifs, note lengths, instrumentation and drum patterns, including clean synth and sustained distorted voices. No external recordings or paid audio.
+- Weighted nearby active enemies drive pressure; ingress and distant enemies do not count. Escalation requires 2.5 seconds, de-escalation 5 seconds, with threshold hysteresis and bar-boundary switches. Explicit quiet and boss states switch at the next available boundary. Sound Lab can audition all five independently or use automatic pressure. Effects and gameplay unchanged.
+- Score: 939 assertions passed; five tempos, 40 bars, PCM, state hysteresis, transport, cache, cleanup. Both game inline scripts and Sound Lab script compile; 145 long embedded spans unchanged. Byte-bounded 10 MiB bar cache; real listening, mobile profiling and Pages publication unverified.
+
+**Next atomic task:** owner listening pass for five Sound Lab arrangements and combat transitions; tune pressure thresholds and timbre only after feedback. Desktop/mobile listening and performance remain unverified.
 
 ## v0.11.75 — battlefield mix feedback (provisional)
 
