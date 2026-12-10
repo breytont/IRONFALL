@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.88 UNRESTRICTED FIELD REFIT (source; Pages publication unverified)
+**Playable build:** v0.11.89 CHASSIS FIELD ENGINEERING (source; Pages publication unverified)
 **Latest weapon overhaul source:** [a8e9c1d](https://github.com/breytont/IRONFALL/commit/a8e9c1db58f292c5605fe4321a88d8abd1de9572) · [runtime pilot](../tests/campaign-runtime.cjs) · [report regression](../tests/operation-report.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
@@ -31,6 +31,12 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.89 — Playtest refinement phase 2 (provisional)
+
+- Chassis Field Engineering: three distinct chassis-weighted offers, shared weapon rarity grades (1/1.5/2/2.5 units), 10 units per attribute; Standard hull +8% chassis base HP (rounded cumulative delta, equal heal), armor +5, engine +4% base speed, reactor +5% base damage, pickup +20. All paid; separate escalating chassis purchase count, existing weapon inclusion unchanged, two paid rerolls shared with weapons. Offers stable through refit navigation, refreshed on install/reroll/new wave; rank caps and tokens enforced. No overall installation limit. Component history in operation report. Numerical tuning provisional.
+- Validation: isolated chassis regression and script syntax; browser/mobile gameplay and Pages not verified. Campaign test policies now select real offers; full runtime not executed here.
+- **Next atomic task:** phase 3 compact contextual HUD: reduce top overlay and show player health near the mech when damaged. Then suspend active class abilities, delayed remaining turret detection, surface-dependent footsteps and integrated testing.
 
 ## v0.11.88 — Playtest refinement phase 1 (provisional)
 

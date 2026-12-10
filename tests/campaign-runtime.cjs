@@ -43,10 +43,8 @@ for(const [chassis,researched,runSeed,policy] of config){
   if(state!=='shop')break;
   while(p.hp<p.maxhp-15&&scrap>=repairCost()){let cost=repairCost();scrap-=cost;repairSpend+=cost;recordRepair87(cost);p.hp=Math.min(p.maxhp,p.hp+35)}
   for(const id of ['heavy','laser','rocket','cannon','machine'])if(p.weapons.length<3&&!p.weapons.some(w=>w.id===id)&&scrap>=weaponCost(WEAPONS[id])){scrap-=weaponCost(WEAPONS[id]);p.weapons.push({id,lv:1,cd:0});break}
-  for(const id of policy==='reactor'?['power','armor','hull']:['armor','hull','engine','magnet','power']){
-   let lv=p.up[id],cost=Math.round(UPGRADES[id].cost*(1+lv*.65));if(lv>=MAX_UP||scrap<cost)continue;scrap-=cost;p.up[id]++;
-   if(id==='power')p.power+=p.m.damage*.12;if(id==='armor')p.armor+=12;if(id==='hull'){p.maxhp+=25;p.hp+=25}if(id==='engine')p.speed+=p.m.speed*.09;if(id==='magnet')p.magnet+=45;
-  }
+  const priorities=policy==='reactor'?['power','armor','hull']:['armor','hull','engine','magnet','power'];
+  for(let i=0;i<priorities.length;i++){const offers=chassisOffers();const offer=priorities.map(id=>offers.find(o=>o.id===id&&scrap>=chassisCost(id))).find(Boolean);if(!offer||!installChassisComponent(offer.token))break}
   for(let i=0;i<3*(MAX_WEAPON-1);i++){const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w).length);if(!w)break;const offers=fieldOffers(w),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];if(!installComponent(w,o.token))break}
   for(const w of p.weapons){const o=specializationOffers(w)[0];if(o&&objectiveRewards)installSpecialization(w,o,wave)}
   if(wave===4||wave===8)applyMap(sectorFor(wave+1),wave===4?'city':'industrial');

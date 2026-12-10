@@ -24,7 +24,7 @@ for(const m of MECHS)for(const researched of [false,true]){
  const out=metrics[key]={minPaid:Infinity,maxPaid:0,minScrap:Infinity,maxScrap:0,minDpsGrowth:Infinity,maxDpsGrowth:0,maxRoster:0,minCredits:Infinity,maxCredits:0,minReactor:Infinity,maxReactor:0};
  for(const capture of [.3,.65,1])for(const objectives of [false,true])for(let run=0;run<8;run++){
   scenarios++;seed=123+run;route=run%2?['desert','coast','fort']:['forest','city','industrial'];randomizeSpecials();
-  p={m,power:m.damage*(1+rank('power')*.03),weapons:[applyFactoryRefit({id:m.starter,lv:1},rank('starting'))],up:{power:0},active:0};
+  p={m,power:m.damage*(1+rank('power')*.03),weapons:[applyFactoryRefit({id:m.starter,lv:1},rank('starting'))],up:{hull:0,armor:0,engine:0,power:0,magnet:0},hp:m.hp,maxhp:m.hp,armor:m.armor,speed:m.speed,magnet:90,active:0};
   scrap=30+rank('scrap')*25+MAPS[route[0]].reward;objectiveRewards=0;let paid=0,credits=0,held=0;
   const initial=sumDps(p.weapons,ENEMIES.tank);
   for(wave=1;wave<=12;wave++){
@@ -41,8 +41,7 @@ for(const m of MECHS)for(const researched of [false,true]){
    // Explicit repair reserves, not inferred damage. Prioritize weapons, reactor, components.
    scrap-=Math.min(scrap,Math.round(25*(1-.06*rank('repair')))*(wave>=5?2:1));
    for(const id of ['heavy','machine','rocket','laser'])if(p.weapons.length<3&&!p.weapons.some(w=>w.id===id)&&scrap>=WEAPONS[id].cost){scrap-=WEAPONS[id].cost;p.weapons.push({id,lv:1});break}
-   const cost=Math.round(UPGRADES.power.cost*(1+p.up.power*.65));
-   if(p.up.power<MAX_UP&&scrap>=cost){scrap-=cost;p.up.power++;p.power+=m.damage*.12}
+   const reactor=chassisOffers(rng).find(o=>o.id==='power');if(reactor&&scrap>=chassisCost('power'))ok(installChassisComponent(reactor.token,rng),'reactor purchase');
    for(const w of p.weapons){const opts=specializationOffers(w);if(objectiveRewards>0&&opts.length)ok(installSpecialization(w,opts[run%2],wave),'specialization credit')}
    for(let n=0;n<3*(MAX_WEAPON-1);n++){
     const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w,rng).length);if(!w)break;

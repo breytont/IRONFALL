@@ -3,6 +3,10 @@
 **Baseline:** v0.10.7, commit [68cd4a28](https://github.com/breytont/IRONFALL/commit/68cd4a28f33b178bf69ba0fc96db4de9f5904c8d), 2026-12-02.  
 See [GDD](GDD.md) for intended gameplay and [HANDOFF](HANDOFF.md) for current task. This describes existing architecture, not an aspirational rewrite.
 
+## Chassis field engineering (v0.11.89)
+
+Chassis Field Engineering: three distinct chassis-weighted offers, shared weapon rarity grades (1/1.5/2/2.5 units), 10 units per attribute; Standard hull +8% chassis base HP (rounded cumulative delta, equal heal), armor +5, engine +4% base speed, reactor +5% base damage, pickup +20. All paid; separate escalating chassis purchase count, existing weapon inclusion unchanged, two paid rerolls shared with weapons. Offers stable through refit navigation, refreshed on install/reroll/new wave; rank caps and tokens enforced. No overall installation limit. Component history in operation report. Numerical tuning provisional. Runtime `chassisOffers`, `installChassisComponent`, `rerollChassisOffers` share FIELD_GRADES and fieldPrice with weapons; p.up contains fractional units, p.chassisHistory records installations, no permanent save changes. `node tests/chassis-components.cjs` isolates actual source. Campaign policies use real component offer tokens. Browser/mobile validation remains open.
+
 ## 1. Runtime and distribution
 
 Current playable game is a self-contained browser application centered on root index.html: HTML/CSS, vanilla JavaScript, Canvas 2D and Web Audio. Sprite data is embedded as base64 WebP (plus concept art and procedural fallback graphics). No build framework, server simulation or package install is required for this file. GitHub Pages hosts https://breytont.github.io/IRONFALL/. Desktop and mobile browsers are supported; Android is a priority test platform.
