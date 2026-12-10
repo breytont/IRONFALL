@@ -71,3 +71,15 @@ assert.equal(A.warnings.airFlyby[3],.62);
 for(const id of ['hullHit','salvage','cargoLatch','systems','intercept','cargoLand','mechLandLight','mechLandMedium','mechLandHeavy'])assert.ok(A.mechanical[id]);
 assert.ok(A.mechanical.mechLandLight[6]<A.mechanical.mechLandMedium[6]&&A.mechanical.mechLandMedium[6]<A.mechanical.mechLandHeavy[6]);
 console.log('Phase 9: warning gain ceiling, flyby preservation and feedback/landing profiles passed.');
+
+// Phase 10: new mechanical bank, priority and conservative nominal gain budget.
+const driveIds=['rotor','tankDrive','lightDrive','apcDrive'];
+const extraIds=['vectorThrust','overdrive','fireControl','breachCharge','siegeStance','repairAct','smokeAct','jammerAct','collapse','reactorFail','menuClick','equipLatch'];
+for(const id of [...driveIds,...extraIds]){
+ assert.ok(A.mechanical[id]);assert.ok(A.mechanical[id][6]<A.combat.heavy[8]);
+ const m=A.create(ctx,{maxVoices:2});assert.ok(m.play(id,{priority:0}));assert.ok(m.play('heavy',{priority:3}));assert.ok(m.play('airWarning',{priority:5}));assert.equal(m.play(id,{priority:0}),false);m.stopAll();
+}
+const vehiclePeak=driveIds.reduce((sum,id)=>sum+A.mechanical[id][6]*.76,0);
+assert.ok(vehiclePeak<A.combat.heavy[8]*.88);assert.ok(A.mechanical.menuClick[6]<A.mechanical.salvage[6]);
+assert.ok(A.mechanical.collapse[6]<A.combat.explosion[8]);
+console.log('Phase 10 vehicle/event profiles, priority eviction and nominal gain budget passed.');
