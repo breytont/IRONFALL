@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.74 — original adaptive score (provisional)
+
+- Original 150 BPM, drop-A-register industrial metal arrangement: two four-bar riff sections, four half-time boss bars, stereo distorted guitar synthesis, bass, drums/metal percussion and atmospheric stem. Quiet hangar/refit and combat-pressure gains; boss section switches at bar boundaries. Four synchronized PCM sources per bar, bounded twelve-bar cache, separate effects voice budget, existing volume/mute controls, stop on pause/end/death/background. Sound Lab provides live arrangement and pressure audition. No external recordings or paid assets.
+- Validation: isolated score PCM/scheduling tests, existing audio foundation tests and inline-script compilation; actual listening, device profiling and Pages publication still pending.
+
 ## v0.11.73 — battlefield audio (provisional)
 
 - Six original environmental beds (forest, desert, city, coast, industrial, fort) and eight tactical cues (rocket lock, VTOL, radio request, air strike, mortar, flyby, objective inbound/complete), 42 deterministic PCM variants. Four-second beds overlap by 0.4s at low priority; warning sounds share the bounded effects mixer at priority 5, flyby priority 2. Per-cue cooldown and distance filtering; no new AI or attack timing, no external audio. Sound Lab includes a warning-over-combat test.

@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.73 BATTLEFIELD AUDIO (source; Pages publication unverified)
-**Latest audio source:** [0661662](https://github.com/breytont/IRONFALL/commit/06616629777a58408d7c15a140b6f61f90aee412) — phase 4 mechanical audio; isolated tests passed; actual browser audio and Pages pending.
+**Playable build:** v0.11.74 ADAPTIVE SCORE (source; Pages publication unverified)
+**Latest audio source:** phase 6 score; see latest main commit and changelog.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -31,12 +31,19 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.74 — original adaptive score (provisional)
+
+- Original 150 BPM, drop-A-register industrial metal arrangement: two four-bar riff sections, four half-time boss bars, stereo distorted guitar synthesis, bass, drums/metal percussion and atmospheric stem. Quiet hangar/refit and combat-pressure gains; boss section switches at bar boundaries. Four synchronized PCM sources per bar, bounded twelve-bar cache, separate effects voice budget, existing volume/mute controls, stop on pause/end/death/background. Sound Lab provides live arrangement and pressure audition. No external recordings or paid assets.
+- Validation: isolated score PCM/scheduling tests, existing audio foundation tests and inline-script compilation; actual listening, device profiling and Pages publication still pending.
+
+**Next atomic task:** phase 7 final audio mix and device listening; check guitar realism, music/SFX balance, warning intelligibility, transitions and mobile first-use latency. Score is synthesized, not recorded; provisional until owner listening.
+
 ## v0.11.73 — battlefield audio (provisional)
 
 - Six original environmental beds (forest, desert, city, coast, industrial, fort) and eight tactical cues (rocket lock, VTOL, radio request, air strike, mortar, flyby, objective inbound/complete), 42 deterministic PCM variants. Four-second beds overlap by 0.4s at low priority; warning sounds share the bounded effects mixer at priority 5, flyby priority 2. Per-cue cooldown and distance filtering; no new AI or attack timing, no external audio. Sound Lab includes a warning-over-combat test.
 - Isolated mock audio: 570 assertions; 3 inline scripts compile; 138 long embedded spans unchanged. No actual audio audition, Android profiling, or verified Pages publication.
 
-**Next atomic task:** phase 6 original adaptive industrial metalcore (original riffs and percussion, no paid sources). Audition and tune phases 3–5 on desktop/mobile before final mix approval. Existing music unchanged.
+**Historical checkpoint:** phase 6 followed this release.
 
 ## v0.11.72 — mechanical audio (provisional)
 
