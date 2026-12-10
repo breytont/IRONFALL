@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.84 — Weapon specializations phase 5 (provisional)
+
+- Successful optional objectives grant one specialization credit; unspent credits carry within the run, and the former automatic sector milestone credits are removed. In Auxiliary & R&D, each installed weapon has two fixed, visible alternatives, with one irreversible specialization per mount for one credit. Salvage destroys it without a refund. Specializations do not consume ordinary component levels, installation allowances, rerolls or scrap; weapon-specific sidegrades retain guided missile and unguided rocket identities. All values provisional pending live play.
+- Source-isolated checks: 237 specialization/objective/projectile assertions, 201,866 offer assertions, 2,005 refit assertions; both inline scripts parse. Live desktop/Android, actual combat balance, audio and Pages publication not verified.
+
 ## v0.11.83 — Field Engineering phase 4 (provisional)
 
 - Compact grade-marked offer cards, shared installation/reroll status, a separate Installed tab showing accumulated base-stat changes, rank ceilings and expandable grade history; 44px component action targets. Existing weapon and chassis purchasing retained.
