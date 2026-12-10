@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),lines=source.split('\n');
 const line=p=>{const s=lines.find(l=>l.startsWith(p));if(!s)throw Error(p);return s};
 const cut=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i+a.length);if(i<0||j<0)throw Error(a);return source.slice(i,j)};
-const program=[line('const WEAPONS='),line('const ENEMIES='),'const PENETRATION={};',cut('Object.assign(ENEMIES,{','const isInf='),cut('// Phase 2: individual','function nearest(q'),line('function shuffle('),line('function wavePlan(n)'),line('function randomizeSpecials('),line('const basePlan=wavePlan;'),line('const plan08=wavePlan;'),cut('function legacySpawnDelay(','const ungroupedWavePlan=wavePlan;')].join('\n');
+const program=[line('const WEAPONS='),line('const ENEMIES='),'const PENETRATION={};',cut('Object.assign(ENEMIES,{','const isInf='),cut('// Phase 2: individual','function nearest(q'),cut('// Phase 5: objective-funded','const baseGet=getWeapon;'),line('function shuffle('),line('function wavePlan(n)'),line('function randomizeSpecials('),line('const basePlan=wavePlan;'),line('const plan08=wavePlan;'),cut('function legacySpawnDelay(','const ungroupedWavePlan=wavePlan;')].join('\n');
 const result=new Function('Math',program+`
 let checks=0,seed=7,discount=0,wave=1,state='shop',scrap=5000,p={power:1,weapons:[]},route=['city','city','city'],sector=0;
 const rank=id=>id==='discount'?discount:0,MAX_WEAPON=16,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),SPECIAL_WAVES={};
