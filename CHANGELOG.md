@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.79 — vehicle and mechanical audio (provisional)
+
+- Added 16 original procedural sound profiles: four vehicle beds, five chassis abilities, three auxiliary activations, collapse, enemy reactor failure, menu click and equipment latch. Spatial nearest-per-family vehicle sampling, low priority, short fades and bounded overlap. Sound Lab includes a vehicle/combat audition.
+- PCM RMS review reduced five tactical warning gains plus collapse and reactor gain; preserve score, flyby, weapons, AI and assets. Mock audio and vehicle scheduler tests passed; actual listening and Pages publication pending.
+
 ## v0.11.78 — battlefield audio mix (provisional)
 
 - Reduced seven tactical/mission cue gains by 45–63% (about 5–9 dB), softened warning attacks and reduced mortar pitch; air/mortar/low-hull warnings retain priority 5, informational cues priority 3. Aircraft flyby, ambience, footstep and score gains retained; enemy rifle gain raised from .12 to .14. Added cooldown-limited hull impacts, salvage pickup, supply latch, class/aux activation, APS intercept, low-hull threshold and area-secured cues. Consolidated existing touchdown layers into mass-specific single PCM voices; fallback retained. Sound Lab includes all new cues.
