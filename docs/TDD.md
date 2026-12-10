@@ -400,3 +400,10 @@ Bed scheduling runs from the existing audio update, no new timers or persistent 
 - Validation: isolated score PCM/scheduling tests, existing audio foundation tests and inline-script compilation; actual listening, device profiling and Pages publication still pending.
 
 `assets/score.js` renders 24 kHz PCM bars on demand (1.6 s each; max 12 bars; 4 stems, guitar stereo; approximately 9.2 MB PCM plus small instrument cache). It schedules in AudioContext time, prewarms one uncached bar per update when ahead of playback, and uses separate gain nodes for the stems and music level. The master routes to the existing compressor; it does not use SFX voice slots. A delayed update resets the transport rather than replaying a backlog. The previous oscillator score is a fallback if initialization/scheduling fails. No new gameplay timers, enemy changes or sprite modifications.
+
+## v0.11.75 — battlefield mix feedback (provisional)
+
+- Reduced six ambience class gains by approximately 55%, and mech step gains by approximately 30%, preserving chassis mass hierarchy and gait timing. Same-map wave changes no longer restart the ambience bed clock.
+- Replaced pitched debris/ram components with irregular broadband impacts, grit and low noise; fallback crush uses noise only. Bomber flyby now uses a longer, louder broad turbine/engine wash, starts with the visible approach, and uses priority 4 (critical warning priority 5), wider audible radius and clearer filtering. Paired strikes have independent crossing triggers. Score, gameplay and art unchanged.
+- Isolated PCM/mixer tests and inline compilation passed; actual listening, mobile profiling and Pages publication unverified. Mix values provisional pending owner feedback.
+The aircraft cue is triggered on the 1.5-second countdown crossing per strike, not from rendering. The effects mixer retains its existing fixed voice/cache limits; aircraft priority 4 is below critical warning priority 5. Settings and score scheduling are unchanged.

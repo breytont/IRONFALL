@@ -56,3 +56,11 @@ assert.ok(battle.play('forest',{priority:0}));assert.ok(battle.play('heavy',{pri
 assert.ok(battle.play('airWarning',{priority:5}));assert.equal(battle.play('city',{priority:0}),false);
 assert.equal(battle.stats().active,2);battle.stopAll();assert.equal(battle.stats().active,0);
 console.log('Battlefield bank: 6 beds, 8 cues, 42 variants; priority and dispatch passed.');
+
+// Phase 7: mass hierarchy and flyby audibility.
+assert.ok(Object.values(A.ambience).every(p=>p[4]<=.05));
+assert.ok(A.mechanical.lightStep[6]<=.11&&A.mechanical.mediumStep[6]<=.15&&A.mechanical.heavyStep[6]<=.20);
+assert.ok(A.mechanical.lightStep[6]<A.mechanical.mediumStep[6]&&A.mechanical.mediumStep[6]<A.mechanical.heavyStep[6]);
+assert.ok(A.warnings.airFlyby[0]>=2&&A.warnings.airFlyby[3]>.5);
+const fly=A.create(ctx,{maxVoices:2});assert.ok(fly.play('heavy',{priority:3}));assert.ok(fly.play('airWarning',{priority:5}));assert.ok(fly.play('airFlyby',{priority:4}));assert.equal(fly.play('heavy',{priority:3}),false);fly.stopAll();
+console.log('Battlefield mix: bed/step gain bounds and aircraft voice retention passed.');

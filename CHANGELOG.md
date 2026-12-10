@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.75 — battlefield mix feedback (provisional)
+
+- Reduced six ambience class gains by approximately 55%, and mech step gains by approximately 30%, preserving chassis mass hierarchy and gait timing. Same-map wave changes no longer restart the ambience bed clock.
+- Replaced pitched debris/ram components with irregular broadband impacts, grit and low noise; fallback crush uses noise only. Bomber flyby now uses a longer, louder broad turbine/engine wash, starts with the visible approach, and uses priority 4 (critical warning priority 5), wider audible radius and clearer filtering. Paired strikes have independent crossing triggers. Score, gameplay and art unchanged.
+- Isolated PCM/mixer tests and inline compilation passed; actual listening, mobile profiling and Pages publication unverified. Mix values provisional pending owner feedback.
+
 ## v0.11.74 — original adaptive score (provisional)
 
 - Original 150 BPM, drop-A-register industrial metal arrangement: two four-bar riff sections, four half-time boss bars, stereo distorted guitar synthesis, bass, drums/metal percussion and atmospheric stem. Quiet hangar/refit and combat-pressure gains; boss section switches at bar boundaries. Four synchronized PCM sources per bar, bounded twelve-bar cache, separate effects voice budget, existing volume/mute controls, stop on pause/end/death/background. Sound Lab provides live arrangement and pressure audition. No external recordings or paid assets.
