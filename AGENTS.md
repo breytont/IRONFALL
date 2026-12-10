@@ -4,7 +4,7 @@ This is the persistent onboarding file for human and AI contributors. Read it fi
 
 ## Start here
 
-1. Read [HANDOFF](docs/HANDOFF.md) for the current checkpoint and exact next task.
+1. Read [HANDOFF](docs/HANDOFF.md) for the current checkpoint and exact next task, and [ROADMAP](docs/ROADMAP.md) for the owner-approved phase sequence, checklist and acceptance gates.
 2. Read [GDD](docs/GDD.md) for creative intent, accepted mechanics and scope.
 3. Read [TDD](docs/TDD.md) for the real implementation, invariants and validation.
 4. Read [ART_GUIDE](docs/ART_GUIDE.md) before touching any art; its approved production process is mandatory.
