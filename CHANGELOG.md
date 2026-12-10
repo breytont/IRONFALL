@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.83 — Field Engineering phase 4 (provisional)
+
+- Compact grade-marked offer cards, shared installation/reroll status, a separate Installed tab showing accumulated base-stat changes, rank ceilings and expandable grade history; 44px component action targets. Existing weapon and chassis purchasing retained.
+- Two explicit paid rerolls per refit across all mounts, independent of the installation allowance. Only the selected weapon batch changes; stale/cross-mount tokens, unaffordable actions, capped mounts and out-of-refit calls rejected. Limits persist through repair, navigation and salvage/repurchase; reset on next wave. Reroll cost 25/45 plus 3 per elapsed wave (maximum 30), manufacturing discount applies. Paid installs cost 60 + 8 × attribute rank + 4 × (LV−1) + 8 per elapsed wave (maximum 80) + 15 for the second paid install, discounted as before. First installation remains included. Rarity-neutral cost and all Phase 3 grades/caps unchanged.
+- Existing source suites: 494 component, 201,866 offer and 5,502 weapon foundation assertions; both inline scripts compile; 138 long embedded asset spans unchanged. New refit regression: Field refit: {"checks":2005,"scenarios":{"1":{"minPaid":21,"maxPaid":21,"minEnd":6402,"maxEnd":7000},"0.3":{"minPaid":14,"maxPaid":14,"minEnd":484,"maxEnd":685},"0.65":{"minPaid":19,"maxPaid":19,"minEnd":3217,"maxEnd":3623}}}. Scenario model uses actual roster planning, simplified collected-salvage fractions and repair/chassis/weapon reserves; excludes objective bonuses, APC passenger salvage and combat variance. Prices provisional; actual browser/mobile UI, combat pacing and Pages publication not verified.
+
 ## v0.11.82 — Field Engineering phase 3 (provisional)
 
 - Three distinct eligible attribute offers per mounted weapon, sampled without replacement using weapon-specific role weights. All applicable attributes remain reachable. Standard/Advanced/Military-grade/Prototype weights are 65/25/8/2 when uncapped; additive single-attribute budgets are 1/1.5/2/2.5 standard units. Near caps, grade selection is restricted to fitting budgets; a final half-unit is explicitly shown as Standard. Fewer than three offers if fewer attributes remain. One level per installation regardless of rarity, maximum LV 16, unchanged attribute ceilings.
