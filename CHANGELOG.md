@@ -2,6 +2,12 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.82 — Field Engineering phase 3 (provisional)
+
+- Three distinct eligible attribute offers per mounted weapon, sampled without replacement using weapon-specific role weights. All applicable attributes remain reachable. Standard/Advanced/Military-grade/Prototype weights are 65/25/8/2 when uncapped; additive single-attribute budgets are 1/1.5/2/2.5 standard units. Near caps, grade selection is restricted to fitting budgets; a final half-unit is explicitly shown as Standard. Fewer than three offers if fewer attributes remain. One level per installation regardless of rarity, maximum LV 16, unchanged attribute ceilings.
+- Per-refit offer book keyed by weapon type survives menu refresh, repair, route return and same-refit salvage/repurchase; only the installed weapon refreshes after use. New cleared-wave refit refreshes all offers. Unique wave/batch/attribute tokens reject stale or cross-weapon selections. Each card displays grade and exact effect; rank units may be fractional. Retains one included and up to two paid installations shared across mounts. Current costs are rarity-neutral; no reroll yet. Existing objective experimental refits remain unchanged until phase 5.
+- Isolated actual-source validation: 201,866 offer assertions (72,000 generated offers and 240 simulated max-level progressions), 494 component assertions, 5,502 weapon foundation assertions, both inline scripts parse. No actual browser/mobile playthrough, wave economy balance or Pages publication verification. Grade budgets, role weights and prices remain provisional.
+
 ## v0.11.81 — Field Engineering phase 2 (provisional)
 
 - Stock weapons start at LV 1; each installed single-attribute component adds one level, up to LV 16 (15 installations). Removed automatic multi-stat growth, level 5/10 milestones and legacy independent mod trees. All component effects are additive relative to stock; frequency uses inverse cooldown, spread has five ranks, other attributes six, penetration clamps to 100%. Laser excludes irrelevant velocity/spread, guided missile alone gets tracking, explosives alone get blast; rocket remains four unguided staggered rounds. Existing chassis power, abilities, research and experimental rewards unchanged.
