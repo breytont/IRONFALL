@@ -19,11 +19,22 @@ for(const m of MECHS){
  ok(!installChassisComponent(original[0].token,rng)&&fieldCount()===0&&fieldOffers(p.weapons[0],rng)===weapon,'stale and free weapon preserved');
  const before=chassisOffers(rng);ok(rerollChassisOffers(before[0].token,rng)&&fieldRerollCount()===1&&chassisOffers(rng)!==before,'reroll refresh');
  ok(rerollFieldOffers(p.weapons[0],weapon[0].token,rng)&&fieldRerollCount()===2&&!rerollChassisOffers(chassisOffers(rng)[0].token,rng),'shared reroll cap');
- let i=0;while(chassisOffers(rng).length&&i++<60){const o=chassisOffers(rng)[0],price=chassisCost(o.id);scrap=price;ok(installChassisComponent(o.token,rng)&&scrap===0,'affordable install beyond three');ok(chassisRank(o.id)<=MAX_UP,'rank cap')}
- ok(Object.keys(UPGRADES).every(id=>chassisRank(id)===MAX_UP),'all attributes cap');
- ok(Math.abs(p.maxhp-m.hp-Math.round(m.hp*.8))<1e-7&&Math.abs(p.hp-p.maxhp+20)<1e-7,'hull rounding and missing HP');
- ok(Math.abs(p.armor-m.armor-50)<1e-7&&Math.abs(p.speed-m.speed*1.4)<1e-7&&Math.abs(p.power-m.damage*1.5)<1e-7&&p.magnet===290,'base additive stats');
- ok(!installChassisComponent('bad',rng)&&!chassisOffers(rng).length,'fully capped');wave++;ok(chassisCount()===0&&fieldRerollCount()===0,'refit resets');
+ let previous=chassisCount();
+ for(let i=0;i<160;i++){
+  const offers=chassisOffers(rng);ok(offers.length===3&&new Set(offers.map(o=>o.id)).size===3,'always three distinct offers');
+  const o=offers.reduce((a,b)=>chassisRank(a.id)<=chassisRank(b.id)?a:b),price=chassisCost(o.id),old=chassisRank(o.id);scrap=price;
+  ok(installChassisComponent(o.token,rng)&&scrap===0,'affordable unlimited install');
+  ok(chassisRank(o.id)===old+o.units,'full grade retained above previous cap');
+  ok(chassisCost(o.id)>price,'price escalates');
+ }
+ ok(chassisCount()===previous+160,'unlimited refit count');
+ ok(Object.keys(UPGRADES).every(id=>chassisRank(id)>10&&chassisEligible(id)),'all attributes exceed old cap');
+ const h=chassisRank('hull'),a=chassisRank('armor'),e=chassisRank('engine'),d=chassisRank('power'),mgn=chassisRank('magnet');
+ ok(Math.abs(p.maxhp-m.hp-Math.round(m.hp*.08*h))<1e-7&&Math.abs(p.hp-p.maxhp+20)<1e-7,'hull rounding and missing HP');
+ ok(Math.abs(p.armor-m.armor-5*a)<1e-7&&Math.abs(p.speed-m.speed*(1+.04*e))<1e-7&&Math.abs(p.power-m.damage*(1+.05*d))<1e-7&&p.magnet===90+20*mgn,'base additive stats');
+ ok(!installChassisComponent('bad',rng)&&chassisOffers(rng).length===3,'invalid token; offers persist');
+ ok(!chassisInstalled().includes('<meter')&&!chassisInstalled().includes('/10</small>'),'no cap meters in chassis UI');
+ wave++;ok(chassisCount()===0&&fieldRerollCount()===0,'refit resets');
 }
 return checks;
 `)();console.log(result+' chassis component assertions passed');
