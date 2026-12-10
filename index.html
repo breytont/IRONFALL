@@ -1283,9 +1283,9 @@ const baseHUD=updateHUD;updateHUD=function(){baseHUD();if(!p)return;if(state==='
 // Phase 5: objective-funded sidegrades; no ordinary ranks, scrap cost, or hidden class multipliers.
 const EXP={
  rotary:['Rotary feed','+35% firing frequency; −15% damage per round, +40% spread.','machine',q=>{q.rate/=1.35;q.dmg*=.85;q.spread*=1.4}],
- hardened:['Hardened-core belt','+28 percentage points penetration; −18% damage and −10% firing frequency.','machine',q=>{q.pen+=.28;q.dmg*=.82;q.rate/=.9}],
+ hardened:['Hardened-core belt','+28 percentage points penetration; −5% damage and −5% firing frequency.','machine',q=>{q.pen+=.28;q.dmg*=.95;q.rate/=.95}],
  airburst:['Airburst shells','28-unit blast radius; −30% damage, −12 percentage points penetration.','cannon',q=>{q.splash=28;q.dmg*=.7;q.pen-=.12}],
- sabot:['Discarding sabot','+32 percentage points penetration, +25% velocity; −20% damage, −15% firing frequency.','cannon',q=>{q.pen+=.32;q.speed*=1.25;q.dmg*=.8;q.rate/=.85}],
+ sabot:['Discarding sabot','+32 percentage points penetration, +25% velocity; −10% damage, −5% firing frequency.','cannon',q=>{q.pen+=.32;q.speed*=1.25;q.dmg*=.9;q.rate/=.95}],
  hypervelocity:['Hypervelocity accelerator','+40% velocity, +20 percentage points penetration; −15% damage, one fewer additional target.','heavy',q=>{q.speed*=1.4;q.pen+=.2;q.dmg*=.85;q.pierce=Math.max(0,q.pierce-1)}],
  throughline:['Through-line assembly','Pierce two more targets; −22% damage and −15% firing frequency.','heavy',q=>{q.pierce+=2;q.dmg*=.78;q.rate/=.85}],
  thermal:['Thermal focusing','+32% damage, +15 percentage points penetration; −30% firing frequency, −15% range.','laser',q=>{q.dmg*=1.32;q.pen+=.15;q.rate/=.7;q.range*=.85}],
