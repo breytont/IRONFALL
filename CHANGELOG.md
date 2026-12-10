@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.91 — Playtest refinement phase 4 (provisional)
+
+- Active chassis class abilities suspended on all five chassis; Q and its HUD control removed, hangar and settings no longer advertise active modes. No temporary movement, armor, weapon or bunker-crush bonuses. Normal dash, base chassis roles/stats, auxiliary systems, weapon/chassis components and other research remain unchanged. Power management ranks retained but new purchases disabled; existing all-research refund still works. No save migration or new passive bonuses. Original ability configuration/audio assets retained for reassessment; compatibility activation is inert.
+- Both inline scripts parse, 138 embedded payloads identical, isolated `tests/class-suspension.cjs` logic passed for all five chassis (activation, movement, damage, weapon stats, crushing, dash, repair auxiliary and research). Campaign pilot no longer invokes class ability; full campaign/browser/Android balance and Pages publication unverified.
+
 ## v0.11.90 — Playtest refinement phase 3 (provisional)
 
 - Compact mission strip retains wave/sector, hostile count, incoming warnings and salvage; active objective gets its own conditional line. Pause remains top-right; aim, sound, class and auxiliary controls move to bottom-right. Mobile dash shows cooldown on the existing left button; weapon levels and exact hull are available in pause. Hull bar is drawn in world space with constant 52 CSS-pixel width: 2 seconds fully visible after damage, 1.2-second fade, persistent at or below 25% HP; flips below the mech near the top edge. No combat, upgrades or ability mechanics changed.
