@@ -23,6 +23,8 @@ A full operation has **12 waves in three sectors** (four waves per sector). Dama
 
 ## 3. Player chassis
 
+As of v0.11.92, all five chassis upgrade attributes are uncapped for the current run. Paid randomized offers retain role weighting, rarity and escalating costs; weapon caps and research limits are unaffected. Once pending reinforcements finish, five seconds without any on-screen living hostile reveals a direction and distance cue for the nearest remaining hostile, irrespective of type. The cue is a search aid, not a targeting or combat mechanic.
+
 Baseline values before permanent research and refits; speed in world units/second, armor is a mitigation stat (not percent). The five approved names and internal IDs are fixed unless explicitly changed.
 
 | Chassis | ID | Role / weight | HP | Speed | Armor | Damage multiplier | Starter | Former class ability (suspended) |
