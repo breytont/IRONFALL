@@ -1,7 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.79 VEHICLE & MECHANICAL AUDIO (source; Pages publication unverified)
+**Playable build:** v0.11.80 WEAPON FOUNDATIONS (source; Pages publication unverified)
+**Latest weapon overhaul source:** [0dae2b8](https://github.com/breytont/IRONFALL/commit/0dae2b83c66583a3ba0d00eb12ff0e331136c977) · [regression suite](../tests/weapon-foundations.cjs) · owner approved Field Engineering roadmap in GDD.
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -30,6 +31,13 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.80 — weapon foundations / phase 1 (provisional)
+
+- Owner approved seven-phase Field Engineering overhaul; GDD records the durable design. First phase strengthens enemy armor differentiation without hidden weapon-class multipliers, nudges machine/autocannon/laser baselines, and introduces four staggered unguided weaving rockets (15 damage and 50 blast each), with independent fuses and bounded trails; guided missile stays single/homing. Legacy rocket milestones now five/six. Air and ground blast layers no longer damage each other. Existing level/mod system deliberately retained for this phase.
+- Source regression: 5,502 assertions and both inline scripts compile; earlier payload comparison preserved all 144 long spans. Raw ideal-hit DPS across seven enemy classes is analytical, not actual wave TTK. No browser playthrough, actual audio audition, mobile performance or Pages publication verified.
+
+**Next atomic task:** Phase 2, replace automatic weapon-level stat growth and independent mod trees with bounded individual attribute accumulation. Preserve current chassis, research saves and new projectile behavior. Coordinate phase 2/3 compatibility so no progression regression is shipped; after source validation, test actual combat pacing and difficulty. Owner can also audition phase 1 rocket launches and sounds on desktop/Android.
 
 ## v0.11.78 — battlefield audio mix (provisional)
 
