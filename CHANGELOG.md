@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.95 — Wave cleanup tracker
+
+- After all scheduled spawns and ingress finish, the hostile cleanup cue requires five continuous simulation seconds with no living enemy visible and either only turrets/mortar teams remaining or at most three living enemies of any type. Any visible contact, new arrival, pending spawn, or no survivors resets the delay. The nearest remaining enemy receives one edge arrow with HOSTILE(S) LEFT and distance; the cue is not a combat radar. No changes to targeting, spawning or wave-clear rules.
+- Source-isolated 1,400 assertions passed, including 12 enemy roles, spawn/ingress and visibility gates, support groups, 648 arrow geometries and mock labels; script bodies compiled and all 138 long embedded payloads preserved. Browser/Android playtest and Pages publication unverified.
+
 ## v0.11.94 — Off-screen hostile tracking fix
 
 - Each living hostile that has entered the map is independently tracked after five continuous simulation seconds outside the viewport. Visible enemies, queued reinforcements and other units entering the map no longer suppress eligible contacts. Returning to view resets only that enemy's timer; death removes the contact. The HUD shows one arrow, aimed at the nearest eligible contact, plus the eligible off-screen count and distance. No targeting, spawning or wave-clear rules change.
