@@ -415,3 +415,10 @@ The aircraft cue is triggered on the 1.5-second countdown crossing per strike, n
 - Score: 939 assertions passed; five tempos, 40 bars, PCM, state hysteresis, transport, cache, cleanup. Both game inline scripts and Sound Lab script compile; 145 long embedded spans unchanged. Byte-bounded 10 MiB bar cache; real listening, mobile profiling and Pages publication unverified.
 
 `IronfallScore.renderBar(ctx,mode,index)` uses each arrangement's own exact PCM duration; `barSeconds(mode)` replaces the prior fixed duration. Four synchronized sources per scheduled bar, mode-local phrase cursor, LRU byte cap for bars (instrument samples separately cached), prewarm next likely bar and pending entry. State gains are scheduled at the bar boundary. `standard` is a fixed 120 BPM Sound Lab override; `combat` selects threat/combat/heavy using pressure hysteresis. Existing mute, pause, background and fallback behaviors retained. Run `node tests/score.test.js`.
+
+## v0.11.78 — battlefield audio mix (provisional)
+
+- Reduced seven tactical/mission cue gains by 45–63% (about 5–9 dB), softened warning attacks and reduced mortar pitch; air/mortar/low-hull warnings retain priority 5, informational cues priority 3. Aircraft flyby, ambience, footstep and score gains retained; enemy rifle gain raised from .12 to .14. Added cooldown-limited hull impacts, salvage pickup, supply latch, class/aux activation, APS intercept, low-hull threshold and area-secured cues. Consolidated existing touchdown layers into mass-specific single PCM voices; fallback retained. Sound Lab includes all new cues.
+- No changes to AI, damage, objectives, economy, score arrangements or art. Source/mock tests and actual device listening are distinct; browser listening and Pages verification pending.
+
+`feedback78` uses the existing effects bus and AudioContext clock; only successful mixer plays set the per-ID cooldown. No persistent sources or new timers. Low hull plays only on crossing 25% while alive; salvage coalesces pickups in a simulation step. Touchdown keeps the old legacy fallback. Keep noncritical alerts below critical priority and preserve independent aircraft flyby triggers.

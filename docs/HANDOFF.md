@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
-**Last updated:** 2026-12-09  
-**Playable build:** v0.11.76 ADAPTIVE ARRANGEMENTS (source; Pages publication unverified)
-**Latest audio source:** phase 8 adaptive arrangements; see latest main commit and changelog.
+**Last updated:** 2026-12-10  
+**Playable build:** v0.11.78 BATTLEFIELD AUDIO MIX (source; Pages publication unverified)
+**Latest audio source:** phase 9 mix and event feedback, after v0.11.77 armored objectives/touchdown; see main and changelog.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
 **Latest vehicle tactics source:** [8de0df0](https://github.com/breytont/IRONFALL/commit/8de0df0953b604f6ecdd450f2b5bb2df72316cc4) — phase 2B; isolated regression suites passed; browser/device/Pages pending.
@@ -30,6 +30,13 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.78 — battlefield audio mix (provisional)
+
+- Reduced seven tactical/mission cue gains by 45–63% (about 5–9 dB), softened warning attacks and reduced mortar pitch; air/mortar/low-hull warnings retain priority 5, informational cues priority 3. Aircraft flyby, ambience, footstep and score gains retained; enemy rifle gain raised from .12 to .14. Added cooldown-limited hull impacts, salvage pickup, supply latch, class/aux activation, APS intercept, low-hull threshold and area-secured cues. Consolidated existing touchdown layers into mass-specific single PCM voices; fallback retained. Sound Lab includes all new cues.
+- No changes to AI, damage, objectives, economy, score arrangements or art. Source/mock tests and actual device listening are distinct; browser listening and Pages verification pending.
+
+**Next atomic task:** owner listening on desktop/Android: overlapping warnings, touchdown, hull hits, salvage, systems, score/SFX balance; investigate remaining vehicle engines/VTOL rotor loops and UI cues if needed. Actual listening and profiling remain unverified.
 
 ## v0.11.76 — adaptive arrangements (provisional)
 
