@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.89 CHASSIS FIELD ENGINEERING (source; Pages publication unverified)
+**Playable build:** v0.11.90 CONTEXTUAL HUD (source; Pages publication unverified)
 **Latest weapon overhaul source:** [a8e9c1d](https://github.com/breytont/IRONFALL/commit/a8e9c1db58f292c5605fe4321a88d8abd1de9572) · [runtime pilot](../tests/campaign-runtime.cjs) · [report regression](../tests/operation-report.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
@@ -31,6 +31,12 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.90 — Playtest refinement phase 3 (provisional)
+
+- Compact mission strip retains wave/sector, hostile count, incoming warnings and salvage; active objective gets its own conditional line. Pause remains top-right; aim, sound, class and auxiliary controls move to bottom-right. Mobile dash shows cooldown on the existing left button; weapon levels and exact hull are available in pause. Hull bar is drawn in world space with constant 52 CSS-pixel width: 2 seconds fully visible after damage, 1.2-second fade, persistent at or below 25% HP; flips below the mech near the top edge. No combat, upgrades or ability mechanics changed.
+- Validation: source syntax, isolated `tests/contextual-hud.cjs` via JS harness and embedded data URI preservation; no real desktop/Android browser run. Owner confirmed v0.11.89 updates are present.
+- **Next atomic task:** phase 4 suspend active chassis class abilities; preserve auxiliary systems and dash. Then delayed turret indicator, terrain footsteps, integrated balance/mobile testing.
 
 ## v0.11.89 — Playtest refinement phase 2 (provisional)
 
