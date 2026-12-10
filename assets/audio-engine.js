@@ -106,6 +106,57 @@ function renderMechanical(ctx,id,variant=0){
  for(let i=0;i<n;i++)d[i]*=scale;
  d[0]=d[n-1]=0;return b;
 }
+// Phase 5: original battlefield beds and tactical cues (mono PCM, no recordings).
+// Bed duration, wind, low industrial rumble, metallic resonance, gain.
+const ambience={
+ forest:[4,.68,.19,.04,.095],desert:[4,1,.22,.02,.105],
+ city:[4,.35,.45,.24,.09],coast:[4,.84,.37,.12,.10],
+ industrial:[4,.32,.65,.55,.095],fort:[4,.48,.57,.21,.09]
+};
+// Duration, pulse offsets in seconds, pitch, class gain.
+const warnings={
+ rocketLock:[.42,[0,.16],920,.30],vtolWarning:[.65,[0,.23],490,.32],
+ radioSignal:[.56,[0,.09,.25],760,.22],airWarning:[.92,[0,.29,.58],620,.41],
+ mortarWarning:[.64,[0,.13,.26],1120,.35],airFlyby:[1.35,[],0,.23],
+ objectiveIn:[.55,[0,.19],420,.23],objectiveComplete:[.62,[0,.20],540,.24]
+};
+function renderBattlefield(ctx,id,variant=0){
+ const isBed=!!ambience[id],p=(isBed?ambience:warnings)[id],rate=24000,n=Math.ceil(p[0]*rate);
+ const b=ctx.createBuffer(1,n,rate),d=b.getChannelData(0);
+ let seed=(13471+variant*93481+(isBed?Object.keys(ambience):Object.keys(warnings)).indexOf(id)*14731)|0;
+ let lo=0,mid=0,slow=0,phase=0,peak=0;
+ for(let i=0;i<n;i++){
+  seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+  const t=i/rate,w=(seed>>>0)/2147483648-1;
+  lo+=.025*(w-lo);mid+=.22*(w-mid);slow+=.003*(w-slow);
+  let v=0;
+  if(isBed){
+   const swell=.65+.20*Math.sin(2*Math.PI*(.37*t+variant*.17))+.15*Math.sin(2*Math.PI*.91*t);
+   const wind=(mid-lo)*1.15+lo*.8;
+   const rumble=slow*2.2+Math.sin(2*Math.PI*(37+variant*2)*t)*.09;
+   const ring=(Math.sin(2*Math.PI*97*t)+.5*Math.sin(2*Math.PI*146*t))*.06;
+   v=(wind*p[1]*swell+rumble*p[2]+ring*p[3]*(.7+.3*Math.sin(2*Math.PI*.43*t)))*Math.min(1,t/.4,(p[0]-t)/.4);
+  }else if(id==='airFlyby'){
+   const q=t/p[0],env=Math.pow(Math.sin(Math.PI*q),2);
+   phase+=2*Math.PI*(125-68*q)/rate;
+   v=env*((mid-lo)*1.1+lo*.9+Math.sin(phase)*.25+Math.sin(phase*2)*.09);
+  }else{
+   for(let k=0;k<p[1].length;k++){
+    const q=t-p[1][k],len=id==='airWarning'?.26:id==='objectiveComplete'?.27:.12;
+    if(q<0||q>=len)continue;
+    const pitch=p[2]*(id==='objectiveComplete'?1+k*.33:id==='rocketLock'?1+k*.15:id==='vtolWarning'?1-k*.21:1);
+    const f=pitch*(1+variant*.012),env=Math.min(1,q/.012,(len-q)/.035);
+    const tone=Math.sin(2*Math.PI*f*q+ .22*Math.sin(2*Math.PI*38*q))+.25*Math.sin(2*Math.PI*f*2*q);
+    v+=env*(tone*.55+(id==='radioSignal'?.42:.09)*(mid-lo));
+   }
+  }
+  v*=Math.min(1,i/12,(n-1-i)/120);d[i]=v;peak=Math.max(peak,Math.abs(v));
+ }
+ const scale=Math.min(3,(isBed?.68:.85)/Math.max(.001,peak));
+ for(let i=0;i<n;i++)d[i]*=scale;
+ d[0]=d[n-1]=0;return b;
+}
+function battlefieldGain(id){return ambience[id]?.[4]??warnings[id]?.[3]??0}
 function stepId(weight){return weight>=3?'heavyStep':weight>=2?'mediumStep':'lightStep'}
 function spatial(x,y,r=1000){
  const d=Math.hypot(x,y),q=clamp(d/Math.max(1,r),0,1);
@@ -147,15 +198,15 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
  function playCombat(id,opts={}){
   if(muted||ctx.state!=='running'||!Number.isFinite(opts.gain??1)||(opts.gain??1)<=.001)return false;
   const variant=sequence.get(id)||0;sequence.set(id,(variant+1)%3);
-  const isMechanical=!!mechanical[id],key=(isMechanical?'mechanical/':'combat/')+id+'/'+variant;let buffer=cache.get(key);
-  if(!buffer){buffer=isMechanical?renderMechanical(ctx,id,variant):renderCombat(ctx,id,variant);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
+  const isMechanical=!!mechanical[id],isBattlefield=!!(ambience[id]||warnings[id]),key=(isBattlefield?'battlefield/':isMechanical?'mechanical/':'combat/')+id+'/'+variant;let buffer=cache.get(key);
+  if(!buffer){buffer=isBattlefield?renderBattlefield(ctx,id,variant):isMechanical?renderMechanical(ctx,id,variant):renderCombat(ctx,id,variant);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
   else{cache.delete(key);cache.set(key,buffer)}
-  return playBuffer(buffer,{...opts,gain:(isMechanical?mechanical[id][6]:combat[id][8])*(opts.gain??1),rate:opts.rate??1});
+  return playBuffer(buffer,{...opts,gain:(isBattlefield?battlefieldGain(id):isMechanical?mechanical[id][6]:combat[id][8])*(opts.gain??1),rate:opts.rate??1});
  }
  return {output,legacy,spatial,playBuffer,register(id,buffers){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,buffers.slice())},
- play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):(combat[id]||mechanical[id])?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
+ play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):(combat[id]||mechanical[id]||ambience[id]||warnings[id])?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
  setMuted(value){muted=!!value;if(muted)this.stopAll()},stopAll(){for(const v of [...voices])remove(v,true)},
  stats(){return {active:voices.size,peak,dropped,cache:cache.size,maxVoices}}};
 }
-root.IronfallAudio={create,spatial,presets,render,combat,renderCombat,mechanical,renderMechanical,stepId};
+root.IronfallAudio={create,spatial,presets,render,combat,renderCombat,mechanical,renderMechanical,stepId,ambience,warnings,renderBattlefield};
 })(typeof globalThis!=='undefined'?globalThis:this);

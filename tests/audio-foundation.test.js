@@ -39,3 +39,20 @@ assert.equal(A.stepId(1),'lightStep');assert.equal(A.stepId(2),'mediumStep');ass
 assert.ok(A.mechanical.heavyStep[0]>A.mechanical.mediumStep[0]&&A.mechanical.mediumStep[0]>A.mechanical.lightStep[0]);
 assert.ok(A.mechanical.heavyStep[1]<A.mechanical.lightStep[1]);
 console.log('Mechanical bank: 6 effects, 18 variants, mass hierarchy and dispatch passed.');
+
+for(const id of [...Object.keys(A.ambience),...Object.keys(A.warnings)]){
+ const variants=[0,1,2].map(v=>A.renderBattlefield(ctx,id,v).getChannelData(0));
+ for(const a of variants){
+  assert.ok(a.every(x=>Number.isFinite(x)&&Math.abs(x)<=.851));assert.ok(a.some(x=>Math.abs(x)>.02));
+  assert.equal(a[0],0);assert.equal(a.at(-1),0);
+ }
+ assert.notDeepEqual(variants[0],variants[1]);assert.deepEqual(variants[0],A.renderBattlefield(ctx,id,0).getChannelData(0));
+ const mix=A.create(ctx,{maxVoices:2,maxCache:3});assert.ok(mix.play(id,{priority:0}));
+ assert.equal(nodes.filter(n=>n.onended).at(-1).buffer.duration,variants[0].length/24000);
+ mix.stopAll();assert.equal(mix.stats().active,0);
+}
+const battle=A.create(ctx,{maxVoices:2});
+assert.ok(battle.play('forest',{priority:0}));assert.ok(battle.play('heavy',{priority:3}));
+assert.ok(battle.play('airWarning',{priority:5}));assert.equal(battle.play('city',{priority:0}),false);
+assert.equal(battle.stats().active,2);battle.stopAll();assert.equal(battle.stats().active,0);
+console.log('Battlefield bank: 6 beds, 8 cues, 42 variants; priority and dispatch passed.');
