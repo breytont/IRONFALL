@@ -1,8 +1,8 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.83 FIELD ENGINEERING PHASE 4 (source; Pages publication unverified)
-**Latest weapon overhaul source:** [9d8da63](https://github.com/breytont/IRONFALL/commit/9d8da63044e6c206832b0689656023d84b9909d8) · [refit regression](../tests/field-refit.cjs) · [offer regression](../tests/field-offers.cjs).
+**Playable build:** v0.11.84 WEAPON SPECIALIZATIONS PHASE 5 (source; Pages publication unverified)
+**Latest weapon overhaul source:** [aad978a](https://github.com/breytont/IRONFALL/commit/aad978a32f27262af25587beafddde1e7755c3ba) · [specialization regression](../tests/weapon-specializations.cjs) · [refit regression](../tests/field-refit.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -32,13 +32,21 @@
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
 
+## v0.11.84 — Weapon specializations phase 5 (provisional)
+
+Successful optional objectives grant one specialization credit; unspent credits carry within the run, and the former automatic sector milestone credits are removed. In Auxiliary & R&D, each installed weapon has two fixed, visible alternatives, with one irreversible specialization per mount for one credit. Salvage destroys it without a refund. Specializations do not consume ordinary component levels, installation allowances, rerolls or scrap; weapon-specific sidegrades retain guided missile and unguided rocket identities. All values provisional pending live play.
+
+Source-isolated checks: 237 specialization/objective/projectile assertions, 201,866 offer assertions, 2,005 refit assertions; both inline scripts parse. Live desktop/Android, actual combat balance, audio and Pages publication not verified.
+
+**Next atomic task:** Phase 6: advanced combat attributes and synergies; prioritize bounded, meaningful effects (critical hits, stagger and acquisition are candidates), preserve specialization tradeoffs and avoid hidden enemy-class multipliers. Phase 7 remains full twelve-wave balance and performance.
+
 ## v0.11.83 — Field Engineering phase 4 (provisional)
 
 - Compact grade-marked offer cards, shared installation/reroll status, a separate Installed tab showing accumulated base-stat changes, rank ceilings and expandable grade history; 44px component action targets. Existing weapon and chassis purchasing retained.
 - Two explicit paid rerolls per refit across all mounts, independent of the installation allowance. Only the selected weapon batch changes; stale/cross-mount tokens, unaffordable actions, capped mounts and out-of-refit calls rejected. Limits persist through repair, navigation and salvage/repurchase; reset on next wave. Reroll cost 25/45 plus 3 per elapsed wave (maximum 30), manufacturing discount applies. Paid installs cost 60 + 8 × attribute rank + 4 × (LV−1) + 8 per elapsed wave (maximum 80) + 15 for the second paid install, discounted as before. First installation remains included. Rarity-neutral cost and all Phase 3 grades/caps unchanged.
 - Existing source suites: 494 component, 201,866 offer and 5,502 weapon foundation assertions; both inline scripts compile; 138 long embedded asset spans unchanged. New refit regression: Field refit: {"checks":2005,"scenarios":{"1":{"minPaid":21,"maxPaid":21,"minEnd":6402,"maxEnd":7000},"0.3":{"minPaid":14,"maxPaid":14,"minEnd":484,"maxEnd":685},"0.65":{"minPaid":19,"maxPaid":19,"minEnd":3217,"maxEnd":3623}}}. Scenario model uses actual roster planning, simplified collected-salvage fractions and repair/chassis/weapon reserves; excludes objective bonuses, APC passenger salvage and combat variance. Prices provisional; actual browser/mobile UI, combat pacing and Pages publication not verified.
 
-**Next atomic task:** Phase 5: specialized objective components, one per weapon, with behavior changes and explicit tradeoffs; preserve field refit budgets and objective reward integrity. Owner desktop/Android refit and combat economy checks remain pending.
+**Historical checkpoint:** Phase 5: specialized objective components, one per weapon, with behavior changes and explicit tradeoffs; preserve field refit budgets and objective reward integrity. Owner desktop/Android refit and combat economy checks remain pending.
 
 ## v0.11.82 — Field Engineering phase 3 (provisional)
 
