@@ -84,6 +84,9 @@ const mechanical={
  cargoLand:[.37,90,.64,.80,.30,0,.23],mechLandLight:[.48,70,.8,.70,.44,.07,.33],
  mechLandMedium:[.58,53,.93,.81,.46,.07,.39],mechLandHeavy:[.70,38,1,.96,.50,.08,.45]
 };
+// Surface-specific contacts retain the chassis mass and gain of the original gait.
+const stepSurfaces={sand:[.92,.78,1.18,.65,.80],gravel:[1.04,1.08,1.55,1.25,.92],paved:[.88,1.16,.75,1.15,.90],concrete:[.90,1.24,.65,1.45,.90],water:[1.16,.83,1.45,.48,.86]};
+for(const [surface,t] of Object.entries(stepSurfaces))for(const id of ['lightStep','mediumStep','heavyStep']){const [len,hz,weight,grit,servo,jet,gain]=mechanical[id];mechanical[id+'_'+surface]=[len*t[0],hz*t[1],weight,grit*t[2],servo*t[3],jet,gain*t[4]]}
 // duration, impact pitch, weight, grit, actuator, exhaust, mix gain
 const driveIds=['rotor','tankDrive','lightDrive','apcDrive'];
 const extraIds=['vectorThrust','overdrive','fireControl','breachCharge','siegeStance','repairAct','smokeAct','jammerAct','collapse','reactorFail','menuClick','equipLatch'];
@@ -117,7 +120,7 @@ function renderMechanical(ctx,id,variant=0){
  const [len,hz,weight,grit,servo,jet]=mechanical[id],rate=24000,n=Math.ceil(len*rate);
  const b=ctx.createBuffer(1,n,rate),d=b.getChannelData(0),tuning=[.94,1,1.055][variant%3]||1;
  let seed=(27491+variant*91333+Object.keys(mechanical).indexOf(id)*17389)|0,lo=0,mid=0,slow=0,phase=0,peak=0;
- const dash=id==='dash',debris=id==='debris',ram=id==='ram',crush=debris||ram||id==='hullHit'||id==='intercept'||id.endsWith('Land')||id.startsWith('mechLand');
+ const surface=id.split('_')[1]||'soil',dash=id==='dash',debris=id==='debris',ram=id==='ram',crush=debris||ram||id==='hullHit'||id==='intercept'||id.endsWith('Land')||id.startsWith('mechLand');
  for(let i=0;i<n;i++){
   seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
   const t=i/rate,w=(seed>>>0)/2147483648-1;
@@ -135,6 +138,10 @@ function renderMechanical(ctx,id,variant=0){
   }
   const thrust=jet*(rough*.75+lo*.85)*Math.min(1,t/.023)*Math.exp(-t/(len*.35))*(crush?1:(.8+.2*Math.sin(2*Math.PI*54*t)));
   let v=(dash?.5:1)*hit+scrape+hydraulic+metal*(debris||ram?1:.55)+thrust;
+  if(surface==='sand')v+=grit*(lo*1.5+rough*.6)*Math.exp(-t/.085)-metal*.35;
+  if(surface==='gravel')for(const offset of [.012,.031,.052,.088]){const q=t-offset;if(q>=0)v+=grit*(bright*.65+rough*.6)*Math.exp(-q/.009)}
+  if(surface==='paved'||surface==='concrete')v+=weight*(bright*.35+Math.sin(2*Math.PI*(surface==='concrete'?870:610)*t)*.11)*Math.exp(-t/.018);
+  if(surface==='water')v+=grit*(rough*.85+lo*.85)*Math.min(1,t/.012)*Math.exp(-t/.10)-metal*.42;
   if(!crush&&i>936)v+=d[i-936]*.055;
   v*=Math.min(1,i/18,(n-1-i)/360);d[i]=v;peak=Math.max(peak,Math.abs(v));
  }
@@ -196,7 +203,7 @@ function renderBattlefield(ctx,id,variant=0){
  d[0]=d[n-1]=0;return b;
 }
 function battlefieldGain(id){return ambience[id]?.[4]??warnings[id]?.[3]??0}
-function stepId(weight){return weight>=3?'heavyStep':weight>=2?'mediumStep':'lightStep'}
+function stepId(weight,surface='soil'){const base=weight>=3?'heavyStep':weight>=2?'mediumStep':'lightStep';return Object.hasOwn(stepSurfaces,surface)?base+'_'+surface:base}
 function spatial(x,y,r=1000){
  const d=Math.hypot(x,y),q=clamp(d/Math.max(1,r),0,1);
  return {gain:(1-q)*(1-q*.45),pan:clamp(x/Math.max(150,r*.55),-.85,.85),cutoff:18000*Math.pow(.075,q)};

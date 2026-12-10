@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.93 — Playtest refinement phase 6 (provisional)
+
+- Weapon component ranks and weapon level are unlimited; weapon-specific eligibility, full rarity budgets, one included installation per refit, paid price escalation, three mounts, shared rerolls and one objective specialization per mount remain. Accuracy, penetration, critical/disruption chance and link targeting use diminishing returns beyond earlier balance thresholds; crossfire damage continues increasing, disruption immunity remains. Mech footfalls sample actual road corridors, parking, parks and map ground/coast at contact, selecting soil, sand, gravel, paved, concrete or water sounds at three chassis weights. Existing gait, spatial enemy mix, audio settings and voice cap retained; Sound Lab exposes the variants. No embedded art changes.
+- Two inline scripts compile; embedded payloads unchanged. Source-isolated suites passed: engineering 755, offers 276,060, refit 2,052, campaign balance 22,255 (480 scenarios), weapon foundations 5,502 plus 54 advanced combat assertions; terrain 11 classifications and 54 PCM variants. Full runtime campaign, real listening, desktop/Android and Pages publication not verified.
+
 ## v0.11.92 — Playtest refinement phase 5 (provisional)
 
 - After all queued arrivals and active ingress finish, five continuous simulation seconds with no living hostile overlapping the viewport reveal one coral edge arrow to the nearest surviving off-screen hostile, with remaining hostile count and distance. All enemy types are eligible. Cue resets on visible contact, new wave, pending arrival or no living enemy; hidden during deployment, pause and refit. No targeting, spawn or wave-clear rules changed. Chassis hull, armor, engine, power and salvage pickup ranks now have no ceiling: offers always draw three distinct role-weighted attributes from the full pool with full rarity units; rank/per-refit price escalation, token validity, rerolls and weapon caps remain. Installed view uses cumulative units rather than capped meters.

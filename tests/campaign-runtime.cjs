@@ -45,7 +45,7 @@ for(const [chassis,researched,runSeed,policy] of config){
   for(const id of ['heavy','laser','rocket','cannon','machine'])if(p.weapons.length<3&&!p.weapons.some(w=>w.id===id)&&scrap>=weaponCost(WEAPONS[id])){scrap-=weaponCost(WEAPONS[id]);p.weapons.push({id,lv:1,cd:0});break}
   const priorities=policy==='reactor'?['power','armor','hull']:['armor','hull','engine','magnet','power'];
   for(let i=0;i<priorities.length;i++){const offers=chassisOffers();const offer=priorities.map(id=>offers.find(o=>o.id===id&&scrap>=chassisCost(id))).find(Boolean);if(!offer||!installChassisComponent(offer.token))break}
-  for(let i=0;i<3*(MAX_WEAPON-1);i++){const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w).length);if(!w)break;const offers=fieldOffers(w),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];if(!installComponent(w,o.token))break}
+  for(let i=0;i<1000;i++){const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w).length);if(!w)break;const offers=fieldOffers(w),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];if(!installComponent(w,o.token))break}
   for(const w of p.weapons){const o=specializationOffers(w)[0];if(o&&objectiveRewards)installSpecialization(w,o,wave)}
   if(wave===4||wave===8)applyMap(sectorFor(wave+1),wave===4?'city':'industrial');
   beginWave();
