@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-09  
-**Playable build:** v0.11.72 MECHANICAL AUDIO (source; Pages publication unverified)
+**Playable build:** v0.11.73 BATTLEFIELD AUDIO (source; Pages publication unverified)
 **Latest audio source:** [0661662](https://github.com/breytont/IRONFALL/commit/06616629777a58408d7c15a140b6f61f90aee412) — phase 4 mechanical audio; isolated tests passed; actual browser audio and Pages pending.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
 **Latest group coordination source:** [17d0e5a](https://github.com/breytont/IRONFALL/commit/17d0e5a50173b205607c36a6011a174cc3f9dcd0) — phase 3; isolated regression suites passed; browser/device/Pages pending.
@@ -30,6 +30,13 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.73 — battlefield audio (provisional)
+
+- Six original environmental beds (forest, desert, city, coast, industrial, fort) and eight tactical cues (rocket lock, VTOL, radio request, air strike, mortar, flyby, objective inbound/complete), 42 deterministic PCM variants. Four-second beds overlap by 0.4s at low priority; warning sounds share the bounded effects mixer at priority 5, flyby priority 2. Per-cue cooldown and distance filtering; no new AI or attack timing, no external audio. Sound Lab includes a warning-over-combat test.
+- Isolated mock audio: 570 assertions; 3 inline scripts compile; 138 long embedded spans unchanged. No actual audio audition, Android profiling, or verified Pages publication.
+
+**Next atomic task:** phase 6 original adaptive industrial metalcore (original riffs and percussion, no paid sources). Audition and tune phases 3–5 on desktop/mobile before final mix approval. Existing music unchanged.
 
 ## v0.11.72 — mechanical audio (provisional)
 

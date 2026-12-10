@@ -386,3 +386,10 @@ The second script's commandDeck67 wrapper composes the already-bound base menu/s
 - Isolated JS validation: 326 assertions using mock AudioContext, 3 inline scripts compile, 138 long embedded spans unchanged. No real audio audition, physical Android profiling or Pages verification.
 
 Mechanical bank shares the 24 kHz cache and voice pool. Gait contact is still displacement-driven; player contact priority 3, spatial enemy contact priority 1. Structure ram uses existing damage cadence and plays only for the player during combat; crushing aggregates within a movement update. Legacy fallback retained for gait, crush and dash. No continuous movement loops yet.
+
+## v0.11.73 — battlefield audio (provisional)
+
+- Six original environmental beds (forest, desert, city, coast, industrial, fort) and eight tactical cues (rocket lock, VTOL, radio request, air strike, mortar, flyby, objective inbound/complete), 42 deterministic PCM variants. Four-second beds overlap by 0.4s at low priority; warning sounds share the bounded effects mixer at priority 5, flyby priority 2. Per-cue cooldown and distance filtering; no new AI or attack timing, no external audio. Sound Lab includes a warning-over-combat test.
+- Isolated mock audio: 570 assertions; 3 inline scripts compile; 138 long embedded spans unchanged. No actual audio audition, Android profiling, or verified Pages publication.
+
+Bed scheduling runs from the existing audio update, no new timers or persistent sources. Bed priority 0 can be stolen by combat; warning cooldown is per cue using AudioContext time and is reset on leaving play. All effects stop when leaving play or hiding the document. Existing settings and visual warnings remain authoritative; old oscillator score remains unchanged.
