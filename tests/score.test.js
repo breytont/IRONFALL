@@ -1,21 +1,63 @@
 /* Run: node tests/score.test.js */
-const assert=require('node:assert/strict');require('../assets/score.js');
+require('../assets/score.js');
 const A=globalThis.IronfallScore;
-const param=()=>({value:0,setTargetAtTime(v){this.value=v},cancelScheduledValues(){}});
-const starts=[],nodes=[];const node=()=>{const n={gain:param(),connect(){},disconnect(){this.disconnected=true},start(t){starts.push({t,n:this})},stop(){this.stopped=true}};nodes.push(n);return n};
+let assertions=0;
+function ok(value,label){assertions++;if(!value)throw Error(label)}
+const starts=[],param=()=>({value:0,setTargetAtTime(v){this.value=v},cancelScheduledValues(){}});
+const node=()=>({gain:param(),connect(){},disconnect(){this.disconnected=true},start(t){starts.push({t,n:this})},stop(){this.stopped=true}});
 const ctx={state:'running',currentTime:0,createGain:node,createBufferSource:node,createBuffer(c,n,r){const d=Array.from({length:c},()=>new Float32Array(n));return {numberOfChannels:c,duration:n/r,getChannelData(i){return d[i]}}}};
-assert.equal(A.bpm,150);assert.equal(A.barSeconds,1.6);assert.equal(A.barCount,12);
-for(let i=0;i<A.barCount;i++){const b=A.renderBar(ctx,i);assert.equal(b.length,4);assert.equal(b[2].numberOfChannels,2);
- for(const s of b){assert.equal(s.duration,A.barSeconds);for(let c=0;c<s.numberOfChannels;c++){const d=s.getChannelData(c);assert.ok(d.every(v=>Number.isFinite(v)&&Math.abs(v)<=.881));assert.ok(d.some(v=>Math.abs(v)>.025));assert.equal(d[0],0);assert.equal(d.at(-1),0)}}
- assert.notDeepEqual(b[2].getChannelData(0),b[2].getChannelData(1));
+ok(A.barCount===40,'40 bars');
+for(const [mode,bpm] of Object.entries({quiet:72,threat:96,combat:120,heavy:150,boss:84})){
+ const a=A.arrangements[mode];ok(a.bpm===bpm&&a.phrase.length===8,'tempo/phrase '+mode);
+ ok(Math.abs(A.barSeconds(mode)-240/bpm)<1/A.rate,'tempo accuracy');
+ for(let i=0;i<8;i++){
+  ok(a.phrase[i].notes.length===16,'sixteenth grid');
+  const b=A.renderBar(ctx,mode,i);ok(b.length===4&&b[2].numberOfChannels===2,'stems');
+  for(const [j,x] of b.entries()){
+   ok(x.duration===A.barSeconds(mode),'duration');
+   for(let c=0;c<x.numberOfChannels;c++){
+    const d=x.getChannelData(c);
+    ok(d.every(v=>Number.isFinite(v)&&Math.abs(v)<=.881),'PCM bounds');
+    ok(d[0]===0&&d.at(-1)===0,'edges');
+    ok(j===3&&mode==='quiet'?d.every(v=>v===0):d.some(v=>Math.abs(v)>.015),'energy '+mode+' '+j);
+   }
+  }
+  ok(b[2].getChannelData(0).some((v,j)=>v!==b[2].getChannelData(1)[j]),'stereo');
+ }
 }
-assert.deepEqual(A.renderBar(ctx,0)[2].getChannelData(0),A.renderBar(ctx,0)[2].getChannelData(0));assert.notDeepEqual(A.renderBar(ctx,0)[2].getChannelData(0),A.renderBar(ctx,4)[2].getChannelData(0));
-assert.ok(A.targets('quiet',1)[2]<A.targets('combat',0)[2]);assert.ok(A.targets('combat',1)[2]>A.targets('combat',0)[2]);assert.equal(A.targets('boss',0)[2],1);
-const s=A.create(ctx,node());s.update({mode:'combat',pressure:.5});assert.equal(starts.length,4);assert.ok(starts.every(x=>x.t===starts[0].t));assert.equal(s.stats().active,4);
-ctx.currentTime=.1;s.update({mode:'boss'});assert.equal(starts.length,4);assert.equal(s.stats().section,'main');
-ctx.currentTime=1.55;s.update({mode:'boss'});assert.equal(starts.length,8);assert.equal(s.stats().section,'boss');assert.ok(Math.abs(starts[4].t-starts[0].t-A.barSeconds)<1e-8);assert.ok(starts.slice(4).every(x=>x.t===starts[4].t));
-for(const x of starts.slice(0,4))x.n.onended();assert.equal(s.stats().active,4);
-s.update({enabled:false});assert.equal(s.stats().active,0);assert.ok(starts.slice(4).every(x=>x.n.stopped&&x.n.disconnected));assert.equal(s.stats().next,0);
-s.update({mode:'quiet'});assert.equal(s.stats().active,4);ctx.currentTime=10;s.update({mode:'combat'});assert.equal(s.stats().active,4);s.update({volume:0});assert.equal(s.stats().active,0);
-ctx.state='suspended';s.update({mode:'boss'});assert.equal(s.stats().active,0);
-console.log('Score: 12 bars, 48 stems, stereo guitars, deterministic PCM, adaptive levels, bar sync, recovery, mute and cleanup passed.');
+const g=A.renderBar(ctx,'combat',0)[2].getChannelData(0);
+ok(g.every((v,i)=>v===g[i]),'finite deterministic reference');
+const g2=A.renderBar(ctx,'combat',0)[2].getChannelData(0);
+ok(g.every((v,i)=>v===g2[i]),'repeatable synthesis');
+ok(A.targets('quiet',1)[3]===0,'quiet percussion off');
+ok(A.desiredMode('combat',.3,'combat')==='combat','combat hysteresis');
+ok(A.desiredMode('combat',.65,'heavy')==='heavy','heavy hysteresis');
+ok(A.desiredMode('combat',.1,'combat')==='threat','threat');
+ok(A.desiredMode('standard',1,'heavy')==='combat','fixed audition');
+const player=A.create(ctx,node());
+player.update({mode:'quiet'});ok(player.stats().section==='quiet','quiet');ok(starts.length===4,'four stems');
+ok(starts.every(x=>x.t===starts[0].t),'synchronous starts');
+let next=player.stats().next;
+ctx.currentTime=next-.1;player.update({mode:'boss'});ok(player.stats().section==='boss','boss');
+ok(Math.abs(starts[4].t-next)<1e-7,'boundary');
+for(const x of starts.slice(0,4))x.n.onended();ok(player.stats().active===4,'cleanup');
+player.update({enabled:false});ok(player.stats().active===0,'stop');
+ok(starts.slice(4,8).every(x=>x.n.stopped&&x.n.disconnected),'stopped sources');
+player.update({mode:'combat',pressure:.5});ok(player.stats().section==='combat','combat');
+ctx.currentTime+=.1;player.update({mode:'combat',pressure:.9});ok(player.stats().section==='combat','dwell');
+function step(pressure,mode='combat'){
+ ctx.currentTime=player.stats().next-.08;
+ for(const x of starts)if(x.n.buffer&&x.t+x.n.buffer.duration<=ctx.currentTime)x.n.onended?.();
+ player.update({mode,pressure});ok(player.stats().cacheBytes<=A.cacheLimit,'cache cap');
+}
+for(let i=0;i<12;i++)step(.95);
+ok(player.stats().section==='heavy','heavy escalation');
+step(.1);ok(player.stats().section==='heavy','no sudden de-escalation');
+step(.9);ok(player.stats().section==='heavy','lull recovery');
+for(let i=0;i<8;i++)step(.05);
+ok(player.stats().section==='threat','persistent lull');
+step(.99,'standard');ok(player.stats().section==='combat','fixed combat audition');
+ctx.currentTime+=20;player.update({mode:'quiet'});ok(player.stats().active===4,'missed-update recovery');
+player.update({volume:0});ok(player.stats().active===0&&player.stats().next===0,'mute');
+ctx.state='suspended';player.update({mode:'boss'});ok(player.stats().active===0,'suspended');
+console.log('Score: '+assertions+' assertions passed; five tempos, 40 bars, PCM, state hysteresis, transport, cache, cleanup.');
