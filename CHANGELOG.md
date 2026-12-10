@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.88 — Playtest refinement phase 1 (provisional)
+
+- Removed the shared three-install ceiling; one free weapon component per refit, unlimited affordable paid installations subject to per-mount LV16 and attribute ceilings. The existing price formula extends unchanged (+15 scrap per successive paid purchase before discount); two paid rerolls remain independent, including after the third install. Offer tokens, equipment, enemy stats, drops and permanent saves unchanged.
+- Source-isolated regression checks and script syntax passed; embedded art preserved. Real device economy, runtime smoke and Pages publication unverified.
+
 ## v0.11.87 — Campaign playtest instrumentation (provisional)
 
 - Routine HUD refresh now runs at 10 Hz during fixed-step combat instead of 60 Hz; explicit calls outside simulation and state, wave or player changes refresh immediately. Simulation step, enemy strength, weapon stats, economy and permanent saves unchanged.

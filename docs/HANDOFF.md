@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.87 CAMPAIGN PLAYTEST INSTRUMENTATION (source; Pages publication unverified)
+**Playable build:** v0.11.88 UNRESTRICTED FIELD REFIT (source; Pages publication unverified)
 **Latest weapon overhaul source:** [a8e9c1d](https://github.com/breytont/IRONFALL/commit/a8e9c1db58f292c5605fe4321a88d8abd1de9572) · [runtime pilot](../tests/campaign-runtime.cjs) · [report regression](../tests/operation-report.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
@@ -31,6 +31,13 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.88 — Playtest refinement phase 1 (provisional)
+
+- Removed the shared three-install ceiling; one free weapon component per refit, unlimited affordable paid installations subject to per-mount LV16 and attribute ceilings. The existing price formula extends unchanged (+15 scrap per successive paid purchase before discount); two paid rerolls remain independent, including after the third install. Offer tokens, equipment, enemy stats, drops and permanent saves unchanged.
+- Source-isolated weapon, refit, campaign and report suites executed; both inline scripts parse and embedded asset spans unchanged. Actual desktop/Android gameplay, runtime smoke and Pages publication not verified in this session.
+- **Next atomic task:** Next: phase 2 chassis component overhaul (role-weighted randomized small upgrades, rarities, bounded ranks; preserve chassis identity). Then phase 3 compact contextual HUD; phase 4 suspend active chassis abilities; phase 5 delayed remaining turret indicator; phase 6 surface-dependent footsteps; phase 7 integrated balance/mobile testing.
+- Owner playtest: enemies feel more fun/challenging; preserve difficulty pending measured evidence. Other feedback: top HUD obscures combat, class ability unused on mobile, hidden last turret stalls wave, footsteps lack surface variation.
 
 ## v0.11.87 — Campaign playtest instrumentation (provisional)
 
