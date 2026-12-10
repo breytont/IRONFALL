@@ -2,7 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.69 (Terrain Continuity)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.79 (Vehicle & Mechanical Audio)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
+
+v0.11.79 adds vehicle engines, class ability sounds, structure collapse and reactor failure, refit feedback and a measured PCM mix pass. [Sound Lab](https://breytont.github.io/IRONFALL/sound-lab.html) · actual listening and Pages publication pending.
 
 v0.11.69 removes repetitive terrain tiling and abrupt district color blocks while preserving biome palettes and road geometry. Source/pixel checks passed; browser, Android and Pages validation pending.
 
