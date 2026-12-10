@@ -2,6 +2,11 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.90 — Playtest refinement phase 3 (provisional)
+
+- Compact mission strip retains wave/sector, hostile count, incoming warnings and salvage; active objective gets its own conditional line. Pause remains top-right; aim, sound, class and auxiliary controls move to bottom-right. Mobile dash shows cooldown on the existing left button; weapon levels and exact hull are available in pause. Hull bar is drawn in world space with constant 52 CSS-pixel width: 2 seconds fully visible after damage, 1.2-second fade, persistent at or below 25% HP; flips below the mech near the top edge. No combat, upgrades or ability mechanics changed.
+- Inline script syntax, source-isolated hull/geometry and mock draw regression passed; desktop/Android layout and actual gameplay not verified.
+
 ## v0.11.89 — Playtest refinement phase 2 (provisional)
 
 - Chassis Field Engineering: three distinct chassis-weighted offers, shared weapon rarity grades (1/1.5/2/2.5 units), 10 units per attribute; Standard hull +8% chassis base HP (rounded cumulative delta, equal heal), armor +5, engine +4% base speed, reactor +5% base damage, pickup +20. All paid; separate escalating chassis purchase count, existing weapon inclusion unchanged, two paid rerolls shared with weapons. Offers stable through refit navigation, refreshed on install/reroll/new wave; rank caps and tokens enforced. No overall installation limit. Component history in operation report. Numerical tuning provisional.
