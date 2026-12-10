@@ -70,6 +70,7 @@ for(const [id,spec] of Object.entries(EXP)){
  sidegrades[id]=Object.fromEntries(['inf','light','tank','vtol','boss'].map(k=>[k,round(sumDps([special],ENEMIES[k])/sumDps([stock],ENEMIES[k]))]));
  ok(Object.values(sidegrades[id]).every(x=>Number.isFinite(x)&&x>0),'finite sidegrade');
 }
+for(const id of ['hardened','sabot'])ok(sidegrades[id].inf<1&&sidegrades[id].tank>1&&sidegrades[id].boss>1,'armor sidegrade has intended direct damage niche');
 return {checks,scenarios,metrics,sidegrades};
 `)(Object.create(Math));
 console.log('Campaign balance:',JSON.stringify(result));
