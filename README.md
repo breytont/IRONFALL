@@ -44,6 +44,7 @@ These are living project references, not a one-time design pitch. Update them as
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Instructions for new AI sessions and contributors; read first. |
 | [Current handoff](docs/HANDOFF.md) | Last completed work, pending approvals, next task and blockers. |
+| [Development roadmap](docs/ROADMAP.md) | Owner-approved phases, playtest findings, task checklist and acceptance gates. |
 | [Game design document](docs/GDD.md) | Creative direction, mechanics, progression and scope. |
 | [Technical design document](docs/TDD.md) | Architecture, renderer, performance, state, tests and deployment. |
 | [Art production guide](docs/ART_GUIDE.md) | Approved visual style and repeatable Longbow component workflow. |
@@ -53,7 +54,7 @@ These are living project references, not a one-time design pitch. Update them as
 
 Copy this prompt:
 
-> Continue development of IRONFALL at https://github.com/breytont/IRONFALL. Read AGENTS.md first, then docs/HANDOFF.md, GDD.md, TDD.md, ART_GUIDE.md and CHANGELOG.md. Inspect the latest main branch and relevant implementation. Resume the next task in HANDOFF without redesigning approved features or changing the established art workflow. Work within the documented scope, validate changes, and update the handoff before ending the session.
+> Continue development of IRONFALL at https://github.com/breytont/IRONFALL. Read AGENTS.md first, then docs/HANDOFF.md, ROADMAP.md, GDD.md, TDD.md, ART_GUIDE.md and CHANGELOG.md. Inspect the latest main branch and relevant implementation. Resume the next task in HANDOFF without redesigning approved features or changing the established art workflow. Work within the documented scope, validate changes, and update the handoff before ending the session.
 
 ## Run locally
 
