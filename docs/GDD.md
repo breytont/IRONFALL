@@ -9,15 +9,15 @@
 IRONFALL is a single-player, top-down military science-fiction mech roguelite. Choose a specialized mech and survive a progressively more capable conventional military force. A run begins with infantry and escalates into combined-arms engagements with light vehicles, tanks, carriers, aircraft, enemy mechs and siege bosses.
 
 - **Grounded military sci-fi:** familiar mechanical hardware extrapolated into the future. Conventional firearms, rockets, missiles and limited energy weapons belong; avoid magical effects, cartoon designs or arbitrary technology.
-- **Accessible tactical power fantasy:** automatic weapons and a small number of active abilities keep controls approachable, while positioning, cover, facing, target choice and chassis specialties matter. A mech should feel heavier and more dangerous than infantry, without making later waves trivial.
-- **Meaningful chassis identity:** distinct mobility, armor, crushing capability, starting weapon and class ability. Avoid homogenizing all chassis through upgrades.
+- **Accessible tactical power fantasy:** automatic weapons, dash and optional auxiliary equipment keep controls approachable, while positioning, cover, facing, target choice and chassis specialties matter. A mech should feel heavier and more dangerous than infantry, without making later waves trivial.
+- **Meaningful chassis identity:** distinct mobility, armor, crushing capability, starting weapon and role. Avoid homogenizing all chassis through upgrades.
 - **A battlefield that changes:** destroyed vegetation, structures, wrecks and environmental obstacles matter during a sector.
 - **Finite meaningful choices:** cap weapon slots and upgrade trees. Depth comes from combinations, tactical tradeoffs and a branching operation, not excessive inventory management.
 - **Browser and mobile viability:** playable on desktop and Android with readable art, touch controls and scalable effects; performance is a design constraint, not a late afterthought.
 
 ## 2. Core loop
 
-Hangar: select a chassis, spend permanent research cores, select a starting region. Deploy into a sector, maneuver, auto-engage visible enemies, use dash/abilities, destroy threats and collect scrap. Survive the wave and resolve incoming fire; a short salvage period precedes refit. Buy, upgrade, modify or replace weapons, repair/upgrade the chassis and choose auxiliary/experimental systems when available. Continue until victory or death; retain permanent research progress and start a fresh run.
+Hangar: select a chassis, spend permanent research cores, select a starting region. Deploy into a sector, maneuver, auto-engage visible enemies, use dash and auxiliary equipment, destroy threats and collect scrap. Survive the wave and resolve incoming fire; a short salvage period precedes refit. Buy, upgrade, modify or replace weapons, repair/upgrade the chassis and choose auxiliary/experimental systems when available. Continue until victory or death; retain permanent research progress and start a fresh run.
 
 A full operation has **12 waves in three sectors** (four waves per sector). Damage, destruction and salvage persist between waves in a sector. On changing sectors, part of uncollected scrap is recovered and the new battlefield is generated. Routes branch after waves 4 and 8. Boss threats occur late; exact encounter composition is governed by code and may be tuned.
 
@@ -25,7 +25,7 @@ A full operation has **12 waves in three sectors** (four waves per sector). Dama
 
 Baseline values before permanent research and refits; speed in world units/second, armor is a mitigation stat (not percent). The five approved names and internal IDs are fixed unless explicitly changed.
 
-| Chassis | ID | Role / weight | HP | Speed | Armor | Damage multiplier | Starter | Class ability |
+| Chassis | ID | Role / weight | HP | Speed | Armor | Damage multiplier | Starter | Former class ability (suspended) |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | Wraith | scout | Light reconnaissance | 100 | 250 | 0 | 1.05 | Machine gun | Vector thrust: 4 s, speed and damage reduction |
 | Vanguard | assault | Medium assault | 155 | 200 | 12 | 1.00 | Autocannon | Combat overdrive: 6 s, faster firing |
@@ -39,7 +39,7 @@ Wraith, Vanguard and Bastion are initially available; Longbow and Kodiak unlock 
 
 Current weapons are the light machine gun (machine), autocannon (cannon), heavy railgun (heavy), pulse laser (laser), guided missile (missile) and rocket launcher (rocket). They occupy different ranges, damage profiles, fire rates and penetration/splash roles. A build may carry at most three; weapon level is capped at 16, beginning at 1 with one level per installed component. Individual components improve one applicable attribute, with bounded ranks. The previous milestone and modification-tree system was removed in phase 2. Experimental refits are limited to one per weapon and depend on objective rewards. Read WEAPONS, MODS, MOD_PATHS and EXP in source before changing values.
 
-Auto-targeting engages visible hostiles within weapon range; mouse aim is an alternative. Weapons fire automatically. Dash, class ability and auxiliary action are the active combat inputs. Side mounts visually belong in the arm positions below torso artwork; a third mount is above the body. Implemented in v0.11.0: arm mounts have a 150° total forward arc (±75° relative to the upper torso), and a third/top mount rotates 360°. The torso independently tracks the nearest visible in-range hostile or manual aim cursor at up to 240°/s; legs follow movement. Auto-aim arms select legal targets and hold fire when none is eligible; the top mount can engage behind the torso. These initial arc and turn-speed values are provisional, subject to playtesting.
+Auto-targeting engages visible hostiles within weapon range; mouse aim is an alternative. Weapons fire automatically. Dash and auxiliary action are the active combat inputs. Class abilities are suspended as of v0.11.91 for reassessment; no replacement passive bonuses are introduced. Power management research purchases are suspended; existing ranks remain refundable through the existing all-rank refund. Side mounts visually belong in the arm positions below torso artwork; a third mount is above the body. Implemented in v0.11.0: arm mounts have a 150° total forward arc (±75° relative to the upper torso), and a third/top mount rotates 360°. The torso independently tracks the nearest visible in-range hostile or manual aim cursor at up to 240°/s; legs follow movement. Auto-aim arms select legal targets and hold fire when none is eligible; the top mount can engage behind the torso. These initial arc and turn-speed values are provisional, subject to playtesting.
 
 Armor mitigation is nonlinear; heavy units resist light weapons, and armored enemy front/side/rear protection differs. Projectiles can be blocked by structures; piercing, homing and explosive splash are weapon-specific. Telegraphs for rocket attacks, artillery and airstrikes must remain readable. Mech death includes a reactor explosion and wreckage.
 
@@ -96,7 +96,7 @@ Phase 6 adds three role-weighted, single-attribute components, all capped at fiv
 
 ## 8. Controls and presentation
 
-Desktop: WASD/arrows movement, Space dash, Q chassis ability, E auxiliary, M toggle aim, Esc pause. Android: floating movement stick, left-side dash and HUD ability controls, auto-aim. Support landscape and avoid UI overlap at narrow viewport sizes. Keep attack telegraphs, damage feedback, salvage and objective markers clear at actual zoom.
+Desktop: WASD/arrows movement, Space dash, E auxiliary, M toggle aim, Esc pause. Android: floating movement stick, left-side dash and HUD auxiliary controls, auto-aim. Support landscape and avoid UI overlap at narrow viewport sizes. Keep attack telegraphs, damage feedback, salvage and objective markers clear at actual zoom.
 
 A grounded, weathered military visual family and layered audio are already established. See [ART_GUIDE](ART_GUIDE.md) for mandatory image workflow and visual constraints.
 

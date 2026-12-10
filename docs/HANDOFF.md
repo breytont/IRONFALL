@@ -1,7 +1,7 @@
 # IRONFALL — current handoff
 
 **Last updated:** 2026-12-10  
-**Playable build:** v0.11.90 CONTEXTUAL HUD (source; Pages publication unverified)
+**Playable build:** v0.11.91 CLASS ABILITIES SUSPENDED (source; Pages publication unverified)
 **Latest weapon overhaul source:** [a8e9c1d](https://github.com/breytont/IRONFALL/commit/a8e9c1db58f292c5605fe4321a88d8abd1de9572) · [runtime pilot](../tests/campaign-runtime.cjs) · [report regression](../tests/operation-report.cjs).
 **Latest audio source:** phase 10 vehicle beds and mechanical feedback, after phase 9 mix. See changelog. Mock PCM/mixer and scheduler checks passed; actual desktop/Android listening and Pages publication unverified. Next audio task: owner audition vehicle proximity, ability cues and warning mix; adjust by feedback.
 **Latest encounter source:** [d8ec588](https://github.com/breytont/IRONFALL/commit/d8ec588db6096aa1a54af492d9a7d816d2c95065) — phase 4; isolated regression suites passed; browser/device/Pages pending.
@@ -31,6 +31,12 @@
 **Repository:** [breytont/IRONFALL](https://github.com/breytont/IRONFALL) | [Play](https://breytont.github.io/IRONFALL/)
 
 Read [AGENTS.md](../AGENTS.md), [ART_GUIDE.md](ART_GUIDE.md), [GDD.md](GDD.md) and [TDD.md](TDD.md) before making changes. This file is a working checkpoint, not a design specification.
+
+## v0.11.91 — Playtest refinement phase 4 (provisional)
+
+- Active chassis class abilities suspended on all five chassis; Q and its HUD control removed, hangar and settings no longer advertise active modes. No temporary movement, armor, weapon or bunker-crush bonuses. Normal dash, base chassis roles/stats, auxiliary systems, weapon/chassis components and other research remain unchanged. Power management ranks retained but new purchases disabled; existing all-research refund still works. No save migration or new passive bonuses. Original ability configuration/audio assets retained for reassessment; compatibility activation is inert.
+- Both inline scripts parse, 138 embedded payloads identical, isolated `tests/class-suspension.cjs` logic passed for all five chassis (activation, movement, damage, weapon stats, crushing, dash, repair auxiliary and research). Campaign pilot no longer invokes class ability; full campaign/browser/Android balance and Pages publication unverified.
+- **Next atomic task:** phase 5 delayed remaining-turret indicator after mobile enemies and pending arrivals are cleared; then phase 6 surface-dependent footsteps and phase 7 integrated balance/mobile testing.
 
 ## v0.11.90 — Playtest refinement phase 3 (provisional)
 
