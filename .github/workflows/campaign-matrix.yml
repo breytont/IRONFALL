@@ -1,0 +1,54 @@
+name: Phase 2 campaign matrix
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tests/phase2-campaign.cjs'
+      - 'tests/projectile-trails.cjs'
+      - '.github/workflows/campaign-matrix.yml'
+      - 'index.html'
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        chassis: [scout, assault, heavy, breacher, marksman]
+        research: [fresh, max]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/projectile-trails.cjs
+      - name: Run four independent operations
+        env:
+          CHASSIS: ${{ matrix.chassis }}
+          RESEARCH: ${{ matrix.research }}
+        run: |
+          mkdir -p campaign-results
+          for seed in 1 42; do
+            for route in standard hazard; do
+              node tests/phase2-campaign.cjs "$CHASSIS" "$RESEARCH" "$seed" armored "$route" 12 standard value > "campaign-results/$CHASSIS-$RESEARCH-$seed-$route.json"
+            done
+          done
+      - name: Summarize
+        run: |
+          node - <<'NODE' >> "$GITHUB_STEP_SUMMARY"
+          const fs=require('fs');
+          console.log('| Chassis | Research | Seed | Route | Cleared | Victory | Timeout |');
+          console.log('|---|---|---:|---|---:|---|---|');
+          for(const f of fs.readdirSync('campaign-results')){
+            const [r]=JSON.parse(fs.readFileSync('campaign-results/'+f));
+            if(!r.reportOutcome||r.summary.some(w=>w.timeout))throw Error('Incomplete operation: '+f);
+            console.log('| '+[r.chassis,r.researched?'max':'fresh',r.runSeed,r.routeMode,r.reportOutcome.wavesCleared,r.reportOutcome.victory,'no'].join(' | ')+' |');
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-${{ matrix.chassis }}-${{ matrix.research }}
+          path: campaign-results/

@@ -594,3 +594,8 @@ For manual analysis, CPU update average = updateMs/samples; CPU draw average = d
 ## Playtest refinement phase 1 (v0.11.88)
 
 Removed the shared three-install ceiling; one free weapon component per refit, unlimited affordable paid installations subject to per-mount LV16 and attribute ceilings. The existing price formula extends unchanged (+15 scrap per successive paid purchase before discount); two paid rerolls remain independent, including after the third install. Offer tokens, equipment, enemy stats, drops and permanent saves unchanged. The simulation harnesses now exercise affordable purchases up to the actual component capacity, rather than stopping at three. Prices are provisional; actual desktop/mobile economy and Pages publication remain unverified.
+
+
+### v0.11.109 — Projectile flight trails
+
+Only guided player missiles receive a separate bounded history; sampled positions are interpolated from the actual simulation segment at .035 s intervals, maximum seven samples. The trail is a narrow 2.6-world-unit gradient stroke behind the unchanged sprite, with a transparent tail and warm bright head. No particles, timers or RNG. Mortar trails use five points from the same analytic flight path as the shell, over the previous .24 s (clamped to launch), drawn before the shell at width 1.4 and alpha .27. Rockets retain their existing smoke trail and sprite scaling; no collision, targeting, damage, warning, timing or gameplay changes. Asset Lab shows a representative preview, not a combat test. Actual contrast and device cost require live play.
