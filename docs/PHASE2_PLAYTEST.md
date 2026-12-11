@@ -70,3 +70,33 @@ All 180 completed refit ledgers reconciled. Scrap remaining after the final refi
 - The 80-case full crossed matrix, alternate profiles on both research states/routes/seeds, real browser/Android testing, live Phase 1 acceptance and deployment verification remain outstanding. Move to interface overhaul after sufficient integrated evidence; do not let test matrix completeness become an indefinite blocker for UI work.
 
 No playable source or version changed in this step.
+
+
+## Armored-threat paired comparisons — v0.11.102
+
+The wheeled-steering and cleanup changes are present in this baseline. Added an opt-in `armored` pilot to `tests/phase2-campaign.cjs`. Tactical and legacy remain available; the existing matrix still compares legacy/tactical. The new policy uses the same stock purchase priorities, refit scoring, repair policy, objective rules and random seed setup as tactical. It changes movement only: visible armored threat envelopes, range-aware standoff and retreat, relative-motion closest approach against incoming projectiles (including blast radius), and extra dash opportunities when a sampled path is clear. Existing strike escape behavior is retained. Closest-approach assertions cover crossing, receding and stationary relative trajectories. It remains a heuristic: projectile prediction assumes straight-line motion, path samples are not a continuous clearance guarantee, and its wider target/drop knowledge and precise reaction timing differ from humans.
+
+Reproduce the first pair:
+
+```sh
+node tests/phase2-campaign.cjs scout fresh 1 tactical standard 12 standard
+node tests/phase2-campaign.cjs scout fresh 1 armored standard 12 standard
+```
+
+Additional `--slice 1 armored 12 standard` support uses the existing native subprocess wrapper (not independently exercised here). Raw compact wave/refit results, exact game and pilot blob IDs, seeds and configurations: [phase2-armored-paired-v0.11.102.json](../tests/results/phase2-armored-paired-v0.11.102.json).
+
+| Chassis | Research | Seed | Route | Tactical cleared | Armored cleared | Shared-wave armored damage (tactical → armored) |
+| --- | --- | ---: | --- | ---: | ---: | ---: |
+| Wraith | Fresh | 1 | Standard | 5 | 8 | 207 → 48 |
+| Vanguard | Fresh | 42 | Hazard | 4 | 7 | 264 → 0 |
+| Bastion | Max | 1 | Hazard | 7 | 8 | 801 → 410 |
+| Kodiak | Max | 42 | Standard | 7 | 7 | 701 → 390 |
+| Longbow | Fresh | 1 | Standard | 5 | 8 | 320 → 87 |
+
+Five configuration pairs, 76 attempted wave records and 66 reconciled refits; all runs ended normally in defeat, no timeouts. Repeated the same ten configurations to save results; cleared-wave outcomes matched the initial runs (not additional independent samples). The actual fixed-step first inline game script executed in the mocked runtime with injected file/CLI shims. CLI/harness compilation and embedded closest-approach checks passed. No native Node subprocess, live browser, Android device or Pages deployment test was performed.
+
+Mean cleared waves rose from 5.6 to 7.6. Four configurations improved, one tied; none won. Observed positive HP loss attributed to tank/mech/boss over shared wave-number prefixes fell from approximately 2,293 to 935 (59% lower). The comparison includes the earlier pilot's fatal wave in each pair and is not normalized by encounter duration, enemy composition, mitigation or health; emergency restart can mask damage. Different movement changes RNG consumption, objective outcomes, salvage and subsequent loadouts, so this is a descriptive comparison of bundled policies, not an isolated causal estimate of armor or dash effectiveness. Total repair spend fell from 811 to 647 across unequal run lengths. Armored pilot fatal waves were 8/9/9/8/9 (two wave 8, three wave 9). Their peak concurrent living armor counts on fatal waves ranged 10–16; this is a diagnostic pressure signal, not a recommended spawn cap.
+
+End-of-run salvage again cannot be assumed spendable: final refit balances in these ten runs ranged 8–157, versus 292–2007 at defeat. The latest pilot still loses at the sector 2/3 transition; preserve difficulty until human reports establish whether waves 8–9 are unfair or need clearer counterplay. Do not tune global armor, enemy HP or damage on these results. The current v0.11.102 steering and cleanup fixes still require live acceptance.
+
+**Next atomic task:** review the wave 8–9 spawn/weapon counterplay and refit economics, including the five-offer chassis loop in the pilot (a test policy ceiling, not a game cap), affordability, escalating costs, objective-earned specialization choices and usable build paths. Compare spending policies independently where practical and keep unlimited component ranks. Then proceed to the Phase 2 command-deck interface overhaul; the full crossed matrix and actual device checks remain open but should not stall UI work indefinitely. No playable code, artwork, saves, version or balance constants changed in this checkpoint.
