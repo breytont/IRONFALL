@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.104 — Deployment command deck
+
+- v0.11.104 replaces the hangar's operation view with a deployment briefing: chassis selection and inspection are distinct, locked previews block deployment until an available chassis is selected, direct Technology research shortcuts retain the preview, and actual starting hull/armor/speed/damage, weapon mounts, factory components and research-adjusted scrap including zone bonuses are shown. Zone changes update in place; Research and Settings return to Operation instead of offering a deploy action. Sandbox shows fixed configured chassis, zone and loadout and prevents misleading research edits. Normal deployment callback, unlock requirements, combat, art, research costs and saves unchanged. Source-isolated hangar DOM/manifest regression: 322 assertions passed using injected file/CLI shims; inline script blocks compile. Browser fixture extended but not run; desktop/Android geometry, real launch and Pages publication remain unverified. Next: research presentation, route selection, pause/report and live usability checks.
+
 ## v0.11.103 — Unified refit command deck
 
 - v0.11.103 begins the interface overhaul with a default unified field refit: all mounted weapon and chassis offers, rarity, marginal effects, prices and disabled states together; direct guarded purchases, shared inclusion/reroll/credit status, per-mount Experimental and detailed drill-down, reactor multiplier across mounts, actual repair amount, and salvage confirmation. Existing prices, offers, tokens, rank rules, research, saves and combat remain unchanged. Two inline scripts compile; 39 embedded image URIs unchanged; source-isolated interface 88, field refit 2052 and specialization 237 assertions passed. Updated browser fixture but did not run it; desktop/Android layout and Pages publication unverified. Next: hangar/deployment flow, research/route/pause/report and live usability checks.
