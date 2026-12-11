@@ -1,7 +1,7 @@
 // Pure report aggregates and HUD cadence. Run: node tests/operation-report.cjs.
 const fs=require('node:fs'),path=require('node:path');
 const s=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-const code=s.slice(s.indexOf('function makeRunReport87('),s.indexOf('let runReport87=null'));
+const code='const BUILD_VERSION='+JSON.stringify(s.match(/<title>IRONFALL ([^ ]+)/)[1])+';\n'+s.slice(s.indexOf('function makeRunReport87('),s.indexOf('let runReport87=null'));
 const count=new Function(code+`
 let n=0;const ok=x=>{n++;if(!x)throw Error('telemetry assertion '+n)};
 let research={power:2};const r=makeRunReport87('BASTION',research,'performance');research.power=3;ok(r.research.power===2);
