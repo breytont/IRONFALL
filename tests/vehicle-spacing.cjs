@@ -19,7 +19,7 @@ for(const fps of [30,60,120]){
  const dt=1/fps;
  setup(Array.from({length:12},(_,i)=>unit(['tank','apc','light'][i%3],1300-i*61,600,i+1)));
  for(let i=0;i<fps*5;i++){tick(dt,e=>[e.uid===1?25:85,0]);allClear()}check(enemies[0].x>1400,'column leader progress');check(enemies[11].x>1300-11*61+65,'column tail progress');
- setup([unit('tank',700,700,1),unit('tank',1000,700,2)]);
+ setup([unit('tank',700,700,1),unit('tank',1000,700,2),unit('apc',700,780,3),unit('light',1000,780,4),unit('turret',850,850,5)]);
  for(let i=0;i<fps*7;i++){tick(dt,e=>[e.uid%2?65:-65,0]);allClear()}check(enemies[0].x>850&&enemies[1].x<850,'opposed traffic '+JSON.stringify(enemies));
  setup(Array.from({length:7},(_,i)=>unit('tank',850,500+i*60,i+1)).concat([unit('apc',550,680,8),unit('light',550,740,9)]));
  for(let i=0;i<fps*6;i++){tick(dt,e=>[e.uid<=7?0:100,0]);allClear()}check(enemies[7].x>750,'stationary line approached');check(enemies.slice(0,7).every(e=>e.x===850),'unblocked stationary hulls do not drift');
@@ -27,6 +27,11 @@ for(const fps of [30,60,120]){
  for(let i=0;i<fps*4;i++)tick(dt,()=>[0,0]);allClear();check(enemies.every(e=>e.x>=e.r&&e.y>=e.r),'map bounds');
  setup([unit('tank',650,700,1),unit('tank',710,700,2)],[wall(650,645,55)]);
  for(let i=0;i<fps*3;i++){tick(dt,e=>[e.uid===1?80:0,0]);allClear();check(enemies.every(e=>infNavPoint(e.x,e.y,e.r-.05,props)),'wall clearance')}
+ // Narrow single-lane road: queue instead of crossing walls or other hulls.
+ const walls=Array.from({length:11},(_,i)=>[wall(400+i*80,620,80),wall(400+i*80,780,80)]).flat();
+ setup([unit('tank',850,700,1),unit('tank',790,700,2),unit('apc',730,700,3)],walls);
+ for(let i=0;i<fps*3;i++){tick(dt,e=>[e.uid===1?30:80,0]);allClear();check(enemies.every(e=>infNavPoint(e.x,e.y,e.r-.05,props)),'chokepoint wall clearance')}
+ check(enemies[2].x>790,'chokepoint column progresses');
  setup(Array.from({length:96},(_,i)=>unit(['tank','apc','light','mech'][i%4],350+(i%12)*78,250+Math.floor(i/12)*78,i+1)));
  const before=perfSeparationVisits,full=perfSeparationFull;
  for(let i=0;i<fps*2;i++){tick(dt,e=>[40*Math.cos(e.uid%7),40*Math.sin(e.uid%7)]);allClear()}
