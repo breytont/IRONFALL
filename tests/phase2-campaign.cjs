@@ -1,0 +1,102 @@
+// Phase 2 comparative campaign pilot. Actual 60 Hz game updates; mock DOM/canvas/audio, NOT human play or device FPS.
+// node tests/phase2-campaign.cjs [chassis] [fresh|max] [seed] [legacy|tactical] [standard|hazard] [maxWaves]
+// node tests/phase2-campaign.cjs --matrix [maxWaves] (80 independent processes; seeds 1 and 42, paired pilots, both routes)
+const fs=require('node:fs'),path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const script=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1].replace('menu();requestAnimationFrame(loop);','');
+const noop=()=>{};
+const ctx=new Proxy({getImageData:()=>({data:new Uint8ClampedArray(4)}),measureText:()=>({width:50}),createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),createPattern:()=>({})},{get:(t,k)=>k in t?t[k]:noop});
+function el(){const e={style:{},dataset:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},addEventListener:noop,append:noop,appendChild:noop,remove:noop,setAttribute:noop,querySelector:()=>el(),querySelectorAll:()=>[],getContext:()=>ctx,insertAdjacentHTML:noop,innerHTML:'',textContent:'',width:100,height:100};e.parentElement=e;e.parentNode=e;return e}
+const els=new Map(),document={getElementById:id=>{if(!els.has(id))els.set(id,el());return els.get(id)},createElement:()=>el(),body:el(),addEventListener:noop,querySelector:()=>el(),querySelectorAll:()=>[],hidden:false};
+document.title=source.match(/<title>([^<]+)<\/title>/)[1];
+const window={addEventListener:noop,devicePixelRatio:1,innerWidth:900,innerHeight:600};
+const names=['document','window','localStorage','innerWidth','innerHeight','devicePixelRatio','matchMedia','performance','Image','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout','navigator','location','Math','URLSearchParams','config','reseed'];
+const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+const harness=`
+const results=[];
+let damageByKind={};const pilotDamage=playerDamage;playerDamage=function(n,pen,kind='collision'){const hp=p.hp;pilotDamage(n,pen,kind);const loss=Math.max(0,hp-p.hp);if(loss)damageByKind[kind]=(damageByKind[kind]||0)+loss};
+const nearestPilot=(a)=>a.reduce((best,e)=>!best||dist(e,p)<dist(best,p)?e:best,null);
+function pilotHeading(h,v,stuck,strikesNear,projectiles){
+ if(!v)return [h,0];if(v<0){h+=Math.PI;v=-v}
+ const reach=Math.max(42,Math.min(95,p.speed*.38)),near=props.filter(o=>!o.dead&&dist(o,p)<reach+o.r+p.r+30&&o.type!=='bush');
+ const offsets=[0,.35,-.35,.7,-.7,1.15,-1.15,1.65,-1.65,2.35,-2.35,Math.PI];let best=null;
+ for(const offset of offsets){const a=h+offset;let score=Math.cos(offset)*2;let blocked=false;
+  for(const step of [.45,1]){const q={x:p.x+Math.cos(a)*reach*step,y:p.y+Math.sin(a)*reach*step,r:p.r};if(q.x<p.r||q.y<p.r||q.x>W-p.r||q.y>H-p.r){blocked=true;break}
+   if(near.some(o=>o.structure?structureContact(o,q):isParkedVehicle(o)?parkedContact(o,q):dist(q,o)<p.r+o.r*.83)){blocked=true;break}}
+  if(blocked)score-=5;
+  const q={x:p.x+Math.cos(a)*reach,y:p.y+Math.sin(a)*reach};for(const st of strikesNear)score-=Math.max(0,(st.r+70-dist(q,st))/80)*4;
+  for(const b of projectiles){const bx=b.x+Math.cos(b.a)*b.speed*.35,by=b.y+Math.sin(b.a)*b.speed*.35;score-=Math.max(0,1-Math.hypot(q.x-bx,q.y-by)/(p.r+50))*4}
+  if(stuck>=3)score+=Math.sin(offset)*(Math.floor(stuck/8)%2?-.8:.8);if(!best||score>best.score)best={a,score};
+ }return [best.a,v];
+}
+const snap=()=>({wave,cleared,kills,hp:Math.round(p.hp),scrap,elapsed:Math.round(elapsed),remaining:enemies.length,queue:spawnQueue.length});
+for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves] of config){
+ const tactical=pilot==='tactical',maps=routeMode==='hazard'?['desert','coast','fort']:['forest','city','industrial'];const policy=tactical?'diverse':'reactor';startMap=maps[0];
+ reseed(runSeed);meta={cores:0,best:0,perks:researched?Object.fromEntries(Object.entries(RESEARCH).map(([id,v])=>[id,v[3]])):{}};
+ selected=chassis;startRun();let summary=[],oldKills=0,oldElapsed=0,repairSpend=0;
+ for(let n=0;n<maxWaves;n++){
+  damageByKind={};let objectiveSeconds=0;
+  let peak=0,low=p.hp,lastX=p.x,lastY=p.y,stuck=0;
+  for(let i=0;i<60*240&&state==='play';i++){
+   // Draw normally moves the camera; reproduce its geometry for on-screen auto-target rules.
+   camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));
+   if(i%12===0){
+    const nearest=nearestPilot;
+    const e=nearest(enemies.filter(e=>!e.ingress&&e.hp>0)),d=e?dist(e,p):Infinity,drop=nearest(drops);
+    const threat=strikes.find(s=>s.time<1.8&&dist(s,p)<s.r+90);
+    let h=0,v=0;
+    const active=objective&&!objective.done&&['active','deliver'].includes(objective.phase),nearStrikes=strikes.filter(s=>s.time<2&&dist(s,p)<s.r+180),incoming=bullets.filter(b=>b.enemy&&b.life>0&&dist(b,p)<Math.min(500,b.speed*.55+p.r+80));
+    if(threat){h=angle(threat,p);v=1}
+    else if(tactical&&active&&(intermission>=0||d>150)&&(objective.kind==='hold'||objective.kind==='supply'||d>300)){
+     h=angle(p,objective);const stop=objective.prop?Math.min(250,Math.max(...p.weapons.map(w=>getWeapon(w).range))*.55):objective.kind==='hold'?OBJECTIVE_CONFIG.holdRadius*.45:12;v=dist(p,objective)>stop?1:0;
+    }else if((intermission>=0||d>500||tactical&&drop&&dist(p,drop)<180&&d>230)&&drop){h=angle(p,drop);v=1}
+    else if(e){h=angle(p,e);const preferred=Math.min(390,(tactical?Math.max(...p.weapons.map(w=>getWeapon(w).range)):getWeapon(p.weapons[0]).range)*.72);v=d>preferred?1:d<preferred*.58?-1:0;if(v===0){h+=Math.PI/2;v=.65}}
+    if(Math.hypot(p.x-lastX,p.y-lastY)<2&&v!==0)stuck++;else stuck=0;lastX=p.x;lastY=p.y;
+    if(tactical){[h,v]=pilotHeading(h,v,stuck,nearStrikes,incoming)}else if(stuck>=3){h+=Math.PI/2;v=1;if(stuck>=8)h+=Math.PI/2}
+    joy.x=Math.cos(h)*v;joy.y=Math.sin(h)*v;
+    if(threat&&p.dashcd<=0)dash();
+   }
+   perfInUpdate=true;try{update(1/60)}finally{perfInUpdate=false}
+   if(objective&&!objective.done&&['active','deliver'].includes(objective.phase))objectiveSeconds+=1/60;
+   peak=Math.max(peak,enemies.length);low=Math.min(low,p.hp);
+   if(!Number.isFinite(p.hp+p.x+p.y+scrap))throw Error('nonfinite state');
+  }
+  if(state==='dying'){for(let i=0;i<60*10&&state==='dying';i++)updateDeath(1/60)}
+  const row={...snap(),state,kills:kills-oldKills,seconds:Math.round(elapsed-oldElapsed),low:Math.round(low),peak,objective:objective?.phase||null,objectiveKind:objective?.kind||null,objectiveSeconds:Math.round(objectiveSeconds),damageByKind:{...damageByKind},timeout:state==='play'};summary.push(row);oldKills=kills;oldElapsed=elapsed;
+  if(state!=='shop'||n+1===maxWaves)break;
+  const decisions={startScrap:scrap,repair:0,weapons:[],chassis:[],components:[],specializations:[],routeReward:0};row.decisions=decisions;
+  while(p.hp<p.maxhp-15&&scrap>=repairCost()){let cost=repairCost();scrap-=cost;repairSpend+=cost;decisions.repair+=cost;recordRepair87(cost);p.hp=Math.min(p.maxhp,p.hp+35)}
+  for(const id of ['heavy','laser','rocket','cannon','machine'])if(p.weapons.length<3&&!p.weapons.some(w=>w.id===id)&&scrap>=weaponCost(WEAPONS[id])){scrap-=weaponCost(WEAPONS[id]);decisions.weapons.push({id,cost:weaponCost(WEAPONS[id])});p.weapons.push({id,lv:1,cd:0});break}
+  const priorities=policy==='reactor'?['power','armor','hull']:['armor','hull','engine','magnet','power'];
+  for(let i=0;i<priorities.length;i++){const offers=chassisOffers();const offer=priorities.map(id=>offers.find(o=>o.id===id&&scrap>=chassisCost(id))).find(Boolean);if(!offer)break;const cost=chassisCost(offer.id);if(!installChassisComponent(offer.token))break;decisions.chassis.push({offer,cost,offers})}
+  for(let i=0;i<1000;i++){
+   if(!tactical){const w=p.weapons.slice().sort((a,b)=>a.lv-b.lv).find(w=>fieldOffers(w).length);if(!w)break;const offers=fieldOffers(w),o=offers.find(o=>o.id==='damage')||offers.find(o=>o.id==='cycle')||offers[0];const cost=fieldCost(w,o.id);if(!installComponent(w,o.token))break;decisions.components.push({weapon:w.id,offer:o,cost,offers});continue}
+   const options=p.weapons.flatMap(w=>fieldOffers(w).filter(o=>scrap>=fieldCost(w,o.id)).map(o=>({w,o,score:o.units*({damage:1.4,cycle:1.3,penetration:1.2,blast:1.1,range:1,critical:1.05}[o.id]||.8)/(1+fieldCost(w,o.id)/80)/(1+(w.lv-1)*.04)}))).sort((a,b)=>b.score-a.score);
+   if(!options.length)break;const {w,o}=options[0],cost=fieldCost(w,o.id),offers=fieldOffers(w).slice();if(!installComponent(w,o.token))break;decisions.components.push({weapon:w.id,offer:o,cost,offers});
+  }
+  for(const w of p.weapons){const o=specializationOffers(w)[0];if(o&&objectiveRewards&&installSpecialization(w,o,wave))decisions.specializations.push({weapon:w.id,id:o})}
+  if(wave===4||wave===8){const next=maps[sectorFor(wave+1)];applyMap(sectorFor(wave+1),next);scrap+=MAPS[next].reward;decisions.routeReward=MAPS[next].reward}
+  decisions.endScrap=scrap;beginWave();
+ }
+ if(!runReport87||runReport87.waves.length!==summary.length)throw Error('report missing wave');
+ for(const r of runReport87.waves){if(r.frames.samples!==0||r.repairSpend<0||r.salvageCollected<0)throw Error('report invalid');if(r.wave<summary.length&&(!r.end||!r.refit))throw Error('missing refit snapshot')}
+ if(state==='end'&&runReport87.outcome?.wavesCleared!==cleared)throw Error('report outcome');
+ results.push({chassis,researched,runSeed,pilot,routeMode,maps,repairSpend,summary,report:runReport87,reportOutcome:runReport87.outcome});
+}
+return results;
+`;
+const args=process.argv.slice(2),ids=['scout','assault','heavy','breacher','marksman'];
+function waves(x){const n=Number(x??12);if(!Number.isInteger(n)||n<1||n>12)throw Error('maxWaves must be 1..12');return n}
+if(args[0]==='--matrix'){
+ const {spawnSync}=require('node:child_process'),limit=waves(args[1]),results=[];
+ for(const id of ids)for(const research of ['fresh','max'])for(const seed of [1,42])for(const route of ['standard','hazard'])for(const pilot of ['legacy','tactical']){
+  const child=spawnSync(process.execPath,[__filename,id,research,String(seed),pilot,route,String(limit)],{encoding:'utf8',maxBuffer:16*1024*1024});
+  if(child.status!==0)throw Error(child.error?.message||child.stderr||'campaign child failed');results.push(...JSON.parse(child.stdout));
+ }console.log(JSON.stringify(results,null,2));process.exit(0);
+}
+const [id='scout',research='fresh',seedArg='1',pilot='tactical',routeMode='standard',limitArg='12']=args,runSeed=Number(seedArg);
+if(!ids.includes(id)||!['fresh','max'].includes(research)||!Number.isInteger(runSeed)||runSeed<0||runSeed>4294967295||!['legacy','tactical'].includes(pilot)||!['standard','hazard'].includes(routeMode))throw Error('invalid campaign configuration');
+const config=[[id,research==='max',runSeed,pilot,routeMode,waves(limitArg)]];
+const vals=[document,window,{getItem:()=>null,setItem:noop},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:''},math,class{get(){return null}},config,x=>{seed=x}];
+const results=new Function(...names,script+'\n'+harness)(...vals);
+console.log(JSON.stringify(results,null,2));
