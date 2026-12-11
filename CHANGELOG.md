@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.96 — Physical morale retreat (P1.1)
+
+- Permanent morale routs follow collision-checked boundary/road paths with bounded lattice fallback and finer retries. Units remain living and targetable until their full collision radius clears the map. Successful escapes count separately in results and operation reports; no kill, wreck or salvage is generated. Tactical withdrawals retain existing behavior. Pending strikes/projectiles still gate wave clearance. Coastal routs avoid the seaward edge. Fully sealed terrain remains a limitation: units retry and remain targetable rather than vanish; regression confirms player destruction can reopen paths. No combat balance changes. Source-isolated 15661 assertions, two inline scripts compile, 138 long embedded payloads unchanged. Real browser, Android performance and Pages publication unverified.
+
 ## v0.11.95 — Wave cleanup tracker
 
 - After all scheduled spawns and ingress finish, the hostile cleanup cue requires five continuous simulation seconds with no living enemy visible and either only turrets/mortar teams remaining or at most three living enemies of any type. Any visible contact, new arrival, pending spawn, or no survivors resets the delay. The nearest remaining enemy receives one edge arrow with HOSTILE(S) LEFT and distance; the cue is not a combat radar. No changes to targeting, spawning or wave-clear rules.
