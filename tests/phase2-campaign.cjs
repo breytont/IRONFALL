@@ -80,7 +80,10 @@ for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout] of confi
   }
   for(const w of p.weapons){const o=specializationOffers(w)[0];if(o&&objectiveRewards&&installSpecialization(w,o,wave))decisions.specializations.push({weapon:w.id,id:o})}
   if(wave===4||wave===8){const next=maps[sectorFor(wave+1)];applyMap(sectorFor(wave+1),next);scrap+=MAPS[next].reward;decisions.routeReward=MAPS[next].reward}
-  decisions.endScrap=scrap;spawnedByKind={};beginWave();
+  decisions.endScrap=scrap;
+  const spend=decisions.repair+[...decisions.weapons,...decisions.chassis,...decisions.components].reduce((n,d)=>n+d.cost,0);
+  if(decisions.endScrap<0||Math.abs(decisions.startScrap+decisions.routeReward-spend-decisions.endScrap)>1e-7)throw Error('refit ledger mismatch');
+  spawnedByKind={};beginWave();
  }
  if(!runReport87||runReport87.waves.length!==summary.length)throw Error('report missing wave');
  for(const r of runReport87.waves){if(r.frames.samples!==0||r.repairSpend<0||r.salvageCollected<0)throw Error('report invalid');if(r.wave<summary.length&&(!r.end||!r.refit))throw Error('missing refit snapshot')}
