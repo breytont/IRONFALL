@@ -16,13 +16,13 @@ ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('in
 assert SOURCE.count(ANCHOR) == 1, "Update the test-only insertion anchor"
 HOOK = """});
 window.__menuTest={
- openRefit(){
+ openRefit(credits=2,budget=2000){
   startRun();p.weapons=['machine','heavy','missile'].map(id=>({id,lv:6,cd:0}));
-  wave=8;sector=sectorFor(wave);scrap=2000;p.hp=Math.max(1,p.maxhp-50);
+  wave=8;sector=sectorFor(wave);scrap=budget;p.hp=Math.max(1,p.maxhp-50);
   meta.perks.aps=1;meta.perks.smoke=1;meta.perks.repairKit=1;meta.perks.jammer=1;
-  objectiveRewards=2;offerWave=-1;shop();
+  objectiveRewards=credits;offerWave=-1;shop();
  },
- stats(){return {selected,startMap,state,scrap,hp:p?.hp,level:p?.weapons.find(w=>w.id==='heavy')?.lv,cores:meta.cores}}
+ stats(){return {selected,startMap,state,scrap,hp:p?.hp,level:p?.weapons.find(w=>w.id==='heavy')?.lv,cores:meta.cores,credits:objectiveRewards}}
 };
 menu();const inspectID=new URLSearchParams(location.search).get('inspect');"""
 HTML = SOURCE.replace(ANCHOR, HOOK)
@@ -31,13 +31,23 @@ SIZES = [(856,384),(740,360),(640,320),(568,320),(390,844),(360,640),(320,568),(
 MEASURE = """() => {
  const panel=document.querySelector('#panel'),body=panel.querySelector('.cd-body'),
  footer=panel.querySelector('.cd-footer'),view=body.querySelector('.cd-view:not([hidden])');
- const shown=e=>e.getClientRects().length>0;
+ const shown=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=="hidden";
  const buttons=[...panel.querySelectorAll('button')].filter(shown);
  const panes=[...view.querySelectorAll('.cd-browser>.cd-index,.cd-browser>.cd-detail,.cd-zone')].filter(shown);
  return {footer:footer.getBoundingClientRect().bottom,
  minButton:Math.min(...buttons.map(e=>e.getBoundingClientRect().height)),
  horizontal:Math.max(...[panel,body,view,...panes].map(e=>e.scrollWidth-e.clientWidth)),
  outerScroll:body.scrollHeight-body.clientHeight};
+}"""
+
+OVERLAY_MEASURE = """() => {
+ const panel=document.querySelector('#panel'),body=panel.querySelector('.route107-body,.op108-body'),
+ footer=panel.querySelector('.route107-footer,.op108-actions');
+ const rect=e=>e.getBoundingClientRect();
+ const buttons=[...footer.querySelectorAll('button')].filter(e=>e.getClientRects().length);
+ return {top:rect(panel).top,bottom:rect(footer).bottom,left:rect(footer).left,right:rect(footer).right,
+  bodyHeight:rect(body).height,overflow:Math.max(panel.scrollWidth-panel.clientWidth,body.scrollWidth-body.clientWidth),
+  minButton:Math.min(...buttons.map(b=>rect(b).height)),viewport:[innerWidth,innerHeight]};
 }"""
 
 def run():
@@ -72,6 +82,13 @@ def run():
      if 560<=w and h<=530: assert m["outerScroll"]<=1,(w,h,name,m)
      assert not errors,(w,h,name,errors)
     def stats(): return page.evaluate("window.__menuTest.stats()")
+    def check_overlay(name):
+     m=page.evaluate(OVERLAY_MEASURE)
+     vw,vh=m["viewport"]
+     assert m["top"]>=-1 and m["bottom"]<=vh+1,(w,h,name,m)
+     assert m["left"]>=-1 and m["right"]<=vw+1,(w,h,name,m)
+     assert m["bodyHeight"]>=44 and m["overflow"]<=1,(w,h,name,m)
+     assert m["minButton"]>=43.5 and not errors,(w,h,name,m,errors)
     check("operation")
     tap(ACTIVE+" [data-cd-item=scout]"); assert stats()["selected"]=="scout"
     assert page.locator("#deploy").is_enabled()
@@ -93,6 +110,13 @@ def run():
     assert not page.locator("#deploy").is_visible()
     tap(".cd-footer button:text-is('Back to operation')")
     assert page.locator("#deploy").is_visible()
+    page.evaluate("window.__menuTest.openRefit(0,0)");check("zero-credit-refit")
+    low=stats()
+    nav("Experimental");check("zero-credit-experimental")
+    assert page.locator(".cd-exp-ready").count()==0
+    assert page.locator(ACTIVE+" [data-experiment]:enabled").count()==0
+    nav("Loadout");check("zero-scrap-loadout")
+    nav("Upgrades");assert stats()==low
     page.evaluate("window.__menuTest.openRefit()");check("overview")
     assert page.locator(ACTIVE+" .cd-offer-system").count()==4
     assert page.locator(ACTIVE+" .cd-quick-offer").count()==12
@@ -128,16 +152,39 @@ def run():
     assert not errors,errors
     before=stats()["hp"];tap("#repair");assert stats()["hp"]>before
     tap("#next");assert stats()["state"]=="route"
+    check_overlay("unselected-route")
     assert page.locator("#route107-deploy").is_disabled()
     carried=stats()["scrap"];tap("[data-route=fort]")
     assert stats()["scrap"]==carried and page.locator("#route107-deploy").is_enabled()
     tap("#backRefit");assert stats()["state"]=="shop" and stats()["scrap"]==carried
     tap("#next");assert page.locator("[data-route=fort]").get_attribute("aria-pressed")=="true"
-    assert page.locator(".route107-footer").bounding_box()["y"]+page.locator(".route107-footer").bounding_box()["height"]<=h+1
-    assert page.locator("#route107-deploy").bounding_box()["height"]>=43.5
+    check_overlay("selected-route")
     tap("#route107-deploy");assert stats()["state"]=="play" and stats()["scrap"]==carried+100
+    tap("#pause");assert stats()["state"]=="pause"
+    check_overlay("pause")
+    tap(".op108-body summary:text-is('Controls and targeting')")
+    check_overlay("pause-controls")
+    if page.locator(".op108-body summary:text-is('Graphics and diagnostics')").count():
+     tap(".op108-body summary:text-is('Graphics and diagnostics')")
+     check_overlay("pause-graphics")
+    tap("#resume");assert stats()["state"]=="play"
+    page.keyboard.press("Escape");assert stats()["state"]=="pause"
+    before=stats()
+    page.once("dialog",lambda dialog: dialog.dismiss())
+    tap("#abort");assert stats()==before
+    page.once("dialog",lambda dialog: dialog.accept())
+    tap("#abort");assert stats()["state"]=="end"
+    assert page.locator(".op108-head h2").inner_text()=="Operation ended"
+    check_overlay("debrief")
+    tap(".op108-body summary:text-is('Combat and salvage breakdown')")
+    check_overlay("debrief-expanded")
+    if page.locator(".op108-body summary").count()>1:
+     page.locator(".op108-body summary").last.click()
+     check_overlay("debrief-wave-report")
+    tap("#return");assert stats()["state"]=="menu"
+    check("return-hangar")
     assert not errors,errors
-    print(f"PASS {w}x{h}")
+    print(f"PASS {w}x{h}",flush=True)
     context.close()
    browser.close()
  finally:
