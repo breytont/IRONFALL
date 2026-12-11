@@ -1775,6 +1775,9 @@ const objectiveStrikesOriginal=drawStrikes;drawStrikes=function(){objectiveStrik
   const dx=x<0?-x:x>width?x-width:0,dy=y<0?-y:y>height?y-height:0;
   return dx*dx+dy*dy<=r*r;
  }
+ function hostileCenter102(e,cam,z,width,height){
+  const x=(e.x-cam.x)*z,y=(e.y-cam.y)*z;return x>=0&&y>=0&&x<=width&&y<=height;
+ }
  function hostileSearch92(track,dt,units,player,cam,z,width,height,pending){
   const reset={quiet:0,target:null,count:0};
   if(pending)return reset;
@@ -1783,8 +1786,8 @@ const objectiveStrikesOriginal=drawStrikes;drawStrikes=function(){objectiveStrik
   // other enemy types qualify only as a small cleanup group.
   if(!living.length||living.some(e=>e.ingress))return reset;
   const mobile=living.filter(e=>e.id!=='turret'&&e.id!=='mortar'&&!e.flee);
-  if(mobile.length>HOSTILE_CLEANUP_LIMIT95||mobile.some(e=>hostileInView92(e,cam,z,width,height)))return reset;
-  const hidden=living.filter(e=>!hostileInView92(e,cam,z,width,height));
+  if(mobile.length>HOSTILE_CLEANUP_LIMIT95||mobile.some(e=>hostileCenter102(e,cam,z,width,height)))return reset;
+  const hidden=living.filter(e=>!hostileCenter102(e,cam,z,width,height));
   if(!hidden.length)return reset;
   const quiet=Math.min(HOSTILE_SEARCH_DELAY92,track.quiet+Math.max(0,dt));
   if(quiet+1e-9<HOSTILE_SEARCH_DELAY92)return {quiet,target:null,count:0};
@@ -1825,7 +1828,7 @@ const objectiveStrikesOriginal=drawStrikes;drawStrikes=function(){objectiveStrik
   return {...q,hideText:true};
  }
  function drawHostileTrack92(c,track,player,cam,z,width,height,activeObjective=null){
-  const e=track.target;if(!e||e.hp<=0||e.ingress||hostileInView92(e,cam,z,width,height))return;
+  const e=track.target;if(!e||e.hp<=0||e.ingress||hostileCenter102(e,cam,z,width,height))return;
   const q=hostileMarkerPosition99(hostileArrow92(e,cam,z,width,height),activeObjective?objectiveMarkerPosition99(activeObjective,cam,z,width,height):null,width,height),label=track.count+' HOSTILE'+(track.count===1?'':'S')+' LEFT';
   c.save();c.translate(q.x,q.y);c.rotate(q.a);c.fillStyle='#ef9980';c.strokeStyle='#18201f';c.lineWidth=3;
   c.beginPath();c.moveTo(10,0);c.lineTo(-7,-7);c.lineTo(-3,0);c.lineTo(-7,7);c.closePath();c.stroke();c.fill();c.restore();
