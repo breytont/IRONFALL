@@ -2,7 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.101 (Developer Validation)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.101)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.101)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.102 (Wheeled Steering)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.102)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.102)**
+
+v0.11.102 corrects wheeled recon steering and broadens the cleanup-only hostile indicator to include mixed support and routed remnants. Source and mocked runtime checks passed; live browser/device and Pages validation pending.
 
 v0.11.101 adds [Combat Sandbox](https://breytont.github.io/IRONFALL/sandbox.html), seeded scenario setup, isolated progression, consistent build identity and a Phase 1 regression runner. Source validation passed; browser/device and Pages checks pending.
 

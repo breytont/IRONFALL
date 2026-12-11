@@ -20,7 +20,12 @@ for(const id of ['turret','inf','leader','rocketInf','radio','mortar','light','a
 const a=unit('turret'),b=unit('mortar',-100),support=[a,b,unit('turret',700),unit('mortar',800)];
 assert.equal(step(fresh(),5,support).target,b);
 assert.equal(step(fresh(),5,support).count,4);
-assert.equal(step(fresh(),20,[...support,unit('inf')]).target,null);
+assert.equal(step(fresh(),20,[...support,unit('inf')]).count,5);
+assert.equal(step(fresh(),20,[...support,...Array.from({length:4},()=>unit('inf'))]).target,null);
+assert.equal(step(fresh(),5,[unit('turret',160),b]).target,b);
+assert.equal(step(fresh(),5,[unit('inf',160),b]).target,null);
+assert.equal(step(fresh(),5,[unit('tank',325)]).count,1);
+assert.equal(step(fresh(),5,[...support,...Array.from({length:5},()=>unit('inf',800,100,{flee:true}))]).count,9);
 let t=step(fresh(),4.9,[a]);t=step(t,.1,[a,unit('inf',160)]);assert.equal(t.quiet,0);
 assert.equal(step(t,4.9,[a]).target,null);
 assert.equal(step(fresh(),5,[a,b,unit('tank')]).count,3);
