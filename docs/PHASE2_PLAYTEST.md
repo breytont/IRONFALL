@@ -149,3 +149,23 @@ Five additional independent armored movement / value spending simulations, stand
 | Longbow | Max | 42 | Hazard | 12 | Victory | 397 | 3836 |
 
 52 wave rows and 47 refit ledgers; mean cleared 10.0. Fatal-wave damage was boss-dominated for Bastion (248 HP from boss), mech-dominated for Kodiak (470 HP). These samples confound chassis, research and route; not a win-rate or causal balance estimate. Final scrap includes wave-earned rewards unavailable for refit, not proof of excess resources at purchase time. Repeatable 40-case crossed matrix workflow uses current strongest tested pilot policy (armored/value), retaining all five chassis, both research states, both seeds, both routes, and raw JSON reports. Earlier legacy/tactical comparison matrix and human/device tests remain open. No visual/readability or hardware FPS claims.
+
+
+## Native Node matrix audit — 2026-12-11
+
+**2026-12-11 native campaign CI audit:** [Run 48803663549](https://github.com/breytont/IRONFALL/actions/runs/48803663549) tested v0.11.108 (PR #133). Eight of ten 20-case slices emitted valid summaries: 160 configurations, 1,407 wave rows, 1,247 reconciled refits, 45 victories, no timeouts in those validated slices. Seed 1 armored/value standard and antiarmor slices threw `operation must finish` with null outcome; their 40 configurations are not accepted as validated. The default shell lacked pipefail and `| tee` masked the nonzero exit. Root cause of nonterminal outcomes is not yet established. PR #133 also conflicts with the newer main workflow. Consolidate both workflows on v0.11.109, retain all 200 cases and projectile regression, propagate summary failures, and emit configuration/last-wave diagnostics before rejecting incomplete runs. Synthetic checks for valid, unfinished and duplicate slices passed; local Bash reproduced the masked exit. No gameplay or economy changes. Re-run native matrix; inspect incomplete cases (pilot timeout versus simulation/cleanup defect) before marking complete. Live Android/human/Pages acceptance remains open. Next major gameplay implementation remains Phase 3 explosive tank shells.
+
+| Seed | Pilot / spending | Stock priority | Valid cases | Wave rows | Refits | Victories | Mean cleared |
+|---:|---|---|---:|---:|---:|---:|---:|
+|1|Legacy / baseline|Standard|20|140|120|0|6.00|
+|42|Legacy / baseline|Standard|20|143|123|0|6.15|
+|1|Tactical / baseline|Standard|20|132|112|0|5.60|
+|42|Tactical / baseline|Standard|20|134|114|0|5.70|
+|1|Armored / value|Standard|Not accepted|—|—|—|—|
+|42|Armored / value|Standard|20|229|209|17|11.30|
+|1|Armored / value|Antiarmor|Not accepted|—|—|—|—|
+|42|Armored / value|Antiarmor|20|224|204|13|10.85|
+|1|Armored / value|Area|20|200|180|5|9.25|
+|42|Armored / value|Area|20|205|185|10|9.75|
+
+These are descriptive policy results, not player win rates or independent weapon comparisons. Missing slices prevent a balanced full-matrix comparison. Raw artifacts are attached to the linked run; retention is 30 days. No additional game version bump.
