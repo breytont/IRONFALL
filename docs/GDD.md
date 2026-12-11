@@ -47,6 +47,8 @@ Armor mitigation is nonlinear; heavy units resist light weapons, and armored ene
 
 ## 5. Opponents
 
+Tank cannons fire visible ballistic explosive shells from their independent turret. Preserve their anti-armor direct-hit identity; near misses have bounded splash with falloff, cover takes damage, and tanks do not directly splash-damage friendly units. Active protection remains for rockets rather than ballistic cannon rounds. Values are provisional pending live counterplay and balance checks.
+
 | Family | Tactical role |
 | --- | --- |
 | Infantry | Numerous mobile threats; squads and leaders, massed attacks, rout behavior |
