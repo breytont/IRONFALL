@@ -103,25 +103,28 @@ def run():
     assert stats()["level"]==previous+1
     assert page.locator("#cd-view-overview").is_visible()
     check("overview-after-install")
-    target=page.locator(ACTIVE+" .cd-offer-system").nth(1).locator(".cd-system-head button")
-    if mobile: target.tap()
-    else: target.click()
-    assert page.locator(ACTIVE+" [data-cd-item=heavy]").get_attribute("aria-pressed")=="true"
-    check("weapon-offers")
-    tap(ACTIVE+" .cd-browser>.cd-detail>div:not([hidden]) .cd-weapon-tabs button:text-is('Installed')")
+    assert page.locator(".cd-nav button").count()==3
+    assert page.locator(".cd-nav .cd-exp-ready").inner_text()=="Experimental · 2 ready"
+    tap(ACTIVE+" .cd-offer-system:nth-child(2) .cd-refit-disclosure>summary")
     check("installed")
-    nav("Overview")
-    target=page.locator(ACTIVE+" .cd-offer-system").nth(1).locator(".cd-quick-experiment")
-    if mobile: target.tap()
-    else: target.click()
-    assert page.locator(ACTIVE+" .cd-experiment-pane:visible").count()==1
-    check("experimental")
-    nav("Chassis");check("chassis")
     target=page.locator(ACTIVE+" [data-chassis]:enabled").first
     if mobile: target.tap()
     else: target.click()
-    nav("Auxiliary");check("support")
-    tap(ACTIVE+" [data-cd-item=aps]");tap(ACTIVE+" [data-aux=aps]")
+    check("chassis-inline")
+    tap(".cd-nav .cd-exp-ready")
+    assert page.locator(ACTIVE+" .cd-experiment-pane:visible").count()==3
+    check("experimental")
+    target=page.locator(ACTIVE+" [data-experiment]:enabled").first
+    if mobile: target.tap()
+    else: target.click()
+    assert page.locator(".cd-nav .cd-exp-ready").inner_text()=="Experimental · 1 ready"
+    target=page.locator(ACTIVE+" [data-experiment]:enabled").first
+    if mobile: target.tap()
+    else: target.click()
+    assert page.locator(".cd-nav .cd-exp-ready").count()==0
+    assert page.locator("#cd-view-experimental").is_visible()
+    nav("Loadout");check("loadout")
+    tap(ACTIVE+" [data-cd-item='aux:aps']");tap(ACTIVE+" [data-aux=aps]")
     assert not errors,errors
     before=stats()["hp"];tap("#repair");assert stats()["hp"]>before
     tap("#next");assert stats()["state"]=="route"
