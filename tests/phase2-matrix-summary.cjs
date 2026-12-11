@@ -12,7 +12,7 @@ for (const chassis of ['scout','assault','heavy','breacher','marksman'])
 const incomplete = runs.filter(r => !r.reportOutcome || r.summary.some(w => w.timeout));
 for (const r of incomplete) {
   const last = r.summary.at(-1);
-  console.error('INCOMPLETE '+JSON.stringify({chassis:r.chassis,research:r.researched?'max':'fresh',seed:r.runSeed,route:r.routeMode,pilot:r.pilot,loadout:r.loadout,spending:r.spending,terminalOutcome:r.reportOutcome,last: last && {wave:last.wave,state:last.state,timeout:last.timeout,elapsed:last.elapsed,seconds:last.seconds,remaining:last.remaining,queue:last.queue,hp:last.hp,scrap:last.scrap,objective:last.objective,objectiveKind:last.objectiveKind}}));
+  console.error('INCOMPLETE '+JSON.stringify({chassis:r.chassis,research:r.researched?'max':'fresh',seed:r.runSeed,route:r.routeMode,pilot:r.pilot,loadout:r.loadout,spending:r.spending,terminalOutcome:r.reportOutcome,diagnostic:last?.diagnostic,last: last && {wave:last.wave,state:last.state,timeout:last.timeout,elapsed:last.elapsed,seconds:last.seconds,remaining:last.remaining,queue:last.queue,hp:last.hp,scrap:last.scrap,objective:last.objective,objectiveKind:last.objectiveKind}}));
 }
 assert.equal(incomplete.length,0,'campaign slice contains incomplete operations; inspect INCOMPLETE diagnostics and raw artifact');
 const damage = {}, fatalWaves = {}, rows = [];
