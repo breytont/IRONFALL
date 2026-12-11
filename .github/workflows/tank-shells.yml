@@ -1,0 +1,17 @@
+name: Tank shell regression
+on:
+  pull_request:
+    paths: ['index.html', 'tests/tank-shells.cjs', 'tests/projectile-trails.cjs', '.github/workflows/tank-shells.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  projectiles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/tank-shells.cjs
+      - run: node tests/projectile-trails.cjs
