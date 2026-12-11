@@ -1,5 +1,11 @@
 # IRONFALL — Technical Design Document
 
+## v0.11.103 unified refit presentation
+
+v0.11.103 begins the interface overhaul with a default unified field refit: all mounted weapon and chassis offers, rarity, marginal effects, prices and disabled states together; direct guarded purchases, shared inclusion/reroll/credit status, per-mount Experimental and detailed drill-down, reactor multiplier across mounts, actual repair amount, and salvage confirmation. Existing prices, offers, tokens, rank rules, research, saves and combat remain unchanged. Two inline scripts compile; 39 embedded image URIs unchanged; source-isolated interface 88, field refit 2052 and specialization 237 assertions passed. Updated browser fixture but did not run it; desktop/Android layout and Pages publication unverified. Next: hangar/deployment flow, research/route/pause/report and live usability checks.
+
+The overview is reconstructed from the already-generated guarded offer buttons on every shop redraw. It never rolls offers or implements an alternate purchase path. Purchase proxies invoke the existing original button, honor disabled status and retain view state; advanced details retain the original controls. Compact landscape scrolls the overview inside the body while the footer remains available; portrait uses a single column. UI geometry remains subject to real browser validation.
+
 **Baseline:** v0.10.7, commit [68cd4a28](https://github.com/breytont/IRONFALL/commit/68cd4a28f33b178bf69ba0fc96db4de9f5904c8d), 2026-12-02.  
 See [GDD](GDD.md) for intended gameplay and [HANDOFF](HANDOFF.md) for current task. This describes existing architecture, not an aspirational rewrite.
 
