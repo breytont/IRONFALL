@@ -1,0 +1,45 @@
+name: Campaign balance matrix
+on:
+  pull_request:
+    paths: ['index.html', 'tests/phase2-campaign.cjs', 'tests/phase2-matrix-summary.cjs', '.github/workflows/campaign-matrix.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    name: Campaign (${{ matrix.seed }} / ${{ matrix.policy.pilot }} / ${{ matrix.policy.loadout }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 42]
+        policy:
+          - {pilot: legacy, loadout: standard, spending: baseline}
+          - {pilot: tactical, loadout: standard, spending: baseline}
+          - {pilot: armored, loadout: standard, spending: value}
+          - {pilot: armored, loadout: antiarmor, spending: value}
+          - {pilot: armored, loadout: area, spending: value}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run native Node campaign slice
+        env:
+          SEED: ${{ matrix.seed }}
+          PILOT: ${{ matrix.policy.pilot }}
+          LOADOUT: ${{ matrix.policy.loadout }}
+          SPENDING: ${{ matrix.policy.spending }}
+        run: |
+          node tests/phase2-campaign.cjs --slice "$SEED" "$PILOT" 12 "$LOADOUT" "$SPENDING" > campaign.json
+          node tests/phase2-matrix-summary.cjs campaign.json "$SEED" "$PILOT" "$LOADOUT" "$SPENDING" | tee campaign-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-${{ matrix.seed }}-${{ matrix.policy.pilot }}-${{ matrix.policy.loadout }}
+          path: |
+            campaign.json
+            campaign-summary.json
+          if-no-files-found: error
+          retention-days: 30
