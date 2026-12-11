@@ -134,3 +134,18 @@ Baseline purchased 306 chassis and 208 weapon components across 64 refits; value
 Wave 8 peak living armor was 5–17 baseline vs 5–9 value; wave 9 was 9–17 for the five baseline runs that reached it vs 6–8 for seven value runs. Faster clearing is consistent with preventing armored accumulation, though realized spawn/combat histories diverge. In the additional fresh Vanguard standard configuration both policies died on wave 8; Wraith seed 1 value died at wave 12. Fully researched Bastion finished with 801 and 811 hull in two value runs; monitor possible late-game snowball and research/chassis interaction, not a confirmed balance defect. Do not lower difficulty globally, restore caps or raise costs based on this small mock sample.
 
 **Decision:** existing game economy supports viable 12-wave builds. Do not change playable costs, damage, armor or upgrade mechanics now. Prioritize the command-deck UI as the next atomic task: surface the shared free install, current escalating costs, actual marginal effects (especially global reactor vs per-mount damage), next encounter/sector context, visible repair and credit state, sidegrade before/after comparisons, and clear affordability. Preserve guarded transactions, unlimited ranks, shared rerolls, route decisions, existing research and saves. Human playtest evidence, full matrix, native subprocess and device acceptance remain open; revisit tuning after the UI makes existing decisions easier to discover. No version bump.
+
+
+## v0.11.109 — Additional crossed configurations
+
+Five additional independent armored movement / value spending simulations, standard loadout, full 12-wave limit; actual game simulation with mock browser and injected file/CLI shims. All reconciled ledgers and ended normally, no timeouts. No gameplay constants changed.
+
+| Chassis | Research | Seed | Route | Cleared | Outcome | Final HP | Final scrap |
+|---|---|---:|---|---:|---|---:|---:|
+| Wraith | Max | 42 | Standard | 12 | Victory | 248 | 3730 |
+| Vanguard | Max | 1 | Hazard | 12 | Victory | 500 | 3734 |
+| Bastion | Fresh | 42 | Hazard | 7 | Defeat, wave 8 | 0 | 1629 |
+| Kodiak | Fresh | 1 | Standard | 7 | Defeat, wave 8 | 0 | 356 |
+| Longbow | Max | 42 | Hazard | 12 | Victory | 397 | 3836 |
+
+52 wave rows and 47 refit ledgers; mean cleared 10.0. Fatal-wave damage was boss-dominated for Bastion (248 HP from boss), mech-dominated for Kodiak (470 HP). These samples confound chassis, research and route; not a win-rate or causal balance estimate. Final scrap includes wave-earned rewards unavailable for refit, not proof of excess resources at purchase time. Repeatable 40-case crossed matrix workflow uses current strongest tested pilot policy (armored/value), retaining all five chassis, both research states, both seeds, both routes, and raw JSON reports. Earlier legacy/tactical comparison matrix and human/device tests remain open. No visual/readability or hardware FPS claims.

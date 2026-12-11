@@ -2,7 +2,7 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.108 (Operation Debrief)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.108)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.108)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.109 (Projectile Readability)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.109)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.109)**
 
 v0.11.108 redesigns pause and operation debrief: hull, scrap, credits, current wave, map, targeting and mounted equipment appear at a glance; controls and existing graphics controls collapse into details. Resume and confirmed end stay accessible. Debrief distinguishes manual termination from destruction, shows core rewards, kills, routed units, objective completions and elapsed time, with expandable combat/salvage and per-wave telemetry and original JSON export. Existing reward/save/state callbacks and report schema are unchanged. Pause / debrief: 112 assertions passed; Operation report: 17 assertions passed. 2 inline scripts compile and 25 embedded image URIs match. Source-isolated mock DOM only; native browser, Android and Pages publication unverified. Next: responsive usability checks.
 
