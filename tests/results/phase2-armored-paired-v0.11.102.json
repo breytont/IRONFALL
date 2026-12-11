@@ -1,0 +1,6913 @@
+{
+  "gameBlob": "06300ff22ecc642b974246ec2aafa1cc2cffeb91",
+  "pilotBlob": "3a3a9eac3ab2d5041edddbd944aaffdfbd8be0f5",
+  "version": "v0.11.102",
+  "method": "Fixed-step mocked runtime using injected file/CLI shims; second execution of same 10 configurations, not independent seeds. Compact wave and refit summaries; no live browser or native child-process test.",
+  "runs": [
+    {
+      "chassis": "scout",
+      "research": "fresh",
+      "seed": 1,
+      "route": "standard",
+      "pilot": "tactical",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 5,
+        "routed": 40
+      },
+      "repairSpend": 125,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 37,
+          "hp": 63,
+          "scrap": 276,
+          "elapsed": 46,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 46,
+          "low": 55,
+          "peak": 28,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "turret": 18.989999999999995,
+            "leader": 10.550000000000004,
+            "inf": 15.82500000000001
+          },
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 40,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 276,
+            "endScrap": 10,
+            "repair": 25,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 30
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 47
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 54
+              }
+            ],
+            "components": [
+              {
+                "weapon": "machine",
+                "id": "damage",
+                "units": 2,
+                "cost": 0
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 49,
+          "hp": 100,
+          "scrap": 453,
+          "elapsed": 109,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 62,
+          "low": 91,
+          "peak": 23,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 6,
+          "damageByKind": {
+            "inf": 4.265000000000001,
+            "light": 10.296846011131734
+          },
+          "spawnedByKind": {
+            "inf": 38,
+            "leader": 13,
+            "mortar": 2,
+            "light": 2,
+            "apc": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 56,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 2,
+          "timeout": false,
+          "refit": {
+            "startScrap": 453,
+            "endScrap": 10,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 46
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 53
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 82
+              },
+              {
+                "id": "engine",
+                "units": 1.5,
+                "cost": 83
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 89
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "machine",
+                "id": "rotary"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 100,
+          "hp": 98,
+          "scrap": 611,
+          "elapsed": 153,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 44,
+          "low": 89,
+          "peak": 37,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "rocketInf": 18.640000000000015
+          },
+          "spawnedByKind": {
+            "inf": 78,
+            "leader": 20,
+            "rocketInf": 8,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 38,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 611,
+            "endScrap": 28,
+            "repair": 25,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "engine",
+                "units": 1.5,
+                "cost": 61
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 81
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 94
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 114
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 132
+              }
+            ],
+            "components": [
+              {
+                "weapon": "machine",
+                "id": "cycle",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 2,
+                "cost": 76
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 73,
+          "hp": 111,
+          "scrap": 768,
+          "elapsed": 220,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 67,
+          "low": 101,
+          "peak": 20,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 6,
+          "damageByKind": {
+            "light": 14.672279013830433
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "inf": 44,
+            "leader": 16,
+            "light": 8,
+            "rocketInf": 4,
+            "apc": 1,
+            "tank": 2,
+            "mortar": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 61,
+            "enemySeconds": 43,
+            "nearEnemySeconds": 6,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 768,
+            "endScrap": 101,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 81
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 113
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 131
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 93
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 161
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 88
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 87,
+          "hp": 11,
+          "scrap": 939,
+          "elapsed": 320,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 101,
+          "low": 1,
+          "peak": 30,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "light": 12.911392405063285,
+            "vtol": 29.672727272727272,
+            "tank": 75.32307692307691
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "inf": 49,
+            "rocketInf": 6,
+            "leader": 18,
+            "mortar": 3,
+            "light": 10,
+            "tank": 4,
+            "apc": 2,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 95,
+            "enemySeconds": 154,
+            "nearEnemySeconds": 43,
+            "peak": 4,
+            "peakNear": 3
+          },
+          "dashCount": 5,
+          "timeout": false,
+          "refit": {
+            "startScrap": 939,
+            "endScrap": 9,
+            "repair": 75,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 92
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 142
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 92
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 110
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 184
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "machine",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 116
+              },
+              {
+                "weapon": "machine",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 119
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 5,
+          "kills": 14,
+          "hp": 0,
+          "scrap": 292,
+          "elapsed": 355,
+          "remaining": 34,
+          "queue": 23,
+          "state": "end",
+          "seconds": 35,
+          "low": 0,
+          "peak": 37,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 7,
+          "damageByKind": {
+            "tank": 100.43657817109147,
+            "mech": 31.18394621421065
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "mortar": 2,
+            "inf": 24,
+            "leader": 9,
+            "mech": 2,
+            "tank": 5,
+            "rocketInf": 2,
+            "apc": 2,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 32,
+            "enemySeconds": 70,
+            "nearEnemySeconds": 27,
+            "peak": 5,
+            "peakNear": 4
+          },
+          "dashCount": 4,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "scout",
+      "research": "fresh",
+      "seed": 1,
+      "route": "standard",
+      "pilot": "armored",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 8,
+        "routed": 73
+      },
+      "repairSpend": 125,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 39,
+          "hp": 100,
+          "scrap": 286,
+          "elapsed": 47,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 47,
+          "low": 100,
+          "peak": 28,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 41,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 286,
+            "endScrap": 34,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 35
+              },
+              {
+                "id": "engine",
+                "units": 1.5,
+                "cost": 42
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 65
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "stagger",
+                "units": 2,
+                "cost": 0
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 47,
+          "hp": 85,
+          "scrap": 465,
+          "elapsed": 109,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 63,
+          "low": 77,
+          "peak": 24,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 38,
+          "damageByKind": {
+            "light": 19.20415224913495,
+            "leader": 3.3499999999999943
+          },
+          "spawnedByKind": {
+            "apc": 1,
+            "light": 2,
+            "inf": 36,
+            "leader": 12,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 57,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 5,
+          "timeout": false,
+          "refit": {
+            "startScrap": 465,
+            "endScrap": 33,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 35
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 56
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 74
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 88
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 89
+              }
+            ],
+            "components": [
+              {
+                "weapon": "machine",
+                "id": "cycle",
+                "units": 2,
+                "cost": 0
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "machine",
+                "id": "rotary"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 101,
+          "hp": 111,
+          "scrap": 574,
+          "elapsed": 157,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 47,
+          "low": 101,
+          "peak": 51,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "mortar": 2,
+            "inf": 77,
+            "leader": 20,
+            "rocketInf": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 41,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 574,
+            "endScrap": 58,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 52
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 73
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 88
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 109
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 114
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 80
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 75,
+          "hp": 152,
+          "scrap": 878,
+          "elapsed": 228,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 71,
+          "low": 147,
+          "peak": 29,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 5,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "radio": 2,
+            "light": 8,
+            "inf": 47,
+            "leader": 15,
+            "tank": 2,
+            "rocketInf": 2,
+            "apc": 1,
+            "mortar": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 65,
+            "enemySeconds": 28,
+            "nearEnemySeconds": 9,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 878,
+            "endScrap": 46,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 84
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 84
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 102
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 113
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 132
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 92
+              },
+              {
+                "weapon": "machine",
+                "id": "range",
+                "units": 1.5,
+                "cost": 103
+              },
+              {
+                "weapon": "machine",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 122
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 89,
+          "hp": 139,
+          "scrap": 909,
+          "elapsed": 314,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 85,
+          "low": 126,
+          "peak": 41,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "tank": 27.69230769230768,
+            "inf": 1.5,
+            "light": 8.68528610354224
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "apc": 2,
+            "tank": 4,
+            "inf": 47,
+            "rocketInf": 8,
+            "mortar": 3,
+            "leader": 18,
+            "light": 10,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 79,
+            "enemySeconds": 31,
+            "nearEnemySeconds": 22,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 8,
+          "timeout": false,
+          "refit": {
+            "startScrap": 909,
+            "endScrap": 117,
+            "repair": 25,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 98
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 122
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 143
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 161
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 139
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 2,
+                "cost": 104
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 6,
+          "kills": 101,
+          "hp": 204,
+          "scrap": 1088,
+          "elapsed": 407,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 93,
+          "low": 187,
+          "peak": 32,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 9,
+          "damageByKind": {
+            "mech": 20.58655804480651
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "mortar": 4,
+            "inf": 55,
+            "leader": 20,
+            "tank": 6,
+            "apc": 2,
+            "vtol": 1,
+            "light": 13,
+            "rocketInf": 5,
+            "mech": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 87,
+            "enemySeconds": 141,
+            "nearEnemySeconds": 68,
+            "peak": 5,
+            "peakNear": 4
+          },
+          "dashCount": 9,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1088,
+            "endScrap": 109,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 102
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 123
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 141
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 172
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 190
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 2,
+                "cost": 112
+              },
+              {
+                "weapon": "machine",
+                "id": "damage",
+                "units": 1,
+                "cost": 139
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "laser",
+                "id": "thermal"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 7,
+          "cleared": 7,
+          "kills": 114,
+          "hp": 222,
+          "scrap": 1271,
+          "elapsed": 486,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 79,
+          "low": 204,
+          "peak": 86,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "apc": 14.778963414634177,
+            "inf": 0.554000000000002,
+            "leader": 1.108000000000004
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 19,
+            "inf": 61,
+            "rocketInf": 19,
+            "leader": 23,
+            "mortar": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 73,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 10,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1271,
+            "endScrap": 34,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 105
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 165
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 135
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 153
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 210
+              }
+            ],
+            "components": [
+              {
+                "weapon": "machine",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 124
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 2,
+                "cost": 175
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 170
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 8,
+          "cleared": 8,
+          "kills": 136,
+          "hp": 110,
+          "scrap": 1522,
+          "elapsed": 640,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 154,
+          "low": 90,
+          "peak": 44,
+          "objective": "expired",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 70,
+          "damageByKind": {
+            "mech": 80.61878453038673,
+            "inf": 0.5759999999999934,
+            "light": 7.750269106566208,
+            "blast": 30.046536711757383,
+            "boss": 32.499748110831234
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "mech": 6,
+            "inf": 69,
+            "leader": 23,
+            "light": 18,
+            "tank": 10,
+            "mortar": 4,
+            "apc": 3,
+            "vtol": 2,
+            "rocketInf": 6,
+            "boss": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 148,
+            "enemySeconds": 895,
+            "nearEnemySeconds": 259,
+            "peak": 12,
+            "peakNear": 8
+          },
+          "dashCount": 16,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1522,
+            "endScrap": 112,
+            "repair": 100,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 136
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 140
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 169
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 170
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 202
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 2,
+                "cost": 160
+              },
+              {
+                "weapon": "heavy",
+                "id": "range",
+                "units": 1.5,
+                "cost": 155
+              },
+              {
+                "weapon": "laser",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 178
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 9,
+          "cleared": 8,
+          "kills": 79,
+          "hp": 0,
+          "scrap": 445,
+          "elapsed": 722,
+          "remaining": 53,
+          "queue": 3,
+          "state": "end",
+          "seconds": 81,
+          "low": 0,
+          "peak": 58,
+          "objective": "expired",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 52,
+          "damageByKind": {
+            "mech": 133.67058823529413,
+            "inf": 0.5980000000000132,
+            "collision": 14.451612903225794,
+            "vtol": 21.663396226415102,
+            "leader": 0.5980000000000132,
+            "turret": 36.18151260504203,
+            "light": 13.778801843317979,
+            "tank": 23.058088186704932
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 4,
+            "light": 21,
+            "inf": 56,
+            "leader": 23,
+            "mech": 8,
+            "tank": 12,
+            "rocketInf": 5,
+            "mortar": 6,
+            "apc": 1,
+            "vtol": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 78,
+            "enemySeconds": 789,
+            "nearEnemySeconds": 186,
+            "peak": 16,
+            "peakNear": 10
+          },
+          "dashCount": 12,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "assault",
+      "research": "fresh",
+      "seed": 42,
+      "route": "hazard",
+      "pilot": "tactical",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 4,
+        "routed": 30
+      },
+      "repairSpend": 150,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 42,
+          "hp": 75,
+          "scrap": 301,
+          "elapsed": 45,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 45,
+          "low": 63,
+          "peak": 25,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "turret": 17.615955473098325,
+            "leader": 31.645624999999995,
+            "inf": 43.153125
+          },
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 39,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 301,
+            "endScrap": 10,
+            "repair": 50,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 35
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 42
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 54
+              }
+            ],
+            "components": [
+              {
+                "weapon": "cannon",
+                "id": "link",
+                "units": 2,
+                "cost": 0
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 47,
+          "hp": 167,
+          "scrap": 347,
+          "elapsed": 99,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 54,
+          "low": 157,
+          "peak": 21,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 9,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 36,
+            "leader": 12,
+            "light": 3,
+            "mortar": 2,
+            "apc": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 48,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 347,
+            "endScrap": 10,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "engine",
+                "units": 2,
+                "cost": 41
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 53
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 70
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 83
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "stagger",
+                "units": 2,
+                "cost": 0
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "cannon",
+                "id": "airburst"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 103,
+          "hp": 192,
+          "scrap": 706,
+          "elapsed": 160,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 62,
+          "low": 190,
+          "peak": 61,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "inf": 1.7604775280898934
+          },
+          "spawnedByKind": {
+            "inf": 78,
+            "leader": 20,
+            "rocketInf": 8,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 56,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 3,
+          "timeout": false,
+          "refit": {
+            "startScrap": 706,
+            "endScrap": 34,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 60
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 78
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 102
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 120
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 141
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "cannon",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 80
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1,
+                "cost": 91
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 73,
+          "hp": 62,
+          "scrap": 772,
+          "elapsed": 228,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 68,
+          "low": 53,
+          "peak": 22,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 17,
+          "damageByKind": {
+            "apc": 4.263178913738017,
+            "tank": 122.05085452271778,
+            "light": 19.37327969510904
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "inf": 44,
+            "leader": 16,
+            "apc": 1,
+            "rocketInf": 4,
+            "mortar": 3,
+            "tank": 2,
+            "light": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 62,
+            "enemySeconds": 58,
+            "nearEnemySeconds": 35,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 772,
+            "endScrap": 157,
+            "repair": 100,
+            "routeReward": 70,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 104
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 122
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 143
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 99
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 117
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 4,
+          "kills": 53,
+          "hp": 0,
+          "scrap": 377,
+          "elapsed": 272,
+          "remaining": 17,
+          "queue": 8,
+          "state": "end",
+          "seconds": 44,
+          "low": 0,
+          "peak": 30,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "vtol": 27.78660612939845,
+            "rocketInf": 9.231204336554327,
+            "apc": 7.723260643821391,
+            "tank": 142.2650698577589,
+            "light": 29.48385903246694,
+            "leader": 0.5100000000000051
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "apc": 2,
+            "vtol": 1,
+            "inf": 41,
+            "leader": 15,
+            "rocketInf": 4,
+            "mortar": 3,
+            "light": 7,
+            "tank": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 41,
+            "enemySeconds": 32,
+            "nearEnemySeconds": 30,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 3,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "assault",
+      "research": "fresh",
+      "seed": 42,
+      "route": "hazard",
+      "pilot": "armored",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 7,
+        "routed": 61
+      },
+      "repairSpend": 100,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 41,
+          "hp": 155,
+          "scrap": 304,
+          "elapsed": 48,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 48,
+          "low": 155,
+          "peak": 24,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 42,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 304,
+            "endScrap": 48,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 35
+              },
+              {
+                "id": "engine",
+                "units": 2.5,
+                "cost": 42
+              },
+              {
+                "id": "engine",
+                "units": 2,
+                "cost": 69
+              }
+            ],
+            "components": [
+              {
+                "weapon": "cannon",
+                "id": "cycle",
+                "units": 2,
+                "cost": 0
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 50,
+          "hp": 155,
+          "scrap": 453,
+          "elapsed": 103,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 55,
+          "low": 155,
+          "peak": 24,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 8,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 36,
+            "leader": 12,
+            "mortar": 2,
+            "apc": 1,
+            "light": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 49,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 3,
+          "timeout": false,
+          "refit": {
+            "startScrap": 453,
+            "endScrap": 16,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 35
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 56
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 70
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 88
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 98
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 2,
+                "cost": 0
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "cannon",
+                "id": "airburst"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 94,
+          "hp": 198,
+          "scrap": 680,
+          "elapsed": 175,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 72,
+          "low": 196,
+          "peak": 61,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "inf": 1.533723404255312
+          },
+          "spawnedByKind": {
+            "inf": 78,
+            "rocketInf": 8,
+            "leader": 20,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 66,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 5,
+          "timeout": false,
+          "refit": {
+            "startScrap": 680,
+            "endScrap": 20,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 63
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 73
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 97
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 105
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 127
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "cannon",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 80
+              },
+              {
+                "weapon": "cannon",
+                "id": "cycle",
+                "units": 2,
+                "cost": 115
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 78,
+          "hp": 248,
+          "scrap": 786,
+          "elapsed": 255,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 80,
+          "low": 247,
+          "peak": 30,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 8,
+          "damageByKind": {
+            "inf": 0.8453508771929705
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "light": 9,
+            "inf": 42,
+            "leader": 17,
+            "tank": 2,
+            "rocketInf": 5,
+            "mortar": 3,
+            "apc": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 74,
+            "enemySeconds": 14,
+            "nearEnemySeconds": 13,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 5,
+          "timeout": false,
+          "refit": {
+            "startScrap": 786,
+            "endScrap": 83,
+            "repair": 0,
+            "routeReward": 70,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 90
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 92
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 113
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 131
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 152
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1,
+                "cost": 88
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 107
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 88,
+          "hp": 260,
+          "scrap": 937,
+          "elapsed": 360,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 104,
+          "low": 246,
+          "peak": 40,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "leader": 1.0199999999999818,
+            "inf": 1.0199999999999818,
+            "light": 6.481293208621395,
+            "collision": 5.746478873239425
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "inf": 46,
+            "rocketInf": 9,
+            "leader": 18,
+            "apc": 2,
+            "vtol": 1,
+            "light": 10,
+            "tank": 4,
+            "mortar": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 98,
+            "enemySeconds": 53,
+            "nearEnemySeconds": 43,
+            "peak": 3,
+            "peakNear": 2
+          },
+          "dashCount": 7,
+          "timeout": false,
+          "refit": {
+            "startScrap": 937,
+            "endScrap": 71,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "engine",
+                "units": 1.5,
+                "cost": 77
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 127
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 145
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 137
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 161
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "range",
+                "units": 2,
+                "cost": 100
+              },
+              {
+                "weapon": "cannon",
+                "id": "damage",
+                "units": 1,
+                "cost": 119
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 6,
+          "kills": 103,
+          "hp": 264,
+          "scrap": 1240,
+          "elapsed": 474,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 114,
+          "low": 240,
+          "peak": 34,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 8,
+          "damageByKind": {
+            "light": 6.264129615674449,
+            "mech": 51.64168937329697
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "leader": 21,
+            "light": 13,
+            "inf": 53,
+            "rocketInf": 6,
+            "tank": 6,
+            "mortar": 4,
+            "apc": 2,
+            "vtol": 1,
+            "mech": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 108,
+            "enemySeconds": 285,
+            "nearEnemySeconds": 96,
+            "peak": 7,
+            "peakNear": 5
+          },
+          "dashCount": 6,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1240,
+            "endScrap": 58,
+            "repair": 25,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 124
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 142
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 115
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 175
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 180
+              }
+            ],
+            "components": [
+              {
+                "weapon": "cannon",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 112
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 2,
+                "cost": 143
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 2,
+                "cost": 166
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "laser",
+                "id": "thermal"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 7,
+          "cleared": 7,
+          "kills": 119,
+          "hp": 243,
+          "scrap": 1181,
+          "elapsed": 554,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 80,
+          "low": 216,
+          "peak": 52,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "blast": 20.092412649095877,
+            "leader": 2.215999999999923,
+            "apc": 45.28065557065196,
+            "collision": 41.273885350318494,
+            "rocketInf": 16.16157082748947
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 19,
+            "inf": 61,
+            "rocketInf": 19,
+            "leader": 23,
+            "mortar": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 74,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 8,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1181,
+            "endScrap": 20,
+            "repair": 75,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 102
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 155
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 173
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 197
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 156
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 136
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 2,
+                "cost": 167
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 8,
+          "cleared": 7,
+          "kills": 95,
+          "hp": 0,
+          "scrap": 443,
+          "elapsed": 629,
+          "remaining": 33,
+          "queue": 4,
+          "state": "end",
+          "seconds": 75,
+          "low": 0,
+          "peak": 41,
+          "objective": "active",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 61,
+          "damageByKind": {
+            "vtol": 64.662880053458,
+            "mech": 199.3745255806892,
+            "light": 11.284382101716176,
+            "inf": 1.1519999999999868,
+            "blast": 9.312853678253845,
+            "tank": 55.21335858588279
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "light": 17,
+            "inf": 67,
+            "leader": 22,
+            "mech": 6,
+            "rocketInf": 6,
+            "apc": 3,
+            "vtol": 2,
+            "mortar": 4,
+            "tank": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 72,
+            "enemySeconds": 319,
+            "nearEnemySeconds": 127,
+            "peak": 13,
+            "peakNear": 9
+          },
+          "dashCount": 8,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "heavy",
+      "research": "max",
+      "seed": 1,
+      "route": "hazard",
+      "pilot": "tactical",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 7,
+        "routed": 71
+      },
+      "repairSpend": 133,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 38,
+          "hp": 235,
+          "scrap": 485,
+          "elapsed": 45,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 45,
+          "low": 235,
+          "peak": 17,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 1,
+            "leader": 10,
+            "inf": 31
+          },
+          "armorExposure": {
+            "activeSeconds": 39,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 485,
+            "endScrap": 5,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 28
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 45
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 43
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 71
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 86
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 51
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1,
+                "cost": 66
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 47,
+          "hp": 253,
+          "scrap": 508,
+          "elapsed": 96,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 51,
+          "low": 253,
+          "peak": 15,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 14,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 36,
+            "leader": 12,
+            "mortar": 2,
+            "light": 3,
+            "apc": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 45,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 508,
+            "endScrap": 45,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "rocket",
+                "cost": 85
+              }
+            ],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 33
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 47
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 64
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 57
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 97
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 80
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 98,
+          "hp": 314,
+          "scrap": 741,
+          "elapsed": 142,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 46,
+          "low": 314,
+          "peak": 31,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 78,
+            "leader": 20,
+            "rocketInf": 8,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 40,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 741,
+            "endScrap": 4,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 54
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 79
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 96
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 110
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 125
+              }
+            ],
+            "components": [
+              {
+                "weapon": "rocket",
+                "id": "blast",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 2,
+                "cost": 90
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1,
+                "cost": 89
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 2.5,
+                "cost": 94
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 73,
+          "hp": 341,
+          "scrap": 845,
+          "elapsed": 217,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 75,
+          "low": 336,
+          "peak": 25,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 2,
+          "damageByKind": {
+            "light": 4.7801896403103115
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "inf": 46,
+            "leader": 17,
+            "mortar": 3,
+            "light": 9,
+            "rocketInf": 4,
+            "apc": 1,
+            "tank": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 69,
+            "enemySeconds": 20,
+            "nearEnemySeconds": 7,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 845,
+            "endScrap": 97,
+            "repair": 0,
+            "routeReward": 70,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 95
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 110
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 129
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 94
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 113
+              }
+            ],
+            "components": [
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 1.5,
+                "cost": 90
+              },
+              {
+                "weapon": "rocket",
+                "id": "velocity",
+                "units": 1.5,
+                "cost": 86
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1,
+                "cost": 101
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "laser",
+                "id": "thermal"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 93,
+          "hp": 382,
+          "scrap": 1157,
+          "elapsed": 289,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 73,
+          "low": 350,
+          "peak": 21,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "tank": 43.15177154944479,
+            "light": 8.90300956637111
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "apc": 2,
+            "vtol": 1,
+            "tank": 4,
+            "inf": 49,
+            "rocketInf": 6,
+            "leader": 18,
+            "mortar": 3,
+            "light": 10
+          },
+          "armorExposure": {
+            "activeSeconds": 67,
+            "enemySeconds": 50,
+            "nearEnemySeconds": 9,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 4,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1157,
+            "endScrap": 99,
+            "repair": 19,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 2.5,
+                "cost": 118
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 140
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 105
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 164
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 181
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 106
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 105
+              },
+              {
+                "weapon": "laser",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 120
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 6,
+          "kills": 100,
+          "hp": 259,
+          "scrap": 1524,
+          "elapsed": 396,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 106,
+          "low": 224,
+          "peak": 30,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 9,
+          "damageByKind": {
+            "light": 3.9000645123452955,
+            "tank": 62.15154957001454,
+            "mech": 138.6902831483097,
+            "blast": 7.830920671685021
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "light": 13,
+            "inf": 55,
+            "leader": 20,
+            "rocketInf": 5,
+            "tank": 6,
+            "mech": 2,
+            "mortar": 4,
+            "apc": 2,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 100,
+            "enemySeconds": 142,
+            "nearEnemySeconds": 47,
+            "peak": 4,
+            "peakNear": 4
+          },
+          "dashCount": 16,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1524,
+            "endScrap": 86,
+            "repair": 95,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 156
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 109
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 123
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 138
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 199
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "link",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1,
+                "cost": 99
+              },
+              {
+                "weapon": "rocket",
+                "id": "stagger",
+                "units": 2,
+                "cost": 108
+              },
+              {
+                "weapon": "rocket",
+                "id": "link",
+                "units": 2,
+                "cost": 123
+              },
+              {
+                "weapon": "rocket",
+                "id": "spread",
+                "units": 2,
+                "cost": 138
+              },
+              {
+                "weapon": "heavy",
+                "id": "spread",
+                "units": 1.5,
+                "cost": 150
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "rocket",
+                "id": "saturation"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 7,
+          "cleared": 7,
+          "kills": 115,
+          "hp": 470,
+          "scrap": 1258,
+          "elapsed": 457,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 62,
+          "low": 431,
+          "peak": 48,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "apc": 34.845450811254636,
+            "rocketInf": 21.26200254406683,
+            "inf": 0.5539999999999736
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 19,
+            "inf": 61,
+            "rocketInf": 19,
+            "leader": 22,
+            "mortar": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 55,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 5,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1258,
+            "endScrap": 27,
+            "repair": 19,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 170
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 189
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 206
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 146
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 230
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1,
+                "cost": 125
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 146
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 8,
+          "cleared": 7,
+          "kills": 129,
+          "hp": 0,
+          "scrap": 2007,
+          "elapsed": 565,
+          "remaining": 7,
+          "queue": 0,
+          "state": "end",
+          "seconds": 108,
+          "low": 0,
+          "peak": 23,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 14,
+          "damageByKind": {
+            "tank": 82.24899598393563,
+            "mech": 241.66942696257024,
+            "light": 24.986366565861744,
+            "vtol": 44.76891047883407,
+            "blast": 10.045770118521176,
+            "boss": 232.99777815296304
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 3,
+            "inf": 63,
+            "leader": 24,
+            "rocketInf": 8,
+            "mech": 6,
+            "tank": 10,
+            "light": 18,
+            "vtol": 2,
+            "mortar": 4,
+            "boss": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 105,
+            "enemySeconds": 178,
+            "nearEnemySeconds": 71,
+            "peak": 5,
+            "peakNear": 3
+          },
+          "dashCount": 6,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "heavy",
+      "research": "max",
+      "seed": 1,
+      "route": "hazard",
+      "pilot": "armored",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 8,
+        "routed": 86
+      },
+      "repairSpend": 228,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 38,
+          "hp": 235,
+          "scrap": 485,
+          "elapsed": 45,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 45,
+          "low": 235,
+          "peak": 17,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 1,
+            "leader": 10,
+            "inf": 31
+          },
+          "armorExposure": {
+            "activeSeconds": 39,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 485,
+            "endScrap": 5,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 28
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 45
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 43
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 71
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 86
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 51
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1,
+                "cost": 66
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 47,
+          "hp": 253,
+          "scrap": 508,
+          "elapsed": 96,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 51,
+          "low": 253,
+          "peak": 15,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 14,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 36,
+            "leader": 12,
+            "mortar": 2,
+            "light": 3,
+            "apc": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 45,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 508,
+            "endScrap": 45,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "rocket",
+                "cost": 85
+              }
+            ],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 33
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 47
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 64
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 57
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 97
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 80
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 98,
+          "hp": 314,
+          "scrap": 741,
+          "elapsed": 142,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 46,
+          "low": 314,
+          "peak": 31,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 78,
+            "leader": 20,
+            "rocketInf": 8,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 40,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 741,
+            "endScrap": 4,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 54
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 79
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 96
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 110
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 125
+              }
+            ],
+            "components": [
+              {
+                "weapon": "rocket",
+                "id": "blast",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 2,
+                "cost": 90
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1,
+                "cost": 89
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 2.5,
+                "cost": 94
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 73,
+          "hp": 341,
+          "scrap": 874,
+          "elapsed": 217,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 75,
+          "low": 341,
+          "peak": 25,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 2,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "radio": 2,
+            "inf": 45,
+            "leader": 17,
+            "mortar": 3,
+            "light": 9,
+            "rocketInf": 5,
+            "apc": 1,
+            "tank": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 69,
+            "enemySeconds": 20,
+            "nearEnemySeconds": 6,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 874,
+            "endScrap": 144,
+            "repair": 0,
+            "routeReward": 70,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 95
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 112
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 131
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 146
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 160
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 1,
+                "cost": 70
+              },
+              {
+                "weapon": "rocket",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 86
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "laser",
+                "id": "thermal"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 91,
+          "hp": 341,
+          "scrap": 1172,
+          "elapsed": 295,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 78,
+          "low": 320,
+          "peak": 31,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "tank": 20.805711371749112
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "light": 10,
+            "inf": 49,
+            "rocketInf": 6,
+            "leader": 18,
+            "tank": 4,
+            "mortar": 3,
+            "apc": 2,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 72,
+            "enemySeconds": 20,
+            "nearEnemySeconds": 10,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 2,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1172,
+            "endScrap": 104,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 133
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 147
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 166
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 181
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 107
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 99
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 121
+              },
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 1,
+                "cost": 114
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 6,
+          "kills": 101,
+          "hp": 224,
+          "scrap": 1495,
+          "elapsed": 377,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 82,
+          "low": 196,
+          "peak": 28,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 3,
+          "damageByKind": {
+            "mech": 99.25616791456969,
+            "tank": 61.45355366597141,
+            "inf": 1.5959999999999468
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "mortar": 4,
+            "inf": 55,
+            "leader": 20,
+            "light": 13,
+            "tank": 6,
+            "mech": 2,
+            "rocketInf": 5,
+            "apc": 2,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 76,
+            "enemySeconds": 121,
+            "nearEnemySeconds": 49,
+            "peak": 5,
+            "peakNear": 4
+          },
+          "dashCount": 6,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1495,
+            "endScrap": 50,
+            "repair": 76,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 161
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 178
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 194
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 209
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 116
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "critical",
+                "units": 2,
+                "cost": 106
+              },
+              {
+                "weapon": "rocket",
+                "id": "blast",
+                "units": 1.5,
+                "cost": 121
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 152
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1,
+                "cost": 132
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "rocket",
+                "id": "saturation"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 7,
+          "cleared": 7,
+          "kills": 122,
+          "hp": 379,
+          "scrap": 1364,
+          "elapsed": 436,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 59,
+          "low": 348,
+          "peak": 46,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "blast": 6.594161419576437,
+            "apc": 6.848041062346965,
+            "rocketInf": 10.116271831229483,
+            "collision": 21.776937618147258
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 19,
+            "inf": 60,
+            "rocketInf": 18,
+            "leader": 22,
+            "mortar": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 53,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 9,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1364,
+            "endScrap": 49,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 91
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 198
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 213
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 125
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 139
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "range",
+                "units": 1.5,
+                "cost": 106
+              },
+              {
+                "weapon": "heavy",
+                "id": "stagger",
+                "units": 2,
+                "cost": 124
+              },
+              {
+                "weapon": "rocket",
+                "id": "blast",
+                "units": 1.5,
+                "cost": 158
+              },
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 161
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 8,
+          "cleared": 8,
+          "kills": 131,
+          "hp": 164,
+          "scrap": 2362,
+          "elapsed": 545,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 110,
+          "low": 129,
+          "peak": 40,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 28,
+          "damageByKind": {
+            "mech": 35.99210699408019,
+            "blast": 10.52822307140076,
+            "light": 10.605911813807381,
+            "vtol": 38.06516750803121,
+            "inf": 1.1520000000000437,
+            "tank": 40.911512281740215,
+            "rocketInf": 10.209063444108779,
+            "apc": 4.512893982808009,
+            "boss": 151.58912386706942
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "tank": 10,
+            "inf": 69,
+            "leader": 23,
+            "mech": 6,
+            "rocketInf": 6,
+            "mortar": 4,
+            "light": 18,
+            "apc": 3,
+            "vtol": 2,
+            "boss": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 103,
+            "enemySeconds": 214,
+            "nearEnemySeconds": 86,
+            "peak": 6,
+            "peakNear": 3
+          },
+          "dashCount": 20,
+          "timeout": false,
+          "refit": {
+            "startScrap": 2362,
+            "endScrap": 101,
+            "repair": 152,
+            "routeReward": 100,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 205
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 119
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 136
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 238
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 253
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 157
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 2,
+                "cost": 182
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 187
+              },
+              {
+                "weapon": "heavy",
+                "id": "range",
+                "units": 1.5,
+                "cost": 158
+              },
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 1,
+                "cost": 192
+              },
+              {
+                "weapon": "rocket",
+                "id": "stagger",
+                "units": 1.5,
+                "cost": 185
+              },
+              {
+                "weapon": "heavy",
+                "id": "spread",
+                "units": 1,
+                "cost": 197
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 9,
+          "cleared": 8,
+          "kills": 124,
+          "hp": 0,
+          "scrap": 1719,
+          "elapsed": 636,
+          "remaining": 16,
+          "queue": 0,
+          "state": "end",
+          "seconds": 91,
+          "low": 0,
+          "peak": 36,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 5,
+          "damageByKind": {
+            "turret": 11.239427795760662,
+            "mech": 315.04132164194687,
+            "tank": 266.42296158789077,
+            "inf": 0.597999999999999,
+            "light": 6.879572960287135
+          },
+          "spawnedByKind": {
+            "turret": 5,
+            "radio": 4,
+            "mortar": 6,
+            "inf": 62,
+            "leader": 26,
+            "apc": 3,
+            "mech": 8,
+            "rocketInf": 6,
+            "light": 21,
+            "tank": 13,
+            "vtol": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 88,
+            "enemySeconds": 387,
+            "nearEnemySeconds": 201,
+            "peak": 12,
+            "peakNear": 9
+          },
+          "dashCount": 17,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "breacher",
+      "research": "max",
+      "seed": 42,
+      "route": "standard",
+      "pilot": "tactical",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 7,
+        "routed": 74
+      },
+      "repairSpend": 228,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 40,
+          "hp": 200,
+          "scrap": 460,
+          "elapsed": 44,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 44,
+          "low": 200,
+          "peak": 19,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 38,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 460,
+            "endScrap": 24,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 28
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 45
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 62
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 78
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 62
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 51
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 43,
+          "hp": 230,
+          "scrap": 453,
+          "elapsed": 98,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 54,
+          "low": 225,
+          "peak": 22,
+          "objective": "complete",
+          "objectiveKind": "hold",
+          "objectiveSeconds": 14,
+          "damageByKind": {
+            "inf": 0.8879999999999768,
+            "leader": 0.4439999999999884,
+            "apc": 3.6390033720494444
+          },
+          "spawnedByKind": {
+            "inf": 35,
+            "leader": 13,
+            "apc": 1,
+            "mortar": 2,
+            "light": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 48,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 3,
+          "timeout": false,
+          "refit": {
+            "startScrap": 453,
+            "endScrap": 18,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 58
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 47
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 62
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 92
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 86
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 0
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "rocket",
+                "id": "saturation"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 100,
+          "hp": 274,
+          "scrap": 755,
+          "elapsed": 147,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 49,
+          "low": 274,
+          "peak": 36,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 79,
+            "rocketInf": 7,
+            "leader": 20,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 43,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 755,
+            "endScrap": 19,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 56
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 82
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 96
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 115
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 130
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "range",
+                "units": 1.5,
+                "cost": 67
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1,
+                "cost": 92
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 98
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 74,
+          "hp": 286,
+          "scrap": 896,
+          "elapsed": 212,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 65,
+          "low": 263,
+          "peak": 25,
+          "objective": "complete",
+          "objectiveKind": "hold",
+          "objectiveSeconds": 12,
+          "damageByKind": {
+            "tank": 21.57700810611641,
+            "light": 4.70824328496451
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "inf": 42,
+            "rocketInf": 6,
+            "leader": 16,
+            "light": 8,
+            "tank": 2,
+            "apc": 1,
+            "mortar": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 59,
+            "enemySeconds": 31,
+            "nearEnemySeconds": 7,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 3,
+          "timeout": false,
+          "refit": {
+            "startScrap": 896,
+            "endScrap": 53,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 102
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 117
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 84
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 98
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 153
+              }
+            ],
+            "components": [
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "blast",
+                "units": 1.5,
+                "cost": 77
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1,
+                "cost": 95
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 117
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 87,
+          "hp": 184,
+          "scrap": 1052,
+          "elapsed": 306,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 94,
+          "low": 171,
+          "peak": 31,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "turret": 38.75052764879695,
+            "vtol": 74.79376718606773,
+            "tank": 43.15177154944476
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "inf": 53,
+            "leader": 19,
+            "light": 10,
+            "apc": 2,
+            "vtol": 1,
+            "rocketInf": 4,
+            "tank": 4,
+            "mortar": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 88,
+            "enemySeconds": 53,
+            "nearEnemySeconds": 14,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 7,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1052,
+            "endScrap": 89,
+            "repair": 76,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 123
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 138
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 59
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 162
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 176
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 102
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 2,
+                "cost": 127
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 6,
+          "kills": 103,
+          "hp": 40,
+          "scrap": 1535,
+          "elapsed": 398,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 92,
+          "low": 15,
+          "peak": 38,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 14,
+          "damageByKind": {
+            "vtol": 21.56149732620321,
+            "light": 33.49914992758639,
+            "apc": 2.6944894651539926,
+            "tank": 107.24004703510842,
+            "inf": 1.0640000000000214,
+            "mech": 119.27625540841746,
+            "blast": 17.65110550152113
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "mortar": 4,
+            "inf": 54,
+            "leader": 20,
+            "light": 13,
+            "apc": 2,
+            "vtol": 1,
+            "rocketInf": 6,
+            "tank": 6,
+            "mech": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 86,
+            "enemySeconds": 74,
+            "nearEnemySeconds": 45,
+            "peak": 4,
+            "peakNear": 3
+          },
+          "dashCount": 10,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1535,
+            "endScrap": 38,
+            "repair": 152,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 146
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 161
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 178
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 111
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 130
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "blast",
+                "units": 1.5,
+                "cost": 102
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 121
+              },
+              {
+                "weapon": "laser",
+                "id": "link",
+                "units": 1.5,
+                "cost": 117
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 132
+              },
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 1.5,
+                "cost": 147
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "laser",
+                "id": "thermal"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 7,
+          "cleared": 7,
+          "kills": 118,
+          "hp": 363,
+          "scrap": 1320,
+          "elapsed": 461,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 63,
+          "low": 344,
+          "peak": 39,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "apc": 18.033854166666856,
+            "leader": 0.5539999999999736
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 19,
+            "inf": 60,
+            "rocketInf": 19,
+            "leader": 22,
+            "mortar": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 57,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 12,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1320,
+            "endScrap": 8,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 2.5,
+                "cost": 167
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 110
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 198
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 213
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 230
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 1,
+                "cost": 115
+              },
+              {
+                "weapon": "rocket",
+                "id": "velocity",
+                "units": 2.5,
+                "cost": 121
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 158
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 8,
+          "cleared": 7,
+          "kills": 114,
+          "hp": 0,
+          "scrap": 1133,
+          "elapsed": 545,
+          "remaining": 16,
+          "queue": 0,
+          "state": "end",
+          "seconds": 84,
+          "low": 0,
+          "peak": 37,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 2,
+          "damageByKind": {
+            "tank": 146.219401631913,
+            "light": 7.352190340038817,
+            "mech": 259.3364928909952,
+            "blast": 12.856431833470353,
+            "vtol": 26.219061166429583,
+            "apc": 2.3489932885906057,
+            "boss": 4.21538918456434
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "tank": 10,
+            "light": 18,
+            "apc": 3,
+            "inf": 64,
+            "rocketInf": 8,
+            "leader": 23,
+            "mortar": 4,
+            "mech": 6,
+            "vtol": 2,
+            "boss": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 80,
+            "enemySeconds": 303,
+            "nearEnemySeconds": 101,
+            "peak": 8,
+            "peakNear": 5
+          },
+          "dashCount": 2,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "breacher",
+      "research": "max",
+      "seed": 42,
+      "route": "standard",
+      "pilot": "armored",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 7,
+        "routed": 59
+      },
+      "repairSpend": 19,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 39,
+          "hp": 200,
+          "scrap": 454,
+          "elapsed": 45,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 45,
+          "low": 200,
+          "peak": 22,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 39,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 454,
+            "endScrap": 3,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 28
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 34
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 43
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 58
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 67
+              }
+            ],
+            "components": [
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 48
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 63
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 46,
+          "hp": 230,
+          "scrap": 490,
+          "elapsed": 95,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 50,
+          "low": 230,
+          "peak": 15,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 10,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 36,
+            "leader": 12,
+            "apc": 1,
+            "mortar": 2,
+            "light": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 44,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 490,
+            "endScrap": 24,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 37
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 47
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 61
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 75
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 92
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 64
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "rocket",
+                "id": "saturation"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 101,
+          "hp": 244,
+          "scrap": 749,
+          "elapsed": 141,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 46,
+          "low": 244,
+          "peak": 42,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 79,
+            "leader": 20,
+            "rocketInf": 7,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 40,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 749,
+            "endScrap": 20,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 62
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 77
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 91
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 108
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 122
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 67
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 92
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 110
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 77,
+          "hp": 241,
+          "scrap": 891,
+          "elapsed": 205,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 64,
+          "low": 222,
+          "peak": 16,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 5,
+          "damageByKind": {
+            "tank": 22.148260211800306
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "light": 8,
+            "apc": 1,
+            "mortar": 3,
+            "inf": 45,
+            "leader": 16,
+            "rocketInf": 4,
+            "tank": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 58,
+            "enemySeconds": 11,
+            "nearEnemySeconds": 6,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 891,
+            "endScrap": 52,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 93
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 107
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 122
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 138
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 153
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 2.5,
+                "cost": 115
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 111
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 90,
+          "hp": 244,
+          "scrap": 1069,
+          "elapsed": 301,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 96,
+          "low": 229,
+          "peak": 28,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "turret": 12.684814149509464
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "inf": 50,
+            "leader": 18,
+            "light": 10,
+            "apc": 2,
+            "vtol": 1,
+            "mortar": 3,
+            "rocketInf": 5,
+            "tank": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 90,
+            "enemySeconds": 47,
+            "nearEnemySeconds": 14,
+            "peak": 4,
+            "peakNear": 3
+          },
+          "dashCount": 8,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1069,
+            "endScrap": 81,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 128
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 142
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 159
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 176
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 195
+              }
+            ],
+            "components": [
+              {
+                "weapon": "rocket",
+                "id": "blast",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "rocket",
+                "id": "cycle",
+                "units": 2.5,
+                "cost": 90
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 2,
+                "cost": 98
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 6,
+          "kills": 101,
+          "hp": 223,
+          "scrap": 1432,
+          "elapsed": 383,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 82,
+          "low": 204,
+          "peak": 30,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 5,
+          "damageByKind": {
+            "leader": 0.5320000000000107,
+            "vtol": 6.662144534307345,
+            "mech": 12.407020989321211,
+            "light": 7.62570953500375,
+            "blast": 13.013729504134687
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "mortar": 4,
+            "inf": 54,
+            "leader": 21,
+            "tank": 6,
+            "light": 13,
+            "mech": 2,
+            "apc": 2,
+            "vtol": 1,
+            "rocketInf": 5
+          },
+          "armorExposure": {
+            "activeSeconds": 76,
+            "enemySeconds": 186,
+            "nearEnemySeconds": 67,
+            "peak": 6,
+            "peakNear": 3
+          },
+          "dashCount": 4,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1432,
+            "endScrap": 7,
+            "repair": 19,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 166
+              },
+              {
+                "id": "hull",
+                "units": 2,
+                "cost": 68
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 194
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 97
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 218
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "velocity",
+                "units": 2,
+                "cost": 99
+              },
+              {
+                "weapon": "rocket",
+                "id": "penetration",
+                "units": 1,
+                "cost": 111
+              },
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 158
+              },
+              {
+                "weapon": "rocket",
+                "id": "penetration",
+                "units": 2,
+                "cost": 148
+              },
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 1,
+                "cost": 147
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "laser",
+                "id": "thermal"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 7,
+          "cleared": 7,
+          "kills": 119,
+          "hp": 289,
+          "scrap": 1345,
+          "elapsed": 448,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 65,
+          "low": 289,
+          "peak": 46,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 19,
+            "inf": 61,
+            "rocketInf": 19,
+            "leader": 23,
+            "mortar": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 59,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 6,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1345,
+            "endScrap": 108,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 189
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 86
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 215
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 110
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 239
+              }
+            ],
+            "components": [
+              {
+                "weapon": "rocket",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 109
+              },
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 2,
+                "cost": 134
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 155
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 8,
+          "cleared": 7,
+          "kills": 85,
+          "hp": 0,
+          "scrap": 1027,
+          "elapsed": 508,
+          "remaining": 23,
+          "queue": 17,
+          "state": "end",
+          "seconds": 60,
+          "low": 0,
+          "peak": 31,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 30,
+          "damageByKind": {
+            "light": 7.070607875871588,
+            "vtol": 12.688389169343736,
+            "mech": 191.37428469260757,
+            "apc": 2.2564469914040046,
+            "inf": 1.1520000000000152,
+            "tank": 163.64604912696063,
+            "blast": 10.870225321002778,
+            "leader": 0.5759999999999934
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "light": 11,
+            "inf": 55,
+            "rocketInf": 9,
+            "leader": 19,
+            "apc": 3,
+            "mech": 6,
+            "vtol": 2,
+            "tank": 7,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 57,
+            "enemySeconds": 205,
+            "nearEnemySeconds": 111,
+            "peak": 10,
+            "peakNear": 5
+          },
+          "dashCount": 9,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "marksman",
+      "research": "fresh",
+      "seed": 1,
+      "route": "standard",
+      "pilot": "tactical",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 5,
+        "routed": 37
+      },
+      "repairSpend": 175,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 42,
+          "hp": 115,
+          "scrap": 301,
+          "elapsed": 62,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 62,
+          "low": 115,
+          "peak": 27,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 56,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 301,
+            "endScrap": 43,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 30
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 47
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 71
+              }
+            ],
+            "components": [
+              {
+                "weapon": "missile",
+                "id": "blast",
+                "units": 1.5,
+                "cost": 0
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 45,
+          "hp": 129,
+          "scrap": 466,
+          "elapsed": 109,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 47,
+          "low": 129,
+          "peak": 20,
+          "objective": "complete",
+          "objectiveKind": "depot",
+          "objectiveSeconds": 21,
+          "damageByKind": {
+            "light": 7.896983494593059
+          },
+          "spawnedByKind": {
+            "apc": 1,
+            "inf": 35,
+            "leader": 13,
+            "mortar": 2,
+            "light": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 41,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 466,
+            "endScrap": 5,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 44
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 76
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 94
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 89
+              }
+            ],
+            "components": [
+              {
+                "weapon": "missile",
+                "id": "blast",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "range",
+                "units": 2,
+                "cost": 68
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "missile",
+                "id": "tandem"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 102,
+          "hp": 152,
+          "scrap": 588,
+          "elapsed": 165,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 56,
+          "low": 152,
+          "peak": 52,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 77,
+            "leader": 20,
+            "rocketInf": 9,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 50,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 588,
+            "endScrap": 64,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 84
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 102
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 88
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 132
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 118
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1,
+                "cost": 0
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 74,
+          "hp": 104,
+          "scrap": 857,
+          "elapsed": 239,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 74,
+          "low": 91,
+          "peak": 25,
+          "objective": "complete",
+          "objectiveKind": "hold",
+          "objectiveSeconds": 11,
+          "damageByKind": {
+            "tank": 72.91139240506331,
+            "light": 6.378751437833316
+          },
+          "spawnedByKind": {
+            "radio": 2,
+            "light": 8,
+            "inf": 41,
+            "rocketInf": 7,
+            "leader": 16,
+            "tank": 2,
+            "mortar": 3,
+            "apc": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 68,
+            "enemySeconds": 31,
+            "nearEnemySeconds": 12,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 6,
+          "timeout": false,
+          "refit": {
+            "startScrap": 857,
+            "endScrap": 87,
+            "repair": 50,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 81
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 125
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 143
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 81
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 99
+              }
+            ],
+            "components": [
+              {
+                "weapon": "missile",
+                "id": "range",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 88
+              },
+              {
+                "weapon": "laser",
+                "id": "range",
+                "units": 2,
+                "cost": 103
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 89,
+          "hp": 19,
+          "scrap": 936,
+          "elapsed": 347,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 109,
+          "low": 19,
+          "peak": 34,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "tank": 74.04718693284939,
+            "turret": 31.759211209133362,
+            "light": 24.65435560282316,
+            "leader": 0.5100000000000051,
+            "vtol": 38.264947245017595,
+            "collision": 5.494949494949495
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "inf": 50,
+            "rocketInf": 6,
+            "leader": 17,
+            "light": 10,
+            "apc": 2,
+            "tank": 4,
+            "mortar": 3,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 103,
+            "enemySeconds": 47,
+            "nearEnemySeconds": 38,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 7,
+          "timeout": false,
+          "refit": {
+            "startScrap": 936,
+            "endScrap": 47,
+            "repair": 125,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 130
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 74
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 92
+              },
+              {
+                "id": "engine",
+                "units": 1.5,
+                "cost": 110
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 131
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1,
+                "cost": 100
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1,
+                "cost": 127
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 5,
+          "kills": 71,
+          "hp": 0,
+          "scrap": 638,
+          "elapsed": 419,
+          "remaining": 30,
+          "queue": 0,
+          "state": "end",
+          "seconds": 72,
+          "low": 0,
+          "peak": 30,
+          "objective": "complete",
+          "objectiveKind": "radar",
+          "objectiveSeconds": 21,
+          "damageByKind": {
+            "light": 5.978602894902451,
+            "tank": 150.2412237693665,
+            "mech": 22.78017333573102
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "light": 13,
+            "inf": 56,
+            "leader": 19,
+            "mortar": 4,
+            "rocketInf": 3,
+            "tank": 6,
+            "mech": 2,
+            "apc": 2,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 69,
+            "enemySeconds": 89,
+            "nearEnemySeconds": 33,
+            "peak": 8,
+            "peakNear": 3
+          },
+          "dashCount": 2,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    },
+    {
+      "chassis": "marksman",
+      "research": "fresh",
+      "seed": 1,
+      "route": "standard",
+      "pilot": "armored",
+      "loadout": "standard",
+      "outcome": {
+        "victory": false,
+        "wavesCleared": 8,
+        "routed": 86
+      },
+      "repairSpend": 175,
+      "waves": [
+        {
+          "wave": 1,
+          "cleared": 1,
+          "kills": 42,
+          "hp": 115,
+          "scrap": 301,
+          "elapsed": 59,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 59,
+          "low": 111,
+          "peak": 23,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "inf": 3.847692307692313
+          },
+          "spawnedByKind": {
+            "turret": 1,
+            "inf": 32,
+            "leader": 9
+          },
+          "armorExposure": {
+            "activeSeconds": 53,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 0,
+          "timeout": false,
+          "refit": {
+            "startScrap": 301,
+            "endScrap": 49,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "heavy",
+                "cost": 110
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 35
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 42
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 65
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 1.5,
+                "cost": 0
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 2,
+          "cleared": 2,
+          "kills": 48,
+          "hp": 115,
+          "scrap": 485,
+          "elapsed": 108,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 49,
+          "low": 115,
+          "peak": 26,
+          "objective": "complete",
+          "objectiveKind": "hold",
+          "objectiveSeconds": 13,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "light": 2,
+            "mortar": 2,
+            "inf": 36,
+            "leader": 12,
+            "apc": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 43,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 1,
+          "timeout": false,
+          "refit": {
+            "startScrap": 485,
+            "endScrap": 8,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [
+              {
+                "id": "laser",
+                "cost": 90
+              }
+            ],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 52
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 70
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 88
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 109
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 2,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 68
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "missile",
+                "id": "tandem"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 3,
+          "cleared": 3,
+          "kills": 100,
+          "hp": 115,
+          "scrap": 623,
+          "elapsed": 169,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 62,
+          "low": 115,
+          "peak": 38,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "inf": 78,
+            "leader": 20,
+            "rocketInf": 8,
+            "mortar": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 56,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 2,
+          "timeout": false,
+          "refit": {
+            "startScrap": 623,
+            "endScrap": 42,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 90
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 52
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 120
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 138
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 97
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "penetration",
+                "units": 2.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "link",
+                "units": 2,
+                "cost": 84
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 4,
+          "cleared": 4,
+          "kills": 74,
+          "hp": 138,
+          "scrap": 720,
+          "elapsed": 233,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 64,
+          "low": 138,
+          "peak": 20,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 7,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "radio": 2,
+            "inf": 46,
+            "leader": 16,
+            "apc": 1,
+            "rocketInf": 2,
+            "light": 8,
+            "tank": 2,
+            "mortar": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 58,
+            "enemySeconds": 25,
+            "nearEnemySeconds": 8,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 4,
+          "timeout": false,
+          "refit": {
+            "startScrap": 720,
+            "endScrap": 31,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 113
+              },
+              {
+                "id": "armor",
+                "units": 2.5,
+                "cost": 131
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 158
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 179
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 108
+              }
+            ],
+            "components": [
+              {
+                "weapon": "missile",
+                "id": "penetration",
+                "units": 1.5,
+                "cost": 0
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "heavy",
+                "id": "hypervelocity"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 5,
+          "cleared": 5,
+          "kills": 89,
+          "hp": 147,
+          "scrap": 904,
+          "elapsed": 344,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 111,
+          "low": 147,
+          "peak": 32,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {},
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 2,
+            "tank": 4,
+            "inf": 48,
+            "leader": 19,
+            "light": 10,
+            "apc": 2,
+            "vtol": 1,
+            "rocketInf": 6,
+            "mortar": 3
+          },
+          "armorExposure": {
+            "activeSeconds": 105,
+            "enemySeconds": 84,
+            "nearEnemySeconds": 37,
+            "peak": 2,
+            "peakNear": 2
+          },
+          "dashCount": 11,
+          "timeout": false,
+          "refit": {
+            "startScrap": 904,
+            "endScrap": 106,
+            "repair": 0,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 71
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 92
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 178
+              },
+              {
+                "id": "engine",
+                "units": 1.5,
+                "cost": 92
+              },
+              {
+                "id": "hull",
+                "units": 2.5,
+                "cost": 134
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "heavy",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 100
+              },
+              {
+                "weapon": "heavy",
+                "id": "critical",
+                "units": 2,
+                "cost": 131
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 6,
+          "cleared": 6,
+          "kills": 103,
+          "hp": 112,
+          "scrap": 1304,
+          "elapsed": 464,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 120,
+          "low": 96,
+          "peak": 38,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 9,
+          "damageByKind": {
+            "mech": 62.870471155341306,
+            "tank": 24.04972687888491,
+            "blast": 9.936811168258629
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "mortar": 4,
+            "inf": 55,
+            "leader": 21,
+            "rocketInf": 7,
+            "light": 13,
+            "mech": 2,
+            "tank": 6,
+            "apc": 2,
+            "vtol": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 114,
+            "enemySeconds": 268,
+            "nearEnemySeconds": 120,
+            "peak": 7,
+            "peakNear": 7
+          },
+          "dashCount": 11,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1304,
+            "endScrap": 57,
+            "repair": 50,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 165
+              },
+              {
+                "id": "engine",
+                "units": 1.5,
+                "cost": 82
+              },
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 130
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 115
+              },
+              {
+                "id": "hull",
+                "units": 1,
+                "cost": 163
+              }
+            ],
+            "components": [
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "laser",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 116
+              },
+              {
+                "weapon": "missile",
+                "id": "tracking",
+                "units": 2,
+                "cost": 119
+              },
+              {
+                "weapon": "missile",
+                "id": "penetration",
+                "units": 2,
+                "cost": 150
+              },
+              {
+                "weapon": "missile",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 157
+              }
+            ],
+            "specializations": [
+              {
+                "weapon": "laser",
+                "id": "thermal"
+              }
+            ]
+          }
+        },
+        {
+          "wave": 7,
+          "cleared": 7,
+          "kills": 108,
+          "hp": 197,
+          "scrap": 1069,
+          "elapsed": 566,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 102,
+          "low": 180,
+          "peak": 61,
+          "objective": null,
+          "objectiveKind": null,
+          "objectiveSeconds": 0,
+          "damageByKind": {
+            "apc": 10.471270161290306,
+            "leader": 0.554000000000002,
+            "inf": 0.554000000000002,
+            "mortar": 9.129768515582384,
+            "collision": 3.977900552486176
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 19,
+            "inf": 61,
+            "rocketInf": 19,
+            "leader": 23,
+            "mortar": 4
+          },
+          "armorExposure": {
+            "activeSeconds": 96,
+            "enemySeconds": 0,
+            "nearEnemySeconds": 0,
+            "peak": 0,
+            "peakNear": 0
+          },
+          "dashCount": 14,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1069,
+            "endScrap": 38,
+            "repair": 25,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 179
+              },
+              {
+                "id": "engine",
+                "units": 2.5,
+                "cost": 102
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 129
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 221
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 239
+              }
+            ],
+            "components": [
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 0
+              },
+              {
+                "weapon": "missile",
+                "id": "cycle",
+                "units": 1.5,
+                "cost": 136
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 8,
+          "cleared": 8,
+          "kills": 131,
+          "hp": 66,
+          "scrap": 1948,
+          "elapsed": 704,
+          "remaining": 0,
+          "queue": 0,
+          "state": "shop",
+          "seconds": 138,
+          "low": 66,
+          "peak": 47,
+          "objective": "complete",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 7,
+          "damageByKind": {
+            "tank": 24.580369843527734,
+            "mech": 46.79589509692133,
+            "vtol": 17.15136476426801,
+            "light": 5.125284738041003,
+            "boss": 53.492537313432834,
+            "blast": 20.62213822138323
+          },
+          "spawnedByKind": {
+            "radio": 3,
+            "apc": 3,
+            "tank": 10,
+            "inf": 65,
+            "leader": 24,
+            "rocketInf": 9,
+            "mortar": 4,
+            "light": 18,
+            "mech": 6,
+            "vtol": 2,
+            "boss": 1
+          },
+          "armorExposure": {
+            "activeSeconds": 132,
+            "enemySeconds": 618,
+            "nearEnemySeconds": 179,
+            "peak": 10,
+            "peakNear": 7
+          },
+          "dashCount": 7,
+          "timeout": false,
+          "refit": {
+            "startScrap": 1948,
+            "endScrap": 131,
+            "repair": 100,
+            "routeReward": 0,
+            "weapons": [],
+            "chassis": [
+              {
+                "id": "hull",
+                "units": 1.5,
+                "cost": 131
+              },
+              {
+                "id": "engine",
+                "units": 1,
+                "cost": 128
+              },
+              {
+                "id": "armor",
+                "units": 1.5,
+                "cost": 226
+              },
+              {
+                "id": "armor",
+                "units": 2,
+                "cost": 247
+              },
+              {
+                "id": "armor",
+                "units": 1,
+                "cost": 271
+              }
+            ],
+            "components": [
+              {
+                "weapon": "missile",
+                "id": "damage",
+                "units": 1,
+                "cost": 0
+              },
+              {
+                "weapon": "missile",
+                "id": "tracking",
+                "units": 2,
+                "cost": 156
+              },
+              {
+                "weapon": "laser",
+                "id": "damage",
+                "units": 1,
+                "cost": 179
+              },
+              {
+                "weapon": "heavy",
+                "id": "penetration",
+                "units": 1,
+                "cost": 166
+              },
+              {
+                "weapon": "heavy",
+                "id": "damage",
+                "units": 1.5,
+                "cost": 213
+              }
+            ],
+            "specializations": []
+          }
+        },
+        {
+          "wave": 9,
+          "cleared": 8,
+          "kills": 117,
+          "hp": 0,
+          "scrap": 549,
+          "elapsed": 793,
+          "remaining": 34,
+          "queue": 0,
+          "state": "end",
+          "seconds": 89,
+          "low": 0,
+          "peak": 46,
+          "objective": "expired",
+          "objectiveKind": "supply",
+          "objectiveSeconds": 52,
+          "damageByKind": {
+            "mech": 41.992352040885976,
+            "light": 23.65057267607412,
+            "leader": 0.5980000000000132,
+            "vtol": 32.44306301215033,
+            "tank": 120.82842229331541
+          },
+          "spawnedByKind": {
+            "turret": 3,
+            "radio": 4,
+            "light": 21,
+            "inf": 66,
+            "rocketInf": 11,
+            "leader": 27,
+            "mech": 8,
+            "tank": 12,
+            "mortar": 6,
+            "apc": 3,
+            "vtol": 2
+          },
+          "armorExposure": {
+            "activeSeconds": 86,
+            "enemySeconds": 586,
+            "nearEnemySeconds": 269,
+            "peak": 16,
+            "peakNear": 12
+          },
+          "dashCount": 10,
+          "timeout": false,
+          "refit": null
+        }
+      ]
+    }
+  ]
+}
