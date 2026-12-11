@@ -27,6 +27,6 @@ setup(cross(120));e=soldier(1200,900);for(let i=0;i<15*60;i++)tick(e,1/60);check
 setup([]);enemies=Array.from({length:20},(_,i)=>soldier(100+Math.floor(i/5)*23,700+i%5*23,i+1));for(let i=0;i<1200&&routed96<20;i++){elapsed+=1/60;for(const unit of enemies)stepRout96(unit,1/60,100)}check(routed96===20,'group failed to exit');
 return {count,results};`;
 const result=new Function(mock+'\n'+geom+'\n'+nav+'\n'+rout+'\n'+scenario)();
-for(const pattern of ["beginRout96(members[i])","if(e.flee){stepRout96(e,dt,spd*1.5);return true}","!spawnQueue.length&&!enemies.length&&!dying.length&&!strikes.length&&!bullets.some(b=>b.enemy&&b.life>0)","maxHull:p.maxhp,kills,routed:routed96","if(!e.ingress&&!e.flee)"])if(!html.includes(pattern))throw Error('integration '+pattern);
+for(const pattern of ["beginRout96(members[i])","if(e.flee){stepRout96(e,dt,spd*1.5);return true}","!waveThreatsRemain99(spawnQueue,enemies,dying,strikes,bullets)","maxHull:p.maxhp,kills,routed:routed96","if(!e.ingress&&!e.flee)"])if(!html.includes(pattern))throw Error('integration '+pattern);
 if(html.includes('e.flee-=dt'))throw Error('timer still active');
 console.log(JSON.stringify(result,null,2));
