@@ -2,7 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.102 (Wheeled Steering)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.102)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.102)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.103 (Refit Command Deck)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.103)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.103)**
+
+v0.11.103 begins the interface overhaul with a default unified field refit: all mounted weapon and chassis offers, rarity, marginal effects, prices and disabled states together; direct guarded purchases, shared inclusion/reroll/credit status, per-mount Experimental and detailed drill-down, reactor multiplier across mounts, actual repair amount, and salvage confirmation. Existing prices, offers, tokens, rank rules, research, saves and combat remain unchanged. Two inline scripts compile; 39 embedded image URIs unchanged; source-isolated interface 88, field refit 2052 and specialization 237 assertions passed. Updated browser fixture but did not run it; desktop/Android layout and Pages publication unverified. Next: hangar/deployment flow, research/route/pause/report and live usability checks.
 
 v0.11.102 corrects wheeled recon steering and broadens the cleanup-only hostile indicator to include mixed support and routed remnants. Source and mocked runtime checks passed; live browser/device and Pages validation pending.
 

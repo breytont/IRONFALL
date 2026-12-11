@@ -82,18 +82,34 @@ def run():
     tap(ACTIVE+" [data-meta=marksman]")
     nav("Operation");tap(ACTIVE+" [data-cd-item=marksman]");assert stats()["selected"]=="marksman"
     nav("Settings");check("settings")
-    page.evaluate("window.__menuTest.openRefit()");check("weapons")
-    tap(ACTIVE+" [data-cd-item=heavy]")
-    previous=stats()["level"];tap(ACTIVE+" [data-weapon=heavy]")
+    page.evaluate("window.__menuTest.openRefit()");check("overview")
+    assert page.locator(ACTIVE+" .cd-offer-system").count()==4
+    assert page.locator(ACTIVE+" .cd-quick-offer").count()==12
+    previous=stats()["level"]
+    target=page.locator(ACTIVE+" .cd-offer-system").nth(1).locator(".cd-quick-offer button").first
+    if mobile: target.tap()
+    else: target.click()
     assert stats()["level"]==previous+1
+    assert page.locator("#cd-view-overview").is_visible()
+    check("overview-after-install")
+    target=page.locator(ACTIVE+" .cd-offer-system").nth(1).locator(".cd-system-head button")
+    if mobile: target.tap()
+    else: target.click()
     assert page.locator(ACTIVE+" [data-cd-item=heavy]").get_attribute("aria-pressed")=="true"
-    tap(ACTIVE+" .cd-browser>.cd-detail>div:not([hidden]) .cd-weapon-tabs button:text-is('Modifications')")
-    check("mods")
-    tap(ACTIVE+" [data-mod='heavy:cycle']")
-    assert page.locator(ACTIVE+" .cd-browser>.cd-detail>div:not([hidden]) .cd-weapon-tabs button:text-is('Modifications')").get_attribute("aria-pressed")=="true"
+    check("weapon-offers")
+    tap(ACTIVE+" .cd-browser>.cd-detail>div:not([hidden]) .cd-weapon-tabs button:text-is('Installed')")
+    check("installed")
+    nav("Overview")
+    target=page.locator(ACTIVE+" .cd-offer-system").nth(1).locator(".cd-quick-experiment")
+    if mobile: target.tap()
+    else: target.click()
+    assert page.locator(ACTIVE+" .cd-experiment-pane:visible").count()==1
+    check("experimental")
     nav("Chassis");check("chassis")
-    tap(ACTIVE+" [data-cd-item=hull]");tap(ACTIVE+" [data-up=hull]")
-    nav("Auxiliary & R&D");check("support")
+    target=page.locator(ACTIVE+" [data-chassis]:enabled").first
+    if mobile: target.tap()
+    else: target.click()
+    nav("Auxiliary");check("support")
     tap(ACTIVE+" [data-cd-item=aps]");tap(ACTIVE+" [data-aux=aps]")
     assert not errors,errors
     before=stats()["hp"];tap("#repair");assert stats()["hp"]>before
