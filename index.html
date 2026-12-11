@@ -4796,6 +4796,7 @@ const base=menu;menu=function(){
   const grant=make('div','cd-hangar-grant'),previewNotice=make('p','cd-notice cd-deploy-notice');zone.append(grant,previewNotice);
   update();
   const research=make('div','cd-research'),researchTabs=parts[1].querySelector('.row'),refund=parts[1].querySelector('#resetResearch');researchTabs.classList.add('cd-research-tabs');for(const b of researchTabs.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.classList.contains('active')));research.append(researchTabs);
+  if(sandbox){for(const b of parts[1].querySelectorAll('[data-meta]'))b.disabled=true;refund.disabled=true;research.append(make('p','cd-notice','Sandbox research is fixed by its setup; no persistent rewards.'))}
   const ri=shopItems(parts[1],'data-meta');research.append(indexBrowser(ri,researchFocus,id=>researchFocus=id));refund.textContent='Refund all research ranks';refund.style.marginTop='6px';research.append(refund);
   const settings=make('div','cd-settings'),details=tools.querySelector('details'),lab=tools.querySelector('#assetLabBtn');
   if(details)for(const node of Array.from(details.children))if(node.tagName!=='SUMMARY')settings.append(node);
