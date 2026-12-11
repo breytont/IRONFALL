@@ -2,7 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.96 (Physical Morale Retreat)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.97 (Armored Traffic)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.69)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.69)**
+
+v0.11.97 adds collision-checked ground vehicle spacing, local traffic detours and overlap recovery. Source-isolated tests passed; live ingress, chokepoint, device and Pages verification remain pending.
 
 v0.11.96 fixes premature retreat removal; routed enemies must physically exit and are tracked separately. Source tests passed; device/Pages validation pending.
 
