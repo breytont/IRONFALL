@@ -108,7 +108,7 @@ for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout,spending]
  spawnedByKind={};selected=chassis;startRun();let summary=[],oldKills=0,oldElapsed=0,repairSpend=0;
  for(let n=0;n<maxWaves;n++){
   damageByKind={};let objectiveSeconds=0,activeSeconds=0,armorSeconds=0,armorNearSeconds=0,peakArmor=0,peakArmorNear=0,dashCount=0;
-  let peak=0,low=p.hp,lastX=p.x,lastY=p.y,stuck=0;
+  let peak=0,low=p.hp,lastX=p.x,lastY=p.y,stuck=0,escapeUntil=-1,escapeHeading=0,escapeAttempt=0;
   for(let i=0;i<60*240&&state==='play';i++){
    // Draw normally moves the camera; reproduce its geometry for on-screen auto-target rules.
    camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));
@@ -128,6 +128,13 @@ for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout,spending]
     if(Math.hypot(p.x-lastX,p.y-lastY)<2&&v!==0)stuck++;else stuck=0;lastX=p.x;lastY=p.y;
     if(armored&&!v&&!deployment&&intermission<0){const imminent=incoming.find(b=>pilotProjectileRisk(b,h,0,.3)>.5);if(imminent){h=imminent.a+Math.PI/2;v=1}}
     if(tactical){[h,v]=pilotHeading(h,v,stuck,nearStrikes,incoming,armor)}else if(stuck>=3){h+=Math.PI/2;v=1;if(stuck>=8)h+=Math.PI/2}
+    // Cleanup-only pilot escape: commit to a detour instead of reevaluating a blocked
+    // direct bearing every 0.2s. Rotate attempts deterministically, no game RNG.
+    const cleanup=armored&&!spawnQueue.length&&enemies.length>0&&enemies.every(e=>e.hp<=0||!e.ingress&&(e.id==='turret'||e.id==='mortar'||e.flee));
+    if(cleanup&&!threat&&!incoming.length&&!nearStrikes.length){
+     if(stuck>=8&&i>=escapeUntil){const bearing=e?angle(p,e):h;const offsets=[Math.PI/2,-Math.PI/2,Math.PI,Math.PI*.75,-Math.PI*.75,Math.PI*.35,-Math.PI*.35,0];escapeHeading=bearing+offsets[escapeAttempt++%offsets.length];escapeUntil=i+120;}
+     if(i<escapeUntil){h=escapeHeading;v=1;}
+    }else escapeUntil=-1;
     joy.x=Math.cos(h)*v;joy.y=Math.sin(h)*v;
     if(p.dashcd<=0&&(threat||armored&&!deployment&&intermission<0&&v>0&&incoming.some(b=>pilotProjectileRisk(b,h,v,.23)>.58)&&pilotDashClear(h))){dash();if(p.dash>0)dashCount++}
    }
