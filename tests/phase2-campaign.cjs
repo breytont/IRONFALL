@@ -1,7 +1,7 @@
 // Phase 2 comparative campaign pilot. Actual 60 Hz game updates; mock DOM/canvas/audio, NOT human play or device FPS.
-// node tests/phase2-campaign.cjs [chassis] [fresh|max] [seed] [legacy|tactical|armored] [standard|hazard] [maxWaves] [standard|antiarmor|area]
-// node tests/phase2-campaign.cjs --matrix [maxWaves] [standard|antiarmor|area] (80 independent processes)
-// node tests/phase2-campaign.cjs --slice [seed] [legacy|tactical|armored] [maxWaves] [standard|antiarmor|area] (20 processes: five chassis, both research states/routes)
+// node tests/phase2-campaign.cjs [chassis] [fresh|max] [seed] [legacy|tactical|armored] [standard|hazard] [maxWaves] [standard|antiarmor|area] [baseline|value]
+// node tests/phase2-campaign.cjs --matrix [maxWaves] [standard|antiarmor|area] [baseline|value] (80 independent processes)
+// node tests/phase2-campaign.cjs --slice [seed] [legacy|tactical|armored] [maxWaves] [standard|antiarmor|area] [baseline|value] (20 processes: five chassis, both research states/routes)
 const fs=require('node:fs'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const script=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1].replace('menu();requestAnimationFrame(loop);','');
@@ -61,8 +61,47 @@ function pilotDashClear(h){
 }
 // A crossing projectile must register even when both endpoints miss.
 if(Math.abs(pilotClosest(-100,0,400,0,.5))>1e-9||pilotClosest(-100,0,-400,0,.5)!==100||pilotClosest(3,4,0,0,.5)!==5)throw Error('closest approach regression');
+// Diagnostic utility estimates, not a prediction of actual battlefield DPS.
+// Armor-facing and mitigation use the real combat functions. Range, accuracy and
+// crowd utility are explicit heuristic proxies; no actual game state is modified.
+function pilotWeaponValue(q,nextWave){
+ const armorWeight=nextWave>=8?.75:nextWave>=4?.55:.15;
+ const direct=q.dmg*(q.burst||1)/q.rate*(1+(q.critical||0))*(1+.3*(q.link||0));
+ const hit=1/(1+(q.spread||0)*3)*Math.min(1.25,Math.sqrt(q.range/400));
+ const armor=['tank','mech','boss'].reduce((n,id)=>n+enemyDamage80(1,ENEMIES[id].armor,q.pen,.85),0)/3;
+ const crowd=1+Math.min(.65,(q.splash||0)/150)+Math.min(.45,(q.pierce||0)*.13);
+ return direct*hit*(armorWeight*armor+(1-armorWeight)*crowd);
+}
+function pilotEhp(hp,armor){
+ const damage=['tank','mech','light','inf'].reduce((sum,id)=>sum+mitigatedDamage(100,armor,PENETRATION[id],id)*({tank:.4,mech:.4,light:.1,inf:.1}[id]),0);
+ return hp*100/damage;
+}
+function pilotProjected(w,o){return {...w,components:{...w.components,[o.id]:fieldRank(w,o.id)+o.units}}}
+function pilotCandidates(){
+ const next=wave+1,total=p.weapons.reduce((n,w)=>n+pilotWeaponValue(getWeapon(w),next),0),ehp=pilotEhp(p.maxhp,p.armor);
+ const options=[];
+ for(const w of p.weapons)for(const o of fieldOffers(w)){
+  const cost=fieldCost(w,o.id),gain=(pilotWeaponValue(getWeapon(pilotProjected(w,o)),next)-pilotWeaponValue(getWeapon(w),next))/Math.max(1,total);
+  if(scrap>=cost)options.push({kind:'weapon',w,o,cost,score:gain/Math.max(1,cost)});
+ }
+ for(const o of chassisOffers()){
+  const cost=chassisCost(o.id),n=UPGRADES[o.id].step*o.units;
+  let gain=0;
+  if(o.id==='hull')gain=.8*(pilotEhp(p.maxhp+Math.round(p.m.hp*n),p.armor)/ehp-1);
+  if(o.id==='armor')gain=.8*(pilotEhp(p.maxhp,p.armor+n)/ehp-1);
+  if(o.id==='power')gain=p.m.damage*n/p.power;
+  if(o.id==='engine')gain=.65*p.m.speed*n/p.speed;
+  if(o.id==='magnet')gain=.18*n/Math.max(1,p.magnet);
+  if(scrap>=cost)options.push({kind:'chassis',o,cost,score:gain/Math.max(1,cost)});
+ }
+ return options.sort((a,b)=>(b.cost===0)-(a.cost===0)||b.score-a.score);
+}
+function pilotValueSpec(){
+ const options=p.weapons.flatMap(w=>specializationOffers(w).map(id=>({w,id,gain:pilotWeaponValue(getWeapon({...w,experimental:id}),wave+1)-pilotWeaponValue(getWeapon(w),wave+1)}))).sort((a,b)=>b.gain-a.gain);
+ return options.find(o=>o.gain>0);
+}
 const snap=()=>({wave,cleared,kills,hp:Math.round(p.hp),scrap,elapsed:Math.round(elapsed),remaining:enemies.length,queue:spawnQueue.length});
-for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout] of config){
+for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout,spending] of config){
  const stockPriority=({standard:['heavy','laser','rocket','cannon','machine'],antiarmor:['heavy','missile','laser','cannon','rocket','machine'],area:['rocket','missile','cannon','heavy','laser','machine']})[loadout];
  const armored=pilot==='armored',tactical=pilot!=='legacy',maps=routeMode==='hazard'?['desert','coast','fort']:['forest','city','industrial'];const policy=tactical?'diverse':'reactor';startMap=maps[0];
  reseed(runSeed);meta={cores:0,best:0,perks:researched?Object.fromEntries(Object.entries(RESEARCH).map(([id,v])=>[id,v[3]])):{}};
@@ -101,9 +140,23 @@ for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout] of confi
   if(state==='dying'){for(let i=0;i<60*10&&state==='dying';i++)updateDeath(1/60)}
   const row={...snap(),state,kills:kills-oldKills,seconds:Math.round(elapsed-oldElapsed),low:Math.round(low),peak,objective:objective?.phase||null,objectiveKind:objective?.kind||null,objectiveSeconds:Math.round(objectiveSeconds),damageByKind:{...damageByKind},spawnedByKind:{...spawnedByKind},armorExposure:{activeSeconds:Math.round(activeSeconds),enemySeconds:Math.round(armorSeconds),nearEnemySeconds:Math.round(armorNearSeconds),peak:peakArmor,peakNear:peakArmorNear},dashCount,timeout:state==='play'};summary.push(row);oldKills=kills;oldElapsed=elapsed;
   if(state!=='shop'||n+1===maxWaves)break;
-  const decisions={startScrap:scrap,repair:0,weapons:[],chassis:[],components:[],specializations:[],routeReward:0};row.decisions=decisions;
+  const decisions={startScrap:scrap,repair:0,weapons:[],chassis:[],components:[],specializations:[],routeReward:0,creditStart:objectiveRewards};row.decisions=decisions;
   while(p.hp<p.maxhp-15&&scrap>=repairCost()){let cost=repairCost();scrap-=cost;repairSpend+=cost;decisions.repair+=cost;recordRepair87(cost);p.hp=Math.min(p.maxhp,p.hp+35)}
   for(const id of stockPriority)if(p.weapons.length<3&&!p.weapons.some(w=>w.id===id)&&scrap>=weaponCost(WEAPONS[id])){scrap-=weaponCost(WEAPONS[id]);decisions.weapons.push({id,cost:weaponCost(WEAPONS[id])});p.weapons.push({id,lv:1,cd:0});break}
+  if(spending==='value'){
+   // Same repair and stock priority as baseline; share a budget across component types.
+   // 1000 is a runaway-test guard, never a gameplay limit. Every successful paid action costs >= 1.
+   let steps=0;
+   for(;steps<1000;steps++){
+    const choice=pilotCandidates()[0];if(!choice)break;
+    const {kind,w,o,cost,score}=choice;
+    if(!Number.isFinite(score))throw Error('invalid value score');
+    if(kind==='chassis'){const offers=chassisOffers().slice();if(!installChassisComponent(o.token))throw Error('value chassis install failed');decisions.chassis.push({offer:o,cost,offers,score})}
+    else{const offers=fieldOffers(w).slice();if(!installComponent(w,o.token))throw Error('value weapon install failed');decisions.components.push({weapon:w.id,offer:o,cost,offers,score})}
+   }
+   if(steps===1000)throw Error('value policy runaway');
+   while(objectiveRewards>0){const o=pilotValueSpec();if(!o)break;if(!installSpecialization(o.w,o.id,wave))throw Error('value specialization failed');decisions.specializations.push({weapon:o.w.id,id:o.id,gain:o.gain})}
+  }else{
   const priorities=policy==='reactor'?['power','armor','hull']:['armor','hull','engine','magnet','power'];
   for(let i=0;i<priorities.length;i++){const offers=chassisOffers();const offer=priorities.map(id=>offers.find(o=>o.id===id&&scrap>=chassisCost(id))).find(Boolean);if(!offer)break;const cost=chassisCost(offer.id);if(!installChassisComponent(offer.token))break;decisions.chassis.push({offer,cost,offers})}
   for(let i=0;i<1000;i++){
@@ -112,6 +165,10 @@ for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout] of confi
    if(!options.length)break;const {w,o}=options[0],cost=fieldCost(w,o.id),offers=fieldOffers(w).slice();if(!installComponent(w,o.token))break;decisions.components.push({weapon:w.id,offer:o,cost,offers});
   }
   for(const w of p.weapons){const o=specializationOffers(w)[0];if(o&&objectiveRewards&&installSpecialization(w,o,wave))decisions.specializations.push({weapon:w.id,id:o})}
+  }
+  decisions.creditEnd=objectiveRewards;
+  if(decisions.creditStart-decisions.creditEnd!==decisions.specializations.length)throw Error('credit ledger mismatch');
+  if(spending==='value'){const remaining=pilotCandidates();if(remaining.length)throw Error('affordable component left');}
   if(wave===4||wave===8){const next=maps[sectorFor(wave+1)];applyMap(sectorFor(wave+1),next);scrap+=MAPS[next].reward;decisions.routeReward=MAPS[next].reward}
   decisions.endScrap=scrap;
   const spend=decisions.repair+[...decisions.weapons,...decisions.chassis,...decisions.components].reduce((n,d)=>n+d.cost,0);
@@ -121,25 +178,25 @@ for(const [chassis,researched,runSeed,pilot,routeMode,maxWaves,loadout] of confi
  if(!runReport87||runReport87.waves.length!==summary.length)throw Error('report missing wave');
  for(const r of runReport87.waves){if(r.frames.samples!==0||r.repairSpend<0||r.salvageCollected<0)throw Error('report invalid');if(r.wave<summary.length&&(!r.end||!r.refit))throw Error('missing refit snapshot')}
  if(state==='end'&&runReport87.outcome?.wavesCleared!==cleared)throw Error('report outcome');
- results.push({chassis,researched,runSeed,pilot,routeMode,loadout,maps,repairSpend,summary,report:runReport87,reportOutcome:runReport87.outcome});
+ results.push({chassis,researched,runSeed,pilot,routeMode,loadout,spending,maps,repairSpend,summary,report:runReport87,reportOutcome:runReport87.outcome});
 }
 return results;
 `;
 const args=process.argv.slice(2),ids=['scout','assault','heavy','breacher','marksman'];
 function waves(x){const n=Number(x??12);if(!Number.isInteger(n)||n<1||n>12)throw Error('maxWaves must be 1..12');return n}
-const loadouts=['standard','antiarmor','area'];
+const loadouts=['standard','antiarmor','area'],spendings=['baseline','value'];
 function seedValue(x){const n=Number(x);if(!Number.isInteger(n)||n<0||n>4294967295)throw Error('invalid seed');return n}
 if(args[0]==='--matrix'||args[0]==='--slice'){
- const {spawnSync}=require('node:child_process'),slice=args[0]==='--slice',limit=waves(args[slice?3:1]),loadout=args[slice?4:2]||'standard',seeds=slice?[seedValue(args[1]??1)]:[1,42],pilots=slice?[args[2]||'tactical']:['legacy','tactical'],results=[];
- if(!loadouts.includes(loadout)||pilots.some(p=>!['legacy','tactical','armored'].includes(p)))throw Error('invalid matrix configuration');
+ const {spawnSync}=require('node:child_process'),slice=args[0]==='--slice',limit=waves(args[slice?3:1]),loadout=args[slice?4:2]||'standard',spending=args[slice?5:3]||'baseline',seeds=slice?[seedValue(args[1]??1)]:[1,42],pilots=slice?[args[2]||'tactical']:['legacy','tactical'],results=[];
+ if(!loadouts.includes(loadout)||!spendings.includes(spending)||pilots.some(p=>!['legacy','tactical','armored'].includes(p)))throw Error('invalid matrix configuration');
  for(const id of ids)for(const research of ['fresh','max'])for(const seed of seeds)for(const route of ['standard','hazard'])for(const pilot of pilots){
-  const child=spawnSync(process.execPath,[__filename,id,research,String(seed),pilot,route,String(limit),loadout],{encoding:'utf8',maxBuffer:16*1024*1024});
+  const child=spawnSync(process.execPath,[__filename,id,research,String(seed),pilot,route,String(limit),loadout,spending],{encoding:'utf8',maxBuffer:16*1024*1024});
   if(child.status!==0)throw Error(child.error?.message||child.stderr||'campaign child failed');results.push(...JSON.parse(child.stdout));
  }console.log(JSON.stringify(results,null,2));process.exit(0);
 }
-const [id='scout',research='fresh',seedArg='1',pilot='tactical',routeMode='standard',limitArg='12',loadout='standard']=args,runSeed=seedValue(seedArg);
-if(!ids.includes(id)||!['fresh','max'].includes(research)||!['legacy','tactical','armored'].includes(pilot)||!['standard','hazard'].includes(routeMode)||!loadouts.includes(loadout))throw Error('invalid campaign configuration');
-const config=[[id,research==='max',runSeed,pilot,routeMode,waves(limitArg),loadout]];
+const [id='scout',research='fresh',seedArg='1',pilot='tactical',routeMode='standard',limitArg='12',loadout='standard',spending='baseline']=args,runSeed=seedValue(seedArg);
+if(!ids.includes(id)||!['fresh','max'].includes(research)||!['legacy','tactical','armored'].includes(pilot)||!['standard','hazard'].includes(routeMode)||!loadouts.includes(loadout)||!spendings.includes(spending))throw Error('invalid campaign configuration');
+const config=[[id,research==='max',runSeed,pilot,routeMode,waves(limitArg),loadout,spending]];
 const vals=[document,window,{getItem:()=>null,setItem:noop},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:''},math,class{get(){return null}},config,x=>{seed=x}];
 const results=new Function(...names,script+'\n'+harness)(...vals);
 console.log(JSON.stringify(results,null,2));
