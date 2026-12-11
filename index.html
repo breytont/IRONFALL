@@ -4777,10 +4777,11 @@ const base=menu;menu=function(){
  }
  // Research presentation only: keep original guarded purchase/refund callbacks.
  function researchEffect106(id,r){
-  const scaled={hull:[5,'starting HP'],armor:[3,'starting armor'],engine:[3,'% speed'],dash:[-6,'% dash cooldown'],power:[3,'% starting damage'],cycle:[3,'% firing frequency'],reach:[3,'% range'],velocity:[5,'% projectile velocity'],starting:[1,'factory damage components'],discount:[-5,'% modification costs'],scrap:[25,'starting scrap'],magnet:[15,'collection radius'],yield:[5,'% enemy scrap yield'],resale:[8,' pp weapon resale']};
+  const scaled={hull:[5,'starting HP'],armor:[3,'starting armor'],engine:[3,'% speed'],dash:[-6,'% dash cooldown'],power:[3,'% starting damage'],cycle:[3,'% firing frequency'],reach:[3,'% range'],velocity:[5,'% projectile velocity'],starting:[1,'factory damage components'],discount:[-5,'% modification costs'],scrap:[25,'starting scrap'],magnet:[15,'collection radius'],yield:[5,'% enemy scrap yield']};
   if(id==='repair')return Math.max(10,Math.round(25*(1-.06*r)))+' scrap per repair';
   if(id==='recovery')return (30+5*r)+'% sector salvage recovery';
-  if(id==='emergency')return r?'Restart enabled · rank '+r:'No emergency restart';
+  if(id==='emergency')return r?(12+4*r)+'% hull restored once per run':'No emergency restart';
+  if(id==='resale')return (40+8*r)+'% stock weapon value recovered';
   const stat=scaled[id];if(!stat)return r?'Unlocked':'Locked';
   if(!r)return 'No bonus';
   const n=stat[0]*r;return (n>0?'+':'')+n+(stat[1].startsWith('%')||stat[1].startsWith(' ')?'':' ')+stat[1];
@@ -4790,7 +4791,7 @@ const base=menu;menu=function(){
   const affordable=(k,v)=>!sandbox&&k!=='ability'&&displayRank(k)<v[3]&&cores>=costResearch(k,displayRank(k));
   const refundable=entries.reduce((sum,[k])=>{for(let i=0;i<rank(k);i++)sum+=costResearch(k,i);return sum},0);
   const summary=make('div','cd-rd-summary');
-  summary.append(make('strong','',sandbox?'Sandbox research · '+sandbox.research:cores+' research cores'),make('span','',sandbox?'Fixed configuration · purchases disabled':'Earn cores by clearing waves and finishing operations.'));
+  summary.append(make('strong','',sandbox?'Sandbox research · '+sandbox.research:cores+' research cores'),make('span','',sandbox?'Fixed configuration · purchases disabled':'Earn cores from cleared waves; awarded when the operation ends.'));
   research.append(summary);
   tabs.classList.add('cd-research-tabs');
   for(const b of tabs.querySelectorAll('button')){
