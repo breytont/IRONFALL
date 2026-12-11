@@ -1,5 +1,11 @@
 # IRONFALL — Technical Design Document
 
+## Responsive browser validation (v0.11.108)
+
+2026-12-11 responsive browser checkpoint (v0.11.108, [Chromium CI run](https://github.com/breytont/IRONFALL/actions/runs/48802387186)): all eight viewport cases passed (856×384, 740×360, 640×320, 568×320, 390×844, 360×640, 320×568, 1280×720) using actual headless Chromium with mobile viewport/touch emulation for seven cases. Extended `tests/menu-layout.py` through zero-credit/zero-scrap navigation, locked/unlocked deployment, refit purchases, specialization readiness and spending, auxiliary loadout, repair, sector selection/back/transfer, pause/resume (including Escape), abort cancellation/confirmation and debrief disclosures/return. Geometry checks cover footer bounds, horizontal overflow and mobile action heights; no browser page errors in the tested flows. Added a repeatable pull-request/manual GitHub Actions workflow. No playable source, game version, economy, saves or artwork changed. Not a physical Android, visual screenshot review, complete keyboard accessibility audit, human discoverability test, full campaign/performance test or Pages publication check.
+
+Run locally with `python tests/menu-layout.py` after installing Playwright and Chromium, or via the repository's Chromium menu regression workflow. The fixture injects test-only state into the served HTML and uses isolated browser contexts; production source is untouched.
+
 ## Operation debrief (v0.11.108)
 
 v0.11.108 redesigns pause and operation debrief: hull, scrap, credits, current wave, map, targeting and mounted equipment appear at a glance; controls and existing graphics controls collapse into details. Resume and confirmed end stay accessible. Debrief distinguishes manual termination from destruction, shows core rewards, kills, routed units, objective completions and elapsed time, with expandable combat/salvage and per-wave telemetry and original JSON export. Existing reward/save/state callbacks and report schema are unchanged. Pause / debrief: 112 assertions passed; Operation report: 17 assertions passed. 2 inline scripts compile and 25 embedded image URIs match. Source-isolated mock DOM only; native browser, Android and Pages publication unverified. Next: responsive usability checks.
