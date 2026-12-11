@@ -100,3 +100,37 @@ Mean cleared waves rose from 5.6 to 7.6. Four configurations improved, one tied;
 End-of-run salvage again cannot be assumed spendable: final refit balances in these ten runs ranged 8–157, versus 292–2007 at defeat. The latest pilot still loses at the sector 2/3 transition; preserve difficulty until human reports establish whether waves 8–9 are unfair or need clearer counterplay. Do not tune global armor, enemy HP or damage on these results. The current v0.11.102 steering and cleanup fixes still require live acceptance.
 
 **Next atomic task:** review the wave 8–9 spawn/weapon counterplay and refit economics, including the five-offer chassis loop in the pilot (a test policy ceiling, not a game cap), affordability, escalating costs, objective-earned specialization choices and usable build paths. Compare spending policies independently where practical and keep unlimited component ranks. Then proceed to the Phase 2 command-deck interface overhaul; the full crossed matrix and actual device checks remain open but should not stall UI work indefinitely. No playable code, artwork, saves, version or balance constants changed in this checkpoint.
+
+
+## Refit economy and late-wave counterplay — v0.11.102
+
+Source audit: each refit includes one free weapon component (shared across mounts); further component prices escalate by rank, wave and paid installations. Chassis purchases have separate escalating prices and no rank/installation ceiling. Repairs restore up to 35 hull for 25 scrap before research discount; repairs can be repeated. Rerolls share a two-per-refit allowance. Experimental specializations are optional sidegrades costing one objective credit, not scrap, and have one slot per weapon. Route rewards are granted on departure, after refit purchases. Preserve these rules.
+
+Added optional final CLI argument `baseline|value` for individual, slice and matrix runs (default baseline). The value policy uses the same armored movement, repair behavior, one-stock-purchase-per-refit and stock priority as baseline. It takes the free weapon installation first, then compares all affordable displayed chassis and weapon component offers by estimated marginal benefit per scrap; it continues until none are affordable, with a runaway-test assertion rather than the baseline's five-chassis-purchase limit. Projected weapon utility uses actual damage, cycle, penetration and armor mitigation functions plus approximate range, spread, burst, critical, crossfire, blast and pierce weights; chassis utility includes effective hull under weighted attack types, reactor, movement and pickup. The weights are diagnostic assumptions, not a balance spec. It evaluates both specialization alternatives across mounts, spending a credit only when its approximate utility improves. It does not buy auxiliaries, reroll, sell mounts, or model all accuracy, tracking, stagger, area and target-selection interactions; it is not an optimal agent. Both scrap and credit ledgers assert reconciliation; value asserts no affordable component remains before route reward. No playable changes.
+
+```sh
+node tests/phase2-campaign.cjs scout fresh 1 armored standard 12 standard baseline
+node tests/phase2-campaign.cjs scout fresh 1 armored standard 12 standard value
+node tests/phase2-campaign.cjs --slice 1 armored 12 standard value
+```
+
+Raw data: [phase2-refit-value-v0.11.102.json](../tests/results/phase2-refit-value-v0.11.102.json) includes exact game/pilot blob IDs, compact wave and purchase summaries, prices, scores and credits. Sixteen full-operation attempts (eight matched configurations), 164 wave records and 148 reconciled refits. All attempts ended normally; no timeout. Actual first inline game script executed at 60 Hz with injected file/CLI and browser mocks. Native Node subprocess orchestration, actual browser/mobile input and FPS, and Pages not verified.
+
+| Chassis | Research | Seed | Route | Baseline cleared | Value cleared |
+| --- | --- | ---: | --- | ---: | ---: |
+| Wraith | Fresh | 1 | Standard | 8 | 11 |
+| Vanguard | Fresh | 42 | Hazard | 7 | 12 |
+| Bastion | Max | 1 | Hazard | 8 | 12 |
+| Kodiak | Max | 42 | Standard | 7 | 12 |
+| Longbow | Fresh | 1 | Standard | 8 | 12 |
+| Wraith | Fresh | 42 | Hazard | 8 | 12 |
+| Bastion | Max | 42 | Standard | 11 | 12 |
+| Vanguard | Fresh | 1 | Standard | 7 | 7 |
+
+Baseline reproduced the previous five armored-policy outcomes. Mean cleared waves 8.0 → 11.25; victories 0/8 → 6/8; seven improved, one tied. Three additional configurations were selected after the initial five, not a preregistered held-out evaluation. All configurations use standard stock priority. This is a bundled policy comparison with RNG-divergent encounters, different offers and builds, not proof that one attribute causes victory or a prediction of player win rate.
+
+Baseline purchased 306 chassis and 208 weapon components across 64 refits; value purchased 529 and 249 across 84 refits (4.78 → 6.30 chassis, 3.25 → 2.96 weapon components per refit). The baseline's fixed ordering bought only armor, hull and engine; value bought 211.5 reactor units, 209 hull, 149.5 engine, 136 armor and 93 pickup units in aggregate across unequal run lengths. Maximum chassis installations per refit rose from five (pilot-only ceiling) to 13. Total repair spend fell 1271 → 952 despite longer survival. Final refit scrap ranges 20–207 vs 0–107 including route rewards; spending after the departure reward is not possible. The value policy used only six specializations versus 24 for baseline, leaving 3–5 credits at final refit in each value run. This is an explicit reason to improve sidegrade comparison UI, not evidence that specializations are weak: the utility proxy excludes several benefits and the choice is confounded with component allocation.
+
+Wave 8 peak living armor was 5–17 baseline vs 5–9 value; wave 9 was 9–17 for the five baseline runs that reached it vs 6–8 for seven value runs. Faster clearing is consistent with preventing armored accumulation, though realized spawn/combat histories diverge. In the additional fresh Vanguard standard configuration both policies died on wave 8; Wraith seed 1 value died at wave 12. Fully researched Bastion finished with 801 and 811 hull in two value runs; monitor possible late-game snowball and research/chassis interaction, not a confirmed balance defect. Do not lower difficulty globally, restore caps or raise costs based on this small mock sample.
+
+**Decision:** existing game economy supports viable 12-wave builds. Do not change playable costs, damage, armor or upgrade mechanics now. Prioritize the command-deck UI as the next atomic task: surface the shared free install, current escalating costs, actual marginal effects (especially global reactor vs per-mount damage), next encounter/sector context, visible repair and credit state, sidegrade before/after comparisons, and clear affordability. Preserve guarded transactions, unlimited ranks, shared rerolls, route decisions, existing research and saves. Human playtest evidence, full matrix, native subprocess and device acceptance remain open; revisit tuning after the UI makes existing decisions easier to discover. No version bump.
