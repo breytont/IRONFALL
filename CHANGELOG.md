@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.107 — Sector transfer briefing
+
+- v0.11.107 replaces immediate route launch with a sector-transfer briefing. Both destinations show terrain descriptions, deployment grants and exact arrival scrap; progress, hull, carried scrap, recovered field drops and experimental credits are visible. Selection is read-only and survives return to refit; one explicit deployment action validates wave and destination and uses the existing map/bonus/beginWave path. The preview and sector change share the original floor-based recovery calculation; carried scrap is never discounted. No rewards, combat, saves, research or art changed. 1441 source-isolated assertions passed, 2 inline scripts compile, and 25 embedded image URIs match. Browser fixture extended but not run; actual desktop/Android layout and Pages publication unverified. Next: pause/report, then responsive usability checks.
+
 ## v0.11.106 — Research command board
 
 - v0.11.106 replaces the nested research item browser with a direct R&D purchase board. Category controls display affordable choices, ranks and unlock states; each card shows current/next effects, core cost or shortfall, and the original guarded purchase. Chassis shortcuts highlight the target without auto-selecting it. Refund is tucked into Research management with the invested core total and original confirmation. Sandbox uses fixed configured ranks and disables purchases/refunds. No research costs, caps, saves, combat, refit or art changes. Both inline scripts compile, embedded image URIs match, and Source-isolated hangar/research 338, experimental refit 89, field refit 2052, weapon specialization 237 and combat sandbox 60 assertions passed with injected file/CLI and URL query shims; not native browser tests. Browser/device layout and Pages publication unverified. Next: route selection, pause/report and live usability checks.

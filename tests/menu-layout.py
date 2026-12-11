@@ -18,7 +18,7 @@ HOOK = """});
 window.__menuTest={
  openRefit(){
   startRun();p.weapons=['machine','heavy','missile'].map(id=>({id,lv:6,cd:0}));
-  wave=8;scrap=2000;p.hp=Math.max(1,p.maxhp-50);
+  wave=8;sector=sectorFor(wave);scrap=2000;p.hp=Math.max(1,p.maxhp-50);
   meta.perks.aps=1;meta.perks.smoke=1;meta.perks.repairKit=1;meta.perks.jammer=1;
   objectiveRewards=2;offerWave=-1;shop();
  },
@@ -128,6 +128,15 @@ def run():
     assert not errors,errors
     before=stats()["hp"];tap("#repair");assert stats()["hp"]>before
     tap("#next");assert stats()["state"]=="route"
+    assert page.locator("#route107-deploy").is_disabled()
+    carried=stats()["scrap"];tap("[data-route=fort]")
+    assert stats()["scrap"]==carried and page.locator("#route107-deploy").is_enabled()
+    tap("#backRefit");assert stats()["state"]=="shop" and stats()["scrap"]==carried
+    tap("#next");assert page.locator("[data-route=fort]").get_attribute("aria-pressed")=="true"
+    assert page.locator(".route107-footer").bounding_box()["y"]+page.locator(".route107-footer").bounding_box()["height"]<=h+1
+    assert page.locator("#route107-deploy").bounding_box()["height"]>=43.5
+    tap("#route107-deploy");assert stats()["state"]=="play" and stats()["scrap"]==carried+100
+    assert not errors,errors
     print(f"PASS {w}x{h}")
     context.close()
    browser.close()
