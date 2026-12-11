@@ -4,6 +4,8 @@
 **Audience:** Owner, designers, developers, AI collaborators.  
 **Implementation details:** [TDD](TDD.md) | [Art guide](ART_GUIDE.md) | [Current checkpoint](HANDOFF.md) | [Active development roadmap](ROADMAP.md)
 
+**Owner combat rule (2026-12-11):** preserve enemy explosive friendly fire, including tank cannon rounds. Positioning enemies between the mech and heavy attacks should be a viable tactic; ordinary small-arms friendly collision is not newly introduced.
+
 ## 1. Concept and pillars
 
 IRONFALL is a single-player, top-down military science-fiction mech roguelite. Choose a specialized mech and survive a progressively more capable conventional military force. A run begins with infantry and escalates into combined-arms engagements with light vehicles, tanks, carriers, aircraft, enemy mechs and siege bosses.
