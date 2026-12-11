@@ -1,5 +1,11 @@
 # IRONFALL — Technical Design Document
 
+## Operation debrief (v0.11.108)
+
+v0.11.108 redesigns pause and operation debrief: hull, scrap, credits, current wave, map, targeting and mounted equipment appear at a glance; controls and existing graphics controls collapse into details. Resume and confirmed end stay accessible. Debrief distinguishes manual termination from destruction, shows core rewards, kills, routed units, objective completions and elapsed time, with expandable combat/salvage and per-wave telemetry and original JSON export. Existing reward/save/state callbacks and report schema are unchanged. Pause / debrief: 112 assertions passed; Operation report: 17 assertions passed. 2 inline scripts compile and 25 embedded image URIs match. Source-isolated mock DOM only; native browser, Android and Pages publication unverified. Next: responsive usability checks.
+
+`opSummary108` reads existing per-wave telemetry without mutation. The original pause/finish callbacks remain authoritative; manual-end classification is display-only and scoped to the confirmed action. Existing DOM controls are moved, not recreated. No per-frame work is added.
+
 ## v0.11.107 sector transfer
 
 v0.11.107 replaces immediate route launch with a sector-transfer briefing. Both destinations show terrain descriptions, deployment grants and exact arrival scrap; progress, hull, carried scrap, recovered field drops and experimental credits are visible. Selection is read-only and survives return to refit; one explicit deployment action validates wave and destination and uses the existing map/bonus/beginWave path. The preview and sector change share the original floor-based recovery calculation; carried scrap is never discounted. No rewards, combat, saves, research or art changed. 1441 source-isolated assertions passed, 2 inline scripts compile, and 25 embedded image URIs match. Browser fixture extended but not run; actual desktop/Android layout and Pages publication unverified. Next: pause/report, then responsive usability checks.
