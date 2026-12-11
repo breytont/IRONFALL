@@ -74,14 +74,25 @@ def run():
     def stats(): return page.evaluate("window.__menuTest.stats()")
     check("operation")
     tap(ACTIVE+" [data-cd-item=scout]"); assert stats()["selected"]=="scout"
+    assert page.locator("#deploy").is_enabled()
     tap(ACTIVE+" [data-cd-item=marksman]"); assert stats()["selected"]=="scout"
+    assert page.locator("#deploy").is_disabled()
     tap(ACTIVE+" [data-startmap=desert]"); assert stats()["startMap"]=="desert"
-    nav("Research");check("research")
-    tap(ACTIVE+" [data-tab=Technology]");check("technology")
-    tap(ACTIVE+" [data-cd-item=marksman]")
+    assert page.locator("#deploy").is_disabled()
+    assert "+35 starting scrap" in page.locator(ACTIVE+" [data-startmap=desert]").inner_text()
+    tap(ACTIVE+" .cd-hangar-unlock:visible");check("technology-shortcut")
+    assert not page.locator("#deploy").is_visible()
+    assert page.locator(ACTIVE+" [data-meta=marksman]").is_visible()
     tap(ACTIVE+" [data-meta=marksman]")
-    nav("Operation");tap(ACTIVE+" [data-cd-item=marksman]");assert stats()["selected"]=="marksman"
+    tap(".cd-footer button:text-is('Back to operation')")
+    assert stats()["selected"]=="scout" and page.locator("#deploy").is_disabled()
+    tap(ACTIVE+" .cd-hangar-select:visible");assert stats()["selected"]=="marksman"
+    assert page.locator("#deploy").is_enabled()
+    check("unlocked-operation")
     nav("Settings");check("settings")
+    assert not page.locator("#deploy").is_visible()
+    tap(".cd-footer button:text-is('Back to operation')")
+    assert page.locator("#deploy").is_visible()
     page.evaluate("window.__menuTest.openRefit()");check("overview")
     assert page.locator(ACTIVE+" .cd-offer-system").count()==4
     assert page.locator(ACTIVE+" .cd-quick-offer").count()==12
