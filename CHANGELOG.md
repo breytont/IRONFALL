@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.115 — VTOL refinement
+
+v0.11.115: owner approved specialized autocannon/rocket VTOLs and mixed encounters on 2026-12-13, requesting a modest longer autocannon engagement range and more visible rocket projectile weave. Autocannon warning eligibility 390 → 460 world units (+18%); committed heading, burst duration, rate, projectile lifetime, damage and recovery unchanged. Rocket projectiles reuse rocketAngle80 with .32–.44 rad amplitude and 9–13 rad/s frequency, independently randomized phase; remain unguided, with existing spread, travel lifetime, splash, warnings, APS and friendly fire. Campaign roster and artwork unchanged. Revised values await owner retest; heavy multirole follows.
+
 ## v0.11.114 — Rocket VTOL proving ground
 
 v0.11.114 adds a provisional rocket VTOL to the Enemy Proving Ground, plus mixed VTOL encounters (alternating autocannon/rocket; use at least two). The new independent overhead airframe, 72x72 WebP, uses the approved rotating rotor component; silhouette and pod origins differ from autocannon. 1.05 s audible and ground-area warning, fixed target snapshot, slow flight, five unguided rockets at .16 s intervals, 42-unit individual explosions, existing bounded exhaust, hostile splash friendly fire and APS; 1.5 s withdrawal and 4.1 s reload. Existing air collision, health/armor and crash/salvage logic shared; variant-specific square wreck footprint and darkened stopped-rotor art are provisional, not dedicated damage textures. Campaign spawn tables remain unchanged pending paired acceptance; autocannon source and existing artwork preserved. Source-isolated 107406 assertions at 30/60/120 Hz, 2 inline scripts compile, 128 existing long art strings unchanged. Actual browser-rendered pixels, native CI, device balance and Pages publication not verified. Owner approved autocannon behavior on 2026-12-12. Next: paired owner playtest and tune before heavy multirole.

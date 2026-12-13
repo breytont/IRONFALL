@@ -39,7 +39,7 @@ def run():
                 page.locator("[name=chassis]").select_option("scout")
                 page.locator("[name=mode]").select_option(mode)
                 page.get_by_role("button",name="Launch proving ground").click()
-                assert "rev=114-launch2" in page.url,page.url
+                assert "rev=115-vtol" in page.url,page.url
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 if enemy!="vtol":
                     assert label in page.locator("body").inner_text()
