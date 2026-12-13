@@ -32,14 +32,20 @@ def run():
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
                 page.route("**/index.html?*",lambda route:route.fulfill(status=200,content_type="text/html",body=HTML))
-                page.goto(root+"/proving-ground.html")
+                # Enter through the actual hangar link, not only the standalone page.
+                page.goto(root+"/index.html")
+                page.get_by_role("button",name="Settings",exact=True).click()
+                page.get_by_role("button",name="Open Enemy Proving Ground").click()
+                page.wait_for_url("**/proving-ground.html?rev=0.11.117")
+                page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
+                assert page.locator("[name=enemy] option[value=vtolHeavy]").count()==1
                 page.evaluate("localStorage.setItem('ironfall.v1','sentinel')")
                 page.locator("[name=enemy]").select_option(enemy)
                 page.locator("[name=count]").fill("2")
                 page.locator("[name=chassis]").select_option("scout")
                 page.locator("[name=mode]").select_option(mode)
                 page.get_by_role("button",name="Launch proving ground").click()
-                assert "rev=116-heavy" in page.url,page.url
+                assert "rev=117-proving" in page.url,page.url
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 if enemy!="vtol":
                     assert label in page.locator("body").inner_text()
@@ -65,6 +71,7 @@ def run():
                 page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
                 page.locator("#pause").click()
                 page.get_by_role("button",name="Return to setup").click()
+                page.wait_for_url("**/proving-ground.html?rev=0.11.117")
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 assert not errors,(w,h,errors)
                 context.close()
