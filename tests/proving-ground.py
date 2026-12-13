@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Proving ground UI smoke test; Playwright Chromium, actual game pages."""
 from functools import partial
+import re
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
@@ -8,6 +9,9 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = (ROOT / "index.html").read_text(encoding="utf-8")
+BUILD = re.search(r"<title>IRONFALL (\d+\.\d+\.\d+)", SOURCE).group(1)
+SETUP = (ROOT / "proving-ground.html").read_text(encoding="utf-8")
+LAUNCH_REV = re.search(r'name="rev" value="([^"]+)"', SETUP).group(1)
 ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
 assert SOURCE.count(ANCHOR) == 1
 HTML = SOURCE.replace(ANCHOR, """});
@@ -25,7 +29,7 @@ def run():
                 (w,h,mode,enemy,label,rockets)
                 for w,h in [(1280,720),(856,384),(390,844)]
                 for mode in ("normal","weaponless")
-                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0)]
+                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0)]
             ]:
                 context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
                 page=context.new_page()
@@ -36,7 +40,7 @@ def run():
                 page.goto(root+"/index.html")
                 page.get_by_role("button",name="Settings",exact=True).click()
                 page.get_by_role("button",name="Open Enemy Proving Ground").click()
-                page.wait_for_url("**/proving-ground.html?rev=0.11.117")
+                page.wait_for_url(f"**/proving-ground.html?rev={BUILD}")
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 assert page.locator("[name=enemy] option[value=vtolHeavy]").count()==1
                 page.evaluate("localStorage.setItem('ironfall.v1','sentinel')")
@@ -45,7 +49,7 @@ def run():
                 page.locator("[name=chassis]").select_option("scout")
                 page.locator("[name=mode]").select_option(mode)
                 page.get_by_role("button",name="Launch proving ground").click()
-                assert "rev=117-proving" in page.url,page.url
+                assert f"rev={LAUNCH_REV}" in page.url,page.url
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 if enemy!="vtol":
                     assert label in page.locator("body").inner_text()
@@ -71,7 +75,7 @@ def run():
                 page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
                 page.locator("#pause").click()
                 page.get_by_role("button",name="Return to setup").click()
-                page.wait_for_url("**/proving-ground.html?rev=0.11.117")
+                page.wait_for_url(f"**/proving-ground.html?rev={BUILD}")
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 assert not errors,(w,h,errors)
                 context.close()
