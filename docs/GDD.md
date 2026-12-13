@@ -61,6 +61,7 @@ Tank cannons fire visible ballistic explosive shells from their independent turr
 | APC | Delivers infantry and supports fire; destroying it before unloading matters |
 | Tanks | Heavy armor and directional vulnerability |
 | Turrets | Fortified emplacements and static threats |
+| Rocket VTOL (proving-ground candidate) | Standoff, slow-flight five-rocket salvo at a locked ground area, warning and reload; avoid the area, use cover, or attack while slowed. |
 | Autocannon VTOL | Committed forward strafing pass, warning, overshoot and reposition; evade across the attack lane |
 | Standard enemy mech | Higher-tier armored combatant, provisional art integrated |
 | Siege Colossus | Large siege boss, provisional art integrated |
