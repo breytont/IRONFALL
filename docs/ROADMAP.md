@@ -1,7 +1,7 @@
 # IRONFALL — Development roadmap
 
 **Adopted:** 2026-12-10, following owner review of the playtest assessment and additional vehicle/UI feedback.  
-**Status:** Active planning reference. Phase 2 started at owner direction while Phase 1 live acceptance remains open; see individual task status.  
+**Status:** Active planning reference. Phase 3 is the current implementation and owner playtest focus; Phase 1/2 acceptance remains open. See the [Phase 3 addendum](#phase-3-addendum--enemy-design-and-proving-ground-2026-12-12) for the revised task order.  
 **Baseline:** assessment of v0.11.94; v0.11.95 cleanup tracker subsequently landed on main. See [HANDOFF](HANDOFF.md) for the actual current build.  
 **References:** [GDD](GDD.md) · [TDD](TDD.md) · [Handoff](HANDOFF.md) · [Art guide](ART_GUIDE.md) · [Changelog](../CHANGELOG.md).
 
@@ -74,6 +74,38 @@ Confirmed source defect: leader-death routs assign an 8–12 s timer; specialAI 
 
 **Gate:** vehicle weapons have distinct readable threats and counters; movement, turret and projectile origin remain correct; threat mix gives tactical choices; review boss and chassis changes in live combat.
 
+## Phase 3 addendum — Enemy design and proving ground (2026-12-12)
+
+**Owner-approved direction:** Remain in Phase 3 for repeated enemy design, implementation, owner playtesting and refinement cycles. Do not rush to Phase 4 or expand the roster simply to add content. Every enemy should have a recognizable threat, a meaningful weakness and a reason to exist alongside other enemies. Differentiate movement, attack commitment, positioning, weapon cadence, range, readable cues and counterplay before increasing health or damage. Preserve enemy friendly fire as a deliberate tactical mechanic, including hostile explosive splash against ground allies; retain established collision rules unless an explicit change is approved.
+
+### P3.A — Simple Enemy Proving Ground (next implementation)
+
+- [ ] Extend the existing isolated combat sandbox rather than creating a separate combat engine. Provide a separate developer/test URL and a straightforward setup: enemy type (including new variants as implemented), quantity, player chassis, and two player modes: **Normal** (standard weapons and combat) or **Weaponless** (no player weapon fire; movement, dash and normal enemy behavior remain available). A simple reset/retry and return to setup are essential.
+- [ ] Start with an uncomplicated open test arena and, where easy to reuse, existing terrain for cover/obstacle tests. Isolate the selected encounter: no automatic campaign wave progression, unrelated enemies or objectives. Use the real combat rules, including friendly fire, and preserve campaign saves, research, rewards and records. Test normal and weaponless modes, repeat/reset, mobile controls and isolation from normal play. Make the tool reusable throughout Phase 3 and retain it for later testing if useful.
+- [ ] Keep the interface deliberately minimal. Mixed formations may follow when needed for combined-arms tests; live spawning, invulnerability, time controls, detailed AI overlays, telemetry dashboards and other advanced controls are deferred, not required for the initial proving ground. Do not equate weaponless with invulnerable.
+
+### P3.B — VTOL lineup and behavior
+
+| Variant | Artwork | Intended attack and counterplay |
+| --- | --- | --- |
+| Autocannon VTOL | Reuse current approved VTOL sprite | Fast oblique approach, committed forward strafing run, sustained autocannon burst, overshoot, bank away and reposition. Bounded turning/inertia and limited aim adjustment during the run; player can move across the attack path or dash away. |
+| Rocket VTOL | New distinct sprite, following art guide and approval workflow | Weaving approach, greater standoff, brief deceleration/hover or slow flight, inaccurate unguided rocket salvo with visible exhaust and individual explosions, then withdraw/reload. Avoid the targeted area or exploit reduced mobility; explosive friendly fire retained. |
+| Heavy multirole VTOL | Second new distinct sprite, following art guide and approval workflow | Rarer late-game aircraft, more durable and less agile; alternates the two validated attack behaviors according to range, position and readiness rather than firing everything at once. Defer until both specialized aircraft feel right. |
+
+- [ ] Implement and test the autocannon variant first with the current sprite. Preserve the aircraft's sense of momentum, avoid instant yaw/perfect tracking, and ensure a readable commitment and recovery window.
+- [ ] Create and review rocket VTOL artwork, then implement its attack loop. A four-to-six-rocket salvo is a starting proposal, not a locked numerical specification. Use the existing rocket/projectile and audio foundations where suitable; avoid excessive trails or damage overlap.
+- [ ] Playtest both variants independently and together; refine attack timing, projectile readability, firing origins/arcs, warnings, friendly fire, difficulty and device performance before introducing the heavy multirole VTOL.
+- [ ] Create and review heavy multirole VTOL artwork, then integrate the validated attack modes. Distinguish both new sprites by silhouette, weapon mounts and shared military design language rather than color alone.
+- [ ] Evaluate coordinated wings (different approach directions or staggered attack runs), distinct approaching/firing audio and damage smoke; retain the existing spiraling crash behavior. These are refinement candidates, not mandatory first-pass features. All tuning values and detailed artwork remain provisional.
+
+### P3.C — Ground units and combined arms
+
+- [ ] Review infantry (including leaders and support roles), recon, APCs, tanks, hostile mechs and bosses individually. Test weapons, movement, behavior, cover/suppression, armor facing/flanking, retreat, role-specific weaknesses and fair telegraphs. Recon bursts, APC support guns and explosive tank shells with friendly fire are implemented in v0.11.111; live acceptance and tuning remain open.
+- [ ] Test mixed formations and air/ground interaction after individual roles are readable. Use combined-arms pressure and opportunities for enemy friendly fire rather than indiscriminate stat inflation. Continue with boss patterns, destruction and inherent player chassis identity under the existing Phase 3 scope; do not restore active class buttons without owner direction.
+- [ ] Gather owner feedback at each meaningful playable checkpoint, adjust and repeat. Remain in Phase 3 until the owner is satisfied with the enemy roster and its interactions, with remaining acceptance issues explicitly recorded. Phase 1/2 validation, regression failures and mobile performance remain independent outstanding work.
+
+**Revised next atomic task:** P3.A simple Enemy Proving Ground, followed by autocannon VTOL strafing, rocket VTOL art/behavior, owner playtest/refinement, heavy multirole VTOL art/behavior, individual ground enemy refinement and combined-arms validation. This addendum takes precedence over earlier next-task notes; no implementation or playable version change is implied.
+
 ## Phase 4 — Campaign and missions (v0.13)
 
 - [ ] Expand optional objectives and tactical rewards: radar intelligence/communications disruption, supply gear/repair, depot affecting future reinforcements, extraction defense, military wreckage/research, friendly installation support. Candidate effects only; preserve existing objectives until a replacement is validated.
@@ -108,4 +140,4 @@ Read AGENTS, HANDOFF and this roadmap before starting. The first unchecked task 
 
 - v0.11.109 owner-requested projectile readability polish and Phase 2 balance continuation: v0.11.109 adds a narrow, brighter warm missile exhaust following real homing motion (maximum seven points, .035 s samples, no RNG), plus a faint 1.4-world-unit mortar arc trail covering up to .24 s of the existing flight. Rocket trail, sprites, warnings, weapon stats, collision, damage, timing, saves and rewards are unchanged. Both inline scripts compile; 25 embedded image URIs match; 216 isolated timing/arc checks and weapon foundations (5,502 + 54 advanced assertions) passed with injected file/CLI shims. Five additional armored/value full-operation simulations: 3/5 victories, 52 wave rows, 47 reconciled refits, zero timeouts. See PHASE2_PLAYTEST.md. Physical device, visual readability, FPS and Pages publication unverified. The new campaign matrix workflow is intended to run the 40-case armored/value crossed matrix; review its results before marking automated acceptance complete. The original wider legacy/tactical policy matrix and real human/device acceptance remain open.
 
-**Next atomic task: complete the remaining Phase 2 automated campaign balance matrix, then consolidate results and outstanding owner/device acceptance. Next major gameplay implementation: Phase 3 explosive tank cannon shells.** Wheeled steering and cleanup indicator implemented; owner live acceptance remains open. Phase 1 live/edge-case acceptance remains open while owner tests. Owner feedback can reorder this list.
+**Next atomic task: P3.A simple Enemy Proving Ground, then the VTOL sequence in the Phase 3 addendum.** Phase 2 campaign matrix recovery and live acceptance remain parallel outstanding tasks. Wheeled steering and cleanup indicator implemented; owner live acceptance remains open. Phase 1 live/edge-case acceptance remains open while owner tests. Owner feedback can reorder this list.
