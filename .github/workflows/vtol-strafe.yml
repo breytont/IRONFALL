@@ -1,7 +1,7 @@
 name: VTOL flight regression
 on:
   pull_request:
-    paths: ['index.html', 'tests/vtol-strafe.cjs', 'tests/vtol-rocket.cjs', 'tests/vehicle-tactics.cjs', '.github/workflows/vtol-strafe.yml']
+    paths: ['index.html', 'tests/vtol-strafe.cjs', 'tests/vtol-rocket.cjs', 'tests/vtol-heavy.cjs', 'tests/vehicle-tactics.cjs', '.github/workflows/vtol-strafe.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,4 +15,5 @@ jobs:
           node-version: '22'
       - run: node tests/vtol-strafe.cjs
       - run: node tests/vtol-rocket.cjs
+      - run: node tests/vtol-heavy.cjs
       - run: node tests/vehicle-tactics.cjs
