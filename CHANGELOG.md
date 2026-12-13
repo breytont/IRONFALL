@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.118 — Recon handling
+
+v0.11.118 adds a Warthog-inspired recon driving pass: signed longitudinal speed, 220 world-units/s² acceleration, 340 braking, 48–70 world-unit speed-dependent turning radius, forward sweeping combat turns instead of routine reverse, and brake-before-reverse recovery. Existing swept arc collision/spacing, turret traverse, three-round autocannon, stats, artwork, saves and campaign composition retained. No simulated lateral tire slip in this first pass. Source-isolated steering regression: 18,831 assertions at 30/60/120 Hz with injected file shim; inline scripts compile. Native CI, live feel, physical Android and Pages publication not yet verified. Next: owner recon Proving Ground review, then APCs.
+
 ## v0.11.117 — Proving ground navigation hotfix
 
 Version hangar and encounter-return links using BUILD_VERSION; version the setup launch and normal-game return, and show the setup build number. Owner confirmed heavy VTOL available at versioned standalone URL but not in-game link. Extend actual Chromium hangar-to-proving and return coverage across all aircraft, both modes and three viewports. No combat, artwork, campaign or save changes. PR validation and Pages publication tracked separately; physical device and heavy art acceptance remain open.

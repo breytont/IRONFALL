@@ -124,6 +124,8 @@ Finish and playtest each individual role before advanced coordination; basic spa
 
 **Next atomic task: recon vehicle.** Owner reference: Halo Warthog-style driving, adapted to top-down enemy AI: forward momentum, acceleration/braking, readable sweeping turns, independent gun traverse, deliberate backing only when needed, and no stationary pivot. Review controlled tire slip if it improves handling without compromising collision reliability. Preserve current recon autocannon, artwork and stats initially; test driving independently before weapon tuning.
 
+- Recon driving implementation checkpoint: v0.11.118 adds a Warthog-inspired recon driving pass: signed longitudinal speed, 220 world-units/s² acceleration, 340 braking, 48–70 world-unit speed-dependent turning radius, forward sweeping combat turns instead of routine reverse, and brake-before-reverse recovery. Existing swept arc collision/spacing, turret traverse, three-round autocannon, stats, artwork, saves and campaign composition retained. No simulated lateral tire slip in this first pass. Source-isolated steering regression: 18,831 assertions at 30/60/120 Hz with injected file shim; inline scripts compile. Native CI, live feel, physical Android and Pages publication not yet verified. Next: owner recon Proving Ground review, then APCs.
+
 ### P3.C — Ground units and combined arms
 
 - [ ] Review infantry (including leaders and support roles), recon, APCs, tanks, hostile mechs and bosses individually. Test weapons, movement, behavior, cover/suppression, armor facing/flanking, retreat, role-specific weaknesses and fair telegraphs. Recon bursts, APC support guns and explosive tank shells with friendly fire are implemented in v0.11.111; live acceptance and tuning remain open.
