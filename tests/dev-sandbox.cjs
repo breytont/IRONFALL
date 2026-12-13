@@ -12,7 +12,7 @@ const window={addEventListener:noop,devicePixelRatio:1,innerWidth:900,innerHeigh
 
 const names=['document','window','localStorage','innerWidth','innerHeight','devicePixelRatio','matchMedia','performance','Image','requestAnimationFrame','cancelAnimationFrame','setTimeout','clearTimeout','navigator','location','Math','URLSearchParams'];
 const harness=`
-return {version:BUILD_VERSION,config:sandbox101,launch:()=>{startRun();return {wave,map:route[sector],chassis:p.m.id,loadout:p.weapons.map(w=>w.id),research:{...meta.perks},queue:spawnQueue.map(g=>[g.id,g.size,g.special,g.formation]),objective:objective?.kind??null,report:runReport87,props:props.map(o=>[o.x,o.y,o.type])}},finishTest:()=>{cleared=2;earned=9;save();finish(false);return {cores:meta.cores,best:meta.best}}};
+return {version:BUILD_VERSION,config:sandbox101,launch:()=>{startRun();return {wave,map:route[sector],chassis:p.m.id,loadout:p.weapons.map(w=>w.id),research:{...meta.perks},queue:spawnQueue.map(g=>[g.id,g.size,g.special,g.formation]),objective:objective?.kind??null,report:runReport87,props:props.map(o=>[o.x,o.y,o.type])}},finishTest:()=>{cleared=2;earned=9;save();finish(false);return {cores:meta.cores,best:meta.best}},proving:()=>proving112,spawnTest:()=>{while(spawnQueue.length)spawnFormationGroup(spawnQueue.shift());return enemies.map(e=>({id:e.id,x:e.x,y:e.y,passengers:e.passengers,ingress:!!e.ingress}))},fireTest:()=>{for(let i=0;i<90;i++)updatePlayerWeapons(1/60);return shots},damageTest:()=>{p.inv=0;const before=p.hp;playerDamage(20,1,'tank');return before-p.hp},clearTest:()=>{enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60);return {state,wave,cleared,earned,cores:meta.cores,best:meta.best}}};
 `;
 let n=0;const ok=(x,msg)=>{n++;if(!x)throw Error('sandbox '+msg)};
 function boot(search){
@@ -31,4 +31,24 @@ for(const [i,id] of ['scout','assault','heavy','breacher','marksman'].entries())
 const invalid=boot('?sandbox=1&wave=99&seed=-1&chassis=nope&map=fort&loadout=laser,laser,nope,heavy,rocket,cannon&objective=nope').api.config;
 ok(invalid.wave===1&&invalid.seed===42&&invalid.map==='forest'&&invalid.chassis==='assault'&&invalid.objective==='campaign','invalid settings fallback');ok(invalid.loadout.join(',')==='laser,heavy,rocket','loadout validation');
 const normal=boot('?wave=12&seed=77');ok(normal.api.config===null,'explicit opt in');const a=normal.api.launch();ok(a.wave===1&&a.research.power===3&&!a.report.sandbox,'normal run unaffected');const end=normal.api.finishTest();ok(end.cores===1008&&end.best===12&&normal.counts().join(',')==='1,2','normal save and rewards');
-console.log('Build identity and combat sandbox:',n,'assertions passed');
+
+const ids=['inf','leader','rocketInf','radio','mortar','light','apc','tank','turret','vtol','mech','boss'];
+for(const id of ids){
+ const {api,counts}=boot('?sandbox=1&proving=1&enemy='+id+'&count=3&chassis=scout&wave=12&research=max&objective=radar');
+ const a=api.launch();ok(a.wave===1&&a.map==='desert'&&a.chassis==='scout'&&a.objective===null&&a.props.length===0,'isolated open arena');ok(a.queue.length===3&&a.queue.every(g=>g[0]===id&&g[1]===1),'exact selected queue');
+ const units=api.spawnTest();ok(units.length===3&&units.every(e=>e.id===id&&!e.ingress),'exact initial roster');ok(units.every(e=>Number.isFinite(e.x)&&Number.isFinite(e.y)),'valid positions');
+ api.launch();ok(JSON.stringify(api.spawnTest())===JSON.stringify(units),'reset repeatability');ok(counts().join(',')==='0,0','no campaign reads/writes');
+}
+for(const mode of ['normal','weaponless']){
+ const {api,counts}=boot('?sandbox=1&proving=1&enemy=inf&count=1&mode='+mode);
+ api.launch();api.spawnTest();const shots=api.fireTest();ok(mode==='weaponless'?shots===0:shots>0,'player weapon mode '+mode);
+ ok(api.damageTest()>0,'normal hull damage '+mode);
+ const end=api.clearTest();ok(end.state==='end'&&end.wave===1&&end.cleared===1&&end.earned===0&&end.cores===0&&end.best===0,'single encounter completion no rewards');
+ ok(counts().join(',')==='0,0','save isolation');
+}
+const malformed=boot('?sandbox=1&proving=1&enemy=wrong&count=100&mode=bad').api.proving();
+ok(malformed.enemy==='vtol'&&malformed.count===1&&!malformed.weaponless,'proving invalid values');
+ok(boot('?proving=1&enemy=vtol').api.proving()===null,'proving explicit sandbox opt-in');
+const max=boot('?sandbox=1&proving=1&enemy=boss&count=24').api;max.launch();const units=max.spawnTest();ok(units.length===24&&units.every(e=>e.id==='boss'),'bounded maximum roster');
+for(let i=0;i<units.length;i++)for(let j=0;j<i;j++)ok(Math.hypot(units[i].x-units[j].x,units[i].y-units[j].y)>=97,'boss spacing');
+console.log('Build identity, combat sandbox and proving ground:',n,'assertions passed');
