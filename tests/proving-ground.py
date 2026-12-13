@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Proving ground UI smoke test; Playwright Chromium, actual game pages."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = (ROOT / "index.html").read_text(encoding="utf-8")
+ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
+assert SOURCE.count(ANCHOR) == 1
+HTML = SOURCE.replace(ANCHOR, """});
+window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
+menu();const inspectID=new URLSearchParams(location.search).get('inspect');""")
+
+def run():
+    server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
+    Thread(target=server.serve_forever,daemon=True).start()
+    root = f"http://127.0.0.1:{server.server_port}"
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            for w,h,mode in [(1280,720,"normal"),(856,384,"weaponless"),(390,844,"weaponless")]:
+                context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
+                page=context.new_page()
+                errors=[]
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                page.route("**/index.html?*",lambda route:route.fulfill(status=200,content_type="text/html",body=HTML))
+                page.goto(root+"/proving-ground.html")
+                page.evaluate("localStorage.setItem('ironfall.v1','sentinel')")
+                page.locator("[name=enemy]").select_option("vtol")
+                page.locator("[name=count]").fill("2")
+                page.locator("[name=chassis]").select_option("scout")
+                page.locator("[name=mode]").select_option(mode)
+                page.get_by_role("button",name="Launch proving ground").click()
+                page.get_by_role("button",name="Start test").click()
+                page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
+                stats=page.evaluate("window.__provingTest.stats()")
+                assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]=="vtol" and stats["mode"]==(mode=="weaponless"),stats
+                if mode=="weaponless":
+                    page.wait_for_timeout(700)
+                    assert page.evaluate("window.__provingTest.stats().shots")==0
+                page.locator("#pause").click()
+                page.get_by_role("heading",name="Test paused").wait_for()
+                page.get_by_role("button",name="Reset encounter").click()
+                page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
+                page.locator("#pause").click()
+                page.get_by_role("button",name="Resume").click()
+                page.evaluate("window.__provingTest.clear()")
+                page.get_by_role("heading",name="Encounter cleared").wait_for()
+                assert page.evaluate("localStorage.getItem('ironfall.v1')")=="sentinel"
+                assert not errors,(w,h,errors)
+                page.get_by_role("button",name="Retry encounter").click()
+                page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
+                page.locator("#pause").click()
+                page.get_by_role("button",name="Return to setup").click()
+                page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
+                assert not errors,(w,h,errors)
+                context.close()
+                print(f"Proving ground {w}x{h} {mode}: passed")
+            browser.close()
+    finally:
+        server.shutdown()
+
+if __name__=="__main__":
+    run()
