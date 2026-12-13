@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.116 — Heavy multirole VTOL (proving ground)
+
+v0.11.116 adds a proving-ground-only heavy multirole VTOL: 65% more HP (272.25 at wave one), +12 armor (26 total), radius 30, 72% base autocannon movement or 68% base rocket movement, 76% turn rate. Starts with rockets beyond 430 units, cannon otherwise; alternates modes only after recovery, keeps physical momentum and at least 2.8 s cooldown after mode switches. Existing warning, weapon damage, salvo, projectile, friendly-fire and crash mechanics retained. Separate provisional overhead SVG airframe shares rotor artwork; final production art and live visual inspection remain outstanding. Normal campaign roster and approved specialized tuning/art unchanged. Both inline scripts compile; source-isolated heavy 120,717, autocannon 140,072, rocket 107,876 and sandbox 440 assertions passed with injected file/URL shims. Chromium suite extended to heavy in both modes/three viewports; native CI, actual rendering, physical Android and Pages not yet verified.
+
 ## v0.11.115 — VTOL refinement
 
 v0.11.115: owner approved specialized autocannon/rocket VTOLs and mixed encounters on 2026-12-13, requesting a modest longer autocannon engagement range and more visible rocket projectile weave. Autocannon warning eligibility 390 → 460 world units (+18%); committed heading, burst duration, rate, projectile lifetime, damage and recovery unchanged. Rocket projectiles reuse rocketAngle80 with .32–.44 rad amplitude and 9–13 rad/s frequency, independently randomized phase; remain unguided, with existing spread, travel lifetime, splash, warnings, APS and friendly fire. Campaign roster and artwork unchanged. Revised values await owner retest; heavy multirole follows.
