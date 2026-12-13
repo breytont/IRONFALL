@@ -5,7 +5,8 @@
 </style></head><body><main>
 <a href="index.html">Return to normal game</a><h1>Enemy Proving Ground</h1><p>Choose an enemy, select a mech, and test a single encounter on an open desert battlefield.</p>
 <form action="index.html" method="get">
-<input type="hidden" name="sandbox" value="1"><input type="hidden" name="proving" value="1">
+<!-- Launch revision changes when the game launch contract is repaired, avoiding stale cached index URLs. -->
+<input type="hidden" name="rev" value="114-launch2"><input type="hidden" name="sandbox" value="1"><input type="hidden" name="proving" value="1">
 <label>Enemy type<select name="enemy"><option value="vtol">Autocannon VTOL</option><option value="vtolRocket">Rocket VTOL (new)</option><option value="vtolMixed">Mixed VTOLs (2+ recommended)</option><option value="inf">Infantry</option><option value="leader">Squad leader</option><option value="rocketInf">Rocket infantry</option><option value="radio">Radio operator</option><option value="mortar">Mortar crew</option><option value="light">Recon vehicle</option><option value="apc">Infantry carrier (loaded)</option><option value="tank">Tank</option><option value="turret">Fixed turret</option><option value="mech">Enemy mech</option><option value="boss">Siege Colossus</option></select></label>
 <label>Enemy quantity (1–24)<input type="number" name="count" value="1" min="1" max="24" step="1" required></label>
 <label>Player chassis<select name="chassis"><option value="assault">Vanguard</option><option value="scout">Wraith</option><option value="heavy">Bastion</option><option value="breacher">Kodiak</option><option value="marksman">Longbow</option></select></label>

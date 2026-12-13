@@ -11,7 +11,7 @@ SOURCE = (ROOT / "index.html").read_text(encoding="utf-8")
 ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
 assert SOURCE.count(ANCHOR) == 1
 HTML = SOURCE.replace(ANCHOR, """});
-window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
+window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,rockets:enemies.filter(e=>e.rocketVTOL114).length,props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
 menu();const inspectID=new URLSearchParams(location.search).get('inspect');""")
 
 def run():
@@ -21,7 +21,12 @@ def run():
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            for w,h,mode in [(1280,720,"normal"),(856,384,"weaponless"),(390,844,"weaponless")]:
+            for w,h,mode,enemy,label,rockets in [
+                (w,h,mode,enemy,label,rockets)
+                for w,h in [(1280,720),(856,384),(390,844)]
+                for mode in ("normal","weaponless")
+                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1)]
+            ]:
                 context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
                 page=context.new_page()
                 errors=[]
@@ -29,15 +34,20 @@ def run():
                 page.route("**/index.html?*",lambda route:route.fulfill(status=200,content_type="text/html",body=HTML))
                 page.goto(root+"/proving-ground.html")
                 page.evaluate("localStorage.setItem('ironfall.v1','sentinel')")
-                page.locator("[name=enemy]").select_option("vtol")
+                page.locator("[name=enemy]").select_option(enemy)
                 page.locator("[name=count]").fill("2")
                 page.locator("[name=chassis]").select_option("scout")
                 page.locator("[name=mode]").select_option(mode)
                 page.get_by_role("button",name="Launch proving ground").click()
+                assert "rev=114-launch2" in page.url,page.url
+                page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
+                if enemy!="vtol":
+                    assert label in page.locator("body").inner_text()
+                assert not errors,(w,h,enemy,errors)
                 page.get_by_role("button",name="Start test").click()
                 page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
                 stats=page.evaluate("window.__provingTest.stats()")
-                assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]=="vtol" and stats["mode"]==(mode=="weaponless"),stats
+                assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["mode"]==(mode=="weaponless"),stats
                 if mode=="weaponless":
                     page.wait_for_timeout(700)
                     assert page.evaluate("window.__provingTest.stats().shots")==0
@@ -58,7 +68,7 @@ def run():
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 assert not errors,(w,h,errors)
                 context.close()
-                print(f"Proving ground {w}x{h} {mode}: passed")
+                print(f"Proving ground {w}x{h} {mode} {enemy}: passed")
             browser.close()
     finally:
         server.shutdown()
