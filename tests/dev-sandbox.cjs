@@ -19,7 +19,7 @@ function boot(search){
  document.title=title;let reads=0,writes=0;
  const store={getItem:k=>{if(k==='ironfall.v1')reads++;return k==='ironfall.v1'?JSON.stringify({cores:999,best:12,perks:{power:3}}):null},setItem:k=>{if(k==='ironfall.v1')writes++}};
  const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- const vals=[document,window,store,900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search},math,URLSearchParams];
+ const vals=[document,window,store,900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return new Promise(()=>{})}},noop,noop,noop,noop,{}, {search},math,URLSearchParams];
  const api=new Function(...names,source+'\n'+harness)(...vals);
  return {api,counts:()=>[reads,writes]};
 }
