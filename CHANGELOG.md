@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.117 — Proving ground navigation hotfix
+
+Version hangar and encounter-return links using BUILD_VERSION; version the setup launch and normal-game return, and show the setup build number. Owner confirmed heavy VTOL available at versioned standalone URL but not in-game link. Extend actual Chromium hangar-to-proving and return coverage across all aircraft, both modes and three viewports. No combat, artwork, campaign or save changes. PR validation and Pages publication tracked separately; physical device and heavy art acceptance remain open.
+
 ## v0.11.116 — Heavy multirole VTOL (proving ground)
 
 v0.11.116 adds a proving-ground-only heavy multirole VTOL: 65% more HP (272.25 at wave one), +12 armor (26 total), radius 30, 72% base autocannon movement or 68% base rocket movement, 76% turn rate. Starts with rockets beyond 430 units, cannon otherwise; alternates modes only after recovery, keeps physical momentum and at least 2.8 s cooldown after mode switches. Existing warning, weapon damage, salvo, projectile, friendly-fire and crash mechanics retained. Separate provisional overhead SVG airframe shares rotor artwork; final production art and live visual inspection remain outstanding. Normal campaign roster and approved specialized tuning/art unchanged. Both inline scripts compile; source-isolated heavy 120,717, autocannon 140,072, rocket 107,876 and sandbox 440 assertions passed with injected file/URL shims. Chromium suite extended to heavy in both modes/three viewports; native CI, actual rendering, physical Android and Pages not yet verified.
