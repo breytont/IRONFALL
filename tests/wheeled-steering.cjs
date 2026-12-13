@@ -29,7 +29,7 @@ for(const fps of [30,60,120]){
  for(let i=0;i<fps*2;i++)move(e,Math.PI/2,125,dt);
  check(e.y>original.y+140&&Math.abs(wrap(e.body-Math.PI/2))<.1,'forward turn progress');
  e=unit();setup([e]);for(let i=0;i<fps;i++)move(e,Math.PI,100,dt);
- check(e.x<560&&Math.abs(e.body)<.1,'straight intentional reverse');
+ check(e.x<568&&Math.abs(e.body)<.1,'straight intentional reverse with acceleration');
  e=unit(600,600);const obstacle=wall(658,600,60);setup([e],[obstacle]);
  for(let i=0;i<fps*5;i++){move(e,0,100,dt);check(infNavPoint(e.x,e.y,e.r-.05,props),'wall collision')}
  check(Math.abs(e.y-600)>35||e.x>700,'blocked maneuver progress '+JSON.stringify(e));
@@ -38,6 +38,15 @@ for(const fps of [30,60,120]){
  e=unit(600,600);const other=unit(610,600,0,2);setup([e,other]);let last=Math.hypot(e.x-other.x,e.y-other.y);
  for(let i=0;i<fps;i++){move(e,Math.PI,100,dt);let next=Math.hypot(e.x-other.x,e.y-other.y);if(last<vehSpaceGap97(e,other))check(next>=last-1e-6,'inherited overlap monotonic');last=next}
  check(last>=vehSpaceGap97(e,other)-1e-6,'overlap recovery');
+}
+for(const fps of [30,60,120]){
+ const dt=1/fps;let e=unit();e.veh63={mode:'pass'};setup([e]);
+ move(e,0,125,dt);check(e.wheelVelocity118<=220*dt+1e-6,'bounded initial acceleration');
+ for(let i=1;i<fps;i++){const prev=e.wheelVelocity118;move(e,0,125,dt);check(e.wheelVelocity118-prev<=220*dt+1e-6,'bounded acceleration')}
+ check(Math.abs(e.wheelVelocity118-125)<1e-6,'reaches top speed');
+ for(let i=0;i<fps;i++){const prev=e.wheelVelocity118;move(e,Math.PI,125,dt);check(e.wheelVelocity118>=0,'rearward combat order takes forward arc');check(Math.abs(e.wheelVelocity118-prev)<1e-6,'retains speed in open turn')}
+ const before=e.wheelVelocity118;wheeledMove102(e,e.body,0,dt);check(e.wheelVelocity118<before&&e.wheelVelocity118>=before-340*dt-1e-6,'bounded braking');
+ for(let i=0;i<fps;i++)wheeledMove102(e,e.body,0,dt);check(e.wheelVelocity118===0,'comes to stop');
 }
 return {assertions:count};
 `;
