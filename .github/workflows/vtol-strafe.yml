@@ -1,0 +1,17 @@
+name: VTOL strafe regression
+on:
+  pull_request:
+    paths: ['index.html', 'tests/vtol-strafe.cjs', 'tests/vehicle-tactics.cjs', '.github/workflows/vtol-strafe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vtol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/vtol-strafe.cjs
+      - run: node tests/vehicle-tactics.cjs
