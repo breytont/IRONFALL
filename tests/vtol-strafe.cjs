@@ -6,7 +6,7 @@ assert.ok(start>=0&&end>start);
 const exercise=new Function(`
 const W=2400,H=1800,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),rand=(a,b)=>(a+b)/2;
 const turnToward=(a,b,m)=>a+clamp(Math.atan2(Math.sin(b-a),Math.cos(b-a)),-m,m);
-const b={speed:155,range:390,rate:.24};
+const b={speed:155,range:460,rate:.24};
 let p,shots,cues,time;
 function ca64AirApproach(){return null}
 function cue73(){cues.push(time)}
@@ -35,6 +35,8 @@ function simulate(hz,origin,target,dodge=false){
  if(dodge){const volley=shots.filter(s=>s.t<first+1.4);ok(volley.length>=4,'initial burst');ok(Math.abs(vtolAngle113(volley[0].a,volley.at(-1).a))<.17,'does not follow lateral dodge')}
  return {runs,breaks,shots:shots.length};
 }
+ok(VTOL113.warning===.8&&VTOL113.run===1.35,'warning and burst preserved');
+p={x:1100,y:900};shots=[];cues=[];time=0;const longer={x:660,y:900,uid:1,phase:0,action:0,cd:0,age:0,a:0,body:0,flank:1};vtolAI113(longer,1/60,b,440,0,b.speed);ok(longer.phase===1,'starts warning beyond previous 390 range');
 let cases=[];
 for(const hz of [30,60,120]){
  cases.push(simulate(hz,{x:800,y:900},{x:1100,y:900},true));
@@ -46,4 +48,5 @@ for(const hz of [30,60,120]){
 return {checks,cases};
 `);
 assert.ok(html.includes("if(e.id==='vtol'){vtolAI113(e,dt,b,d,a,spd);return true}"));
+assert.match(html,/vtol:\{name:'Autocannon VTOL'[^}]*range:460,rate:\.24/);
 console.log(JSON.stringify(exercise()));
