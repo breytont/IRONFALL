@@ -5269,7 +5269,7 @@ const base=menu;menu=function(){
 
 // P3.A: compact test-only launch, pause and result screens. Use the real engine.
 if(proving112){
- const name112=()=>ENEMIES[proving112.enemy].name;
+ const name112=()=>proving112.enemy==='vtolRocket'?'Rocket VTOL':proving112.enemy==='vtolMixed'?'Mixed VTOLs':ENEMIES[proving112.enemy].name;
  const setup112=()=>location.assign('proving-ground.html');
  const retry112=()=>startRun();
  const testPanel112=(title,description,actions)=>{
