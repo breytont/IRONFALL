@@ -24,5 +24,21 @@ setup();e=unit(635,500,'leader');check(order(e,rifle)===null,'leader holds farth
 setup();e=unit(790,500,'rocketInf');check(order(e,rocket)===null,'rocket holds stand-off');
 setup([block(940,500,70,.6)]);e=unit(1020,500,'radio');q=infTacChoose(e,'cover',radio.range,radio.range*.39);check(q&&!infTacLOS(q,p),'radio candidate concealed');check(infNavPoint(q.x,q.y,e.r,props),'radio cover point clear');order(e,radio);check(e.coverTarget&&e.coverTarget.cover===props[0],'radio tracks cover source');props[0].dead=true;elapsed=.01;order(e,radio);check(!e.coverTarget,'destroyed cover invalidated');
 setup();for(let i=0;i<20;i++)order(unit(625,500,'inf',i+1),rifle);check(infTacPlans===INF_TAC_BUDGET,'decision budget');elapsed=.02;order(unit(625,500,'inf',21),rifle);check(infTacPlans===1,'budget resets each simulation step');
-return {assertions:count,scenarios:11};`;
+// v0.11.123: stable engagement bands, immediate danger response, aim and paired shots.
+setup();let close=unit(625,500,'inf',3),stand=unit(625,500,'inf',4),flank=unit(625,500,'inf',5);
+for(const u of [close,stand,flank]){u.a=Math.PI;u.cd=1.2;rifleOrder123(u,rifle,dist(u,p),angle(u,p))}
+check(close.tac62.flankAt<stand.tac62.flankAt&&flank.tac62.flankAt<close.tac62.flankAt,'stable flank cadence');
+close.x=635;stand.x=635;check(rifleOrder123(close,rifle,135,Math.PI)===p,'advance profile closes');check(rifleOrder123(stand,rifle,135,Math.PI)===null,'hold profile stands off');
+close.cd=.1;check(rifleOrder123(close,rifle,135,Math.PI)===null,'pause for clear shot');
+close.tac62.mode='flank';close.tac62.target={x:630,y:555};close.tac62.next=100;p.x=580;
+let evade=rifleOrder123(close,rifle,55,Math.PI);check(dist(evade,p)>55,'immediate escape overrides cached flank');
+check(rifleAimReady123(close),'facing player');close.a=0;check(!rifleAimReady123(close),'no backward shot');check(rifleAimReady123({id:'tank'}),'vehicle aim unchanged');
+for(const dt of [1/30,1/60,1/120]){
+ setup();let u=unit(650,500,'inf',6);u.a=Math.PI;let shots=0,last=-Infinity,short=0,long=0;u.cd=0;
+ for(let t=0;t<33;t+=dt){u.cd-=dt;if(u.cd<=1e-8){if(shots){let gap=t-last;if(gap<.3)short++;else long++}last=t;shots++;u.cd+=rifleReload123(u,1.65)}}
+ check(shots>=20&&shots<=22,'paired rate at '+dt);check(short>=9&&long>=9,'paired cadence at '+dt);
+}
+for(const rate of [.12,.7,1.65,2.2]){let u={id:'inf'};let a=rifleReload123(u,rate),b=rifleReload123(u,rate);check(a>0&&b>0&&Math.abs(a+b-2*rate)<1e-9,'mean reload preserved')}
+check(rifleReload123({id:'rocketInf'},1.9)===1.9,'specialist reload unchanged');
+return {assertions:count,scenarios:17};`;
 console.log(JSON.stringify(new Function(env+'\n'+geom+'\n'+helpers+'\n'+cases)(),null,2));
