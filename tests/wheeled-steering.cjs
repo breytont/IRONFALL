@@ -18,7 +18,8 @@ function move(e,h,speed,dt){
  if(d<1e-8){check(Math.abs(yaw)<1e-8&&!moved,'no stationary pivot');return false}
  check(moved&&Math.abs(yaw)<=speed*dt/WHEEL_RADIUS102+1e-8,'curvature limit');
  const mid=body+yaw/2,travel=Math.atan2(e.y-y,e.x-x);
- check(Math.abs(Math.sin(travel-mid))<1e-7,'no lateral movement');
+ check(Math.abs(Math.sin(travel-mid))<=Math.sin(.52)+1e-7,'bounded lateral slip');
+ if(e.wheelVelocity118<0)check(Math.abs(Math.sin(travel-mid))<1e-7,'reverse retains grip');
  check(e.x>=e.r&&e.y>=e.r&&e.x<=W-e.r&&e.y<=H-e.r,'map bounds');
  return true;
 }
@@ -47,6 +48,29 @@ for(const fps of [30,60,120]){
  for(let i=0;i<fps;i++){const prev=e.wheelVelocity118;move(e,Math.PI,125,dt);check(e.wheelVelocity118>=0,'rearward combat order takes forward arc');check(Math.abs(e.wheelVelocity118-prev)<1e-6,'retains speed in open turn')}
  const before=e.wheelVelocity118;wheeledMove102(e,e.body,0,dt);check(e.wheelVelocity118<before&&e.wheelVelocity118>=before-340*dt-1e-6,'bounded braking');
  for(let i=0;i<fps;i++)wheeledMove102(e,e.body,0,dt);check(e.wheelVelocity118===0,'comes to stop');
+}
+for(const fps of [30,60,120]){
+ const dt=1/fps;let e=unit(1000,900);e.veh63={mode:'pass'};setup([e]);
+ for(let i=0;i<fps;i++)move(e,0,125,dt);
+ check(Math.abs(e.wheelSlip119)<1e-8,'straight travel has full grip');
+ let max=0;
+ for(let i=0;i<Math.round(fps*.65);i++){
+  const {x,y,body}=e;move(e,body+Math.PI/2,125,dt);
+  const yaw=wrap(e.body-body),travel=wrap(Math.atan2(e.y-y,e.x-x)-body-yaw/2);
+  check(travel<0,'outward slip on left turn');max=Math.max(max,-travel);
+ }
+ check(max>.39&&max<=.52,'visible high-speed drift');
+ for(let i=0;i<fps;i++)move(e,e.body,125,dt);
+ check(Math.abs(e.wheelSlip119)<.01,'grip recovers after straightening');
+ for(let i=0;i<Math.round(fps*.65);i++)move(e,e.body-Math.PI/2,125,dt);
+ check(e.wheelSlip119>.39,'mirrored outward drift');
+ for(let i=0;i<fps;i++)wheeledMove102(e,e.body,0,dt);
+ check(e.wheelVelocity118===0&&e.wheelSlip119===0,'brake clears slip');
+ e=unit(1000,900);e.veh63={mode:'pass'};setup([e]);
+ for(let i=0;i<fps;i++)move(e,e.body+1,35,dt);
+ check(Math.abs(e.wheelSlip119)<1e-8,'low speed has full grip');
+ e=unit(800,800);e.veh63={mode:'pass'};const obstacle=wall(950,850,70);setup([e],[obstacle]);
+ for(let i=0;i<fps*4;i++){move(e,e.body+.9,125,dt);check(infNavPoint(e.x,e.y,e.r-.05,props),'drift swept wall collision')}
 }
 return {assertions:count};
 `;
