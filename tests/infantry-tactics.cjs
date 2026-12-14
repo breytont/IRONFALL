@@ -42,3 +42,33 @@ for(const rate of [.12,.7,1.65,2.2]){let u={id:'inf'};let a=rifleReload123(u,rat
 check(rifleReload123({id:'rocketInf'},1.9)===1.9,'specialist reload unchanged');
 return {assertions:count,scenarios:17};`;
 console.log(JSON.stringify(new Function(env+'\n'+geom+'\n'+helpers+'\n'+cases)(),null,2));
+
+// v0.11.124: actual rocket specialist state machine, projectile, and warning rendering.
+const rocketSource=['rocketInfAI124','enemyShot','drawInfantryCue','updateBullets','rocketTrail80'].map(extract).join('\n');
+const rocketCases=`
+let count=0;function ck(v,m){count++;if(!v)throw Error(m)}
+let p={x:0,y:0,r:20},elapsed=0,bullets=[],moves=[],cues=[],wave=1,LOS=true,plan=true,enemies=[],playerExploded=false;
+const W=2400,H=1800,ENEMIES={rocketInf:{damage:24,range:350,rate:5}},PENETRATION={rocketInf:.65},dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),dispersalRadius=()=>104;
+const vehicleTurret98=()=>false,burst=()=>{},infTacCanFire=()=>LOS,infTacSlot=()=>plan,infTacChoose=()=>({x:280,y:120}),infTacOrder=e=>dist(e,p)>301?p:null,cue73=(...a)=>cues.push(a),groundMove=(e,a,s,dt)=>{moves.push(a);e.x+=Math.cos(a)*s*dt;e.y+=Math.sin(a)*s*dt};
+const getPropCollisionGrid=()=>null,queryCollisionGrid=()=>[],lineHit=()=>Infinity,sampleMissileTrail109=()=>{};
+function unit(){return {id:'rocketInf',uid:1,x:300,y:0,r:10,a:Math.PI,flank:1,cd:0,action:0}}
+let b=ENEMIES.rocketInf;
+function tick(e,dt){elapsed+=dt;e.cd-=dt;rocketInfAI124(e,dt,b,dist(e,p),angle(e,p),81)}
+for(const dt of [1/30,1/60,1/120]){
+ let e=unit();p.x=0;p.y=0;bullets=[];moves=[];cues=[];LOS=true;tick(e,dt);ck(e.action===1.25&&cues.length===1,'windup and cue');const lock=e.lockAngle;p.y=50;
+ for(let i=0;i<Math.ceil(1.25/dt)+1&&!bullets.length;i++)tick(e,dt);
+ ck(bullets.length===1,'one shot');let r=bullets[0];ck(r.a===lock,'fixed heading');ck(r.rocketTrail.length===1&&r.rocketTrailClock===0,'trail seeded');ck(r.speed===300&&r.life===2.1&&r.enemyBlast===48&&r.pen===.65&&r.dmg===24*1.055,'unchanged rocket stats');ck(r.rocketHeading===undefined,'no weave or homing');ck(e.cd===5,'reload unchanged');tick(e,dt);ck(moves.length>0&&e.y>0,'relocation');
+ r.y=r.py=500;r.rocketTrail=[{x:r.x,y:r.y}];const startX=r.x;
+ for(let t=0;t<.42;t+=dt)updateBullets(dt);
+ ck(bullets.length===1&&r.x<startX&&r.rocketTrail.length===5,'moving bounded trail');
+ ck(r.rocketTrail.every(q=>q.x>=r.x),'exhaust behind projectile');
+ let rendered=0;const c={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){rendered++},stroke(){}};
+ rocketTrail80(c,r);ck(rendered===5,'trail rendered');
+ e=unit();p.x=0;p.y=0;bullets=[];tick(e,dt);p.x=245;tick(e,dt);ck(e.action===0&&e.cd>=.8&&bullets.length===0&&e.x>300,'close threat aborts windup');
+ e=unit();p.x=0;LOS=false;tick(e,dt);ck(!e.action,'blocked shot');LOS=true;e.a=0;tick(e,dt);ck(!e.action,'aim gating');
+}
+let called=0;drawInfantryCue(new Proxy({},{get(){called++;throw Error('rocket cue drew')}}),'rocketInf',0,true,10,0);ck(called===0,'no rocket warning draw');
+return count;
+`;
+if(html.includes('lineTo(ENEMIES.rocketInf.range'))throw Error('legacy rocket warning line remains');
+console.log(JSON.stringify({rocketAssertions:new Function(rocketSource+'\n'+rocketCases)()},null,2));
