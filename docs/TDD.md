@@ -1,5 +1,9 @@
 # IRONFALL — Technical Design Document
 
+## Rocket infantry (v0.11.124)
+
+v0.11.124 overhauls rocket infantry: immediate disengagement inside a provisional 145-unit danger band (larger for large player hulls, capped at 55% of range); stationary 1.25 s audible/pose windup with fixed unguided heading, abort on close pressure, and brief lateral relocation after launch. Owner requested removal of the projected attack line and addition of a rocket exhaust trail. All fallback and Asset Lab warning paths removed; existing bounded five-sample rocket exhaust reused without changing infantry rocket size, speed, range, damage, splash, penetration, reload or friendly-fire splash. Campaign composition, sprites and other enemy roles unchanged. Source-isolated tests passed with file/path shims; both inline scripts compile and embedded image payloads match. Browser/Android feel, native CI and Pages publication remain unverified. Next: rocket infantry owner review, then squad leaders.
+
 ## Rifle infantry (v0.11.123)
 
 v0.11.123 starts the infantry pass with riflemen: stable advance/stand-off/flank engagement preferences, immediate evasive movement inside the existing danger radius even during cached flank decisions, a brief hold for an imminent clear shot, and forward aim gating. Riflemen fire two rounds about .22 s apart followed by a longer recovery; paired nominal mean interval and individual damage, penetration, range, projectile type, art and salvage are retained. Charge and mortar-screen movement paths remain unchanged; rifle firing cadence applies to all riflemen. No specialist, vehicle, campaign roster, or save changes. Owner accepted the heavy tank on 2026-12-13. Source-isolated infantry tactics and navigation regressions passed with file/path shims; both inline scripts compile and embedded image payloads match. Native CI, real browser/Android feel, performance and Pages publication not verified. Next: owner rifleman review, then rocket infantry.
