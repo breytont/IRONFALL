@@ -1,7 +1,7 @@
 name: Tank shell regression
 on:
   pull_request:
-    paths: ['index.html', 'tests/tank-shells.cjs', 'tests/projectile-trails.cjs', 'tests/wheeled-steering.cjs', '.github/workflows/tank-shells.yml']
+    paths: ['index.html', 'tests/tank-shells.cjs', 'tests/projectile-trails.cjs', 'tests/wheeled-steering.cjs', 'tests/apc-overhaul.cjs', 'tests/vehicle-tactics.cjs', '.github/workflows/tank-shells.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,3 +16,5 @@ jobs:
       - run: node tests/tank-shells.cjs
       - run: node tests/projectile-trails.cjs
       - run: node tests/wheeled-steering.cjs
+      - run: node tests/vehicle-tactics.cjs
+      - run: node tests/apc-overhaul.cjs
