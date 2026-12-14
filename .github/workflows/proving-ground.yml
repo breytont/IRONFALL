@@ -1,7 +1,7 @@
 name: Enemy proving ground regression
 on:
   pull_request:
-    paths: ['index.html', 'proving-ground.html', 'sandbox.html', 'tests/dev-sandbox.cjs', 'tests/proving-ground.py', '.github/workflows/proving-ground.yml']
+    paths: ['index.html', 'proving-ground.html', 'sandbox.html', 'tests/dev-sandbox.cjs', 'tests/infantry-tactics.cjs', 'tests/infantry-navigation.cjs', 'tests/proving-ground.py', '.github/workflows/proving-ground.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/dev-sandbox.cjs
+      - run: node tests/infantry-tactics.cjs
+      - run: node tests/infantry-navigation.cjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
