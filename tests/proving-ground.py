@@ -15,7 +15,7 @@ LAUNCH_REV = re.search(r'name="rev" value="([^"]+)"', SETUP).group(1)
 ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
 assert SOURCE.count(ANCHOR) == 1
 HTML = SOURCE.replace(ANCHOR, """});
-window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
+window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,squadLeaders:enemies.filter(e=>e.id==='leader'&&e.squad?.commander===e).length,squadRockets:enemies.filter(e=>e.id==='rocketInf'&&e.squad).length,squadCount:new Set(enemies.filter(e=>e.squad).map(e=>e.squad)).size,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
 menu();const inspectID=new URLSearchParams(location.search).get('inspect');""")
 
 def run():
@@ -29,7 +29,7 @@ def run():
                 (w,h,mode,enemy,label,rockets)
                 for w,h in [(1280,720),(856,384),(390,844)]
                 for mode in ("normal","weaponless")
-                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0)]
+                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0),("squadRifle","Rifle squad",0),("squadRocket","Rocket squad",0)]
             ]:
                 context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
                 page=context.new_page()
@@ -45,6 +45,9 @@ def run():
                 assert page.locator("[name=enemy] option[value=vtolHeavy]").count()==1
                 page.evaluate("localStorage.setItem('ironfall.v1','sentinel')")
                 page.locator("[name=enemy]").select_option(enemy)
+                is_squad=enemy.startswith("squad")
+                assert page.locator("[name=count]").get_attribute("max")==("4" if is_squad else "24")
+                expected_units=10 if is_squad else 2
                 page.locator("[name=count]").fill("2")
                 page.locator("[name=chassis]").select_option("scout")
                 page.locator("[name=mode]").select_option(mode)
@@ -55,16 +58,18 @@ def run():
                     assert label in page.locator("body").inner_text()
                 assert not errors,(w,h,enemy,errors)
                 page.get_by_role("button",name="Start test").click()
-                page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
+                page.wait_for_function(f"window.__provingTest.stats().state==='play' && window.__provingTest.stats().units==={expected_units}")
                 stats=page.evaluate("window.__provingTest.stats()")
                 assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["heavies"]==(2 if enemy=="vtolHeavy" else 0) and stats["heavyTanks"]==(2 if enemy=="tankHeavy" else 0) and stats["mode"]==(mode=="weaponless"),stats
+                if is_squad:
+                    assert stats["squadLeaders"]==2 and stats["squadCount"]==2 and stats["squadRockets"]==(2 if enemy=="squadRocket" else 0),stats
                 if mode=="weaponless":
                     page.wait_for_timeout(700)
                     assert page.evaluate("window.__provingTest.stats().shots")==0
                 page.locator("#pause").click()
                 page.get_by_role("heading",name="Test paused").wait_for()
                 page.get_by_role("button",name="Reset encounter").click()
-                page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
+                page.wait_for_function(f"window.__provingTest.stats().state==='play' && window.__provingTest.stats().units==={expected_units}")
                 page.locator("#pause").click()
                 page.get_by_role("button",name="Resume").click()
                 page.evaluate("window.__provingTest.clear()")
@@ -72,7 +77,7 @@ def run():
                 assert page.evaluate("localStorage.getItem('ironfall.v1')")=="sentinel"
                 assert not errors,(w,h,errors)
                 page.get_by_role("button",name="Retry encounter").click()
-                page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
+                page.wait_for_function(f"window.__provingTest.stats().state==='play' && window.__provingTest.stats().units==={expected_units}")
                 page.locator("#pause").click()
                 page.get_by_role("button",name="Return to setup").click()
                 page.wait_for_url(f"**/proving-ground.html?rev={BUILD}")

@@ -1,5 +1,9 @@
 # IRONFALL — Technical Design Document
 
+## Squad leaders and squad proving ground (v0.11.125)
+
+v0.11.125 retains existing squad-leader art and weapon stats. Commanders in ordinary squads follow behind their own living rifle screen, seek cover when wounded or obstructed, disengage promptly under close pressure, and aim before firing. Existing charge and mortar-screen movement and permanent morale rout on leader death (42% per survivor, at least one if survivors exist) remain; broken squads release formation anchors. Proving Ground adds a Squads category: rifle squad (four riflemen + leader) or rocket squad (three riflemen + rocket infantry + leader), 1–4 squads, both player modes. Individual limit remains 24. Rocket infantry accepted by owner on 2026-12-14. No campaign roster or save changes. Source-isolated leader checks and inline syntax passed; existing image payloads unchanged. Browser smoke coverage expanded; browser/Android and Pages publication unverified. Next: squad leader owner review, then radio operators.
+
 ## Rocket infantry (v0.11.124)
 
 v0.11.124 overhauls rocket infantry: immediate disengagement inside a provisional 145-unit danger band (larger for large player hulls, capped at 55% of range); stationary 1.25 s audible/pose windup with fixed unguided heading, abort on close pressure, and brief lateral relocation after launch. Owner requested removal of the projected attack line and addition of a rocket exhaust trail. All fallback and Asset Lab warning paths removed; existing bounded five-sample rocket exhaust reused without changing infantry rocket size, speed, range, damage, splash, penetration, reload or friendly-fire splash. Campaign composition, sprites and other enemy roles unchanged. Source-isolated tests passed with file/path shims; both inline scripts compile and embedded image payloads match. Browser/Android feel, native CI and Pages publication remain unverified. Next: rocket infantry owner review, then squad leaders.
