@@ -125,3 +125,6 @@ Do not introduce multiplayer, an open world, a large inventory, a major engine m
 ## Audio direction (owner approved 2026-12-09)
 
 Grounded military effects, differentiated mech mass and machinery, readable positional combat cues and a distinct original industrial metalcore soundtrack. Use low-tuned syncopated guitar riffs, industrial textures, bass, acoustic/electronic percussion and dynamic intensity layers, with quieter downtime and dramatic boss breakdowns. DOOM (2016) is an energy/genre reference only, not a source for copied riffs, tracks or recordings. No paid audio. Prefer original or CC0 sources compatible with public redistribution, with provenance and license records. Audio roadmap: foundation and Sound Lab, weapons/impacts, mechanics, battlefield ambience and warnings, original adaptive score, final mixing/device testing. Sound Lab references and existing synthesis are provisional.
+
+
+Mortar crew identity (v0.11.130): slow indirect-fire support that prefers nearby cover, commits to a stationary setup, and can be forced to stop firing by close pressure. Crews pack and relocate periodically or when wounded; a launched attack cannot be cancelled by killing its crew. Existing battery volleys and shared hostile warning color remain. Timing and distances are playtest tuning.
