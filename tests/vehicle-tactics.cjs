@@ -38,5 +38,19 @@ for(const hz of [30,60,120]){
  setup();p={x:1500,y:900,r:20};e=unit('tank',950,900,1);let o=unit('tank',1010,900,2);enemies=[e,o];
  for(let i=0;i<hz*5;i++){elapsed+=dt;tankMove121(e,order(e),51,dt);check(dist(e,o)>=vehSpaceGap97(e,o)-1e-6,'tank spacing')}
 }
+
+for(const hz of [30,60,120]){
+ const dt=1/hz,b={...ENEMIES.tank,...HEAVY_TANK122};
+ setup();p={x:1200,y:900,r:20};e=unit('tank',900,900,1);e.heavyTank122=true;e.r=34;e.body=.9;enemies=[e];
+ for(let i=0;i<hz*3;i++){elapsed+=dt;const q=vehOrder(e,b,dist(e,p),angle(e,p),dt);tankMove121(e,q,b.speed,dt);check(q.mode==='hold'&&e.body===.9&&e.x===900,'heavy holds hull while turret independent')}
+ setup();p={x:1200,y:900,r:20};e=unit('tank',1100,900,2);e.heavyTank122=true;e.r=34;enemies=[e];const start=e.x;
+ for(let i=0;i<hz*2;i++){elapsed+=dt;const q=vehOrder(e,b,dist(e,p),angle(e,p),dt);tankMove121(e,q,b.speed,dt);check(q.mode==='reverse'&&q.reverse&&Math.abs(e.body)<1e-8,'heavy reverses front-first')}
+ check(e.x<start-20,'heavy retreats at close range');
+ setup();p={x:1500,y:900,r:20};e=unit('tank',900,900,1);e.heavyTank122=true;e.r=34;e.body=-1;enemies=[e];
+ for(let i=0;i<hz*4;i++){elapsed+=dt;const old=e.body,q=vehOrder(e,b,dist(e,p),angle(e,p),dt);tankMove121(e,q,b.speed,dt);check(Math.abs(e.body-old)<=b.yaw*dt+1e-8&&Math.abs(e.tankVelocity121||0)<=b.speed+1e-8,'heavy bounded drive')}
+ check(e.x>950,'heavy advances');
+ setup([block(980,900,50)]);p={x:1500,y:900,r:20};e=unit('tank',900,900,1);e.heavyTank122=true;e.r=34;enemies=[e];
+ for(let i=0;i<hz*5;i++){elapsed+=dt;tankMove121(e,vehOrder(e,b,dist(e,p),angle(e,p),dt),b.speed,dt);check(!infNavContact(props[0],e.x,e.y,e.r-.05),'heavy avoids solid cover')}
+}
 return {assertions:count};`;
 console.log(JSON.stringify(new Function(env+'\n'+geom+'\n'+helpers+'\n'+extract('specialAI')+'\n'+cases)(),null,2));
