@@ -58,7 +58,7 @@ Tank cannons fire visible ballistic explosive shells from their independent turr
 | Radio operators | Independently call overlapping air strikes; priority targets; more operators from wave 4 onward, including special waves |
 | Mortar crews | Delayed area bombardment |
 | Light vehicles | Mobile harassment / flanking |
-| APC | Delivers infantry and supports fire; destroying it before unloading matters |
+| APC | Heavy infantry delivery and fire support; destroy it before unloading, or intercept its permanent withdrawal at low hull before it escapes |
 | Tanks | Heavy armor and directional vulnerability |
 | Turrets | Fortified emplacements and static threats |
 | Rocket VTOL (proving-ground candidate) | Standoff, slow-flight five-rocket salvo at a locked ground area, warning and reload; avoid the area, use cover, or attack while slowed. |
