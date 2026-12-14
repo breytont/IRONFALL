@@ -15,7 +15,7 @@ LAUNCH_REV = re.search(r'name="rev" value="([^"]+)"', SETUP).group(1)
 ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
 assert SOURCE.count(ANCHOR) == 1
 HTML = SOURCE.replace(ANCHOR, """});
-window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
+window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
 menu();const inspectID=new URLSearchParams(location.search).get('inspect');""")
 
 def run():
@@ -29,7 +29,7 @@ def run():
                 (w,h,mode,enemy,label,rockets)
                 for w,h in [(1280,720),(856,384),(390,844)]
                 for mode in ("normal","weaponless")
-                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0)]
+                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0)]
             ]:
                 context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
                 page=context.new_page()
@@ -57,7 +57,7 @@ def run():
                 page.get_by_role("button",name="Start test").click()
                 page.wait_for_function("window.__provingTest.stats().state==='play' && window.__provingTest.stats().units===2")
                 stats=page.evaluate("window.__provingTest.stats()")
-                assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["heavies"]==(2 if enemy=="vtolHeavy" else 0) and stats["mode"]==(mode=="weaponless"),stats
+                assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["heavies"]==(2 if enemy=="vtolHeavy" else 0) and stats["heavyTanks"]==(2 if enemy=="tankHeavy" else 0) and stats["mode"]==(mode=="weaponless"),stats
                 if mode=="weaponless":
                     page.wait_for_timeout(700)
                     assert page.evaluate("window.__provingTest.stats().shots")==0

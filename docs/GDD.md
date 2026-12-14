@@ -60,6 +60,7 @@ Tank cannons fire visible ballistic explosive shells from their independent turr
 | Light vehicles | Mobile harassment / flanking |
 | APC | Heavy infantry delivery and fire support; destroy it before unloading, or intercept its permanent withdrawal at low hull before it escapes |
 | Tanks | Heavy armor and directional vulnerability; maneuvering, positional fire and defensive reverse styles with independent turrets |
+| Heavy siege tank (proving-ground candidate) | Deliberate armored anchor with slow traverse, high frontal protection, weak rear, and a powerful slow-reloading cannon; flank during recovery |
 | Turrets | Fortified emplacements and static threats |
 | Rocket VTOL (proving-ground candidate) | Standoff, slow-flight five-rocket salvo at a locked ground area, warning and reload; avoid the area, use cover, or attack while slowed. |
 | Autocannon VTOL | Committed forward strafing pass, warning, overshoot and reposition; evade across the attack lane |

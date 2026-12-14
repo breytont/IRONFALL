@@ -13,7 +13,7 @@ const sampleMissileTrail109=()=>{};
 const queueRasterImpact=(...a)=>raster.push(a),blastVisual=(...a)=>blasts.push(a);
 const playerDamage=(...a)=>hits.push(['player',...a]),hitProp=(o,...a)=>hits.push([o,...a]),hitEnemy=(e,...a)=>hits.push([e,...a]);
 const enemyArea=(...a)=>legacy.push(a);
-`+slice('function lineHit(', 'function ',)+slice('const TANK_SHELL110=', 'function enemyShot(')+slice('function updateBullets(', 'function update(dt)')+`
+`+slice('const HEAVY_TANK122=', 'function heavyTankOrder122(')+slice('function lineHit(', 'function ',)+slice('const TANK_SHELL110=', 'function enemyShot(')+slice('function updateBullets(', 'function update(dt)')+`
 return {launchTankShell110,reconShot111,tankShellImpact110,drawTankShellTrail110,updateBullets,hostileImpact110,reset(q,objects=[],units=[]){p=q;props=objects;enemies=units;bullets=[];fx=[];hits=[];blasts=[];raster=[];legacy=[]},read(){return {bullets,fx,hits,blasts,raster,legacy,enemies}}};
 `)();
 let count=0;const check=(x,m)=>{assert.ok(x,m);count++};
@@ -37,7 +37,7 @@ api.reset({x:100,y:100,r:20});const b=api.launchTankShell110(origin,0,24);api.ta
 api.hostileImpact110({enemyBlast:48,dmg:8,pen:.2,kind:'rocketInf'},200,200);check(api.read().legacy.length===1&&api.read().legacy[0][2]===48);
 let depth=0,coords=[];const c={save(){depth++},restore(){depth--},beginPath(){coords=[]},moveTo(x,y){coords.push([x,y])},lineTo(x,y){coords.push([x,y])},stroke(){}};
 api.drawTankShellTrail110(c,b);check(coords.length===0);b.x=180;b.life=1.8;api.drawTankShellTrail110(c,b);check(depth===0&&coords[0][0]===150&&coords[1][0]===180&&c.lineWidth===2.2);
-check(source.includes("if(e.id==='tank'){launchTankShell110(origin,a,b.damage*(1+wave*.055),e.uid);continue}"));
+check(source.includes("launchTankShell110(origin,a,b.damage*(1+wave*.055),e.uid,!!e.heavyTank122)"));
 check(source.includes("if(b.enemyBlast){hostileImpact110("));check(source.includes("b.enemyBlast&&!b.tankShell&&dist(b,p)<115"));
 check(source.includes("if(b.tankShell)drawTankShellTrail110(ctx,b)"));
 for(const hz of [30,60,120]){
@@ -51,4 +51,14 @@ check(c1===.14&&c2===.14&&Math.abs(c3-1.22)<1e-9&&recon.burst111===0);
 check(api.read().bullets.length===3&&Math.abs(api.read().bullets.reduce((n,b)=>n+b.dmg,0)-10)<1e-8);
 check(api.read().bullets.every(b=>b.speed===510&&b.r===2&&b.pen===.22&&b.visualWeapon==='machine'&&b.enemy&&!b.enemyBlast));
 check(api.read().fx.length===3);
+for(const hz of [30,60,120]){
+ const ally={uid:2,id:'tank',x:220,y:100,r:25,hp:100},near={uid:3,id:'inf',x:220,y:150,r:9,hp:100};
+ api.reset({x:500,y:100,r:20},[],[ally,near]);const shell=api.launchTankShell110(origin,0,38,1,true);
+ check(shell.heavyTank122&&shell.enemyBlast===64&&shell.r===6&&Math.abs(shell.pen-.8)<1e-9);
+ check(api.read().fx[0].r===15);
+ for(let i=0;i<hz&&api.read().bullets.length;i++)api.updateBullets(1/hz);
+ const r=api.read();check(r.hits.filter(h=>h[0]===ally).length===1&&r.hits.find(h=>h[0]===ally)[1]===38);
+ check(r.hits.filter(h=>h[0]===near).length===1&&r.hits.find(h=>h[0]===near)[1]<38);
+ check(r.blasts.length===1&&r.blasts[0][3]===8);
+}
 console.log('Tank shells and recon:',count,'assertions passed.');
