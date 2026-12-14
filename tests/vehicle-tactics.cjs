@@ -21,5 +21,22 @@ setup();e=unit('apc',400,700);e.passengers=5;let q2=apcOrder(e,ENEMIES.apc,330,0
 setup();e=unit('apc',475,700);e.passengers=5;e.maxhp=100;for(let i=0;i<120;i++)step(e);check(spawns.length===5&&e.passengers===0&&e.phase===2,'all APC passengers unloaded');check(spawns[4].id==='leader'&&spawns[2].id==='rocketInf','original squad composition');q2=apcOrder(e,ENEMIES.apc,dist(e,p),angle(e,p));check(q2.v===.75,'APC withdrawal');
 setup();e=unit('vtol',500,700);step(e);check(e.phase===1&&e.action===.8,'VTOL warning');for(let i=0;i<47;i++)step(e);check(e.phase===1&&shots.length===0,'no fire before warning');for(let i=0;i<100;i++)step(e);check(e.phase===3&&shots.length>=5,'VTOL volley then break');const n=shots.length,side=e.air63.side;for(let i=0;i<45;i++)step(e);check(shots.length===n,'no fire during break');check(side===-1,'next VTOL pass flips side');for(let i=0;i<75;i++)step(e);check(e.phase===0,'VTOL returns to approach');
 setup();for(let i=0;i<20;i++)vehSteer(unit('light',500,700,i+1),0,'pass');check(vehTacChecks===VEH_TAC_BUDGET,'probe budget capped');elapsed=.1;vehSteer(unit('light',500,700,25),0,'pass');check(vehTacChecks===1,'probe budget resets');
+
+for(const hz of [30,60,120]){
+ const dt=1/hz;
+ setup();p={x:1200,y:900,r:20};e=unit('tank',950,900,1);e.body=1.2;e.a=0;enemies=[e];
+ for(let i=0;i<hz*4;i++){elapsed+=dt;const q=order(e);tankMove121(e,q,51,dt);check(q.mode==='hold'&&e.body===1.2&&e.x===950&&e.y===900,'positional hull remains still');}
+ p.x=1030;for(let i=0;i<hz*2;i++){elapsed+=dt;tankMove121(e,order(e),51,dt)}check(dist(e,p)>80,'close tank withdraws');
+ setup();p={x:1200,y:900,r:20};e=unit('tank',950,900,3);enemies=[e];let total=0,turned=0;
+ for(let i=0;i<hz*10;i++){elapsed+=dt;const x=e.x,y=e.y,body=e.body,aim=e.a;const q=order(e);tankMove121(e,q,51,dt);const d=Math.hypot(e.x-x,e.y-y);total+=d;turned+=Math.abs(e.body-body);check(Math.abs(e.body-body)<=1.45*dt+1e-7&&e.a===aim,'bounded independent yaw');if(d>1e-7)check(Math.abs(Math.sin(Math.atan2(e.y-y,e.x-x)-(body+e.body)*.5))<1e-6,'no lateral sliding')}
+ check(total>260&&turned>1&&dist(e,p)<340,'maneuver tank circles within engagement');
+ setup();p={x:1200,y:900,r:20};e=unit('tank',1000,900,2);enemies=[e];let x=e.x;
+ for(let i=0;i<hz;i++){elapsed+=dt;const q=order(e);check(q.mode==='reverse'&&q.reverse,'defensive tank backs away');tankMove121(e,q,51,dt);check(Math.abs(e.body)<1e-8,'reverse retains heading')}
+ check(e.x<x-15,'reverse moves away');
+ setup([block(1020,900,50)]);p={x:1500,y:900,r:20};e=unit('tank',950,900,1);enemies=[e];
+ for(let i=0;i<hz*6;i++){elapsed+=dt;tankMove121(e,order(e),51,dt);check(!infNavContact(props[0],e.x,e.y,e.r-.05),'tank avoids solid cover')}
+ setup();p={x:1500,y:900,r:20};e=unit('tank',950,900,1);let o=unit('tank',1010,900,2);enemies=[e,o];
+ for(let i=0;i<hz*5;i++){elapsed+=dt;tankMove121(e,order(e),51,dt);check(dist(e,o)>=vehSpaceGap97(e,o)-1e-6,'tank spacing')}
+}
 return {assertions:count};`;
 console.log(JSON.stringify(new Function(env+'\n'+geom+'\n'+helpers+'\n'+extract('specialAI')+'\n'+cases)(),null,2));
