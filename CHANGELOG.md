@@ -2,6 +2,10 @@
 
 This is a concise living record, initialized 2026-12-02. Earlier milestones are reconstructed from code and available development history rather than an exhaustive historical release log. The Git commit history remains authoritative for exact changes.
 
+## v0.11.119 — Recon drift
+
+Recon handling follow-up: owner requested visible lateral tire slip/drifting. v0.11.119 separates travel angle from hull yaw, with outward slip increasing above 42 world-units/s to a capped 0.52 rad (~30°) at 125, exponential buildup and grip recovery, and no reverse/low-speed drift from rest. Braking and collision stops clear slip at rest. The shifted arc uses the same swept structure/traffic/map checks and travel-distance budget; acceleration, turret traverse, weapons, other enemy types, art and campaign composition are unchanged. Source-isolated regression covers both turn directions, grip recovery, stopping, low speed, walls, spacing and 30/60/120 Hz; inline scripts compile. Native CI, Pages and owner feel/device testing remain open. Next: recon owner review, then APCs.
+
 ## v0.11.118 — Recon handling
 
 v0.11.118 adds a Warthog-inspired recon driving pass: signed longitudinal speed, 220 world-units/s² acceleration, 340 braking, 48–70 world-unit speed-dependent turning radius, forward sweeping combat turns instead of routine reverse, and brake-before-reverse recovery. Existing swept arc collision/spacing, turret traverse, three-round autocannon, stats, artwork, saves and campaign composition retained. No simulated lateral tire slip in this first pass. Source-isolated steering regression: 18,831 assertions at 30/60/120 Hz with injected file shim; inline scripts compile. Native CI, live feel, physical Android and Pages publication not yet verified. Next: owner recon Proving Ground review, then APCs.
