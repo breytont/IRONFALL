@@ -49,7 +49,7 @@ Armor mitigation is nonlinear; heavy units resist light weapons, and armored ene
 
 ## 5. Opponents
 
-Tank cannons fire visible ballistic explosive shells from their independent turret. Preserve their anti-armor direct-hit identity; near misses have bounded splash with falloff, cover takes damage, and tanks do not directly splash-damage friendly units. Active protection remains for rockets rather than ballistic cannon rounds. Values are provisional pending live counterplay and balance checks.
+Tank cannons fire visible ballistic explosive shells from their independent turret. Preserve their anti-armor direct-hit identity; near misses have bounded splash with falloff, cover takes damage, and direct impacts and splash can damage friendly ground units. Active protection remains for rockets rather than ballistic cannon rounds. Values are provisional pending live counterplay and balance checks.
 
 | Family | Tactical role |
 | --- | --- |
@@ -59,7 +59,7 @@ Tank cannons fire visible ballistic explosive shells from their independent turr
 | Mortar crews | Delayed area bombardment |
 | Light vehicles | Mobile harassment / flanking |
 | APC | Heavy infantry delivery and fire support; destroy it before unloading, or intercept its permanent withdrawal at low hull before it escapes |
-| Tanks | Heavy armor and directional vulnerability |
+| Tanks | Heavy armor and directional vulnerability; maneuvering, positional fire and defensive reverse styles with independent turrets |
 | Turrets | Fortified emplacements and static threats |
 | Rocket VTOL (proving-ground candidate) | Standoff, slow-flight five-rocket salvo at a locked ground area, warning and reload; avoid the area, use cover, or attack while slowed. |
 | Autocannon VTOL | Committed forward strafing pass, warning, overshoot and reposition; evade across the attack lane |
