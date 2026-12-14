@@ -29,7 +29,7 @@ def run():
                 (w,h,mode,enemy,label,rockets)
                 for w,h in [(1280,720),(856,384),(390,844)]
                 for mode in ("normal","weaponless")
-                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0),("squadRifle","Rifle squad",0),("squadRocket","Rocket squad",0)]
+                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0),("squadRifle","Rifle squad",0),("squadRocket","Rocket squad",0),("mortar","Mortar crew",0)]
             ]:
                 context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
                 page=context.new_page()
