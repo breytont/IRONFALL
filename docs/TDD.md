@@ -1,3 +1,6 @@
+## Soft infantry contact (v0.11.127)
+v0.11.127 replaces continuous infantry peer repulsion with soft contact: preferred movement clearance is 84% of summed infantry radii (16% nominal diameter overlap); idle overlap is tolerated, and only deep penetration below 62% triggers bounded aggregate recovery. Movement clips inward intent against nearby soldiers, rechecks all contact constraints after sidesteps, and permits outward/tangential travel. Vehicle and terrain collision radii, weapons, morale, squads, sprites and saves are unchanged. Source-isolated navigation (16,668 assertions), infantry tactics (194), rocket (43), leader (13), inline syntax and 25 embedded image URI comparisons passed. New mixed-contact regression fails on v0.11.126 and passes at 30/60/120 steps/s with zero settled travel; deep overlap recovered to ~11 world units for radius-9 soldiers. 22/24 cleared the obstacle crowd test within 10 s (previously 24/24; existing >=22 gate met). Browser/Android playtest, CI and Pages publication not yet verified. Next: owner spacing and squad leader review, then radio operators.
+
 # IRONFALL — Technical Design Document
 
 ## Infantry spacing (v0.11.126)
