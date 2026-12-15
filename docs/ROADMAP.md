@@ -193,3 +193,29 @@ Read AGENTS, HANDOFF and this roadmap before starting. The first unchecked task 
 
 
 **Mortar crew checkpoint (2026-12-14):** v0.11.130 introduces a stationary indirect-fire crew cycle: bounded local cover search, 3.5 s setup with fixed baseplate, existing 10 s reload and strike parameters, 0.8 s packing, retreat under close pressure with an 85-unit hysteresis band, one wounded relocation and routine relocation after two shots. Repacking clears the live baseplate only on completion; already launched impacts, friendly fire, shared battery offsets, escort logic, radio operators, art, saves and campaign rosters are unchanged. Proving Ground mortar contacts start at a 460-unit radius to allow setup observation; normal and weaponless modes remain. Thresholds and relocation cadence are provisional playtest tuning. Source-isolated mortar, radio/warning, infantry tactics and navigation tests passed with file/path shims; both inline scripts compile and embedded image URIs match. Native browser CI, physical-device feel, performance and Pages publication unverified. Next: mortar owner review, then enemy mech behavior.
+
+
+### Phase 3.5 — Hostile mech design (owner approved 2026-12-14)
+
+Separate chassis, visible weapon loadout and pilot tendencies. Retain standard hostile art and add a distinct heavy chassis (wider torso, reinforced legs, larger mounts, weightier gait/audio). Do not treat the heavy as a scaled standard or a boss. Candidate loadouts approved in concept; numerical tuning remains provisional:
+
+| Chassis | Role | Weapons | Default tactics |
+| --- | --- | --- | --- |
+| Standard | Assault | Autocannon + rocket launcher | Pursuit, sustained pressure |
+| Standard | Skirmisher | Dual light autocannons | Strafing, lateral dash, reposition |
+| Standard | Hunter | Precision cannon + guided missiles | Standoff, deliberate fire, retreat |
+| Heavy | Juggernaut | Heavy rotary cannon + autocannon | Relentless advance, sustained fire |
+| Heavy | Siege | Heavy cannon + shoulder missile battery | Hold and volley, advance between shots |
+| Heavy | Destroyer | Heavy laser + rocket battery | Telegraph, committed burst, recovery |
+
+Pilot tendencies: aggressive, evasive, methodical and defensive; stable per unit, compatible with its chassis and weapon ranges. Tendencies influence decisions rather than rigid scripts. Independent weapon cooldowns, visible mounts and shared render/projectile origin, independent torso/leg rotation, bounded reactive evasion (not perfect), heavy weapon movement commitment, unified hostile impact warning color and established explosive friendly fire. Standard mechs can strafe, backpedal and dash; heavy mechs use a short committed forward boost with recovery instead of a normal dash. Preserve ordinary ballistic collision rules.
+
+- [ ] 3.5a Standard mech locomotion and aiming; preserve stock weapons initially. Test in existing Proving Ground.
+- [ ] 3.5b Standard pilot profiles and bounded reactive evasion.
+- [ ] 3.5c Three standard loadouts, readable mount differences and independent weapon cooldowns.
+- [ ] 3.5d Heavy mech modular artwork/animation using ART_GUIDE; live renderer review.
+- [ ] 3.5e Heavy mech movement, boost, commitment and pilot behavior.
+- [ ] 3.5f Three heavy loadouts and warnings.
+- [ ] 3.5g Individual and mixed mech Proving Ground tests, normal/weaponless, spacing, counterplay and owner review.
+
+Then 3.6 bosses, 3.7 coordination, 3.8 campaign wave integration and 3.9 integrated balancing. Do not add new variants to normal campaign rosters before wave composition. Owner approval is for design direction, not final stats or artwork.
