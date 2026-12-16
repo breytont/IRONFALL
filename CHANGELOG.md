@@ -1,3 +1,7 @@
+## v0.11.137 — Heavy mech overhead legs
+
+v0.11.137 replaces the rejected front-view heavy hostile leg with an independent overhead 96×43 alpha WebP, hip left and three-toed foot right (+X). Right leg mirrors Y only. Native aspect retained; stance centers widened 17 to 18.5 for broader feet. Existing torso bytes, weapon mounts, gait, AI, stats and other image URIs unchanged. Shared live/wreck renderer; heavy wreck options added to Asset Lab. Both inline scripts compile. Browser, Pages and owner visual review pending.
+
 ## v0.11.136 — Dedicated heavy mech artwork (candidate)
 
 Replaces the provisional donor torso and legs with a dedicated transparent 60×100 torso recreated from the approved original reference (original was viewable but raw PNG export denied), and the archived 96×32 independent overhead leg candidate, mirrored across Y for the opposite side. Native +X, aspect-preserving geometry, existing dual cannon mounts, independent torso/leg headings, distance-driven gait and shared source-derived heavy wrecks. Heavy mech added to Asset Lab. Standard hostile and boss art, gameplay stats, pilot logic, campaign and saves unchanged. Browser visual/device acceptance and publication pending. No claim that the replacement is identical to the original approved torso.
