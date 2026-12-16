@@ -35,4 +35,4 @@ for(const hz of [30,60,120]){
  check(Math.abs(mechLegHeading131(0,Math.PI/2,0,dt)-4.5*dt)<1e-9,'leg rotation bounded');
 }
 return count;`;
-console.log('Mech locomotion assertions:',new Function(env+html.slice(start,end)+cases)());
+console.log('Mech locomotion assertions:',new Function(html.match(/^function heavyMech135\(e\).*$/m)[0]+'\n'+env+html.slice(start,end)+cases)());
