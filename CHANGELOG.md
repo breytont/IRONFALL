@@ -1,5 +1,7 @@
 ## v0.11.140 — Heavy mech weapon loadouts
 
+Follow-up validation: 22,869 gait, 600 locomotion and 10,703 vehicle tactics assertions passed source-isolated. Both pre-existing locomotion/tactics harnesses omitted heavyMech135; now extract the real production helper. Initial native tank/VTOL workflows failed at that missing helper after their dedicated shell/flight checks passed. Full CI/Pages remain pending.
+
 v0.11.140 adds Proving Ground-only Juggernaut (six-shot rotary-pattern bursts + cannon), Siege (warned explosive heavy cannon + guided missile), Destroyer (fixed-heading 1.05 s warned laser + four weaving rockets), and mixed heavy contacts. Existing weapon sprites and arm hardpoints reused; distinct rotary art and true shoulder mount provisional. Charge/recovery holds movement, beam can miss or be blocked by cover, boost/stun cancels charge; shared hostile red-orange warnings and explosive splash friendly fire retained. Heavy chassis art, gait, motor and boost constants, base stats, standard/stock packages, campaign and saves unchanged. Variant range tendencies and damage provisional. Owner accepted v0.11.139 movement. Mech loadout assertions: 162. 4 game scripts compiled; 42 embedded image URIs unchanged. Browser/Android, CI and Pages verification pending. Next: 3.5g mixed mech acceptance, then bosses.
 
 ## v0.11.139 — Heavy mech movement and pilot behavior

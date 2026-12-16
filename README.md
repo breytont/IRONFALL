@@ -2,7 +2,7 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.134 (Hostile Mech Loadouts)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.134)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.134)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.140 (Heavy Mech Loadouts)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.140)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.140)**
 
 Current update: v0.11.140 adds Proving Ground-only Juggernaut (six-shot rotary-pattern bursts + cannon), Siege (warned explosive heavy cannon + guided missile), Destroyer (fixed-heading 1.05 s warned laser + four weaving rockets), and mixed heavy contacts. Existing weapon sprites and arm hardpoints reused; distinct rotary art and true shoulder mount provisional. Charge/recovery holds movement, beam can miss or be blocked by cover, boost/stun cancels charge; shared hostile red-orange warnings and explosive splash friendly fire retained. Heavy chassis art, gait, motor and boost constants, base stats, standard/stock packages, campaign and saves unchanged. Variant range tendencies and damage provisional. Owner accepted v0.11.139 movement. Mech loadout assertions: 162. 4 game scripts compiled; 42 embedded image URIs unchanged. Browser/Android, CI and Pages verification pending. Next: 3.5g mixed mech acceptance, then bosses.
 

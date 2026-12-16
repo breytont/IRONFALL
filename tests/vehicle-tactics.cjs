@@ -59,4 +59,4 @@ for(const hz of [30,60,120]){
  for(let i=0;i<hz*5;i++){elapsed+=dt;tankMove121(e,vehOrder(e,b,dist(e,p),angle(e,p),dt),b.speed,dt);check(!infNavContact(props[0],e.x,e.y,e.r-.05),'heavy avoids solid cover')}
 }
 return {assertions:count};`;
-console.log(JSON.stringify(new Function(env+'\n'+geom+'\n'+helpers+'\n'+extract('specialAI')+'\n'+cases)(),null,2));
+console.log(JSON.stringify(new Function(html.match(/^function heavyMech135\(e\).*$/m)[0]+'\n'+env+'\n'+geom+'\n'+helpers+'\n'+extract('specialAI')+'\n'+cases)(),null,2));
