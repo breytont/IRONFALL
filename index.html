@@ -870,7 +870,7 @@ function mechFire134(e,dt){
  }
 }
 // Phase 3.6a: Colossus attack-cycle trial, isolated from campaign bosses.
- const BOSS142={siege:{windup:1.15,recover:1.50,range:390,damage:42},suppress:{windup:.72,recover:1.15,range:350,damage:16}};
+ const BOSS142={siege:{windup:1.15,recover:1.50,range:390,damage:42},suppress:{windup:.72,recover:1.15,range:390,damage:16}};
  function bossTrial142(e){return !!proving112&&e.id==='boss'}
  function bossState142(e){return e.boss142||(e.boss142={mode:'idle',next:0,index:0,side:0,lock:null})}
  function bossPattern142(index,hp,maxhp){return hp<=maxhp*.5?(index%3===1?'suppress':'siege'):(index%2===0?'siege':'suppress')}
@@ -885,13 +885,13 @@ function mechFire134(e,dt){
    if(lock.kind==='siege'){
     const q=poses[lock.side],o=muzzlePoint(q,q.weapon,q.aim);
     const shot=launchTankShell110(o,q.aim,w.damage*(1+wave*.055),e.uid,true);
-    shot.kind='boss';shot.visualWeapon='heavy';
+    shot.kind='boss';shot.visualWeapon='heavy';shot.life=w.range/shot.speed;t.side=1-t.side;
    }else{
     for(const q of poses){const o=muzzlePoint(q,q.weapon,q.aim);for(const spread of [-.14,0,.14]){
      const a=q.aim+spread;bullets.push({...o,px:o.x,py:o.y,a,speed:460,dmg:w.damage*(1+wave*.055),life:w.range/460,color:'#ef9d79',enemy:true,kind:'boss',pen:PENETRATION.boss,r:3,sourceUid:e.uid});
     }fx.push({type:'flash',...o,r:11,color:'#ffe1a6',life:.10,max:.10})}
    }
-   t.index++;t.side=1-t.side;bossRecover142(t,elapsed,damaged);return;
+   t.index++;bossRecover142(t,elapsed,damaged);return;
   }
   const kind=bossPattern142(t.index,e.hp,e.maxhp),w=BOSS142[kind];
   if(e.cd>0||dist(e,p)>w.range||!vehicleAimReady98(e,p)||!infTacLOS(e,p,4))return;
