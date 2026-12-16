@@ -212,7 +212,7 @@ Pilot tendencies: aggressive, evasive, methodical and defensive; stable per unit
 
 - [x] 3.5a Standard mech locomotion and aiming; preserve stock weapons initially. Test in existing Proving Ground.
 - [ ] 3.5b Standard pilot profiles and bounded reactive evasion (implemented; owner review pending).
-- [ ] 3.5c Three standard loadouts, readable mount differences and independent weapon cooldowns.
+- [ ] 3.5c Three standard loadouts, readable mount differences and independent weapon cooldowns (implemented; owner review pending).
 - [ ] 3.5d Heavy mech modular artwork/animation using ART_GUIDE; live renderer review.
 - [ ] 3.5e Heavy mech movement, boost, commitment and pilot behavior.
 - [ ] 3.5f Three heavy loadouts and warnings.
@@ -226,3 +226,6 @@ Then 3.6 bosses, 3.7 coordination, 3.8 campaign wave integration and 3.9 integra
 
 
 **3.5b checkpoint (2026-12-15):** Owner accepted gait for now. v0.11.133 gives standard hostile mechs four stable UID-assigned pilot profiles (aggressive, evasive, methodical, defensive), each with different preferred range, movement cadence and reaction timing. Ordinary periodic dashes are replaced by delayed reactions to sampled incoming non-air player projectiles. Scans use the existing vehicle tactical budget and rotate across at most 64 projectile slots; close, expired and departing rounds are ignored. Dashes retain committed heading, 0.38 s travel, 0.75 s recovery, lane/map checks and 4.6–6.4 s profile cooldown plus UID variation. No invulnerability, weapon/stat, sprite, gait, boss, roster or save changes. Tuning provisional. Source-isolated vehicle tactics, locomotion and gait tests and inline syntax/image checks passed; native CI, browser/Android feel and Pages publication unverified. Next: pilot owner review, then 3.5c standard loadouts.
+
+
+**3.5c checkpoint (2026-12-15):** v0.11.134 introduces Proving Ground-only standard Assault (autocannon + three-round rocket burst), Skirmisher (staggered dual light autocannons), Hunter (precision cannon + bounded player-guided hostile missile), and mixed contacts. Two existing weapon sprites mount on opposite sides with shared render/fire transforms, independent cooldowns and recoil; LOS, arm arcs, projectile trails, explosive friendly fire and player countermeasures retained. Hunter/Skirmisher pilot range tendencies are adjusted without replacing the four profiles. Campaign stock mechs, boss, roster, art assets, chassis stats and saves unchanged; numeric tuning provisional. Next: owner weapon review, then 3.5d heavy mech artwork. Source-isolated loadout regression passed 85 assertions at 30/60/120 Hz; 2 inline scripts compile and 25 embedded image URIs unchanged. Native browser, Android visuals/performance, CI and Pages publication not yet verified.
