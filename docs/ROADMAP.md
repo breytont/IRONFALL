@@ -211,9 +211,11 @@ Separate chassis, visible weapon loadout and pilot tendencies. Retain standard h
 Pilot tendencies: aggressive, evasive, methodical and defensive; stable per unit, compatible with its chassis and weapon ranges. Tendencies influence decisions rather than rigid scripts. Independent weapon cooldowns, visible mounts and shared render/projectile origin, independent torso/leg rotation, bounded reactive evasion (not perfect), heavy weapon movement commitment, unified hostile impact warning color and established explosive friendly fire. Standard mechs can strafe, backpedal and dash; heavy mechs use a short committed forward boost with recovery instead of a normal dash. Preserve ordinary ballistic collision rules.
 
 - [x] 3.5a Standard mech locomotion and aiming; preserve stock weapons initially. Test in existing Proving Ground.
-- [ ] 3.5b Standard pilot profiles and bounded reactive evasion (implemented; owner review pending).
-- [ ] 3.5c Three standard loadouts, readable mount differences and independent weapon cooldowns (implemented; owner review pending).
-- [ ] 3.5d Heavy mech modular artwork/animation using ART_GUIDE; live renderer review.
+- [x] 3.5b Standard pilot profiles and bounded reactive evasion (owner accepted standard mechs, 2026-12-15).
+- [x] 3.5c Three standard loadouts, readable mount differences and independent weapon cooldowns (owner accepted weapon variety, 2026-12-15).
+- [ ] 3.5d Heavy mech modular artwork/animation using ART_GUIDE; provisional geometry/plate trial implemented; live renderer and owner review pending.
+
+**3.5d checkpoint (2026-12-15):** v0.11.135 adds a Proving Ground-only Heavy mech chassis trial (radius 37, hull 720, armor 36, speed 64). It reuses the approved standard torso and Colossus leg geometry with independent overhead shoulder/rear armor plates, broader stance, 48-unit distance-driven gait, heavy terrain footsteps, two baseline cannon mounts and matching scaled damaged wrecks. Temporary advance/hold/backpedal orders deliberately omit reactive dash; dedicated boost, pilots and three heavy loadouts remain next. Standard mechs, Siege Colossus, campaign rosters, saves and existing embedded art unchanged. Owner accepted standard mech weapon variety. Source-isolated loadout and gait checks and inline script compilation passed; embedded image URIs unchanged. Chassis plate styling and stats provisional; no browser visual inspection, native CI, device performance or Pages deployment verified.
 - [ ] 3.5e Heavy mech movement, boost, commitment and pilot behavior.
 - [ ] 3.5f Three heavy loadouts and warnings.
 - [ ] 3.5g Individual and mixed mech Proving Ground tests, normal/weaponless, spacing, counterplay and owner review.
