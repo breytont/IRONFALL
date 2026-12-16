@@ -15,7 +15,7 @@ LAUNCH_REV = re.search(r'name="rev" value="([^"]+)"', SETUP).group(1)
 ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
 assert SOURCE.count(ANCHOR) == 1
 HTML = SOURCE.replace(ANCHOR, """});
-window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,squadLeaders:enemies.filter(e=>e.id==='leader'&&e.squad?.commander===e).length,squadRockets:enemies.filter(e=>e.id==='rocketInf'&&e.squad).length,squadCount:new Set(enemies.filter(e=>e.squad).map(e=>e.squad)).size,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,heavyMechs:enemies.filter(e=>heavyMech135(e)&&e.r===37&&e.maxhp===720).length,loadouts:enemies.map(e=>e.loadout134).filter(Boolean).sort(),props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
+window.__provingTest={stats:()=>({heavyArtReady:RASTER10.ready('heavyHostile_body','heavyHostile_legL','heavyHostile_legR'),heavyArtDraws:RASTER10.counts.heavyHostile_body||0,state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,squadLeaders:enemies.filter(e=>e.id==='leader'&&e.squad?.commander===e).length,squadRockets:enemies.filter(e=>e.id==='rocketInf'&&e.squad).length,squadCount:new Set(enemies.filter(e=>e.squad).map(e=>e.squad)).size,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,heavyMechs:enemies.filter(e=>heavyMech135(e)&&e.r===37&&e.maxhp===720).length,loadouts:enemies.map(e=>e.loadout134).filter(Boolean).sort(),props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
 menu();const inspectID=new URLSearchParams(location.search).get('inspect');""")
 
 def run():
@@ -62,6 +62,8 @@ def run():
                 stats=page.evaluate("window.__provingTest.stats()")
                 assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["heavies"]==(2 if enemy=="vtolHeavy" else 0) and stats["heavyTanks"]==(2 if enemy=="tankHeavy" else 0) and stats["mode"]==(mode=="weaponless"),stats
                 assert stats["heavyMechs"]==(2 if enemy=="mechHeavy" else 0),stats
+                if enemy=="mechHeavy":
+                    page.wait_for_function("window.__provingTest.stats().heavyArtReady && window.__provingTest.stats().heavyArtDraws > 0")
                 if enemy.startswith("mech"):
                     expected={"mechAssault":["assault"]*2,"mechSkirmisher":["skirmisher"]*2,"mechHunter":["hunter"]*2,"mechMixed":["assault","hunter","skirmisher"],"mechHeavy":["heavy"]*2}[enemy]
                     assert stats["loadouts"]==expected,stats
