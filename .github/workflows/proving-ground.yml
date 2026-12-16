@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node tests/boss-cycle-142.cjs
+      - run: node tests/boss-components-143.cjs
       - run: node tests/mech-loadouts.cjs
       - run: node tests/mech-locomotion.cjs
       - run: node tests/mech-gait.cjs

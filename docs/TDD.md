@@ -1,3 +1,7 @@
+## Colossus component damage and escorted trial (v0.11.143)
+
+v0.11.143 extends Phase 3.6b/c in the Proving Ground only. Owner accepted v0.11.142 attack patterns for now, noting slow/bland solo combat; additional bosses deferred. Local player projectile/laser impacts and close splash can damage either gun mount (13% max hull durability each) or rear plate (10%); hull damage is still applied once, with +25% raw damage on subsequent rear-plate impacts. Destroyed guns stop firing and disappear behind damaged stubs; destruction of a warned siege gun cancels its shot, one gun halves suppression, and two lost guns force close pressure. Rear breach and local impact effects use bounded existing rendering. Trial movement speed 56→64, last .45 s of recovery allows repositioning; windup remains stationary. Escorted Siege Colossus defaults to six contacts: one boss, standard tank, recon, rocket infantry, autocannon VTOL and stock mech. No new artwork, campaign rosters, saves, baseline hull/armor or other unit changes. Source-isolated tests and inline compilation passed; native browser/Android, CI and Pages verification pending. Next: owner solo component and mixed encounter review; tune movement and counterplay if needed, then 3.7 coordination.
+
 ## Heavy mech weapon packages (v0.11.140)
 
 ## Mixed mech encounter (v0.11.141)
