@@ -1,5 +1,9 @@
 ## v0.11.140 — Heavy mech weapon loadouts
 
+## v0.11.142 — Colossus siege trial
+
+v0.11.142 begins Phase 3.6a in the Proving Ground only. Siege Colossus alternates a fixed-target 1.15 s warned explosive shot (alternating barrels, 390 range, 42 base damage, existing heavy shell collision and friendly fire) with a .72 s warned six-round suppressive fan (16 damage per round), then holds through a 1.50/1.15 s recovery. At or below half hull, two of every three attacks are siege shots and recovery is 18% shorter. Windup requires range, alignment and LOS; stun cancels it. Existing art, base hull/armor, campaign bosses, other units, saves and wave composition unchanged. Source-isolated cycle: 54 assertions at 30/60/120 Hz using mocked mounts/collision; two inline scripts compile and 42 image URIs unchanged. Native browser, physical Android, CI and Pages verification pending. Next: owner attack-pattern review, then 3.6b destructible weapon/armor components, localized damage feedback and counterplay.
+
 ## v0.11.141 — Mixed mech trials
 
 v0.11.141 adds a Proving Ground-only mixed standard/heavy mech encounter, cycling Assault, Juggernaut, Skirmisher, Siege, Hunter and Destroyer in alternating chassis order; selection defaults to at least six, with 1–24 still available. Owner accepted heavy mech art, movement and weapon configurations on 2026-12-16. No AI, damage, art, campaign or save changes. 5 inline scripts compile; 42 embedded image URIs unchanged; Mech loadout assertions: 195. Browser smoke matrix extended for both player modes and three viewport sizes; native browser/device feel, CI and Pages verification remain pending. Next: owner mixed-mech playtest (3.5g), then 3.6 bosses; advanced coordination deferred to 3.7.
