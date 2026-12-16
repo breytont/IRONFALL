@@ -47,5 +47,8 @@ for(const [i,role] of ['heavyJuggernaut','heavySiege','heavyDestroyer'].entries(
 }
 p={x:200,y:0,r:23};beamHits=0;coverHits=0;cover=[{x:90,y:0,r:16}];heavyBeam140({x:0,y:0},0,MECH_LOADOUT134.heavyDestroyer.arms[0]);check(!beamHits&&coverHits===1,'beam blocked by cover');
 cover=[];p.y=90;heavyBeam140({x:0,y:0},0,MECH_LOADOUT134.heavyDestroyer.arms[0]);check(!beamHits,'locked beam can miss');p.y=0;
+const mix=['assault','heavyJuggernaut','skirmisher','heavySiege','hunter','heavyDestroyer'];
+for(let i=0;i<24;i++)check(mechRole134('mechAllMixed',i)===mix[i%6],'all-mech alternating role cycle');
+for(const hz of [30,60,120]){bullets=[];fx=[];beamHits=0;const units=mix.map((loadout134,i)=>{const e={id:'mech',loadout134,x:0,y:0,r:29,a:0,uid:i+1,cd:0};heavyMechInit135(e);return e});check(units.filter(heavyMech135).length===3,'three heavy chassis');for(let i=0;i<hz*8;i++)for(const e of units)mechFire134(e,1/hz);check(units.every(e=>e.arms134?.length===2),'independent mixed mount state');check(bullets.some(b=>b.enemyGuided134)&&bullets.some(b=>b.rocketTrail)&&beamHits>0,'mixed attacks active');}
 return count;`;
 console.log('Mech loadout assertions:',new Function(env+source+checks)());

@@ -29,7 +29,7 @@ def run():
                 (w,h,mode,enemy,label,rockets)
                 for w,h in [(1280,720),(856,384),(390,844)]
                 for mode in ("normal","weaponless")
-                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0),("squadRifle","Rifle squad",0),("squadRocket","Rocket squad",0),("mortar","Mortar crew",0),("mechAssault","Assault mech",0),("mechSkirmisher","Skirmisher mech",0),("mechHunter","Hunter mech",0),("mechMixed","Mixed standard mechs",0),("mechHeavy","Heavy mech",0),("mechJuggernaut","Juggernaut heavy mech",0),("mechSiege","Siege heavy mech",0),("mechDestroyer","Destroyer heavy mech",0),("mechHeavyMixed","Mixed heavy mechs",0)]
+                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0),("squadRifle","Rifle squad",0),("squadRocket","Rocket squad",0),("mortar","Mortar crew",0),("mechAssault","Assault mech",0),("mechSkirmisher","Skirmisher mech",0),("mechHunter","Hunter mech",0),("mechMixed","Mixed standard mechs",0),("mechHeavy","Heavy mech",0),("mechJuggernaut","Juggernaut heavy mech",0),("mechSiege","Siege heavy mech",0),("mechDestroyer","Destroyer heavy mech",0),("mechHeavyMixed","Mixed heavy mechs",0),("mechAllMixed","Mixed standard and heavy mechs",0)]
             ]:
                 context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
                 page=context.new_page()
@@ -47,8 +47,8 @@ def run():
                 page.locator("[name=enemy]").select_option(enemy)
                 is_squad=enemy.startswith("squad")
                 assert page.locator("[name=count]").get_attribute("max")==("4" if is_squad else "24")
-                expected_units=10 if is_squad else 3 if enemy in ("mechMixed","mechHeavyMixed") else 2
-                page.locator("[name=count]").fill("3" if enemy in ("mechMixed","mechHeavyMixed") else "2")
+                expected_units=10 if is_squad else 6 if enemy=="mechAllMixed" else 3 if enemy in ("mechMixed","mechHeavyMixed") else 2
+                page.locator("[name=count]").fill("6" if enemy=="mechAllMixed" else "3" if enemy in ("mechMixed","mechHeavyMixed") else "2")
                 page.locator("[name=chassis]").select_option("scout")
                 page.locator("[name=mode]").select_option(mode)
                 page.get_by_role("button",name="Launch proving ground").click()
@@ -61,11 +61,11 @@ def run():
                 page.wait_for_function(f"window.__provingTest.stats().state==='play' && window.__provingTest.stats().units==={expected_units}")
                 stats=page.evaluate("window.__provingTest.stats()")
                 assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["heavies"]==(2 if enemy=="vtolHeavy" else 0) and stats["heavyTanks"]==(2 if enemy=="tankHeavy" else 0) and stats["mode"]==(mode=="weaponless"),stats
-                assert stats["heavyMechs"]==(expected_units if enemy in ("mechHeavy","mechJuggernaut","mechSiege","mechDestroyer","mechHeavyMixed") else 0),stats
-                if enemy in ("mechHeavy","mechJuggernaut","mechSiege","mechDestroyer","mechHeavyMixed"):
+                assert stats["heavyMechs"]==(3 if enemy=="mechAllMixed" else expected_units if enemy in ("mechHeavy","mechJuggernaut","mechSiege","mechDestroyer","mechHeavyMixed") else 0),stats
+                if enemy in ("mechHeavy","mechJuggernaut","mechSiege","mechDestroyer","mechHeavyMixed","mechAllMixed"):
                     page.wait_for_function("window.__provingTest.stats().heavyArtReady && window.__provingTest.stats().heavyArtDraws > 0")
                 if enemy.startswith("mech"):
-                    expected={"mechAssault":["assault"]*2,"mechSkirmisher":["skirmisher"]*2,"mechHunter":["hunter"]*2,"mechMixed":["assault","hunter","skirmisher"],"mechHeavy":["heavy"]*2,"mechJuggernaut":["heavyJuggernaut"]*2,"mechSiege":["heavySiege"]*2,"mechDestroyer":["heavyDestroyer"]*2,"mechHeavyMixed":["heavyDestroyer","heavyJuggernaut","heavySiege"]}[enemy]
+                    expected={"mechAssault":["assault"]*2,"mechSkirmisher":["skirmisher"]*2,"mechHunter":["hunter"]*2,"mechMixed":["assault","hunter","skirmisher"],"mechHeavy":["heavy"]*2,"mechJuggernaut":["heavyJuggernaut"]*2,"mechSiege":["heavySiege"]*2,"mechDestroyer":["heavyDestroyer"]*2,"mechHeavyMixed":["heavyDestroyer","heavyJuggernaut","heavySiege"],"mechAllMixed":["assault","heavyDestroyer","heavyJuggernaut","heavySiege","hunter","skirmisher"]}[enemy]
                     assert stats["loadouts"]==expected,stats
                 if is_squad:
                     assert stats["squadLeaders"]==2 and stats["squadCount"]==2 and stats["squadRockets"]==(2 if enemy=="squadRocket" else 0),stats
