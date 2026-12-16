@@ -1,5 +1,7 @@
 # IRONFALL — current handoff
 
+**2026-12-16 overhead leg correction:** v0.11.137 replaces the rejected front-view heavy hostile leg with an independent overhead 96×43 alpha WebP, hip left and three-toed foot right (+X). Right leg mirrors Y only. Native aspect retained; stance centers widened 17 to 18.5 for broader feet. Existing torso bytes, weapon mounts, gait, AI, stats and other image URIs unchanged. Shared live/wreck renderer; heavy wreck options added to Asset Lab. Both inline scripts compile. Browser, Pages and owner visual review pending. Next: verify heavy chassis in Proving Ground; do not advance 3.5e until accepted.
+
 **2026-12-16 heavy mech art candidate:** v0.11.136 on `art/heavy-mech-136`. Recreated independent torso from visually retrieved approved reference because original raw PNG export denied. Archived overhead leg candidate reused with Y mirror, true native aspect ratios, independent heavy sprite keys in combat/Asset Lab/wrecks. Next: browser CI, real assembled live review and owner acceptance; do not advance 3.5e until accepted. Main remains v0.11.135 until validation/merge/Pages. See `assets/heavy-mech-136.json`. Original high-resolution replacement remains in originating chat; optimized runtime bytes archived.
 
 **Last updated:** 2026-12-15  
