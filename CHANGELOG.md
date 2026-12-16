@@ -1,5 +1,10 @@
 ## v0.11.140 — Heavy mech weapon loadouts
 
+## v0.11.141 — Mixed mech trials
+
+v0.11.141 adds a Proving Ground-only mixed standard/heavy mech encounter, cycling Assault, Juggernaut, Skirmisher, Siege, Hunter and Destroyer in alternating chassis order; selection defaults to at least six, with 1–24 still available. Owner accepted heavy mech art, movement and weapon configurations on 2026-12-16. No AI, damage, art, campaign or save changes. 5 inline scripts compile; 42 embedded image URIs unchanged; Mech loadout assertions: 195. Browser smoke matrix extended for both player modes and three viewport sizes; native browser/device feel, CI and Pages verification remain pending. Next: owner mixed-mech playtest (3.5g), then 3.6 bosses; advanced coordination deferred to 3.7.
+
+
 Follow-up validation: 22,869 gait, 600 locomotion and 10,703 vehicle tactics assertions passed source-isolated. Both pre-existing locomotion/tactics harnesses omitted heavyMech135; now extract the real production helper. Initial native tank/VTOL workflows failed at that missing helper after their dedicated shell/flight checks passed. Full CI/Pages remain pending.
 
 v0.11.140 adds Proving Ground-only Juggernaut (six-shot rotary-pattern bursts + cannon), Siege (warned explosive heavy cannon + guided missile), Destroyer (fixed-heading 1.05 s warned laser + four weaving rockets), and mixed heavy contacts. Existing weapon sprites and arm hardpoints reused; distinct rotary art and true shoulder mount provisional. Charge/recovery holds movement, beam can miss or be blocked by cover, boost/stun cancels charge; shared hostile red-orange warnings and explosive splash friendly fire retained. Heavy chassis art, gait, motor and boost constants, base stats, standard/stock packages, campaign and saves unchanged. Variant range tendencies and damage provisional. Owner accepted v0.11.139 movement. Mech loadout assertions: 162. 4 game scripts compiled; 42 embedded image URIs unchanged. Browser/Android, CI and Pages verification pending. Next: 3.5g mixed mech acceptance, then bosses.
