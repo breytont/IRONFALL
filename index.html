@@ -1693,7 +1693,7 @@ function vehOrder(e,b,d,a,dt){
  if(e.id==='tank')return e.heavyTank122?heavyTankOrder122(e,b,d,a):tankOrder121(e,b,d,a);
  const t=e.veh63||(e.veh63={next:-Infinity}),side=e.flank||1;
  if(t.mode===undefined){t.mode='approach';t.next=-Infinity;t.dashReady=elapsed+2.3+(e.uid%7)*.4;t.cycle=0}
- if(bossTrial142(e)){const q=bossState142(e);if(q.mode==='windup'||q.mode==='recover')return {h:e.body??a,v:0,mode:'siege'};}
+ if(e.id==='boss'&&(e.boss142?.mode==='windup'||e.boss142?.mode==='recover'))return {h:e.body??a,v:0,mode:'siege'};
   if(heavyMech135(e))return heavyOrder139(e,b,d,a,t,dt);
  if(e.id==='mech')mechPilotOrder133(e,b,d,a,t);
  else if(elapsed>=t.next){
