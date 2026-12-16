@@ -15,7 +15,7 @@ LAUNCH_REV = re.search(r'name="rev" value="([^"]+)"', SETUP).group(1)
 ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
 assert SOURCE.count(ANCHOR) == 1
 HTML = SOURCE.replace(ANCHOR, """});
-window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,squadLeaders:enemies.filter(e=>e.id==='leader'&&e.squad?.commander===e).length,squadRockets:enemies.filter(e=>e.id==='rocketInf'&&e.squad).length,squadCount:new Set(enemies.filter(e=>e.squad).map(e=>e.squad)).size,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,loadouts:enemies.map(e=>e.loadout134).filter(Boolean).sort(),props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
+window.__provingTest={stats:()=>({state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:enemies.length,squadLeaders:enemies.filter(e=>e.id==='leader'&&e.squad?.commander===e).length,squadRockets:enemies.filter(e=>e.id==='rocketInf'&&e.squad).length,squadCount:new Set(enemies.filter(e=>e.squad).map(e=>e.squad)).size,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,heavyMechs:enemies.filter(e=>heavyMech135(e)&&e.r===37&&e.maxhp===720).length,loadouts:enemies.map(e=>e.loadout134).filter(Boolean).sort(),props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
 menu();const inspectID=new URLSearchParams(location.search).get('inspect');""")
 
 def run():
@@ -29,7 +29,7 @@ def run():
                 (w,h,mode,enemy,label,rockets)
                 for w,h in [(1280,720),(856,384),(390,844)]
                 for mode in ("normal","weaponless")
-                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0),("squadRifle","Rifle squad",0),("squadRocket","Rocket squad",0),("mortar","Mortar crew",0),("mechAssault","Assault mech",0),("mechSkirmisher","Skirmisher mech",0),("mechHunter","Hunter mech",0),("mechMixed","Mixed standard mechs",0)]
+                for enemy,label,rockets in [("vtol","Autocannon",0),("vtolRocket","Rocket VTOL",2),("vtolMixed","Mixed VTOLs",1),("vtolHeavy","Heavy multirole VTOL",0),("light","Light vehicle",0),("apc","Infantry carrier",0),("tank","Tank",0),("tankHeavy","Heavy tank",0),("squadRifle","Rifle squad",0),("squadRocket","Rocket squad",0),("mortar","Mortar crew",0),("mechAssault","Assault mech",0),("mechSkirmisher","Skirmisher mech",0),("mechHunter","Hunter mech",0),("mechMixed","Mixed standard mechs",0),("mechHeavy","Heavy mech",0)]
             ]:
                 context=browser.new_context(viewport={"width":w,"height":h},has_touch=w<1000,is_mobile=w<1000)
                 page=context.new_page()
@@ -61,8 +61,9 @@ def run():
                 page.wait_for_function(f"window.__provingTest.stats().state==='play' && window.__provingTest.stats().units==={expected_units}")
                 stats=page.evaluate("window.__provingTest.stats()")
                 assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["heavies"]==(2 if enemy=="vtolHeavy" else 0) and stats["heavyTanks"]==(2 if enemy=="tankHeavy" else 0) and stats["mode"]==(mode=="weaponless"),stats
+                assert stats["heavyMechs"]==(2 if enemy=="mechHeavy" else 0),stats
                 if enemy.startswith("mech"):
-                    expected={"mechAssault":["assault"]*2,"mechSkirmisher":["skirmisher"]*2,"mechHunter":["hunter"]*2,"mechMixed":["assault","hunter","skirmisher"]}[enemy]
+                    expected={"mechAssault":["assault"]*2,"mechSkirmisher":["skirmisher"]*2,"mechHunter":["hunter"]*2,"mechMixed":["assault","hunter","skirmisher"],"mechHeavy":["heavy"]*2}[enemy]
                     assert stats["loadouts"]==expected,stats
                 if is_squad:
                     assert stats["squadLeaders"]==2 and stats["squadCount"]==2 and stats["squadRockets"]==(2 if enemy=="squadRocket" else 0),stats

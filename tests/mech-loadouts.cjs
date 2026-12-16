@@ -1,7 +1,7 @@
 // Run: node tests/mech-loadouts.cjs
 const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-const source=html.slice(html.indexOf('const MECH_LOADOUT134='),html.indexOf('function mouseWorld()'));
+const source=html.slice(html.indexOf('const MECH_HEAVY135='),html.indexOf('function mouseWorld()'));
 const env=`const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a)),withinArc=(a,h,half)=>Math.abs(wrapAngle(a-h))<=half+1e-8,limitAim=(a,h,half)=>h+clamp(wrapAngle(a-h),-half,half),turnToward=(a,b,t)=>a+clamp(wrapAngle(b-a),-t,t),ARM_ARC=75*Math.PI/180,rand=(a,b)=>(a+b)/2,encounter65Rate=()=>1;
 const mountPose=(x,y,h,side,forward,scale,mountR,half)=>({x:x+Math.cos(h)*forward-Math.sin(h)*side,y:y+Math.sin(h)*forward+Math.cos(h)*side,heading:h,scale,mountR,half});
 const muzzlePoint=(q,id,a)=>({x:q.x+Math.cos(a)*20,y:q.y+Math.sin(a)*20});
@@ -10,6 +10,9 @@ const infTacLOS=()=>clear,vehicleAimReady98=()=>aligned;`;
 const checks=`
 let count=0;function check(x,m){count++;if(!x)throw Error(m)}
 check(mechRole134('mech')===null,'stock remains stock');
+check(mechRole134('mechHeavy')==='heavy','heavy role mapping');
+const heavy={id:'mech',loadout134:'heavy'};heavyMechInit135(heavy);check(heavy.r===37&&heavy.hp===720&&heavy.maxhp===720,'heavy chassis stats');
+const stock={id:'mech',r:29,hp:430};heavyMechInit135(stock);check(stock.r===29&&stock.hp===430,'stock stats unchanged');
 check(['assault','skirmisher','hunter'].every((v,i)=>mechRole134('mechMixed',i)===v),'mixed role cycle');
 for(const loadout134 of Object.keys(MECH_LOADOUT134)){
  for(const hz of [30,60,120]){
