@@ -1,0 +1,33 @@
+{
+  "status": "candidate / not deployed",
+  "projection": "orthographic top-down",
+  "forward": "+X",
+  "sourceDimensions": [
+    1726,
+    574
+  ],
+  "runtimeDimensions": [
+    96,
+    32
+  ],
+  "hipAnchor": [
+    0.2,
+    0.5
+  ],
+  "parts": {
+    "left": {
+      "mime": "image/webp",
+      "base64": "UklGRvgHAABXRUJQVlA4WAoAAAAQAAAAXwAAHwAAQUxQSCcEAAABBgrbtpfBnhSzbdu2bdu2bdu2bdu2+Vnz9plrkqbPcazJ83TvL7ifiHAYAG3bQJKuDISw6xsykzAzyEuOBWB6jgqWi17zUf/nLz98i6VmzKNqprv1wfsfeFCXNIVcSFYW6BnkRufceMNVjjvhovc++FCHU8zqz29fPsGgfJUiDpzNYLGddtxp5/2wL/bbZ/9V5p41sqQnviixY98xxNHBA9CGADw3y630r63UjafLJl/kb2I5btSHl286jQGkLQeyloy3E5ndAjUOta0UAOqWAarq7b904uDgIyV+7C8jqRUWfa9aR3X/9uhuM0k9YHqdJWHBQY23WgflmciweloviqENwQvSvK0cAcP3KidWjSKQ5TBzL7bIdHmpmUH0acYz7qLaBwA1wO4J6NQ+EYKqVxXKjoR6O56eSftbADhivKv/6tW7F84xKMqJZv2eIN4XAk6JoUGVt5YT58JnO+oOwFZTG8w4z0kU4oYBL89sgOXp37jRHQ6AKmw4vcX/JWJ+t8/N/4yj1lzvAEygF5bfbvMzas9fj3RP4OgoBoG/h/Q4ZwEQgMZxckANAaxi8KdHcHTXFH3IcYDKBNIUuMp6TSQnxVsHRikUgOiQpa0y5hTwvjLqwXouMxEHaIfQIMFOpjf5wAUhDQjYMmXlgLAnnzr5Dl/3O6I9MNWnTRA+JnLYxMsNAJB6I93M0x+9EyjAdkG0XqF806SywUIhDC2Pn1twnkLyQ8GfDIAvGrIBHSpWT31A2v2OHRoFyGezSiALj9A3BauQ19pVifwWctwV8QEMWIPlAQo+qtppAmLzJAn01K93l3mJEYru3QKbsi7ZS6uEx+urtONO+sBknAOEa4HUeEkcGE+4ecP894FR7ZW1QpUBvIMq14cYsZjUI85CqDLYqYWcajFggCN2Uk3z4CMxqQNshrk6Pb5fiZ230WEGc5VVxQT6eoPdvx/5L7nKpqbCNX03WXed04Jj5jP2m7S1jq7jwY0m3i/gp9kNylkXfpmAxsfCfO3XNMCS5Ku2YSx42nBFOm9zA5ip29HXt91y7WUXnjZL/J+cbXLMvf9S5WChjd3GTFQgP4oQeLMUYONp6cpe5Jkscum0FRzom2m4NWWG3ABY4SOKOHpTU0aCVju6alz6g/wY21zZq/FpMMT/4vDj3GbismWWXFqUaopt99p9lx11IVOk66StqhB5mb5nY1rRdT+Ti4agbaUB0Xna3HT87ustMZnpsvTNZQHFxGbTCcl6EbDc0Gq7R2Gbres2KkoCj03bwZM5vSVbsWKDz7/94ckXKGbtPIC4kGFbGRykoVH68ua3X3/jrTdfe13f0DdPMhO1C/fM9BSTGtfccKON7/n9V4o5qtfzF+01l8lhVlh7zdXXmlEyx/Qw8yxdp2La6Td+steHtx6x4XwTR10DAFZQOCCqAwAA0A8AnQEqYAAgAD51MJNGJKMhoTAVXqiQDollAMAFqvbO3bNKH/CvwPrAWjZu8t7gnPC8MqaAdQvbACgGAJ3l1mk1h0XEOff1OPnfOd5mTYqgG99FrfgselGVt0uwToLwLnsMOAh9AkwRqzYz6uNSHmIs0jJ1PXqbTQVrOq1Wl1bQUWhVyuQAAP76DjUCq7V8uU3xXO1LGqVs4i/fE+j9i3h+ifuEvKPdgWPdTgSIJD0qj5Hn8GQ5YsYkfbZ4UypgVauF+YSJI0NmQHbDzTskeEivXD/Q/TtPbcbAHSn/ZdQzM9x3mhwKXVOPjJt0JBT+ldr8HyNiybrhrxh6+Fa3m343OOrcEFlVYN/uwmSPv/TJlEhGgvCSWtCcntLm+enqo9B5r9xrPnFLeGrALhVPir/i5W3RFsguTAA8jxGUpKwVv09dqCo6d25PzgAlocfh9l3xNH84dOl/JtDMX0Tm1TwYH193AAWogAHSudnm/7m91hyi9ooxRH29fUvEzCNS4M+rJiBz8swhGf9//ce8QGmXUsLoIlM2jFsoodWyWjyrfQicp3oWX1CTiAT2N7lUa7YRGdSvkQmYjZacecUZVMH95H9ETjhF4srNu6pR95mkhajxOuWuvhUPkFvHqoV3+VdqgFY94MqZ7lHrDM25MwvbborzHmrWyRHnwynx77jjB9I4428xsJLWLecCGW6KXDThiSds/5bKheJshpsjSFaTMoXu3GIBNm5f02rEouEAGSOyclx9riYotlsvs8XOihvNv/gqBr8G1NCCbegenIcWciPM1+jAuKjEMdjHfdPkIyyvcaBgS8hm21Wv2ci4UPCx3o7LT335nc+ZVkFp6yuPaieTD3H3hMO5YgoRSDBJzQ7s2cmYr9gNRS6l0q9FfTNA5hTVNoISCun1OdpgRIvwDR8LdUD0nOJu1PjQBdJFhDrFvlBEretg9KUV9XyQtpLO/6hKT+qXbb11v/uCNHo7I2vI5KkmBZQoRROMnkynTPa+U4jleNR4X2c7C2RrgCQsu+ahUcNKTDE4G3JSzsg9bA3NPoChRMcRI1b70vVj8wP1zgDTeqOsE6klpPQzB3j8HVwwJf+MRBlJ+CGmO6tTtfGl90Xo8FyO2sFbyc8aV+qo6Qibcc7cuw7K//lRdP/f4ULiSx1T8iPG7aXvLPuQrhNOL/PF8iE8+6U8Y2owULSI2h9xTIsOA+humsCebkUVysF3epnVzYfAnPwoMcxYCKqSqLvcuAA="
+    },
+    "right": {
+      "derive": "left",
+      "transform": "mirror across horizontal axis (flip Y), not flip X"
+    }
+  },
+  "torso": {
+    "status": "previously approved; not replaced",
+    "source": "Top-Down Armored Mech Chassis.png",
+    "blocker": "Library original not materializable in this session; do not substitute a different torso."
+  },
+  "integration": "Review native aspect ratio (3:1) and hip position at actual scale before changing renderer. No gameplay changes. Preserve existing arm mounts and gait. Do not merge until full assembly is visually validated."
+}
