@@ -1,3 +1,7 @@
+## v0.11.138 — Heavy mech torso proportions
+
+v0.11.138 increases only the heavy hostile torso render dimensions from 30×50 to 33×55 (+10%, native aspect preserved). Owner accepted the v0.11.137 overhead legs; leg sprites, geometry, gait, all image bytes, weapon mounts, stats and AI remain unchanged. Combat, Asset Lab and wrecks share the updated torso geometry. Proving Ground cache revision bumped. Inline scripts compile; final owner visual review, browser/device tests and publication pending. Next: 3.5e heavy movement, boost and pilot behavior after proportion review.
+
 ## v0.11.137 — Heavy mech overhead legs
 
 v0.11.137 replaces the rejected front-view heavy hostile leg with an independent overhead 96×43 alpha WebP, hip left and three-toed foot right (+X). Right leg mirrors Y only. Native aspect retained; stance centers widened 17 to 18.5 for broader feet. Existing torso bytes, weapon mounts, gait, AI, stats and other image URIs unchanged. Shared live/wreck renderer; heavy wreck options added to Asset Lab. Both inline scripts compile. Browser, Pages and owner visual review pending.

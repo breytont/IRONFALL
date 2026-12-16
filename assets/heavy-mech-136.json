@@ -1,5 +1,5 @@
 {
-  "status": "Overhead leg replacement candidate; owner in-game review pending",
+  "status": "Overhead legs owner accepted; +10% torso geometry candidate",
   "projection": "orthographic top-down",
   "forward": "+X",
   "source": "Recreated approved torso reference; original source could be viewed but not exported; generated replacement has true alpha",
@@ -28,8 +28,8 @@
   },
   "runtime": {
     "body": [
-      30,
-      50
+      33,
+      55
     ],
     "leg": [
       43.5,
