@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const slice=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);if(i<0||j<i)throw Error(a);return html.slice(i,j)};
-const source=[slice('function smoothRoadPoints(','let battlefieldDistricts='),slice('function preferredBattlefieldSite(','function objectiveSite('),slice('function ingressPorts(','function ingressGeometry(')].join('\n');
+const source=['const completedSites=[];',html.split('\n').find(l=>l.startsWith('function objectiveSiteAvailable(')),slice('function smoothRoadPoints(','let battlefieldDistricts='),slice('function preferredBattlefieldSite(','function objectiveSite('),slice('function ingressPorts(','function ingressGeometry(')].join('\n');
 const cases=`
 let checks=0,worlds=0,sites=0;const ok=(v,m)=>{checks++;if(!v)throw Error(m)};
 const maps=['forest','desert','city','coast','industrial','fort'],counts={},initial={};

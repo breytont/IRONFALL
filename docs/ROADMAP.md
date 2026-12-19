@@ -236,8 +236,11 @@ Pilot tendencies: aggressive, evasive, methodical and defensive; stable per unit
 - [x] 3.6a Colossus attack cycle and phase change (owner accepted for now; solo pace noted).
 
 **3.6b/c checkpoint (2026-12-16):** v0.11.143 extends Phase 3.6b/c in the Proving Ground only. Owner accepted v0.11.142 attack patterns for now, noting slow/bland solo combat; additional bosses deferred. Local player projectile/laser impacts and close splash can damage either gun mount (13% max hull durability each) or rear plate (10%); hull damage is still applied once, with +25% raw damage on subsequent rear-plate impacts. Destroyed guns stop firing and disappear behind damaged stubs; destruction of a warned siege gun cancels its shot, one gun halves suppression, and two lost guns force close pressure. Rear breach and local impact effects use bounded existing rendering. Trial movement speed 56→64, last .45 s of recovery allows repositioning; windup remains stationary. Escorted Siege Colossus defaults to six contacts: one boss, standard tank, recon, rocket infantry, autocannon VTOL and stock mech. No new artwork, campaign rosters, saves, baseline hull/armor or other unit changes. Source-isolated tests and inline compilation passed; native browser/Android, CI and Pages verification pending. Next: owner solo component and mixed encounter review; tune movement and counterplay if needed, then 3.7 coordination.
-- [ ] 3.6b Destructible components and readable weak points (implemented; owner review pending).
-- [ ] 3.6c Boss movement personality, silhouette/art review and integrated encounter acceptance (movement/escorted trial implemented; owner review pending).
+- [x] 3.6b Independent gun and rear armor damage.
+- [x] 3.6c Movement, silhouette changes and escorted encounter implementation.
+- [x] 3.6d Resolve center-mass targeting and external barrel collision, show damage progression, verify actual player fire in both trials and give the disarmed boss a warned rush (v0.11.144).
+
+Owner feedback on the revised encounter is still open. Engineering continues with 3.7. Keep campaign integration in 3.8.
 
 Then 3.6 bosses, 3.7 coordination, 3.8 campaign wave integration and 3.9 integrated balancing. Do not add new variants to normal campaign rosters before wave composition. Owner approval is for design direction, not final stats or artwork.
 
