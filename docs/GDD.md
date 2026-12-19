@@ -1,3 +1,7 @@
+## Siege Colossus counterplay (Proving Ground, 3.6)
+
+In the Proving Ground, auto-aim targets the warned siege gun or a nearby surviving gun, and aims at the rear plate from behind. Manual fire can hit the barrels beyond the hull. Scorch marks, smoke, local explosions and missing barrels show damage. Disarming the Colossus triggers a straight charge with a marked path and recovery window. Campaign integration remains scheduled for 3.8. Breaking the warned gun interrupts its shot. One gun fires half the suppression fan. Subsequent hits on a breached rear plate gain 25% raw damage. Sidestep the charge, then attack the exposed rear during recovery.
+
 # IRONFALL — Game Design Document
 
 **Status:** Living design reference; reconciled with v0.10.7 on 2026-12-02.  

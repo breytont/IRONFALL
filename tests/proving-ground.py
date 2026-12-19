@@ -61,7 +61,7 @@ def run():
                 page.wait_for_function(f"window.__provingTest.stats().state==='play' && window.__provingTest.stats().units==={expected_units}")
                 stats=page.evaluate("window.__provingTest.stats()")
                 assert stats["wave"]==1 and stats["props"]==0 and stats["enemy"]==enemy and stats["rockets"]==rockets and stats["heavies"]==(2 if enemy=="vtolHeavy" else 0) and stats["heavyTanks"]==(2 if enemy=="tankHeavy" else 0) and stats["mode"]==(mode=="weaponless"),stats
-                assert stats["heavyMechs"]==(3 if enemy in ("mechAllMixed","bossEscort") else expected_units if enemy in ("mechHeavy","mechJuggernaut","mechSiege","mechDestroyer","mechHeavyMixed") else 0),stats
+                assert stats["heavyMechs"]==(3 if enemy=="mechAllMixed" else expected_units if enemy in ("mechHeavy","mechJuggernaut","mechSiege","mechDestroyer","mechHeavyMixed") else 0),stats
                 if enemy in ("mechHeavy","mechJuggernaut","mechSiege","mechDestroyer","mechHeavyMixed","mechAllMixed"):
                     page.wait_for_function("window.__provingTest.stats().heavyArtReady && window.__provingTest.stats().heavyArtDraws > 0")
                 if enemy.startswith("mech"):
