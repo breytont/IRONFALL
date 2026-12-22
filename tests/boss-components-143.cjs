@@ -5,7 +5,7 @@ const source=html.slice(html.indexOf('// Phase 3.6a: Colossus'),html.indexOf('fu
 let checks=0;const check=(q,m)=>{checks++;assert.ok(q,m)};
 new Function('check',source+`
 let proving112=true,elapsed=0,wave=1,bullets=[],fx=[],p={x:300,y:0};
-const vehSteer=(e,a)=>a,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),vehicleAimReady98=()=>true,infTacLOS=()=>true,PENETRATION={boss:.65};
+const optionalFxRoom=()=>4,emitPooledFx=()=>{},vehSteer=(e,a)=>a,clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),vehicleAimReady98=()=>true,infTacLOS=()=>true,PENETRATION={boss:.65};
 const enemyMechMounts=e=>[-1,1].map(y=>({x:e.x-Math.sin(e.a)*y*43,y:e.y+Math.cos(e.a)*y*43,aim:0,weapon:'heavy'})),muzzlePoint=q=>q,blastVisual=()=>{},launchTankShell110=(o,a,damage,uid)=>{const b={...o,a,damage,uid,speed:370};bullets.push(b);return b};
 for(const hz of [30,60,120]){
  const e={id:'boss',x:0,y:0,a:0,r:47,hp:1650,maxhp:1650,cd:0,uid:1};elapsed=0;bullets=[];fx=[];

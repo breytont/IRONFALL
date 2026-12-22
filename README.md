@@ -2,9 +2,9 @@
 
 Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.144 (Colossus Breakpoints)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.144)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.144)**
+**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.145 (Colossus Damage)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.145)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.145)**
 
-Current update: v0.11.144. In the Proving Ground, auto-aim targets the warned siege gun or a nearby surviving gun, and aims at the rear plate from behind. Manual fire can hit the barrels beyond the hull. Scorch marks, smoke, local explosions and missing barrels show damage. Disarming the Colossus triggers a straight charge with a marked path and recovery window. Campaign integration remains scheduled for 3.8.
+Current update: v0.11.145 replaces the Colossus damage markers with scorched twin rails, broken mounts, cracked rear armor and exposed reactor coils. Smoke and short spark bursts accompany the damage. The solo and escorted Proving Ground trials retain the same attacks, targeting, component health and charge timing. [Compare damage states](docs/art/colossus-preview-145.png).
 
 Previous update: v0.11.141 adds a Proving Ground-only mixed standard/heavy mech encounter, cycling Assault, Juggernaut, Skirmisher, Siege, Hunter and Destroyer in alternating chassis order; selection defaults to at least six, with 1–24 still available. Owner accepted heavy mech art, movement and weapon configurations on 2026-12-16. No AI, damage, art, campaign or save changes. 5 inline scripts compile; 42 embedded image URIs unchanged; Mech loadout assertions: 195. Browser smoke matrix extended for both player modes and three viewport sizes; native browser/device feel, CI and Pages verification remain pending. Next: owner mixed-mech playtest (3.5g), then 3.6 bosses; advanced coordination deferred to 3.7.
 
