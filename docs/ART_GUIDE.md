@@ -291,3 +291,16 @@ Source-derived hull and turret breach artwork preserves the approved 72×42 and 
 ## v0.11.114 — provisional rocket VTOL
 
 Generated independent orthographic airframe with empty ducts, nose +X, shared approved counter-rotating rotor; 72×72 alpha WebP in `assets/rocket-vtol-114.json` and embedded runtime. Original 1264×1244 transparent PNG retained in originating conversation; not committed. Runtime square 2.85r, rotor centers ±.30 size and pod tips +.37/±.18 size. Same renderer for flight and provisional darkened wreck; dedicated destroyed/crushed art and live rendered approval outstanding. Existing autocannon art untouched.
+
+## Colossus damage components (v0.11.145)
+
+[Source atlas](art/colossus-damage-145.png) and [renderer comparison](art/colossus-preview-145.png). All four components have transparent margins and face +X. The original 1254 × 1254 PNG stays out of the runtime. Embedded WebPs use the following source rectangles and local draw boxes, expressed as x, y, width, height.
+
+| Key | Source rectangle | WebP | Local draw box |
+| --- | --- | --- | --- |
+| boss145_gun | 14,190,810,254 | 320 × 100 | −9,−7.65,49,15.31 |
+| boss145_stub | 851,153,378,322 | 144 × 123 | −9,−8.54,20,17.08 |
+| boss145_plate | 111,647,404,580 | 112 × 161 | centered at −0.59r,0 at 20 × 28.75 |
+| boss145_core | 738,647,404,580 | 112 × 161 | same as plate |
+
+Both guns inherit the production mount at ±0.92r, scale 1.55, with the live muzzle at +40 local units. The rear plate rotates with the torso. Run PREVIEW=docs/art/colossus-preview-145.png python tests/colossus-art.py with Playwright Chromium to regenerate the comparison.

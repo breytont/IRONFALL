@@ -1,3 +1,7 @@
+## v0.11.145 — Colossus damage sprites
+
+v0.11.145 replaces the Colossus damage markers with scorched twin rails, broken mounts, cracked rear armor and exposed reactor coils. Smoke and short spark bursts accompany the damage. The solo and escorted Proving Ground trials retain the same attacks, targeting, component health and charge timing.
+
 ## v0.11.144 — Colossus Breakpoints
 
 In the Proving Ground, auto-aim targets the warned siege gun or a nearby surviving gun, and aims at the rear plate from behind. Manual fire can hit the barrels beyond the hull. Scorch marks, smoke, local explosions and missing barrels show damage. Disarming the Colossus triggers a straight charge with a marked path and recovery window. Campaign integration remains scheduled for 3.8.

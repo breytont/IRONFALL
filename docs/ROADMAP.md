@@ -145,27 +145,58 @@ Finish and playtest each individual role before advanced coordination; basic spa
 
 **Revised next atomic task:** P3.A simple Enemy Proving Ground, followed by autocannon VTOL strafing, rocket VTOL art/behavior, owner playtest/refinement, heavy multirole VTOL art/behavior, individual ground enemy refinement and combined-arms validation. This addendum takes precedence over earlier next-task notes; no implementation or playable version change is implied.
 
-## Phase 4 — Campaign and missions (v0.13)
+## Current sequence after the individual enemy trials
+
+This December 2026 revision supersedes earlier next-task notes. The owner accepted the 3.6d fight and asked for sprite damage feedback. Keep additional bosses deferred until coordination and wave composition have been evaluated.
+
+- [x] 3.6e Replace procedural component marks with independent damaged guns, severed mounts, cracked plating and exposed coils. Preserve combat behavior. See the [renderer comparison](art/colossus-preview-145.png). Owner visual review remains open.
+
+### 3.7 — Combined-arms coordination
+
+Test each step in Normal and Weaponless modes. Keep the campaign's existing support behavior until its replacement is validated. Preserve the ability to bait friendly fire.
+
+- [ ] **3.7a Foundations.** Share sightings locally with a delay. Assign targets, firing windows and positions. Test loss of contact and staggered reactions before applying this to formations.
+- [ ] **3.7b Aircraft.** Stagger attack runs from different angles. Let rocket wings deny space, autocannons exploit openings and heavy VTOLs sustain pressure. Check for overlapping attack warnings.
+- [ ] **3.7c Infantry.** Have leaders direct advances, riflemen cover moves, rocket teams hold firing lanes, observers shelter behind allies and threatened mortar crews relocate. Losing a leader should disrupt coordination.
+- [ ] **3.7d Armor.** Recon flanks, carriers unload under cover, tanks hold lanes and heavy tanks anchor formations. Test spacing and withdrawals under fire.
+- [ ] **3.7e Mechs.** Coordinate assault pressure, skirmisher flanks, hunter standoff and heavy anchors using complementary loadouts.
+- [ ] **3.7f Mixed trials.** Add Proving Ground presets for mechanized infantry, armored columns, air assaults, fire support teams, mech lances, combined forces and a coordinated Colossus battlegroup.
+- [ ] **3.7g Counterplay.** Verify that killing support units disrupts attacks, baiting allied shells works and overlapping warnings allow an escape. Check dense encounters on desktop and Android.
+
+### 3.8 and 3.9 — Campaign and balance
+
+- [ ] **3.8 Wave composition.** Introduce approved variants and the new Colossus in purposeful campaign encounters. Stage formations, reinforcement timing, boss escorts and route variety across the twelve waves.
+- [ ] **3.9 Integrated balance.** Run complete campaigns with fresh and advanced saves. Compare chassis, weapon matchups, durability, damage, scrap income and upgrade pacing. Profile dense desktop and mobile fights.
+
+## Phase 4 — Interface overhaul
+
+- [ ] Build on the unified refit. Review hangar and deployment flow, experimental upgrade discovery, combat HUD visibility, touch controls and small-screen layouts. Validate keyboard and pointer use alongside touch.
+
+## Phase 5 — Research overhaul
+
+- [ ] Review unlock pacing, research choices and how requirements are communicated. Preserve saves, verify migrations and test progression on fresh and established profiles.
+
+## Later work — Campaign and missions (formerly Phase 4)
 
 - [ ] Expand optional objectives and tactical rewards: radar intelligence/communications disruption, supply gear/repair, depot affecting future reinforcements, extraction defense, military wreckage/research, friendly installation support. Candidate effects only; preserve existing objectives until a replacement is validated.
 - [ ] Distinct environment tactics: urban cover/ambush, desert range, industrial chokepoints and hazards, forest concealment, coastal approaches, fortified layered defense.
 - [ ] Meaningful branching routes with previewable risks/rewards, alternative mission conditions, deployment/extraction sequences and pacing. Avoid turning the roguelite into a scripted campaign.
 
-## Phase 5 — Equipment and builds (v0.14)
+## Later work — Equipment and builds (formerly Phase 5)
 
 - [ ] Expand weapon families only to fill actual role gaps; more meaningful specializations and complementary stats. High-rate crit/disruption builds vs precision/penetration builds should play differently at similar modeled DPS.
 - [ ] Reassess auxiliary equipment and chassis-oriented builds; retain unlimited component ranks and price/diminishing-return balance. Validate actual damage, targeting, range, synergy, and UI descriptions.
 
-## Phase 6 — Persistent progression and replayability (v0.15)
+## Later work — Persistent progression and replayability (formerly Phase 6)
 
 - [ ] Expand research and unlock challenges without trivializing fresh runs; maintain save compatibility.
 - [ ] Operation history and meaningful statistics; difficulty modifiers, optional endless mode and incentives for different chassis. Prototype progression before locking reward economy.
 
-## Phase 7 — Presentation and immersion (v0.16)
+## Later work — Presentation and immersion (formerly Phase 7)
 
 - [ ] Original adaptive industrial score variety, actual listening/mixing, distinct vehicle and cannon cues, impacts/destruction, terrain/lighting/weather, final HUD/menu polish and military sci-fi identity. Maintain art production/approval process, use original or properly licensed assets, no paid audio.
 
-## Phase 8 — Optimization and feature-rich alpha (v0.17–0.20)
+## Later work — Optimization and feature-rich alpha (formerly Phase 8)
 
 - [ ] Gradually extract logical combat, AI, world, weapons, objective/campaign, rendering, audio and UI/save modules from historical overrides; preserve behavior, approved assets and static browser deployment. Do not defer necessary bug fixes or profiling until this phase; no disruptive rewrite.
 - [ ] Profile dense combat on actual Android and desktop (frame time distributions, simulation backlog, effects, memory, input latency, load times); protect collision/gameplay before reducing cosmetic effects.
@@ -240,7 +271,7 @@ Pilot tendencies: aggressive, evasive, methodical and defensive; stable per unit
 - [x] 3.6c Movement, silhouette changes and escorted encounter implementation.
 - [x] 3.6d Resolve center-mass targeting and external barrel collision, show damage progression, verify actual player fire in both trials and give the disarmed boss a warned rush (v0.11.144).
 
-Owner feedback on the revised encounter is still open. Engineering continues with 3.7. Keep campaign integration in 3.8.
+The owner accepted the combat changes. See the current sequence above for damage sprites and coordination.
 
 Then 3.6 bosses, 3.7 coordination, 3.8 campaign wave integration and 3.9 integrated balancing. Do not add new variants to normal campaign rosters before wave composition. Owner approval is for design direction, not final stats or artwork.
 
