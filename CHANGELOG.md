@@ -1,3 +1,7 @@
+## v0.11.146 · Local Contact
+
+Phase 3.7a adds a Proving Ground encounter with two destructible bunkers and up to 24 riflemen. Allies share a sighting with nearby allies after a delay, investigate separate positions, and stagger the starts of their two-round bursts. The HUD counts riflemen tracking the mech and riflemen searching its last known position. A sighting expires four seconds after observation.
+
 ## v0.11.145 — Colossus damage sprites
 
 v0.11.145 replaces the Colossus damage markers with scorched twin rails, broken mounts, cracked rear armor and exposed reactor coils. Smoke and short spark bursts accompany the damage. The solo and escorted Proving Ground trials retain the same attacks, targeting, component health and charge timing.

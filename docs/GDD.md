@@ -10,6 +10,10 @@ In the Proving Ground, auto-aim targets the warned siege gun or a nearby survivi
 
 **Owner combat rule (2026-12-11):** preserve enemy explosive friendly fire, including tank cannon rounds. Positioning enemies between the mech and heavy attacks should be a viable tactic; ordinary small-arms friendly collision is not newly introduced.
 
+### Local contact in the Proving Ground
+
+Riflemen in the Local contact trial must see the mech or receive a nearby ally's sighting before moving to engage. A report gives them a place to investigate. Each rifleman must see the mech himself before firing. They take different positions and stagger their bursts. A pilot can break sight behind a bunker, draw the search toward the last observed position, and emerge elsewhere. The trial's tracking and searching counts make this behavior visible in play.
+
 ## 1. Concept and pillars
 
 IRONFALL is a single-player, top-down military science-fiction mech roguelite. Choose a specialized mech and survive a progressively more capable conventional military force. A run begins with infantry and escalates into combined-arms engagements with light vehicles, tanks, carriers, aircraft, enemy mechs and siege bosses.

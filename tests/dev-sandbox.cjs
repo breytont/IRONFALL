@@ -50,6 +50,14 @@ for(const mode of ['normal','weaponless']){
 const malformed=boot('?sandbox=1&proving=1&enemy=wrong&count=100&mode=bad').api.proving();
 ok(malformed.enemy==='vtol'&&malformed.count===1&&!malformed.weaponless,'proving invalid values');
 ok(boot('?proving=1&enemy=vtol').api.proving()===null,'proving explicit sandbox opt-in');
+for(const [query,expected] of [['',4],['&count=1',1],['&count=24',24],['&count=25',4]]){
+ const {api,counts}=boot('?sandbox=1&proving=1&enemy=localContact'+query);
+ const trial=api.launch(),rifles=api.spawnTest();
+ ok(trial.props.length===4&&rifles.length===expected&&rifles.every(e=>e.id==='inf'),'local contact setup');
+ ok(rifles.every((e,i)=>rifles.slice(0,i).every(other=>Math.hypot(e.x-other.x,e.y-other.y)>18)),'local contact spawn spacing');
+ api.launch();
+ ok(JSON.stringify(api.spawnTest())===JSON.stringify(rifles)&&counts().join(',')==='0,0','local contact reset and save isolation');
+}
 const max=boot('?sandbox=1&proving=1&enemy=boss&count=24').api;max.launch();const units=max.spawnTest();ok(units.length===24&&units.every(e=>e.id==='boss'),'bounded maximum roster');
 for(let i=0;i<units.length;i++)for(let j=0;j<i;j++)ok(Math.hypot(units[i].x-units[j].x,units[i].y-units[j].y)>=97,'boss spacing');
 console.log('Build identity, combat sandbox and proving ground:',n,'assertions passed');
