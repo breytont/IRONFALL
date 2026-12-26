@@ -1,7 +1,7 @@
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.
 function createContinuousRun(ui){
   const run={level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
-    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),
+    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
   function supply(dt){
     if(run.requested && elapsed>=run.dropDue){
@@ -54,8 +54,8 @@ function createContinuousRun(ui){
     }
     if(run.commander?.hp<=0&&!run.exit&&!dying.some(d=>d.unit===run.commander)){
       const q=objectiveSite(320,820,62,p,'supply')||{x:W/2,y:H/2};
-      run.exit={...q,phase:'active',marker:'EXTRACT'};
-      toast('COMMANDER DOWN // MOVE TO EXTRACTION');
+      run.exit={...q,phase:'active',marker:'EXTRACT',pursuitAt:elapsed+20};
+      toast('EXTRACT // 20s UNTIL PURSUIT');
     }
     if(run.exit){
       run.progress=dist(p,run.exit)<64?run.progress+dt:0;

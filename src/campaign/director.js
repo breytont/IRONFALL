@@ -36,7 +36,7 @@ function createDirector(){
     }
     return {count,active,strength,armor,air,indirect,heavy};
   }
-  function vehicle(now,b,live){
+  function vehicle(now,b,live,orders,pace=1){
     if(now<nextVehicle)return false;
     for(let i=tracks.length-1;i>=0;i--){
       const t=tracks[i];
@@ -45,11 +45,19 @@ function createDirector(){
       const id=variant.startsWith('mech')?'mech':variant.startsWith('vtol')?'vtol':variant.startsWith('tank')?'tank':variant;
       if(live.count+(id==='apc'?6:1)>b.cap||live.strength+costs[variant]>b.strength)continue;
       if(costs[variant]>=13&&live.heavy>=2)continue;
-      spawnFormationGroup({id,size:1,variant});
+      const group={id,size:1,variant};
+      group.supportPort=orders?.lane(group,enemies);
+      spawnFormationGroup(group);
       stats.byType[variant]=(stats.byType[variant]||0)+1;
       t.index=((t.index||0)+1)%t.choices.length;
-      t.at=now+t.interval;
-      nextVehicle=now+6;
+      t.at=now+t.interval/pace;
+      const anchor=id==='tank'||variant.startsWith('mech')&&costs[variant]>=17;
+      nextVehicle=now+(anchor?3:6)/pace;
+      if(anchor){
+        // Pull one supporting arrival forward. The next census still enforces all caps.
+        const wing=id==='tank'?tracks[0]:tracks[3];
+        if(wing.at<=now+12)wing.at=nextVehicle;
+      }
       return true;
     }
     return false;
@@ -59,11 +67,29 @@ function createDirector(){
     next=now+.25;
     const stage=Math.min(4,Math.floor(now/120)),b=bands[stage],live=census();
     stats.peak=Math.max(stats.peak,live.active);
+    if(run.commander?.hp<=0){
+      if(!run.exit||now<run.exit.pursuitAt){stats.pressure='salvage';return}
+      if(stats.pressure!=='pursuit'){
+        nextSquad=nextVehicle=now;
+        for(const t of tracks)t.at=now;
+        toast('PURSUIT INBOUND // NO NEW SALVAGE');
+      }
+      stats.pressure='pursuit';
+      const pace=2**Math.min(2,(now-run.exit.pursuitAt)/12);
+      const limit=Math.min(b.cap,Math.ceil(26*pace));
+      if(vehicle(now,{...b,cap:limit},live,run.orders,pace)||now<nextSquad)return;
+      const size=Math.min(8,limit-live.count,b.strength-live.strength);
+      if(size>=4){
+        spawnFormationGroup({id:'inf',size,charge:true});
+        nextSquad=now+3/pace;
+      }
+      return;
+    }
     const rest=now%70>=60;
-    stats.pressure=run.exit?'extraction':run.commander?'commander':rest?'recovery':'advance';
-    if(!rest&&!run.commander&&vehicle(now,b,live))return;
+    stats.pressure=run.commander?'commander':rest?'recovery':'advance';
+    if(!rest&&!run.commander&&vehicle(now,b,live,run.orders))return;
     if(now<nextSquad)return;
-    const target=run.exit?12:run.commander?26:rest?b.floor:b.cap;
+    const target=run.commander?26:rest?b.floor:b.cap;
     const size=Math.min(6+stage,target-live.count,Math.floor(b.strength-live.strength));
     if(size<4)return;
     let special;
