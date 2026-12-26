@@ -1,3 +1,7 @@
+## v0.11.151 • R8e
+
+Continuous Operations adds five timed attacks, radio signals, directional HUD countdowns and a debrief event count. New formations share patrol limits and leave room for recovery before the Colossus.
+
 ## v0.11.150 • R8d
 
 Continuous Operations adds local escorts, armor screens, flanking, staggered attack runs and spaced fire support. A countdown announces pursuit after the Colossus falls. Fresh reinforcements escalate without dropping new salvage. Existing rewards remain available.

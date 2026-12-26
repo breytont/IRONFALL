@@ -1,3 +1,9 @@
+## R8e • Battlefield event scheduler (v0.11.151)
+
+src/campaign/events.js rolls five offsets and a heavy variant once per deployment. The director feeds simulation time into update before ordinary arrivals. Each warning locks distinct ingress roads at least 400 units away at selection. The first group can enter after 5 s and later groups at least 2 s apart. dispatch enforces shared headcount including passengers, strength and category limits. Unsent groups expire after 30 s. A completed deployment holds regular arrivals for another 6 s. Recovery then targets the normal floor for 6 s. At 510 s, commander presence or extraction, cancel pending events. The debrief counts only formations with at least one dispatched group.
+
+Run node tests/continuous-operations.cjs for timing, lanes, composition, cancellation and blocked dispatch. Add --pilot for a seeded combat trace.
+
 ## R8d • Coordination and pursuit (v0.11.150)
 
 src/campaign/coordination.js is created per deployment. Each 0.3 s refresh links nearby riflemen, leaders, rocket infantry, loaded APCs, recon and standard mechs to live tanks or heavy mechs. Stable assignments get a 95-unit preference. Up to six infantry can screen a lead vehicle. Screened tanks slow only during the final approach. Movement decisions use existing steering and pilots. Entry port reuse requires a living lead within 490 units of its lane and the player 430–1550 units from that port.
