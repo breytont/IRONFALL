@@ -1,3 +1,7 @@
+## v0.11.150 • R8d
+
+Continuous Operations adds local escorts, armor screens, flanking, staggered attack runs and spaced fire support. A countdown announces pursuit after the Colossus falls. Fresh reinforcements escalate without dropping new salvage. Existing rewards remain available.
+
 ## v0.11.149 • R8a–c • Reinforcements
 
 Expanded the Continuous Operations forest by 44% in area. Added all six combat mech loadouts, heavy armor, specialist aircraft and a director that paces squads by numbers and threat. Adjusted salvage and rifle damage for higher density. Peak active hostiles now appear in the debrief. Campaign and trial links remain unchanged.

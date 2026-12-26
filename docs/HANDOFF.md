@@ -1,5 +1,15 @@
 # IRONFALL • Current handoff
 
+**v0.11.150 • R8d • implementation a8c9e66 • PR #180**
+
+[Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=150) now links armor, infantry and flanking vehicles, spaces air runs and separates mortar and radio requests. The Colossus withdrawal window permits 20 s of salvage before pursuit. Existing units and uncollected loot retain rewards. Pursuit units grant none.
+
+Tested the simulation, role assignments, approved attack windows, pursuit population and reward rules, extraction and replay. Normal seed 13 reached 5:28 and first upgrade at 23 s. A separate damage-disabled seed 21 stress pilot delayed extraction until 21 s into pursuit and extracted at 10:21. Counts are assignments, not guaranteed completed attacks. Android frame times and human difficulty still need review. Next milestone after feedback is R8e battlefield events. Keep R9 celebration and R10 level design queued.
+
+## Previous handoff
+
+# IRONFALL • Current handoff
+
 **v0.11.149 • R8a–c • implementation 9879125 • PR #179**
 
 The owner approved Continuous Operations as the preferred loop. [Verdant Frontier](https://breytont.github.io/IRONFALL/?mode=continuous) now uses the encounter director, larger forest, six mech loadouts, specialist aircraft and heavy tanks. The wave campaign remains the reference build. Confirm difficulty, crowding, map travel, upgrade frequency and Android performance with the owner before R8d coordination. Then R8e battlefield events, R9 reward presentation and R10 map design. Preserve any separate 3.7b work for R8d.
