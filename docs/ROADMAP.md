@@ -155,7 +155,7 @@ This December 2026 revision supersedes earlier next-task notes. The owner accept
 
 Test each step in Normal and Weaponless modes. Keep the campaign's existing support behavior until its replacement is validated. Preserve the ability to bait friendly fire.
 
-- [ ] **3.7a Foundations.** Share sightings locally with a delay. Assign targets, firing windows and positions. Test loss of contact and staggered reactions before applying this to formations.
+- [x] **3.7a Foundations.** v0.11.146 adds the Local contact rifleman trial with delayed local sightings, distinct search and firing positions, and staggered bursts. Chromium checks cover losing sight, two hidden escape routes, report expiry, reacquisition and firing order at 30/60/120 Hz. Owner playtest and physical Android performance remain open.
 - [ ] **3.7b Aircraft.** Stagger attack runs from different angles. Let rocket wings deny space, autocannons exploit openings and heavy VTOLs sustain pressure. Check for overlapping attack warnings.
 - [ ] **3.7c Infantry.** Have leaders direct advances, riflemen cover moves, rocket teams hold firing lanes, observers shelter behind allies and threatened mortar crews relocate. Losing a leader should disrupt coordination.
 - [ ] **3.7d Armor.** Recon flanks, carriers unload under cover, tanks hold lanes and heavy tanks anchor formations. Test spacing and withdrawals under fire.
