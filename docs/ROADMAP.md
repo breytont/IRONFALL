@@ -2,7 +2,7 @@
 
 ## Active plan • 26 December 2026
 
-Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The earlier Phase 3 coordination queue is paused after 3.7a on main. Preserve separate 3.7b work for R9.
+Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The earlier Phase 3 coordination queue is paused after 3.7a on main. Preserve separate 3.7b work for R8d. The owner approved the R3–R7 loop, reward cadence and supply pod concept. Keep the card layout.
 
 | Phase | Scope | Acceptance |
 | --- | --- | --- |
@@ -13,11 +13,23 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R5 | Tactical reward display, installation cues, touch and keyboard | Choices readable at phone size, combat paused only during selection |
 | R6 | Recoverable physical supply pods | Reliable marker, landing and bonus reward. Expand experimental effects later |
 | R7 | Primary objective, commander, extraction | One forest mission, roughly ten minutes. No cleanup requirement |
-| R8 | Branching maps, persistent operation build, optional objectives | Test transfer and risk versus reward before replacing campaign |
-| R9 | Integrate combined arms and pending trials | Verify aircraft coordination branch and pacing under sustained pressure |
-| R10 | Research and balance | Profile migrations, long-run economy, device and difficulty passes |
+| R8a | Integrate infantry teams, recon, APCs, both tank classes, autocannon, rocket and heavy aircraft, three standard and three heavy mech loadouts | Preserve pilots, weapons, artwork and Colossus components |
+| R8b | Encounter director | Budget both strength and bodies. Alternate entry points, pressure and recovery. Limit indirect fire, armor and aircraft |
+| R8c | Density, performance and salvage | Test 15–30, 25–45, 35–60, 45–80 and 60–100 across successive two-minute bands. Measure actual contacts and upgrade timing. Trial larger bounds before R10 |
+| R8d | Coordination | Reconcile 3.7b first. Stagger aircraft runs, escorts, infantry screens, flanking and indirect fire |
+| R8e | Battlefield events | Armored breakthrough, air assault, infantry offensive, hunter-killer lance and heavy reinforcement. Announce with brief radio and HUD cues. Spend from the director budget and leave recovery time |
+| R9 | Rewards and readability | Label chassis, installed weapon and new mount with distinct silhouettes and weapon sprites. Show before/after values, refine catalog, pod jackpots and experimental builds |
+| R10 | Mission design and scale | Tune larger maps with measured travel times, routes, installations, caches, repairs and optional objectives. Test airfields and communications sites reducing enemy capabilities |
+| R11 | Branching operations | Retain the build between maps and weigh optional objectives against extraction risk |
+| R12 | Research | Permanent progression, economy and profile migration |
+| R13 | Presentation | Interface, effects, audio mix and accessibility |
+| R14 | Release balance | Difficulty, device performance and regression passes |
 
-**First playtest** covers the single-map slice through R7. Check first upgrade time, repetition, difficulty, pod detours and extraction clarity. Decide on campaign conversion after feedback. Longer-term work includes drone visuals, more experimental behaviors, supply jackpots and support abilities.
+### R9 reward presentation
+
+Make high-tier reveals feel like a military equipment authorization. Start with a short holographic scan and confirmation beep. Rare equipment adds luminous projections and layered electronic chirps. Epic and legendary hardware gets a brighter expanding pulse, a mechanical clamp release and tool sounds followed by installation sparks. Give pod jackpots a distinct sequence. Keep choices immediately actionable, preserve mute and provide reduced flashes and motion. Test card silhouettes without relying on color or audio.
+
+**Next decision** after R8c playtesting is whether contact density, difficulty and travel feel right before coordinating attacks. R10 owns final level size and layout. Earlier milestones below are historical.
 
 ## Historical roadmap
 
