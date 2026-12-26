@@ -1,3 +1,7 @@
+## v0.11.148 • Continuous Operations
+
+Launch the opt-in [Verdant Frontier trial](https://breytont.github.io/IRONFALL/?mode=continuous) for continuous reinforcement, battlefield requisitions, orbital supply pods, uplink capture, a component-damage Siege Colossus and extraction. Default campaign still available. Split out raster assets and CSS. Reduced allocations in salvage, squad and animation updates.
+
 ## v0.11.146 · Local Contact
 
 Phase 3.7a adds a Proving Ground encounter with two destructible bunkers and up to 24 riflemen. Allies share a sighting with nearby allies after a delay, investigate separate positions, and stagger the starts of their two-round bursts. The HUD counts riflemen tracking the mech and riflemen searching its last known position. A sighting expires four seconds after observation.

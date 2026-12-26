@@ -81,5 +81,6 @@ for(const rate of [.3,.65,1]){
 }
 return {checks,scenarios};
 `)(Object.create(Math));
-for(const text of ['data-reroll','field-offers','field-installed','min-height:44px',"Installed stats & history","'Upgrades',overviewDeck"])if(!source.includes(text))throw Error('UI missing '+text);
+const ui=source+fs.readFileSync(path.join(__dirname,'../styles/game.css'),'utf8');
+for(const text of ['data-reroll','field-offers','field-installed','min-height:44px',"Installed stats & history","'Upgrades',overviewDeck"])if(!ui.includes(text))throw Error('UI missing '+text);
 console.log('Field refit:',JSON.stringify(result));

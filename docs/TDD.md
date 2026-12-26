@@ -1,3 +1,9 @@
+## Continuous mode and runtime organization (0.11.148)
+
+The default game and sandbox retain the inline fixed-step loop. The classic scripts under src/ share that environment. Only mode=continuous outside sandbox and inspection installs a controller. src/campaign/continuous.js owns reinforcement timing, mission gates and elapsed-time scaling. src/progression/requisitions.js owns draft generation and one-use installation. src/ui/operations.js owns the trial controls and markers. Campaign saves are suppressed and the trial uses a fresh in-memory profile. A deployment never clears the campaign profile on disk.
+
+styles/game.css and assets/raster-145.js contain the original base styles and 63 WebP payloads. Keep the pack before the engine. Gait sampling records pre-step coordinates directly on live units, and the squad pass traverses current membership only. Pickup compaction preserves order. Run node tests/regression.cjs and optionally add --pilot. The pilot uses virtual input and camera movement. Neither test measures GPU speed.
+
 ## Local contact trial (v0.11.146)
 
 Only units enrolled with `initLocalContact` use the 3.7a orders. The Local contact encounter spawns riflemen around two bunkers built from the normal destructible sections. Each rifleman periodically checks sight within 360 world units using the existing prop collision grid. It must confirm contact after its individual reaction delay. Only a personal observation can send a report. Each recipient can hold one pending report with the original coordinates and observation time. Sender and recipient must be active and within 245 units at transmission and delivery. Reports arrive after at least 0.48 seconds and expire four seconds after observation.

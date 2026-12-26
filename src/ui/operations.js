@@ -1,0 +1,111 @@
+// Opt in explicitly. The command deck, sandbox and inspection URLs keep their own boot paths.
+if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams101.get('inspect')){
+  const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  function screenOps(kicker,title,body,footer){
+    panel.dataset.screen='operations';
+    panel.innerHTML='<div class="op-kicker">'+kicker+'</div><h2>'+title+'</h2>'+body+
+      '<div class="op-actions">'+footer+'</div>';
+    panel.scrollTop=0;
+  }
+  function ready(){
+    setState('briefing');
+    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.148','Verdant Frontier',
+      '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
+      '<p>Collect scrap to authorize upgrades. Choose one of three packages. Drive over supply pods for repairs and rare equipment.</p>'+
+      '<p>Hold the uplink for 8 seconds when it arrives. Destroy the Siege Colossus from minute 9, then hold the extraction zone for 3 seconds.</p>'+
+      '<small>WASD / arrows or touch stick • Space to dash • Automatic fire • No campaign saves</small>',
+      '<a href="./">Campaign</a><button id="op-start" class="primary">Deploy Vanguard ›</button>');
+    $('op-start').onclick=()=>{if(state==='briefing'){continuous=createContinuousRun(ui);continuous.deploy()}};
+  }
+  function reveal(r){
+    const batch=r.cards;
+    screenOps((r.bonus?'ORBITAL SUPPLY   /   25% REPAIR':'REQUISITION  /  LEVEL '+r.level)+'   •   SIMULATION PAUSED',
+      r.bonus?'Supply pod recovered':'Select field upgrade',
+      '<div class="op-cards">'+batch.map((card,i)=>
+        '<button id="op-'+i+'" style="--grade:'+card.color+';--delay:'+i*65+'ms">'+
+        '<span>0'+(i+1)+' &nbsp; '+card.grade+'</span><small>'+card.target+'</small><strong>'+card.name+
+        '</strong><span>'+card.detail+'</span></button>').join('')+'</div>',
+      '<small>Tap or press 1 / 2 / 3 &nbsp; • &nbsp; '+Math.ceil(p.hp)+' / '+p.maxhp+' HP</small>'+
+      (r.banned?'':'<button id="op-ban">Exclude one</button>')+
+      '<button id="op-roll" '+(r.rerolls?'':'disabled')+'>Reroll × '+r.rerolls+'</button>');
+    batch.forEach((c,i)=>$('op-'+i).onclick=()=>r.banning?r.ban(c):r.choose(c));
+    if(!r.banned)$('op-ban').onclick=()=>{
+      r.banning=!r.banning;
+      $('op-ban').textContent=r.banning?'Cancel':'Exclude one';
+      panel.querySelector('h2').textContent=r.banning?'Exclude from this run':r.bonus?'Supply pod recovered':'Select field upgrade';
+    };
+    $('op-roll').onclick=()=>{if(batch===r.cards)r.reroll()};
+    sound09(290,580+Math.max(...batch.map(c=>c.tier))*105,.19,.09,.08,1700);
+  }
+  function hud(r){
+    const cost=Requisitions.cost(r.level);
+    $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level;
+    $('enemytext').textContent=enemies.length+' hostiles';
+    $('scraptext').textContent='◆ '+scrap+' / '+cost;
+    $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
+    const task=$('objective90');
+    task.hidden=false;
+    task.textContent=r.exit?'EXTRACT • HOLD 3 s':r.commander?'COLOSSUS • '+Math.max(0,Math.ceil(100*r.commander.hp/r.commander.maxhp))+'%':
+      r.secured?'COMMANDER IN '+clock(Math.ceil(540-elapsed)):objective?.phase==='active'?
+      'CAPTURE UPLINK • '+Math.min(100,Math.floor(objective.progress*100/OBJECTIVE_CONFIG.hold))+'%':
+      elapsed>=110?'UPLINK INBOUND':'UPLINK IN '+clock(Math.ceil(110-elapsed));
+  }
+  function markers(r,c){
+    const mark=o=>drawObjectiveMarker(c,o,p,camera,scale,vw,vh,elapsed);
+    for(const pod of r.pods)mark(pod);
+    if(r.exit)mark(r.exit);
+    else if(r.commander?.hp>0)mark({x:r.commander.x,y:r.commander.y,marker:'COLOSSUS'});
+  }
+  function world(r,c){
+    for(const pod of r.pods){
+      drawObjectiveWorld(c,pod,elapsed);
+      if(!pod.arrival)objectivePod(c,pod.x,pod.y,1.3,elapsed);
+    }
+    if(r.exit){
+      const {x,y}=r.exit;
+      drawExtraction48(c,x,y);
+      c.save();c.lineWidth=4;c.strokeStyle='#7ff1bc';
+      c.beginPath();c.arc(x,y,64,0,TAU);c.stroke();
+      c.fillStyle='#7ff1bc38';c.beginPath();c.moveTo(x,y);c.arc(x,y,64,-Math.PI/2,TAU*r.progress/3-Math.PI/2);c.fill();c.restore();
+    }
+    if(r.installTime>0){
+      const t=1-r.installTime/1.3;
+      const x=p.x+Math.sin(7*t)*27,y=p.y-12-125*Math.pow(2*t-1,4);
+      c.save();c.translate(x,y);
+      c.fillStyle='#8b9994';c.fillRect(-11,-5,22,10);
+      for(const side of [-1,1]){
+        c.fillStyle='#283635';c.fillRect(side*10-4,-7,8,14);
+        c.fillStyle='#90ffe0';c.fillRect(side*10-3,6,6,3);
+      }
+      if(t>.23&&t<.77){
+        c.strokeStyle='#fff0b8';c.beginPath();c.moveTo(0,4);c.lineTo(p.x-x,p.y-y);c.stroke();
+      }
+      c.restore();
+    }
+  }
+  function pauseOps(r){
+    if(state==='pause'){setState('play');return}
+    if(state!=='play')return;
+    setState('pause');
+    screenOps('FIELD TRIAL   /   '+clock(elapsed),'Operation paused',
+      '<p>After 9 seconds without a hit, field repairs restore up to 55% hull.</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv).join(' / ')+'</p>',
+      '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
+    $('op-resume').onclick=()=>setState('play');
+    $('op-end').onclick=()=>{if(confirm('End this trial?')){r.aborted=true;finish(false)}};
+  }
+  function result(r,win){
+    setState('end');
+    screenOps('VERDANT FRONTIER   /   '+clock(elapsed),win?'Extraction complete':r.aborted?'Trial ended':'Vanguard lost',
+      '<p>Level '+r.level+' • '+kills+' kills • '+r.installs+' upgrades • '+r.recovered+' pods</p>'+
+      '<p>Uplink '+(r.secured?'secured':'unsecured')+' / Commander '+(r.commander?.hp<=0?'destroyed':'outstanding')+'</p>',
+      '<a href="./">Campaign</a><button id="op-again" class="primary">New trial</button>');
+    $('op-again').onclick=ready;
+  }
+  const ui={hud,markers,world,reveal,pause:pauseOps,finish:result};
+  window.addEventListener('keydown',e=>{
+    if(state==='requisition'&&!e.repeat&&['1','2','3'].includes(e.key))$('op-'+(Number(e.key)-1)).click();
+  });
+  document.body.classList.add('continuous');
+  ready();
+}
