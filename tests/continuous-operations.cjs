@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/continuous','ui/operations']
+const modules=['progression/requisitions','campaign/director','campaign/continuous','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -47,6 +47,39 @@ step(170);
 playerDamage(1e6,1);
 for(let i=0;i<300&&state==='dying';i++)updateDeath(1/60);
 check(state==='end','loss');
+
+// Exercise the real formation factory without relying on pilot survival or an exact random seed.
+check(W===2880&&H===2160,'trial bounds');
+const seen=new Set(),formations=createDirector();
+const roles={mechAssault:'assault',mechSkirmisher:'skirmisher',mechHunter:'hunter',
+ mechJuggernaut:'heavyJuggernaut',mechSiege:'heavySiege',mechDestroyer:'heavyDestroyer'};
+for(let t=0;t<540;t+=.5){
+ enemies=[];
+ formations.advance(t,{});
+ for(const e of enemies){
+  seen.add(e.variant||e.id);
+  if(e.id==='mech'){
+   check(e.loadout134===roles[e.variant]&&mechSpec134(e).arms.length===2,'loadout '+e.variant);
+   check(heavyMech135(e)===roles[e.variant].startsWith('heavy'),'chassis');
+   if(heavyMech135(e))check(e.r===MECH_HEAVY135.r&&e.hp===MECH_HEAVY135.hp,'heavy stats');
+  }
+  if(e.variant==='tankHeavy')check(e.heavyTank122&&e.r===HEAVY_TANK122.r,'armor');
+  if(e.variant==='vtolRocket')check(e.rocketVTOL114,'rocket airframe');
+  if(e.variant==='vtolHeavy')check(e.heavyVTOL116&&e.r===30,'heavy airframe');
+ }
+}
+for(const key of [...Object.keys(roles),'tank','tankHeavy','light','apc','vtol','vtolHeavy','vtolRocket','inf','leader','rocketInf','mortar','radio'])
+ check(seen.has(key),'missing '+key);
+for(let i=0;i<5;i++){
+ const control=createDirector();enemies=[];
+ for(let t=i*120;t<i*120+55;t+=.5){
+  control.advance(t,{});
+  const s=control.census();
+  check(s.count<=[30,45,60,80,100][i]&&s.strength<=[39,63,88,121,153][i],'cap '+i);
+  check(s.air<=[0,1,2,2,3][i]&&s.armor<=2+i&&s.heavy<=2,'combined arms limits');
+ }
+ check(control.census().count>=[15,25,35,45,60][i],'underfilled band '+i);
+}
 return 'Continuous operations smoke passed';
 `;
 // Optional deterministic movement pilot, with no skips, extra HP or forced kills.
@@ -76,6 +109,6 @@ for(let i=0;i<60*680;i++){
  perfInUpdate=true;step(1);perfInUpdate=false;
  peak=Math.max(peak,enemies.length);
 }
-return {extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
+return {director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(profileWrites)throw Error('Unexpected campaign save');

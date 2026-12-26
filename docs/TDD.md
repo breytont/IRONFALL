@@ -1,3 +1,9 @@
+## R8a–c • Encounter director (v0.11.149)
+
+src/campaign/director.js creates fresh scheduling state for each deployment. Every quarter second it counts live units, reserves space for APC passengers and checks strength, aircraft, armor, heavy and indirect limits. The Colossus is a mission spawn outside those budgets. Recovery and extraction lower reinforcement targets without despawning units. The HUD excludes off-map arrivals and retreats. Peak is sampled on director ticks.
+
+equipEnemy shares Proving Ground weapon and variant flags with normal formation ingress. Combat scaling uses four steps over ten minutes, independent of five density bands. The trial keeps the base terrain cache pixel budget and indexes physical wrecks incrementally. The default map stays 2400 × 1800. Run node tests/continuous-operations.cjs for roster, caps and mission gates, or add --pilot for normal simulated input. No browser frame rate claims follow from these checks.
+
 ## Continuous mode and runtime organization (0.11.148)
 
 The default game and sandbox retain the inline fixed-step loop. The classic scripts under src/ share that environment. Only mode=continuous outside sandbox and inspection installs a controller. src/campaign/continuous.js owns reinforcement timing, mission gates and elapsed-time scaling. src/progression/requisitions.js owns draft generation and one-use installation. src/ui/operations.js owns the trial controls and markers. Campaign saves are suppressed and the trial uses a fresh in-memory profile. A deployment never clears the campaign profile on disk.

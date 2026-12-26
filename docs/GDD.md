@@ -1,3 +1,9 @@
+## R8a–c • Continuous Operations
+
+The Vanguard trial uses a 2880 × 2160 forest, 20% wider and taller. Sustain contact through overlapping squads, recon, APCs, cannon and rocket aircraft, heavy aircraft, both armor classes and six combat mech packages. The first two squads open near the deployment zone. Later reinforcements enter from the perimeter. Population targets are soft, with ten-second relief periods, limited indirect fire, reduced boss escorts and a smaller extraction force. A clear battlefield never gates advancement.
+
+Preserve rapid promotion through the opening. After 40 seconds ordinary infantry give one scrap and specialists give two. Vehicle rewards reflect relative threat. Rifle fire is chip damage against Vanguard. Heavy weapons remain the main danger. These are trial values pending player review.
+
 ## Continuous Operations • playtest rules (0.11.148)
 
 The default operation remains the reference build. In the Vanguard trial, scrap fills a requisition meter with overflow. Each promotion pauses for three eligible cards. Three mounts, two rerolls and one exclusion per deployment. Pods offer rare or better upgrades with repair. Capture the uplink once it arrives at 1:50. The Colossus deploys after both capture and 9:00. After it dies, hold extraction for three seconds. No requirement to eliminate stragglers. Recovery below 55% starts after nine seconds out of combat. No permanent rewards in this trial. Campaign component ranks remain uncapped where earlier sections describe older limits.

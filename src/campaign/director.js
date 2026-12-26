@@ -1,0 +1,87 @@
+// Continuous Operations. Schedule by simulation time, never by kill or wave completion.
+function createDirector(){
+  // Each band lasts two minutes. Strength includes transported infantry.
+  const bands=[
+    {floor:15,cap:30,strength:39,armor:2,air:0,cadence:2.5},
+    {floor:25,cap:45,strength:63,armor:3,air:1,cadence:1.85},
+    {floor:35,cap:60,strength:88,armor:4,air:2,cadence:1.5},
+    {floor:45,cap:80,strength:121,armor:5,air:2,cadence:1.25},
+    {floor:60,cap:100,strength:153,armor:6,air:3,cadence:1.05}
+  ];
+  // Timed introductions rotate independently so a full aircraft budget cannot block armor.
+  const tracks=[
+    {at:46,interval:21,group:'armor',choices:['light','apc']},
+    {at:126,interval:32,group:'air',choices:['vtol','vtolRocket','vtolHeavy']},
+    {at:183,interval:34,group:'armor',choices:['tank','tank','tankHeavy']},
+    {at:262,interval:31,group:'armor',choices:['mechAssault','mechSkirmisher','mechHunter']},
+    {at:375,interval:54,group:'armor',choices:['mechJuggernaut','mechSiege','mechDestroyer']}
+  ];
+  const costs={light:4,apc:9,tank:8,tankHeavy:13,vtol:7,vtolRocket:8,vtolHeavy:13,
+    mechAssault:10,mechSkirmisher:9,mechHunter:11,mechJuggernaut:17,mechSiege:18,mechDestroyer:18};
+  const footCosts={rocketInf:2,mortar:5,radio:5};
+  let next=0,nextSquad=0,nextVehicle=0,squadsSent=0,support=0,indirectSent=0;
+  const stats={byType:{},peak:0,pressure:'patrol'};
+  function census(){
+    let count=0,active=0,strength=0,armor=0,air=0,indirect=0,heavy=0;
+    for(const e of enemies){
+      if(e.hp<=0)continue;
+      if(!e.ingress&&!e.flee)active++;
+      if(e.id==='boss')continue;
+      count+=1+(e.passengers||0);
+      if(e.id==='vtol')air++;
+      else if(!isInf(e.id))armor++;
+      if(e.heavyTank122||e.heavyVTOL116||heavyMech135(e))heavy++;
+      if(e.id==='mortar'||e.id==='radio')indirect++;
+      strength+=e.id==='apc'?4+e.passengers:costs[e.variant]||footCosts[e.id]||1;
+    }
+    return {count,active,strength,armor,air,indirect,heavy};
+  }
+  function vehicle(now,b,live){
+    if(now<nextVehicle)return false;
+    for(let i=tracks.length-1;i>=0;i--){
+      const t=tracks[i];
+      if(now<t.at||live[t.group]>=b[t.group])continue;
+      const variant=t.choices[t.index||0];
+      const id=variant.startsWith('mech')?'mech':variant.startsWith('vtol')?'vtol':variant.startsWith('tank')?'tank':variant;
+      if(live.count+(id==='apc'?6:1)>b.cap||live.strength+costs[variant]>b.strength)continue;
+      if(costs[variant]>=13&&live.heavy>=2)continue;
+      spawnFormationGroup({id,size:1,variant});
+      stats.byType[variant]=(stats.byType[variant]||0)+1;
+      t.index=((t.index||0)+1)%t.choices.length;
+      t.at=now+t.interval;
+      nextVehicle=now+6;
+      return true;
+    }
+    return false;
+  }
+  function advance(now,run){
+    if(now<next)return;
+    next=now+.25;
+    const stage=Math.min(4,Math.floor(now/120)),b=bands[stage],live=census();
+    stats.peak=Math.max(stats.peak,live.active);
+    const rest=now%70>=60;
+    stats.pressure=run.exit?'extraction':run.commander?'commander':rest?'recovery':'advance';
+    if(!rest&&!run.commander&&vehicle(now,b,live))return;
+    if(now<nextSquad)return;
+    const target=run.exit?12:run.commander?26:rest?b.floor:b.cap;
+    const size=Math.min(6+stage,target-live.count,Math.floor(b.strength-live.strength));
+    if(size<4)return;
+    let special;
+    if(now>=95&&now>=support&&live.indirect<(stage>=3?2:1)&&live.strength+size+4<=b.strength&&!run.commander){
+      special=indirectSent++%2?'radio':'mortar';
+      support=now+39;
+    }else if(now>=40&&squadsSent%4===1&&live.strength+size<b.strength)special='rocketInf';
+    const group={id:'inf',size,special,charge:!special&&squadsSent%3===0};
+    // Start in contact. All subsequent groups use the existing rotating edge entry lanes.
+    if(squadsSent<2)spawnGroup(group);
+    else spawnFormationGroup(group);
+    squadsSent++;
+    nextSquad=now+(run.commander?6:rest?7:b.cadence*(live.active<b.floor ? .56 : 1));
+  }
+  function salvage(e){
+    if(e.id==='boss')return ENEMIES.boss.scrap;
+    if(isInf(e.id))return elapsed<40?(e.id==='inf'?2:3):e.id==='inf'?1:2;
+    return Math.max(4,Math.round((costs[e.variant]||5)*1.65));
+  }
+  return {advance,census,salvage,stats};
+}

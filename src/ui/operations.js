@@ -9,7 +9,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.148','Verdant Frontier',
+    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.149','Verdant Frontier',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
       '<p>Collect scrap to authorize upgrades. Choose one of three packages. Drive over supply pods for repairs and rare equipment.</p>'+
       '<p>Hold the uplink for 8 seconds when it arrives. Destroy the Siege Colossus from minute 9, then hold the extraction zone for 3 seconds.</p>'+
@@ -40,7 +40,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   function hud(r){
     const cost=Requisitions.cost(r.level);
     $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level;
-    $('enemytext').textContent=enemies.length+' hostiles';
+    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles';
     $('scraptext').textContent='◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const task=$('objective90');
@@ -98,6 +98,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     setState('end');
     screenOps('VERDANT FRONTIER   /   '+clock(elapsed),win?'Extraction complete':r.aborted?'Trial ended':'Vanguard lost',
       '<p>Level '+r.level+' • '+kills+' kills • '+r.installs+' upgrades • '+r.recovered+' pods</p>'+
+      '<p>Peak hostile count • '+r.director.stats.peak+'</p>'+
       '<p>Uplink '+(r.secured?'secured':'unsecured')+' / Commander '+(r.commander?.hp<=0?'destroyed':'outstanding')+'</p>',
       '<a href="./">Campaign</a><button id="op-again" class="primary">New trial</button>');
     $('op-again').onclick=ready;
