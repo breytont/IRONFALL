@@ -1,4 +1,27 @@
-# IRONFALL — Development roadmap
+# IRONFALL development roadmap
+
+## Active plan • 26 December 2026
+
+Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The earlier Phase 3 coordination queue is paused after 3.7a on main. Preserve separate 3.7b work for R9.
+
+| Phase | Scope | Acceptance |
+| --- | --- | --- |
+| R1 | Separate campaign decisions, upgrade effects and purchase validation | Existing routes, refits, sandbox and saves still work |
+| R2 | Reduce per-step allocations, split large assets and isolate prototype code | Verify data parity, regression tests and mobile frame times |
+| R3 | Continuous reinforcements with pressure and recovery periods | No wave gates, forced salvage or shop |
+| R4 | Salvage requisitions, three contextual choices, five rarities | First choice near 20–30 s, then roughly 30–60 s. Preserve overflow |
+| R5 | Tactical reward display, installation cues, touch and keyboard | Choices readable at phone size, combat paused only during selection |
+| R6 | Recoverable physical supply pods | Reliable marker, landing and bonus reward. Expand experimental effects later |
+| R7 | Primary objective, commander, extraction | One forest mission, roughly ten minutes. No cleanup requirement |
+| R8 | Branching maps, persistent operation build, optional objectives | Test transfer and risk versus reward before replacing campaign |
+| R9 | Integrate combined arms and pending trials | Verify aircraft coordination branch and pacing under sustained pressure |
+| R10 | Research and balance | Profile migrations, long-run economy, device and difficulty passes |
+
+**First playtest** covers the single-map slice through R7. Check first upgrade time, repetition, difficulty, pod detours and extraction clarity. Decide on campaign conversion after feedback. Longer-term work includes drone visuals, more experimental behaviors, supply jackpots and support abilities.
+
+## Historical roadmap
+
+Older “next” items below are retained for reference only.
 
 **Adopted:** 2026-12-10, following owner review of the playtest assessment and additional vehicle/UI feedback.  
 **Status:** Active planning reference. Phase 3 is the current implementation and owner playtest focus; Phase 1/2 acceptance remains open. See the [Phase 3 addendum](#phase-3-addendum--enemy-design-and-proving-ground-2026-12-12) for the revised task order.  
