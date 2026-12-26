@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/director','campaign/continuous','ui/operations']
+const modules=['progression/requisitions','campaign/coordination','campaign/director','campaign/continuous','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -39,7 +39,27 @@ check(r.bonus&&r.cards.every(c=>c.tier>=2),'bonus');r.choose(r.cards[2]);
 elapsed=541;step(10);check(r.commander?.hp>0,'boss');draw();
 hitEnemy(r.commander,1e6,1);
 for(let i=0;i<300;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
-check(r.exit,'exit');p.x=r.exit.x;p.y=r.exit.y;for(let i=0;i<190;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
+check(r.exit,'exit');
+// Simulate staying after the boss. No new loot even for transports or delayed aircraft crashes.
+const savedEnemies=enemies,oldTime=elapsed;
+enemies=[];
+const start=r.exit.pursuitAt;
+r.director.advance(start-.1,r);check(!enemies.length,'grace period');
+const totals=[];
+for(let n=0;n<=120;n++){
+ r.director.advance(start+n*.25,r);
+ if([44,88,120].includes(n))totals.push(r.director.census().count);
+}
+check(totals[0]<totals[1]&&totals[1]<totals[2]&&totals[2]<=100,'pursuit curve '+totals);
+check(enemies.every(e=>e.pursuit150)&&enemies.some(e=>e.id==='mech'),'pursuit roster');
+const before=drops.length;
+enemies=[];
+for(const id of ['inf','vtol','apc','tank']){
+ const fresh=spawn(id);hitEnemy(fresh,1e6,1);
+ check(!fresh.crashSalvage&&drops.length===before,'no scrap '+id);
+}
+enemies=savedEnemies;elapsed=oldTime;
+p.x=r.exit.x;p.y=r.exit.y;for(let i=0;i<190;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
 check(state==='end'&&r.progress>=3,'win '+state);
 $('op-again').onclick();$('op-start').onclick();
 check(continuous!==r&&continuous.level===1&&scrap===0&&state==='play','replay');
@@ -48,6 +68,39 @@ playerDamage(1e6,1);
 for(let i=0;i<300&&state==='dying';i++)updateDeath(1/60);
 check(state==='end','loss');
 
+
+// Cross-packet support and deconfliction without changing established weapon behavior.
+p.x=W/2;p.y=H/2;
+const net=createCoordination();
+const unit=(id,x,y=0)=>({id,x:p.x+x,y:p.y+y,hp:100,r:12});
+const tank=unit('tank',400),inf=unit('inf',285),runner=unit('inf',320),
+ apc=unit('apc',650),car=unit('light',450),hunter=unit('mech',430),heavy=unit('mech',470,120);
+apc.passengers=5;runner.squad={charge:true};heavy.loadout134='heavySiege';hunter.loadout134='hunter';
+net.refresh([tank,inf,runner,car,apc,heavy,hunter],0);
+check(net.screened(tank)&&inf.ally150===tank&&!runner.ally150,'infantry screen');
+check(net.screen(inf,ENEMIES.inf,285)&&!net.screen(inf,ENEMIES.inf,90),'individual fire overrides screen');
+check(hunter.ally150===heavy&&net.approach(hunter,430,Math.PI)!==Math.PI,'heavy wing');
+check(car.ally150===tank&&net.approach(car,450,Math.PI)!==Math.PI,'flank');
+check(apc.ally150&&net.approach(apc,650,Math.PI)!==Math.PI,'carrier cover');
+tank.entry150={x:p.x+620,y:p.y};
+check(net.lane({id:'apc',variant:'apc'},[tank])===tank.entry150,'support lane');
+tank.entry150.x=p.x+220;
+check(!net.lane({id:'apc',variant:'apc'},[tank]),'unsafe lane');
+tank.hp=0;check(!net.screen(inf,ENEMIES.inf,285)&&net.approach(car,450,Math.PI)===Math.PI,'anchor destroyed');
+heavy.flee=true;net.refresh([tank,inf,car,apc,heavy,hunter],1);
+check(!hunter.ally150&&!inf.ally150,'abandon routed anchor');
+check(net.indirect(0,true)&&!net.indirect(5,false)&&net.indirect(5.7,false)&&!net.indirect(7,true),'strike separation');
+const air=createCoordination();
+function aircraft(){
+ return {...unit('vtol',-350),uid:12,body:0,a:0,age:1,phase:0,cd:0,orders150:air,flank:1};
+}
+const gun=aircraft(),rocket=aircraft(),ship=aircraft();
+const attack=(fn,e)=>fn(e,1/60,ENEMIES.vtol,350,0,150);
+attack(vtolAI113,gun);attack(rocketVTOLAI114,rocket);
+check(gun.phase===1&&rocket.phase===0,'aircraft wait');
+elapsed+=2.7;attack(rocketVTOLAI114,rocket);attack(heavyVTOLAI116,ship);
+check(rocket.phase===1&&ship.phase===0,'rocket slot');
+elapsed+=2.3;attack(heavyVTOLAI116,ship);check(ship.phase===1,'gunship slot');
 // Exercise the real formation factory without relying on pilot survival or an exact random seed.
 check(W===2880&&H===2160,'trial bounds');
 const seen=new Set(),formations=createDirector();
@@ -109,6 +162,6 @@ for(let i=0;i<60*680;i++){
  perfInUpdate=true;step(1);perfInUpdate=false;
  peak=Math.max(peak,enemies.length);
 }
-return {director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
+return {coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(profileWrites)throw Error('Unexpected campaign save');

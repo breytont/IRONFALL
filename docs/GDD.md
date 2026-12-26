@@ -1,3 +1,9 @@
+## R8d • Combined arms and withdrawal
+
+Destroying lead armor breaks local support until survivors find another anchor. Infantry cover the approach, APCs trail the armor, and lighter units work the flanks. VTOLs alternate attack commitments. Mortars and radio operators leave room to dodge between attacks.
+
+Once extraction opens, the player has 20 seconds before fresh pursuit. Existing enemies remain dangerous and keep their salvage, as do pods and scrap on the ground. Pursuit reinforcements yield no scrap. Their target strength in numbers and arrival rate double every 12 seconds up to the director limits. The three-second extraction hold never expires.
+
 ## R8a–c • Continuous Operations
 
 The Vanguard trial uses a 2880 × 2160 forest, 20% wider and taller. Sustain contact through overlapping squads, recon, APCs, cannon and rocket aircraft, heavy aircraft, both armor classes and six combat mech packages. The first two squads open near the deployment zone. Later reinforcements enter from the perimeter. Population targets are soft, with ten-second relief periods, limited indirect fire, reduced boss escorts and a smaller extraction force. A clear battlefield never gates advancement.

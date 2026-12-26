@@ -2,7 +2,7 @@
 
 ## Active plan • 26 December 2026
 
-Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The earlier Phase 3 coordination queue is paused after 3.7a on main. Preserve separate 3.7b work for R8d. The owner approved the R3–R7 loop, reward cadence and supply pod concept. Keep the card layout.
+Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The Phase 3.7a local-contact lab remains separate. Continuous Operations now owns R8d scheduling. The owner approved the R3–R7 loop, reward cadence and supply pod concept. Keep the card layout.
 
 | Phase | Scope | Acceptance |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R8a | Integrate infantry teams, recon, APCs, both tank classes, autocannon, rocket and heavy aircraft, three standard and three heavy mech loadouts | Preserve pilots, weapons, artwork and Colossus components |
 | R8b | Encounter director | Budget both strength and bodies. Alternate entry points, pressure and recovery. Limit indirect fire, armor and aircraft |
 | R8c | Density, performance and salvage | Test 15–30, 25–45, 35–60, 45–80 and 60–100 across successive two-minute bands. Measure actual contacts and upgrade timing. Trial larger bounds before R10 |
-| R8d | Coordination | Reconcile 3.7b first. Stagger aircraft runs, escorts, infantry screens, flanking and indirect fire |
+| R8d | Implemented in v0.11.150 | Local formation assignments, paired approaches, spaced VTOL runs and indirect fire. Playtest extraction pursuit and denial of new scrap |
 | R8e | Battlefield events | Armored breakthrough, air assault, infantry offensive, hunter-killer lance and heavy reinforcement. Announce with brief radio and HUD cues. Spend from the director budget and leave recovery time |
 | R9 | Rewards and readability | Label chassis, installed weapon and new mount with distinct silhouettes and weapon sprites. Show before/after values, refine catalog, pod jackpots and experimental builds |
 | R10 | Mission design and scale | Tune larger maps with measured travel times, routes, installations, caches, repairs and optional objectives. Test airfields and communications sites reducing enemy capabilities |
@@ -29,7 +29,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 
 Make high-tier reveals feel like a military equipment authorization. Start with a short holographic scan and confirmation beep. Rare equipment adds luminous projections and layered electronic chirps. Epic and legendary hardware gets a brighter expanding pulse, a mechanical clamp release and tool sounds followed by installation sparks. Give pod jackpots a distinct sequence. Keep choices immediately actionable, preserve mute and provide reduced flashes and motion. Test card silhouettes without relying on color or audio.
 
-**Next decision** after R8c playtesting is whether contact density, difficulty and travel feel right before coordinating attacks. R10 owns final level size and layout. Earlier milestones below are historical.
+**Next decision** after R8d playtesting is whether vehicle approaches, strike spacing and extraction pressure feel fair. Next milestone is R8e battlefield events. R10 owns final level size and layout. Earlier milestones below are historical.
 
 ## Historical roadmap
 

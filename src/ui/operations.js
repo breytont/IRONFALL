@@ -9,7 +9,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.149','Verdant Frontier',
+    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.150','Verdant Frontier',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
       '<p>Collect scrap to authorize upgrades. Choose one of three packages. Drive over supply pods for repairs and rare equipment.</p>'+
       '<p>Hold the uplink for 8 seconds when it arrives. Destroy the Siege Colossus from minute 9, then hold the extraction zone for 3 seconds.</p>'+
@@ -45,7 +45,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const task=$('objective90');
     task.hidden=false;
-    task.textContent=r.exit?'EXTRACT • HOLD 3 s':r.commander?'COLOSSUS • '+Math.max(0,Math.ceil(100*r.commander.hp/r.commander.maxhp))+'%':
+    task.textContent=r.exit?(elapsed<r.exit.pursuitAt?'EXTRACT • PURSUIT IN '+Math.ceil(r.exit.pursuitAt-elapsed)+'s':'EXTRACT • PURSUIT ACTIVE'):r.commander?'COLOSSUS • '+Math.max(0,Math.ceil(100*r.commander.hp/r.commander.maxhp))+'%':
       r.secured?'COMMANDER IN '+clock(Math.ceil(540-elapsed)):objective?.phase==='active'?
       'CAPTURE UPLINK • '+Math.min(100,Math.floor(objective.progress*100/OBJECTIVE_CONFIG.hold))+'%':
       elapsed>=110?'UPLINK INBOUND':'UPLINK IN '+clock(Math.ceil(110-elapsed));

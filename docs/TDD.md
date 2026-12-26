@@ -1,3 +1,11 @@
+## R8d • Coordination and pursuit (v0.11.150)
+
+src/campaign/coordination.js is created per deployment. Each 0.3 s refresh links nearby riflemen, leaders, rocket infantry, loaded APCs, recon and standard mechs to live tanks or heavy mechs. Stable assignments get a 95-unit preference. Up to six infantry can screen a lead vehicle. Screened tanks slow only during the final approach. Movement decisions use existing steering and pilots. Entry port reuse requires a living lead within 490 units of its lane and the player 430–1550 units from that port.
+
+A shared commitment window covers warning, firing and a 0.45 s margin for both VTOL attack modes. Indirect requests reserve 5.6 s for a radio call or 2.8 s for a mortar launch. The clocks govern new orders only. Cancellation does not pull forward other attacks. No separate 3.7b branch was available for this pass.
+
+The death check marks new spawns at creation, including delayed VTOL crash rewards and APC cargo. Unloaded troops inherit their carrier's eligibility. The grace period starts when the extraction marker appears. After 20 s the director uses min(4, 2^(pursuitSeconds/12)) for reinforcement cadence and a target of 26 times that factor capped at 100. Role and threat ceilings remain in force. See tests/continuous-operations.cjs.
+
 ## R8a–c • Encounter director (v0.11.149)
 
 src/campaign/director.js creates fresh scheduling state for each deployment. Every quarter second it counts live units, reserves space for APC passengers and checks strength, aircraft, armor, heavy and indirect limits. The Colossus is a mission spawn outside those budgets. Recovery and extraction lower reinforcement targets without despawning units. The HUD excludes off-map arrivals and retreats. Peak is sampled on director ticks.
