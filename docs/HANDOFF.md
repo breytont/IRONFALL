@@ -1,5 +1,15 @@
 # IRONFALL • Current handoff
 
+**v0.11.149 • R8a–c • implementation 9879125 • PR #179**
+
+The owner approved Continuous Operations as the preferred loop. [Verdant Frontier](https://breytont.github.io/IRONFALL/?mode=continuous) now uses the encounter director, larger forest, six mech loadouts, specialist aircraft and heavy tanks. The wave campaign remains the reference build. Confirm difficulty, crowding, map travel, upgrade frequency and Android performance with the owner before R8d coordination. Then R8e battlefield events, R9 reward presentation and R10 map design. Preserve any separate 3.7b work for R8d.
+
+Ran the grouped checks against source with a mock DOM and canvas. Normal pilot seed 13 reached level 11, first choice at 23 seconds and defeat near 5:23. The roster test forces availability and does not demonstrate winnability. No physical phone profiling or full repository suite. Earlier plans below are historical.
+
+## Earlier handoff
+
+# IRONFALL • Current handoff
+
 **v0.11.148 • 26 December 2026 • implementation b4980d8 • PR #178**
 
 | Area | Status |

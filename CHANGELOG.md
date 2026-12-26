@@ -1,3 +1,7 @@
+## v0.11.149 • R8a–c • Reinforcements
+
+Expanded the Continuous Operations forest by 44% in area. Added all six combat mech loadouts, heavy armor, specialist aircraft and a director that paces squads by numbers and threat. Adjusted salvage and rifle damage for higher density. Peak active hostiles now appear in the debrief. Campaign and trial links remain unchanged.
+
 ## v0.11.148 • Continuous Operations
 
 Launch the opt-in [Verdant Frontier trial](https://breytont.github.io/IRONFALL/?mode=continuous) for continuous reinforcement, battlefield requisitions, orbital supply pods, uplink capture, a component-damage Siege Colossus and extraction. Default campaign still available. Split out raster assets and CSS. Reduced allocations in salvage, squad and animation updates.
