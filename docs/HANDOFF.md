@@ -1,3 +1,17 @@
+# IRONFALL • Current handoff
+
+**v0.11.148 • 26 December 2026 • implementation b4980d8 • PR #178**
+
+| Area | Status |
+| --- | --- |
+| Default campaign | Existing routes, saves and refit remain available. Baseline 621000f, initial R1 commit bea4a53 |
+| [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous) | Single forest operation through R7. Next task is owner feedback on draft frequency, survivability and pod routing before R8 |
+| R1–R2 | Stage schedule, shared installs, repair and weapon purchases, external raster pack and stylesheet, cheaper scrap and gait loops. Legacy command deck still builds on old shop markup. Remaining monolith migration should follow the mode decision |
+| Validation | Source simulation with mock DOM, seeded pilot, field, sandbox, combat and encounter checks. Seed 13 pilot extracted near 575 s. Full suite, physical Android timings and human balance approval outstanding |
+| Coordination | Preserve separate 3.7b work outside this main baseline. Resume at R9 |
+
+## Prior handoffs
+
 # IRONFALL — current handoff
 
 **2026-12-25 · Phase 3.7a · v0.11.146** (base 343bc49). The Proving Ground now has **Coordination → Local contact**. Start with four riflemen in Weaponless mode. Move behind the west bunker after the first sighting, then emerge from its other end. The HUD counts enemies tracking you and searching a reported position. Search expires four seconds after the sighting. The riflemen stagger their bursts and a report alone cannot authorize fire.

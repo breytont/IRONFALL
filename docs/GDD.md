@@ -1,3 +1,7 @@
+## Continuous Operations • playtest rules (0.11.148)
+
+The default operation remains the reference build. In the Vanguard trial, scrap fills a requisition meter with overflow. Each promotion pauses for three eligible cards. Three mounts, two rerolls and one exclusion per deployment. Pods offer rare or better upgrades with repair. Capture the uplink once it arrives at 1:50. The Colossus deploys after both capture and 9:00. After it dies, hold extraction for three seconds. No requirement to eliminate stragglers. Recovery below 55% starts after nine seconds out of combat. No permanent rewards in this trial. Campaign component ranks remain uncapped where earlier sections describe older limits.
+
 ## Siege Colossus counterplay (Proving Ground, 3.6)
 
 In the Proving Ground, auto-aim targets the warned siege gun or a nearby surviving gun, and aims at the rear plate from behind. Manual fire can hit the barrels beyond the hull. Scorch marks, smoke, local explosions and missing barrels show damage. Disarming the Colossus triggers a straight charge with a marked path and recovery window. Campaign integration remains scheduled for 3.8. Breaking the warned gun interrupts its shot. One gun fires half the suppression fan. Subsequent hits on a breached rear plate gain 25% raw damage. Sidestep the charge, then attack the exposed rear during recovery.

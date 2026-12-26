@@ -49,5 +49,33 @@ for(let i=0;i<300&&state==='dying';i++)updateDeath(1/60);
 check(state==='end','loss');
 return 'Continuous operations smoke passed';
 `;
-console.log(new Function(...names,[script,...modules,harness].join('\n'))(...vals));
+// Optional deterministic movement pilot, with no skips, extra HP or forced kills.
+const pilot=`reseed(13);$('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
+const r=continuous,times=[];let stuck=0,lastX=0,lastY=0,peak=0;
+for(let i=0;i<60*680;i++){
+ if(r.cards){
+   times.push(Math.round(elapsed));
+   r.choose(r.cards.find(c=>c.type==='mount')||r.cards.find(c=>['power','damage','cycle','armor','hull'].includes(c.id))||r.cards[0]);
+ }
+ if(state!=='play')break;
+ if(i%12===0){
+   const nearest=a=>a.reduce((b,e)=>!b||dist(e,p)<dist(b,p)?e:b,null);
+   const e=nearest(enemies.filter(e=>!e.ingress&&e.hp>0)),d=e?dist(e,p):Infinity,drop=nearest(drops);
+   const threat=strikes.find(s=>s.time<1.8&&dist(s,p)<s.r+90);
+   const target=r.exit||(objective?.phase==='active'?objective:null)||r.pods[0]||(drop&&dist(drop,p)<700?drop:null);
+   let h=0,v=0;
+   if(threat){h=angle(threat,p);v=1}
+   else if(e&&['mech','boss','tank'].includes(e.id)&&d<405){h=angle(p,e)+1.8;v=1}
+   else if(target){h=angle(p,target);v=dist(target,p)>25?1:0}
+   else if(e){h=angle(p,e);v=d>260?1:-.7}
+   if(Math.hypot(p.x-lastX,p.y-lastY)<2&&v!==0)stuck++;else stuck=0;lastX=p.x;lastY=p.y;
+   if(stuck>=3){h+=Math.PI/2;v=1;if(stuck>=8)h+=Math.PI/2}
+   joy.x=Math.cos(h)*v;joy.y=Math.sin(h)*v;
+   if(threat&&p.dashcd<=0)dash();
+ }
+ perfInUpdate=true;step(1);perfInUpdate=false;
+ peak=Math.max(peak,enemies.length);
+}
+return {extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
+console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(profileWrites)throw Error('Unexpected campaign save');
