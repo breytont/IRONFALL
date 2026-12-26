@@ -1,5 +1,17 @@
 # IRONFALL • Current handoff
 
+**v0.11.151 • R8e • implementation 43e541d • PR #181**
+
+[Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=151) adds five timed attacks with radio cues, approach directions and a countdown. The standard campaign remains separate.
+
+Event smoke and ten existing regression groups passed in a simulated environment. The fixed-step pilot died at 6:19 after the 6:01 warning. A separate invulnerable pilot received all five formations and extracted at 9:33. Neither result establishes player difficulty or Android performance. Check GitHub for final CI and deployment status.
+
+Next task is owner playtesting, especially hunter-killer pressure, HUD readability on phone and event arrivals when the field is crowded. Adjust based on feedback before R9. No new art or pending asset dependency.
+
+## Previous handoff
+
+# IRONFALL • Current handoff
+
 **v0.11.150 • R8d • implementation a8c9e66 • PR #180**
 
 [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=150) now links armor, infantry and flanking vehicles, spaces air runs and separates mortar and radio requests. The Colossus withdrawal window permits 20 s of salvage before pursuit. Existing units and uncollected loot retain rewards. Pursuit units grant none.

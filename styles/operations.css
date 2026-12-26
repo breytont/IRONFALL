@@ -36,3 +36,9 @@
 @media(prefers-reduced-motion:reduce){#panel .op-cards button{animation:none}}
 
 .op-actions{flex-wrap:wrap}
+
+.continuous #hud .mission90 #fieldEvent:not([hidden]){
+  flex-basis:100%;padding:3px 6px;border-left:3px solid #f2ba69;
+  background:linear-gradient(90deg,#573921e6,transparent);
+  color:#ffda9c;font:700 11px/1.25 monospace;letter-spacing:.04em;text-transform:uppercase;
+}

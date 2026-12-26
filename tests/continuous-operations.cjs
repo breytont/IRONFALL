@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/coordination','campaign/director','campaign/continuous','ui/operations']
+const modules=['progression/requisitions','campaign/coordination','campaign/events','campaign/director','campaign/continuous','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -133,6 +133,46 @@ for(let i=0;i<5;i++){
  }
  check(control.census().count>=[15,25,35,45,60][i],'underfilled band '+i);
 }
+{
+ const drills=createBattlefieldEvents(()=>0), training={events:drills,orders:createCoordination()};
+ const scheduler=createDirector();
+ for(const [at,lanes,count,variants] of [
+   [75,2,24,['rocketInf']],[160,1,8,['tank','tank','apc']],[250,2,2,['vtol','vtolRocket']],
+   [360,3,3,['mechHunter','mechAssault','mechSkirmisher']],[445,1,9,['mechJuggernaut','tank','rocketInf']]
+ ]){
+   enemies=[];
+   scheduler.advance(at,training);
+   check(!enemies.length&&drills.label(at).includes('5s'),'event warning '+at);
+   const entry=drills.log.at(-1);
+   check(new Set(entry.groups.map(g=>g.supportPort)).size===lanes,'entry lanes '+at);
+   scheduler.advance(at+4.5,training);
+   check(!enemies.length,'early event '+at);
+   for(let i=0;i<entry.groups.length;i++){
+     scheduler.advance(at+5+i*2,training);
+     check(entry.sent===i+1,'event spacing '+at);
+   }
+   check(scheduler.census().count===count,'event size '+at+' '+scheduler.census().count);
+   const units=enemies.map(e=>e.variant||e.id);
+   for(const v of variants){
+     check(units.includes(v),'missing event unit '+v+' '+units.join(','));
+     units.splice(units.indexOf(v),1);
+   }
+   scheduler.advance(entry.end,training);
+   check(!drills.label(entry.end)&&scheduler.stats.pressure==='recovery','event recovery');
+ }
+ check(drills.log.length===5,'event count');
+ const blocked=createBattlefieldEvents(()=>0);
+ for(const t of [75,80,96])blocked.update(t,{},()=>false);
+ check(blocked.log[0].sent===0,'blocked event');
+ blocked.update(97,{},()=>true);
+ check(blocked.update(106,{},()=>true)==='lull'&&blocked.log[0].sent===1,'event timeout');
+ for(const end of [{commander:{}},{exit:{}}]){
+   const canceled=createBattlefieldEvents(()=>0);
+   canceled.update(75,{},()=>false);
+   canceled.update(80,end,()=>true);
+   check(!canceled.label(80)&&!canceled.log[0].sent,'event cancellation');
+ }
+}
 return 'Continuous operations smoke passed';
 `;
 // Optional deterministic movement pilot, with no skips, extra HP or forced kills.
@@ -162,6 +202,6 @@ for(let i=0;i<60*680;i++){
  perfInUpdate=true;step(1);perfInUpdate=false;
  peak=Math.max(peak,enemies.length);
 }
-return {coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
+return {events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(profileWrites)throw Error('Unexpected campaign save');

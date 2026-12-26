@@ -1,3 +1,9 @@
+## R8e • Battlefield events
+
+Continuous Operations uses mission time to introduce five opportunities to change tactics. Each radio cue gives five seconds to react to the marked approach roads. Watch for a second front during the infantry push (1:15–1:25), intercept a loaded APC behind two tanks (2:40–2:50), dodge staggered VTOL attacks (4:10–4:20), break a three-mech attack (6:00–6:10) and pick apart an escorted heavy (7:25–7:35). The heavy can be a Juggernaut, Siege or Destroyer.
+
+Groups draw from the regular reinforcement limits and may arrive late or in part. A brief recovery follows the deployment. Kills and salvage work normally. No kill quota, extra upgrade pause or event-specific completion gate.
+
 ## R8d • Combined arms and withdrawal
 
 Destroying lead armor breaks local support until survivors find another anchor. Infantry cover the approach, APCs trail the armor, and lighter units work the flanks. VTOLs alternate attack commitments. Mortars and radio operators leave room to dodge between attacks.
