@@ -36,6 +36,21 @@ function createDirector(){
     }
     return {count,active,strength,armor,air,indirect,heavy};
   }
+  // Regular arrivals and events spend the same budgets. Reserve APC passengers
+  // and the extra strength of rocket infantry before committing the group.
+  function dispatch(group,b,live){
+    const {id,size,variant}=group;
+    const count=id==='apc'?6:size;
+    const strength=id==='inf'?size+Number(group.special==='rocketInf'):costs[variant];
+    if(live.count+count>b.cap||live.strength+strength>b.strength)return false;
+    if(id!=='inf'){
+      if(id==='vtol'?live.air>=b.air:live.armor>=b.armor)return false;
+      if(strength>=13&&live.heavy>=2)return false;
+    }
+    spawnFormationGroup(group);
+    if(variant)stats.byType[variant]=(stats.byType[variant]||0)+1;
+    return true;
+  }
   function vehicle(now,b,live,orders,pace=1){
     if(now<nextVehicle)return false;
     for(let i=tracks.length-1;i>=0;i--){
@@ -43,12 +58,9 @@ function createDirector(){
       if(now<t.at||live[t.group]>=b[t.group])continue;
       const variant=t.choices[t.index||0];
       const id=variant.startsWith('mech')?'mech':variant.startsWith('vtol')?'vtol':variant.startsWith('tank')?'tank':variant;
-      if(live.count+(id==='apc'?6:1)>b.cap||live.strength+costs[variant]>b.strength)continue;
-      if(costs[variant]>=13&&live.heavy>=2)continue;
       const group={id,size:1,variant};
       group.supportPort=orders?.lane(group,enemies);
-      spawnFormationGroup(group);
-      stats.byType[variant]=(stats.byType[variant]||0)+1;
+      if(!dispatch(group,b,live))continue;
       t.index=((t.index||0)+1)%t.choices.length;
       t.at=now+t.interval/pace;
       const anchor=id==='tank'||variant.startsWith('mech')&&costs[variant]>=17;
@@ -67,6 +79,11 @@ function createDirector(){
     next=now+.25;
     const stage=Math.min(4,Math.floor(now/120)),b=bands[stage],live=census();
     stats.peak=Math.max(stats.peak,live.active);
+    const event=run.events?.update(now,run,group=>dispatch(group,b,live));
+    if(event&&event!=='lull'){
+      stats.pressure=event;
+      return;
+    }
     if(run.commander?.hp<=0){
       if(!run.exit||now<run.exit.pursuitAt){stats.pressure='salvage';return}
       if(stats.pressure!=='pursuit'){
@@ -85,7 +102,7 @@ function createDirector(){
       }
       return;
     }
-    const rest=now%70>=60;
+    const rest=event==='lull'||now%70>=60;
     stats.pressure=run.commander?'commander':rest?'recovery':'advance';
     if(!rest&&!run.commander&&vehicle(now,b,live,run.orders))return;
     if(now<nextSquad)return;

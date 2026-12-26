@@ -1,7 +1,7 @@
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.
 function createContinuousRun(ui){
   const run={level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
-    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),orders:createCoordination(),
+    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
   function supply(dt){
     if(run.requested && elapsed>=run.dropDue){
