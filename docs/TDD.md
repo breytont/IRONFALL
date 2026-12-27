@@ -1,3 +1,9 @@
+## R9b • Reveal and visual preview (v0.11.153)
+
+RewardCards.celebrate picks the highest grade without changing the draft. present rebuilds the decorative layer on each reveal and screenOps clears it on navigation. Animations run only under no-preference motion settings. No random draws, simulation ticks or new timers drive the effect.
+
+Use ?mode=continuous&preview=rewards for the separate replay screen. It initializes a chassis then stays in briefing. A fixed RNG feeds a presentation-only draft. Replay and Next grade never install or write the campaign profile. Run node tests/continuous-operations.cjs for scenario coverage.
+
 ## R9 • Reward cards (v0.11.152)
 
 src/ui/reward-cards.js renders existing drawMount and drawMech assets once per offer. Read-only previews use getWeapon with copied components and history, including experimental modifiers. Stat readouts show per-projectile values before target armor. Grade is independent of equipment type. Requisitions still owns eligibility, rolls and installs.

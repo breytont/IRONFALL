@@ -1,6 +1,6 @@
 # IRONFALL development roadmap
 
-## Active plan • 26 December 2026
+## Active plan • 27 December 2026
 
 Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The Phase 3.7a local-contact lab remains separate. Continuous Operations now includes R8d coordination and R8e events. The owner approved the R3–R7 loop, reward cadence and supply pod concept. Keep the card layout.
 
@@ -18,18 +18,24 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R8c | Density, performance and salvage | Test 15–30, 25–45, 35–60, 45–80 and 60–100 across successive two-minute bands. Measure actual contacts and upgrade timing. Trial larger bounds before R10 |
 | R8d | Implemented in v0.11.150 | Local formation assignments, paired approaches, spaced VTOL runs and indirect fire. Playtest extraction pursuit and denial of new scrap |
 | R8e | Implemented, visibility unresolved | Owner missed both the warnings and formation changes. Revisit radio/HUD prominence and contrast with routine spawns. Test player recognition in combat, beyond dispatch counts |
-| R9 | Presentation implemented in v0.11.152 | Playtest equipment identification, stat comparisons, grade reveals, pod cues and drone installation. Catalog tuning, additional experimental builds and jackpot rewards remain separate |
+| R9 | Cards received positively in v0.11.152. R9b visuals in v0.11.153 | Compare the five grade reveals, especially Epic and Legendary. Catalog tuning and new rewards remain separate |
 | R10 | Mission design and scale | Tune larger maps with measured travel times, routes, installations, caches, repairs and optional objectives. Test airfields and communications sites reducing enemy capabilities |
 | R11 | Branching operations | Retain the build between maps and weigh optional objectives against extraction risk |
 | R12 | Research | Permanent progression, economy and profile migration |
-| R13 | Presentation | Interface, effects, audio mix and accessibility |
+| R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
 
 ### R9 reward presentation
 
-Make high-tier reveals feel like a military equipment authorization. Start with a short holographic scan and confirmation beep. Rare equipment adds luminous projections and layered electronic chirps. Epic and legendary hardware gets a brighter expanding pulse, a mechanical clamp release and tool sounds followed by installation sparks. Give pod jackpots a distinct sequence. Keep choices immediately actionable, preserve mute and provide reduced flashes and motion. Test card silhouettes without relying on color or audio.
+The strongest offer triggers a single grade-specific sequence. Compare tiers using the [visual preview](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=153). Check the actual game with sound off. Players should identify the standout offer immediately and remain able to select or reroll during the reveal.
 
-**Next decision** after R9 playtesting is whether presentation needs tuning. Keep R8e visibility open for a separate pass. R10 owns map size and layout. Earlier milestones below are historical.
+### R13 audio overhaul • planned
+
+Revisit audio across the game as a dedicated pass. Review weapon and impact weight, explosions, terrain-specific locomotion, VTOLs and flyovers, comms, warnings, supply pods, upgrades, ambience and dynamic music. Prioritize threat readability and keep repeated sounds varied. Check relative levels on headphones, desktop speakers and phone speakers.
+
+For rewards, synchronize escalating authorization clicks with the rank bars, a distinct mechanical release with the grade reveal, then a short tool and latch sequence on installation. Give Epic and Legendary distinct signatures. Protect the payoff from combat noise, cancel interrupted cues and keep mute and visual-only feedback intact. R9b retains the existing audio.
+
+**Next decision** after R9b playtesting is whether the visual contrast is sufficient. Keep R8e visibility open. R10 owns map size and layout. Earlier milestones below are historical.
 
 ## Historical roadmap
 

@@ -1,5 +1,15 @@
 # IRONFALL • Current handoff
 
+**v0.11.153 • R9b • implementation c1558b5 • PR #183**
+
+[Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=153) or [play Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=153). The owner liked the cards and wanted a bigger visual payoff. The strongest offer drives the panel and particles. Legendary installations also gain a segmented ring. Audio and reward odds remain unchanged.
+
+Smoke passed for grade selection, ties, reduced motion, preview cycling, rerolls and installs. See GitHub for CI status. Next task is owner evaluation of visual impact and phone readability. R13 now includes a dedicated game-wide audio overhaul. R8e visibility remains open. No new artwork awaiting approval.
+
+## Previous handoff
+
+# IRONFALL • Current handoff
+
 **v0.11.152 • R9 presentation • implementation b64d984 • PR #182**
 
 [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=152) shows actual equipment on grade-marked cards with numeric previews, tiered effects, a supply reveal and drone sparks. No balance or campaign changes. Existing art is reused.

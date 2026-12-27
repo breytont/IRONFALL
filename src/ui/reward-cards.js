@@ -43,6 +43,23 @@ const RewardCards=(()=>{
     const [label,value,suffix]=metrics[id];
     return change(label,value(getWeapon(w)),value(getWeapon(next)),suffix);
   }
+  // One scene per draft. The strongest real offer sets its grade, including ties.
+  function celebrate(cards){
+    const best=cards.reduce((a,b)=>b.tier>a.tier?b:a);
+    const {tier,color,grade}=best;
+    if(tier<2)return {title:'',scene:''};
+    const count=[0,0,8,20,36][tier];
+    const jets=reduced()?'':Array.from({length:count},(_,i)=>{
+      const side=i%2?'right':'left';
+      const angle=(i*137%110)-55;
+      return '<i style="'+side+':0;--angle:'+angle+'deg;--lag:'+(i*43%360)+'ms;--reach:'+(16+i*13%27)+'vmin"></i>';
+    }).join('');
+    const bars='<span aria-hidden="true">'+('<b></b>'.repeat(tier+1))+'</span>';
+    return {
+      title:'<span class="op-clearance">'+bars+grade+' offer'+bars+'</span>',
+      scene:'<div class="op-flare" data-rank="'+tier+'" style="--flare:'+color+'">'+jets+'</div>'
+    };
+  }
   function markup(card,i){
     const {tier,grade,type,color,name,target,detail}=card;
     const insignia='<i aria-hidden="true">'+('<b></b>'.repeat(tier+1))+'</i>';
@@ -92,7 +109,16 @@ const RewardCards=(()=>{
     const card=r.installCard;
     if(!card||card.tier<3||r.reduceFx||t<.25||t>.72)return;
     c.save();c.translate(p.x,p.y);c.strokeStyle=card.color;c.lineWidth=1.5;
-    for(let i=0;i<(card.tier===4?16:8);i++){
+    if(card.tier===4){
+      // A single segmented targeting ring follows the drone's weld.
+      const phase=(t-.25)/.47;
+      c.globalAlpha=1-phase;c.lineWidth=2;
+      for(let j=0;j<8;j++){
+        const a=j*Math.PI/4+phase;
+        c.beginPath();c.arc(0,0,24+phase*52,a,a+.56);c.stroke();
+      }
+    }
+    for(let i=0;i<(card.tier===4?24:12);i++){
       const a=2.4*i,d=(t*4+i*.37)%1;
       c.globalAlpha=1-d;
       c.beginPath();c.moveTo(Math.cos(a)*d*36,Math.sin(a)*d*36);
@@ -100,5 +126,5 @@ const RewardCards=(()=>{
     }
     c.restore();
   }
-  return {markup,paint,signal,sparks,preview,reduced};
+  return {celebrate,markup,paint,signal,sparks,preview,reduced};
 })();

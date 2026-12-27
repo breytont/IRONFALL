@@ -57,6 +57,19 @@ check(scrap===7&&state==='requisition'&&r.cards.length===3,'overflow');
  check(heard.length===2,'obsolete reveal chirps');
  sound09=oldSound;setTimeout=oldTimer;
 }
+{
+ const saved=matchMedia;
+ const scene=tier=>RewardCards.celebrate([{tier:0},{tier,grade:'Test',color:'#fff'},{tier}]);
+ check(!scene(0).scene&&!scene(1).scene,'routine offers');
+ for(const tier of [2,3,4]){
+   const view=scene(tier);
+   check(view.scene.includes('data-rank="'+tier+'"')&&view.title.includes('Test offer'),'highest tier');
+   check(view.scene.split('<i ').length-1===[0,0,8,20,36][tier],'single burst per batch');
+ }
+ matchMedia=()=>({matches:true});
+ check(!scene(4).scene.includes('<i ')&&scene(4).title.includes('Test offer'),'reduced motion');
+ matchMedia=saved;
+}
 const stale=r.cards[0];r.reroll();r.choose(stale);
 check(r.rerolls===1&&state==='requisition','stale');
 r.ban(r.cards[1]);check(r.banned&&r.cards.every(c=>c.id!==r.banned),'exclusion');
@@ -238,4 +251,20 @@ for(let i=0;i<60*680;i++){
 }
 return {events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
+if(!process.argv.includes('--pilot')){
+ const sceneTest=`
+  const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
+  for(const grade of ['Legendary','Common','Uncommon','Rare','Epic','Legendary']){
+    assert(panel.innerHTML.includes(grade),'preview '+grade);
+    assert(Boolean($('op-salute').innerHTML)===!['Common','Uncommon'].includes(grade),'stale backdrop');
+    $('op-repeat').onclick();
+    $('op-0').onclick();
+    assert(state==='briefing'&&!continuous.cards&&!continuous.installs,'preview changed run');
+    $('op-cycle').onclick();
+  }
+ `;
+ const demo=vals.slice();
+ demo[names.indexOf('location')]={search:'?mode=continuous&preview=rewards'};
+ new Function(...names,[script,...modules,sceneTest].join('\n'))(...demo);
+}
 if(profileWrites)throw Error('Unexpected campaign save');

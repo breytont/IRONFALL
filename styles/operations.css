@@ -75,3 +75,57 @@
   background:linear-gradient(90deg,#573921e6,transparent);
   color:#ffda9c;font:700 11px/1.25 monospace;letter-spacing:.04em;text-transform:uppercase;
 }
+
+/* A single authorization sequence, even when several elite offers land. */
+#op-salute:empty{display:none}
+#op-salute{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.continuous #panel[data-clearance]{position:relative;isolation:isolate;
+  border-color:var(--signal);background:linear-gradient(165deg,color-mix(in srgb,var(--signal) 16%,#0d161a),#0b1519 42%);
+  box-shadow:0 12px 64px #000b,0 0 42px color-mix(in srgb,var(--signal) 30%,transparent)}
+#panel[data-clearance="2"],.op-flare[data-rank="2"]{--signal:#7ac5ff;--lock:.28s}
+#panel[data-clearance="3"],.op-flare[data-rank="3"]{--signal:#d3a1ff;--lock:.42s}
+#panel[data-clearance="4"],.op-flare[data-rank="4"]{--signal:#ffcb68;--lock:.56s}
+.op-clearance{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.24em 0;
+  color:var(--signal);text-shadow:0 0 18px color-mix(in srgb,var(--signal) 55%,transparent);
+  font:900 clamp(15px,3.15vw,31px)/1.1 system-ui;letter-spacing:.045em;text-transform:uppercase}
+.op-clearance span{display:flex;gap:.13em;transform:skew(-18deg)}
+.op-clearance span:last-child{transform:scaleX(-1) skew(-18deg)}
+.op-clearance b{width:.24em;height:.77em;background:currentColor;box-shadow:0 0 8px currentColor}
+.op-flare{position:absolute;inset:0;color:var(--flare);background:radial-gradient(ellipse at center,color-mix(in srgb,currentColor 32%,transparent),transparent 85%)}
+.op-flare i{display:none}
+.issue:is(.tier-2,.tier-3,.tier-4) .rank{background:linear-gradient(95deg,color-mix(in srgb,var(--grade) 22%,transparent),transparent);padding:3px 5px}
+.issue:is(.tier-3,.tier-4) .scope{border-color:var(--grade);box-shadow:inset 0 0 18px color-mix(in srgb,var(--grade) 32%,transparent)}
+#panel .issue.tier-4 .rank{background:#ffcb68;color:#241d11}
+.issue.tier-4 .rank kbd{color:inherit;border-color:#6e521c}
+@media(prefers-reduced-motion:no-preference){
+  .op-clearance b,.issue:is(.tier-2,.tier-3,.tier-4) .rank b{animation:op-arm .2s ease-out var(--step,0s) backwards}
+   :is(.op-clearance,.issue) b:nth-child(2){--step:.09s}
+   :is(.op-clearance,.issue) b:nth-child(3){--step:.18s}
+   :is(.op-clearance,.issue) b:nth-child(4){--step:.29s}
+   :is(.op-clearance,.issue) b:nth-child(5){--step:.43s}
+  .op-flare::before,.op-flare::after{content:"";position:absolute;inset:-15%;opacity:0;
+    background:repeating-conic-gradient(transparent 0deg 9deg,currentColor 10deg 11deg,transparent 12deg 20deg);
+    animation:op-rays 1.15s ease-out var(--lock) both}
+  .op-flare::after{animation-delay:calc(var(--lock) + .15s);scale:-1 1}
+  .op-flare i{display:block;position:absolute;bottom:14%;height:3px;width:3.4vmin;background:currentColor;
+    box-shadow:0 0 9px currentColor;opacity:0;animation:op-eject .88s cubic-bezier(.14,.55,.4,1) calc(var(--lock) + var(--lag)) both}
+  .op-flare i:nth-child(even){scale:-1 1}
+  .op-flare i:nth-child(3n){height:5px;width:1.3vmin;color:white}
+  .issue:is(.tier-2,.tier-3,.tier-4) .scope canvas{animation:op-seat .54s ease-out var(--lock)}
+  #panel .issue:is(.tier-2,.tier-3,.tier-4) .scope::before{animation-delay:var(--lock)}
+  .issue:is(.tier-2,.tier-3,.tier-4){animation:op-confirm .78s ease-out var(--lock)}
+  .issue.tier-4 .scope::after{animation-duration:.78s}
+  #panel[data-clearance="4"] .op-clearance{animation:op-stamp .65s cubic-bezier(.16,.8,.29,1) var(--lock)}
+  .issue.tier-4 .rank{animation:op-confirm 1.1s ease-out var(--lock)}
+}
+@keyframes op-arm{from{opacity:.1;transform:translateY(-6px) scaleY(.2)}65%{transform:scaleY(1.35)}}
+@keyframes op-rays{0%{opacity:0;transform:rotate(-12deg) scale(.5)}18%{opacity:.34}100%{opacity:0;transform:rotate(6deg) scale(1)}}
+@keyframes op-eject{
+  0%{opacity:0;transform:translateY(0) rotate(var(--angle)) scaleX(.2)}
+  10%{opacity:1}
+  100%{opacity:0;transform:translateY(-42vmin) rotate(var(--angle)) translateX(var(--reach)) scaleX(.35)}
+}
+@keyframes op-seat{0%{transform:scale(.9)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes op-confirm{0%,100%{filter:brightness(1)}18%{filter:brightness(1.55)}}
+@media(max-width:390px){.op-clearance{letter-spacing:0;font-size:14px;gap:.35em}}
+@keyframes op-stamp{0%{transform:scale(.96)}22%{transform:scale(1.09);color:#fff6d2;text-shadow:0 0 28px #ffbd36}100%{transform:scale(1)}}
