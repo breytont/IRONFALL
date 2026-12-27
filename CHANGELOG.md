@@ -1,3 +1,7 @@
+## v0.11.152 • R9
+
+Continuous Operations upgrade cards show equipment sprites, action labels, stat comparisons and grade bars. Higher grades add holographic pulses, mechanical effects and installation sparks. Pod openings have a distinct reveal. Upgrade odds are unchanged.
+
 ## v0.11.151 • R8e
 
 Continuous Operations adds five timed attacks, radio signals, directional HUD countdowns and a debrief event count. New formations share patrol limits and leave room for recovery before the Colossus.

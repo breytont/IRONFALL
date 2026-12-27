@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/coordination','campaign/events','campaign/director','campaign/continuous','ui/operations']
+const modules=['progression/requisitions','campaign/coordination','campaign/events','campaign/director','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -23,6 +23,40 @@ step(130);
 check(state==='play'&&intermission===-1&&spawnQueue.length===0,'deployment');
 scrap=Requisitions.cost(1)+7;step(1);
 check(scrap===7&&state==='requisition'&&r.cards.length===3,'overflow');
+{
+ const snapshot=JSON.stringify(p.weapons);
+ check(panel.innerHTML.includes('Weapon upgrade')&&panel.innerHTML.includes('New weapon')&&panel.innerHTML.includes('Chassis'),'card labels');
+ check(panel.innerHTML.includes('gear-2')&&panel.innerHTML.includes('→'),'illustrated stat previews');
+ const verify=card=>{
+   const value=RewardCards.preview(card);
+   check(!/undefined|NaN|Infinity/.test(value),'bad preview '+card.id);
+   if(card.type!=='mount')check(value.includes('→'),'missing comparison '+card.id);
+ };
+ for(const id of Object.keys(WEAPONS)){
+   const w={id,components:{damage:2},fieldHistory:[],lv:2};
+   for(const key of specializationOffers(w))verify({type:'experimental',id:key,w});
+   for(let tier=0;tier<=4;tier++){
+     verify({type:'mount',id,tier});
+     for(const key of FIELD_PATHS[id])verify({type:'field',id:key,w,units:tier+2});
+     check(RewardCards.markup({...r.cards[0],tier},0).split('<b>').length===tier+2,'rank bars');
+   }
+   check(w.lv===2&&!w.fieldHistory.length&&w.components.damage===2,'preview changed weapon');
+ }
+ for(const id of Object.keys(UPGRADES))verify({type:'chassis',id,units:4});
+ check(snapshot===JSON.stringify(p.weapons),'changed loadout');
+}
+{
+ const oldSound=sound09,oldTimer=setTimeout,queue=[],heard=[];
+ sound09=(...args)=>heard.push(args);setTimeout=fn=>queue.push(fn);
+ const saved=r.cards;
+ r.cards=[{tier:0}];RewardCards.signal(r);
+ check(heard.length===1&&!queue.length,'common cue');
+ r.cards=[{tier:4}];RewardCards.signal(r);
+ check(queue.length===3,'legendary sequence');
+ r.cards=saved;queue.splice(0).forEach(fn=>fn());
+ check(heard.length===2,'obsolete reveal chirps');
+ sound09=oldSound;setTimeout=oldTimer;
+}
 const stale=r.cards[0];r.reroll();r.choose(stale);
 check(r.rerolls===1&&state==='requisition','stale');
 r.ban(r.cards[1]);check(r.banned&&r.cards.every(c=>c.id!==r.banned),'exclusion');
@@ -35,7 +69,7 @@ check(r.secured&&r.pods.length===1,'secured');
 step(165);
 if(r.cards)r.choose(r.cards[0]);
 p.x=r.pods[0].x;p.y=r.pods[0].y;step(2);
-check(r.bonus&&r.cards.every(c=>c.tier>=2),'bonus');r.choose(r.cards[2]);
+check(panel.innerHTML.includes('pod-issue'),'pod presentation');check(r.bonus&&r.cards.every(c=>c.tier>=2),'bonus');r.choose(r.cards[2]);
 elapsed=541;step(10);check(r.commander?.hp>0,'boss');draw();
 hitEnemy(r.commander,1e6,1);
 for(let i=0;i<300;i++){if(r.cards)r.choose(r.cards[0]);step(1)}

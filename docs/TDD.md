@@ -1,3 +1,9 @@
+## R9 • Reward cards (v0.11.152)
+
+src/ui/reward-cards.js renders existing drawMount and drawMech assets once per offer. Read-only previews use getWeapon with copied components and history, including experimental modifiers. Stat readouts show per-projectile values before target armor. Grade is independent of equipment type. Requisitions still owns eligibility, rolls and installs.
+
+Audio uses sound09 on the existing muted effects path. Check run, state and batch or installation identity before delayed cues. Reduced-motion preferences suppress scans, pulses, particle bursts, rings and welding sparks. The drone itself still flies. Run node tests/continuous-operations.cjs for presentation and combat smoke, with --pilot for a fixed-step run.
+
 ## R8e • Battlefield event scheduler (v0.11.151)
 
 src/campaign/events.js rolls five offsets and a heavy variant once per deployment. The director feeds simulation time into update before ordinary arrivals. Each warning locks distinct ingress roads at least 400 units away at selection. The first group can enter after 5 s and later groups at least 2 s apart. dispatch enforces shared headcount including passengers, strength and category limits. Unsent groups expire after 30 s. A completed deployment holds regular arrivals for another 6 s. Recovery then targets the normal floor for 6 s. At 510 s, commander presence or extraction, cancel pending events. The debrief counts only formations with at least one dispatched group.

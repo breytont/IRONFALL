@@ -17,8 +17,8 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R8b | Encounter director | Budget both strength and bodies. Alternate entry points, pressure and recovery. Limit indirect fire, armor and aircraft |
 | R8c | Density, performance and salvage | Test 15–30, 25–45, 35–60, 45–80 and 60–100 across successive two-minute bands. Measure actual contacts and upgrade timing. Trial larger bounds before R10 |
 | R8d | Implemented in v0.11.150 | Local formation assignments, paired approaches, spaced VTOL runs and indirect fire. Playtest extraction pursuit and denial of new scrap |
-| R8e | Implemented in v0.11.151 | Playtest warning readability, distinct formations, breathing room and hunter-killer difficulty in Continuous Operations |
-| R9 | Rewards and readability | Label chassis, installed weapon and new mount with distinct silhouettes and weapon sprites. Show before/after values, refine catalog, pod jackpots and experimental builds |
+| R8e | Implemented, visibility unresolved | Owner missed both the warnings and formation changes. Revisit radio/HUD prominence and contrast with routine spawns. Test player recognition in combat, beyond dispatch counts |
+| R9 | Presentation implemented in v0.11.152 | Playtest equipment identification, stat comparisons, grade reveals, pod cues and drone installation. Catalog tuning, additional experimental builds and jackpot rewards remain separate |
 | R10 | Mission design and scale | Tune larger maps with measured travel times, routes, installations, caches, repairs and optional objectives. Test airfields and communications sites reducing enemy capabilities |
 | R11 | Branching operations | Retain the build between maps and weigh optional objectives against extraction risk |
 | R12 | Research | Permanent progression, economy and profile migration |
@@ -29,7 +29,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 
 Make high-tier reveals feel like a military equipment authorization. Start with a short holographic scan and confirmation beep. Rare equipment adds luminous projections and layered electronic chirps. Epic and legendary hardware gets a brighter expanding pulse, a mechanical clamp release and tool sounds followed by installation sparks. Give pod jackpots a distinct sequence. Keep choices immediately actionable, preserve mute and provide reduced flashes and motion. Test card silhouettes without relying on color or audio.
 
-**Next decision** after R8e playtesting is whether event pacing or difficulty needs tuning before R9 upgrade readability and presentation. R10 owns final level size and layout. Earlier milestones below are historical.
+**Next decision** after R9 playtesting is whether presentation needs tuning. Keep R8e visibility open for a separate pass. R10 owns map size and layout. Earlier milestones below are historical.
 
 ## Historical roadmap
 
