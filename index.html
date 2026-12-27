@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>IRONFALL 0.11.153 // Continuous Operations</title><link rel="stylesheet" href="styles/game.css?v=148"><link rel="stylesheet" href="styles/operations.css?v=153"></head><body><canvas id="game"></canvas><div id="hud"><div class="hudbox mission90"><span class="small" id="wavelabel"></span><b id="enemytext"></b><span id="scraptext" style="color:var(--accent)"></span><span class="small" id="dashtext"></span><span id="objective90" hidden></span><span id="fieldEvent" hidden></span></div><button id="pause">Pause</button><div id="hudbuttons"><button id="aim">Aim: AUTO</button></div></div><div id="wephud"></div><div id="toast"></div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="dash">DASH</button></div><div id="overlay" class="overlay"><div id="op-salute" aria-hidden="true"></div><div id="panel" class="panel"></div></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>IRONFALL 0.11.154 // Continuous Operations</title><link rel="stylesheet" href="styles/game.css?v=148"><link rel="stylesheet" href="styles/operations.css?v=154"></head><body><canvas id="game"></canvas><div id="hud"><div class="hudbox mission90"><span class="small" id="wavelabel"></span><b id="enemytext"></b><span id="scraptext" style="color:var(--accent)"></span><span class="small" id="dashtext"></span><span id="objective90" hidden></span><span id="fieldEvent" hidden></span></div><button id="pause">Pause</button><div id="hudbuttons"><button id="aim">Aim: AUTO</button></div></div><div id="wephud"></div><div id="toast"></div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="dash">DASH</button></div><div id="overlay" class="overlay"><div id="op-salute" aria-hidden="true"></div><div id="panel" class="panel"></div></div>
 <script src="assets/raster-145.js"></script>
 <script src="assets/audio-engine.js?v=93"></script>
 <script src="assets/score.js?v=76"></script>
@@ -53,7 +53,7 @@ const sandbox101=sandboxMode101?(proving112?{...sandboxConfig101(sandboxParams10
 if(sandbox101)document.title+=' [SANDBOX]';
 const $=id=>document.getElementById(id), canvas=$('game');let ctx=canvas.getContext('2d',{alpha:false});
 const wideTrial=!sandbox101&&sandboxParams101.get('mode')==='continuous'&&!sandboxParams101.get('inspect');
-const W=wideTrial?2880:2400,H=wideTrial?2160:1800,VTOL_GROUND_SCALE=.38,INFANTRY_VISUAL_SCALE=.62,MORTAR_VISUAL_SCALE=.85,TAU=Math.PI*2, clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
+const W=wideTrial?3600:2400,H=wideTrial?2700:1800,VTOL_GROUND_SCALE=.38,INFANTRY_VISUAL_SCALE=.62,MORTAR_VISUAL_SCALE=.85,TAU=Math.PI*2, clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
 const MECHS=[{id:'scout',name:'WRAITH',role:'Light / reconnaissance',hp:100,speed:250,armor:0,damage:1.05,slots:3,color:'#a1c8b2',starter:'machine',desc:'Fast repositioning. Crush bushes; dash through infantry and saplings.'},{id:'assault',name:'VANGUARD',role:'Medium / assault',hp:155,speed:200,armor:12,damage:1,slots:3,color:'#c6bd85',starter:'cannon',desc:'Balanced armor and mobility. Crush infantry and small trees.'},{id:'heavy',name:'BASTION',role:'Heavy / siege',hp:220,speed:150,armor:27,damage:1.14,slots:3,color:'#a6a9c5',starter:'heavy',desc:'Slow siege chassis. Crush infantry, large trees and small structures.'}];
 const WEAPONS={machine:{name:'Light machine gun',type:'Light firearm',cost:55,dmg:9,rate:.16,range:315,speed:790,color:'#f6da99',spread:.16,kick:.45,pen:0,desc:'Wide sustained fire · short range · low recoil.'},cannon:{name:'Autocannon',type:'Medium firearm',cost:75,dmg:28,rate:.52,range:430,speed:720,color:'#ffd29a',spread:.065,kick:1.7,pen:.24,desc:'Accurate shells · moderate recoil · partial armor penetration.'},heavy:{name:'Heavy railgun',type:'Heavy firearm',cost:110,dmg:78,rate:1.36,range:570,speed:1250,color:'#e1f0f7',pierce:2,spread:.012,kick:6,pen:.7,desc:'Long range · penetrates two additional targets · heavy recoil.'},laser:{name:'Pulse laser',type:'Energy',cost:90,dmg:15,rate:.26,range:410,speed:1500,color:'#71efeb',laser:true,spread:0,kick:.15,pen:.5,desc:'Pinpoint beam · half armor ignored · negligible recoil.'},missile:{name:'Guided missile',type:'Missile',cost:105,dmg:59,rate:1.05,range:500,speed:390,color:'#ffd38d',splash:65,homing:true,spread:.025,kick:3,pen:.2,desc:'Long-range homing missile · concentrated blast.'},rocket:{name:'Rocket pod',type:'Rocket',cost:85,dmg:15,rate:.85,range:395,speed:530,color:'#f4a77a',splash:50,burst:4,spread:.12,kick:2.1,pen:.08,desc:'Four staggered, unguided weaving rockets · dispersed explosions.'}};
 const SECTORS=[{name:'Verdant frontier',ground:'#34473c',road:'#535649',grid:'#435347'},{name:'Ashgate city',ground:'#45494b',road:'#292f34',grid:'#53585a'},{name:'Redline industrial',ground:'#52463e',road:'#38383a',grid:'#655348'}];  let sector=0,waveTime=0,crushed=0,runCrushed=0,shakeFactor=1; const scrapTier=v=>v>=150?{r:13,c:'#ff826e',label:'CORE'}:v>=50?{r:9,c:'#cc91ff',label:'HIGH'}:v>=25?{r:7,c:'#72c9ff',label:'MED'}:v>=10?{r:5.5,c:'#8be5a6',label:'LOW'}:{r:3.5,c:'#e7d9a3',label:'SMALL'}; const UPGRADES={hull:{name:'Reinforced hull',step:.08,cost:30},armor:{name:'Composite plating',step:5,cost:35},engine:{name:'Actuator tuning',step:.04,cost:30},power:{name:'Reactor output',step:.05,cost:40},magnet:{name:'Salvage array',step:20,cost:25}};
@@ -2284,7 +2284,7 @@ function draw(){ctx.save();ctx.clearRect(0,0,vw,vh);rect(ctx,0,0,vw,vh,'#1d2b29'
 let terrainCache=null,terrainCacheSource=null,terrainCacheKey='';
 function drawStaticTerrain(){let z=SECTORS[sector];ground09();if(route[sector]==='coast'){rect(ctx,W-175,0,175,H,'#536b70');rect(ctx,W-184,0,12,H,'#8d9183')}ctx.strokeStyle='#1729230d';ctx.lineWidth=1;for(let x=0;x<W;x+=100){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=100){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}let roadsX=sector===0?[W*.42]:[W*.24,W*.5,W*.77],roadsY=sector===0?[H*.62]:[H*.25,H*.5,H*.75];for(let x of roadsX){rect(ctx,x-45,0,90,H,(climate09[route[sector]]||climate09.forest)[1]);RASTER10.roadTexture(x-45,0,90,H);if(sector) {rect(ctx,x-49,0,4,H,'#777b76');rect(ctx,x+45,0,4,H,'#777b76')}}for(let y of roadsY){rect(ctx,0,y-40,W,80,(climate09[route[sector]]||climate09.forest)[1]);RASTER10.roadTexture(0,y-40,W,80);if(sector){rect(ctx,0,y-44,W,4,'#777b76');rect(ctx,0,y+40,W,4,'#777b76')}}ctx.setLineDash([18,22]);ctx.strokeStyle='#aaa18a';ctx.beginPath();for(let x of roadsX){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y of roadsY){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();ctx.setLineDash([]);for(let t of terrain){if(sector===0&&t.kind==='grass'&&(roadsX.some(x=>Math.abs(x-t.x)<48)||roadsY.some(y=>Math.abs(y-t.y)<43)))continue;if(t.kind==='dirt'||t.kind==='stain'){ctx.fillStyle=t.kind==='stain'?'#292b2b44':'#665f4c32';ctx.beginPath();ctx.ellipse(t.x,t.y,t.r,t.r*.6,t.a,0,TAU);ctx.fill()}else{ctx.strokeStyle=t.kind==='crack'?'#292c3050':'#71806480';ctx.beginPath();ctx.moveTo(t.x-3,t.y+3);ctx.lineTo(t.x,t.y-5);ctx.lineTo(t.x+3,t.y+3);ctx.stroke()}}}
 function drawCachedTerrain(){
- const q=perfPresets[perfMode].terrainScale/(wideTrial?1.2:1),key=sector+':'+route[sector]+':'+q;
+ const q=perfPresets[perfMode].terrainScale/(wideTrial?W/2400:1),key=sector+':'+route[sector]+':'+q;
  if(!terrainCache||terrainCacheSource!==terrain||terrainCacheKey!==key){
   const c=terrainCache||document.createElement('canvas');c.width=Math.round(W*q);c.height=Math.round(H*q);const main=ctx,cacheCtx=c.getContext('2d',{alpha:false});
   if(!cacheCtx){drawStaticTerrain();return}
@@ -2355,7 +2355,7 @@ function objectiveFortification(kind,n){
 }
 function objectiveDamageFraction(o,d,pen=0){return d*100/(100+1.25*o.armor*(1-clamp(pen,0,1)))}
 function objectiveHealthPercent(o){return Math.ceil(100*clamp(o.hp/(o.maxhp||1),0,1))}
-function objectiveSiteAvailable(q,r){return !completedSites.some(s=>dist(q,s)<r+48)}
+function objectiveSiteAvailable(q,r){return (!continuous?.frontier||continuous.frontier.available(q,r))&&!completedSites.some(s=>dist(q,s)<r+48)}
 function objectiveClearWindow(o){
  if(!o||o.done)return CLEAR_DELAY;
  const destructive=o.kind==='depot'||o.kind==='radar';
@@ -2429,7 +2429,7 @@ function objectiveEnd(success,notice){
 }
 function completeObjective(){if(!objective||objective.done||!['active','deliver'].includes(objective.phase))return;objectiveEnd(true)}
 function objectiveApproach(o){
- const q=objectiveSite(300,730,objectiveClearance(o.kind),p,o.kind,o.reroutes?o:null);if(!q){objectiveEnd(false,'OBJECTIVE CANCELLED // NO CLEAR LANDING ZONE');return false}
+ const q=o.frontierSite||objectiveSite(300,730,objectiveClearance(o.kind),p,o.kind,o.reroutes?o:null);if(!q){objectiveEnd(false,'OBJECTIVE CANCELLED // NO CLEAR LANDING ZONE');return false}
  lastBattlefieldSite=q;Object.assign(o,q,{phase:'incoming',arrival:OBJECTIVE_CONFIG.arrival,wait:0});refreshObjectiveClear99(o);toast((continuous?'PRIMARY // ':'OPTIONAL OBJECTIVE // ')+objectiveNotice(o));cue73('objectiveIn',null,700,1);return true;
 }
 function objectiveLandingBlocked(o){
@@ -4644,7 +4644,7 @@ function smoothRoadPoints(points,radius=105){
  }
  result.push(points[points.length-1].slice());return result
 }
-function battlefieldRoadPlan(map,width,height){
+function battlefieldRoadPlan(map,width,height,layout){
  const coast=map==='coast',xmax=coast?width-184:width;
  const configs={
  forest:{x:[.43],y:[.61],wx:[86],wy:[80],bend:55},
@@ -4653,7 +4653,7 @@ function battlefieldRoadPlan(map,width,height){
  coast:{x:[.19,.45,.73],y:[.18,.48,.79],wx:[84,90,100],wy:[84,96,84],bend:0},
  industrial:{x:[.23,.51,.80],y:[.19,.49,.77],wx:[86,112,86],wy:[82,100,82],bend:0},
  fort:{x:[.24,.50,.76],y:[.23,.50,.77],wx:[84,104,84],wy:[84,104,84],bend:0}};
- const cfg=configs[map]||configs.forest,primary=[],xb=[],yb=[];
+ const cfg=layout||configs[map]||configs.forest,primary=[],xb=[],yb=[];
  function axis(vertical,ratios,widths,bands){
   const length=vertical?height:xmax,span=vertical?xmax:height;
   ratios.forEach((r,i)=>{const center=Math.round(r*span),w=widths[i],bend=cfg.bend;
@@ -4682,10 +4682,12 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
  const props=[],terrain=[],districts=[],access=[],parking=[],sites=[];let serial=0;
  const xmax=map==='coast'?width-184:width,mid={x:width/2,y:height/2},urban=sectorIndex!==0;
  const network=road?.primary?road:battlefieldRoadPlan(map,width,height);
+ const frontier=network.frontier;
  const random=(a,b)=>a+(b-a)*rng(),pick=a=>a[Math.floor(rng()*a.length)];
  const axes=(length,bands)=>{let p=30,out=[];for(const b of bands){const end=Math.min(length-30,b.center-b.half-12);if(end-p>120)out.push([p,end]);p=b.center+b.half+12}if(length-30-p>120)out.push([p,length-30]);return out};
  const xs=axes(xmax,network.xb),ys=axes(height,network.yb);
  function valid(q,margin=8){
+  if(frontier&&!frontier.available(q,q.r))return false;
   return q.x-q.r>=18&&q.y-q.r>=18&&q.x+q.r<=xmax-18&&q.y+q.r<=height-18&&Math.hypot(q.x-mid.x,q.y-mid.y)>=180+q.r
    &&!network.primary.some(v=>roadDistance(q.x,q.y,v)<v.width/2+q.r+5)&&!access.some(v=>roadDistance(q.x,q.y,v)<v.width/2+q.r+5)
    &&!props.some(v=>Math.hypot(v.x-q.x,v.y-q.y)<v.r+q.r+margin)
@@ -4862,7 +4864,7 @@ function composeBattlefield(map,sectorIndex,width,height,road,rng=Math.random){
  return {props,terrain,districts,roads:network.primary.concat(access),parking,sites}
 }
 let battlefieldDistricts=[],battlefieldRoads=[],battlefieldParking=[],battlefieldSites=[],lastBattlefieldSite=null;
-makeWorld=function(){strikes=[];wrecks=[];dying=[];const id=route[sector],world=composeBattlefield(id,sector,W,H,battlefieldRoadPlan(id,W,H));
+makeWorld=function(){strikes=[];wrecks=[];dying=[];const id=route[sector],world=composeBattlefield(id,sector,W,H,continuous?.frontier?.network||battlefieldRoadPlan(id,W,H));
  props=world.props;terrain=world.terrain;battlefieldDistricts=world.districts;battlefieldRoads=world.roads;battlefieldParking=world.parking;battlefieldSites=world.sites;lastBattlefieldSite=null;
  for(const o of props)if(o.type==='tree'||o.type==='bush')o.vegetationFamily=vegetationFamily(o,id);
  initStructures(props,id);
@@ -6031,10 +6033,11 @@ addWreck=function(e,id){heavyAddPrevious122(e,id);if(e.heavyTank122){const w=wre
 window.addEventListener('keydown',e=>{if(state==='assetlab'&&e.key==='Escape'){cancelAnimationFrame(raf);menu()}});menu();const inspectID=new URLSearchParams(location.search).get('inspect');if(inspectID==='assets'||inspectID==='units'){reset();inspect()}else if(['structures','warehouse','office','apartments','urban','bunker','house','rural','adobe','workshop'].includes(inspectID)){openStructureLab(inspectID==='workshop'?'workshop':inspectID==='adobe'?'adobe':['house','rural'].includes(inspectID)?'house':inspectID==='bunker'?'bunker':inspectID==='apartments'?'apartments':inspectID==='office'||inspectID==='urban'?'office':'warehouse')}else if(inspectID==='scale'){openScaleLab()}else if(inspectID==='roads'){openRoadLab()}else if(inspectID==='projectiles'){openProjectileLab()}else if(inspectID==='effects'){openEffectsLab()}else if(inspectID==='vehicles'){openVehicleLab()}else if(inspectID==='utilities'){openUtilityLab()}else if(inspectID==='barriers'){openBarrierLab()}else if(inspectID==='industrialProps'){openIndustrialPropLab()}else if(inspectID==='storage'){openStorageLab()}else if(inspectID==='vegetation'){openVegetationLab()}else if(inspectID==='turret'||inspectID==='emplacement'){cfg.id='turret';cfg.mode='turn';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='rifleman'||['leader','rocketInf','radio','mortar'].includes(inspectID)){cfg.id=inspectID==='rifleman'?'rifleReview':inspectID+'Review';cfg.weapon='machine';cfg.mode=inspectID==='mortar'?'fire':'walk';cfg.zoom=8;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='heavyHostile'||inspectID==='heavyMech'){cfg.id='heavyHostile';cfg.weapon='cannon';cfg.mode='walk';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='mounts'){cfg.id='assault';cfg.slots='3';cfg.zoom=3;cfg.anchors=true;cfg.arcs=true;cfg.ref=false;inspect()}else if(inspectID==='vtol'){cfg.id='vtol';cfg.weapon='machine';cfg.mode='idle';cfg.zoom=4.5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='light'){cfg.id='light';cfg.weapon='machine';cfg.mode='idle';cfg.zoom=7;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='apc'){chooseLabUnit('apc')}else if(inspectID==='tank'){cfg.id='tank';cfg.weapon='cannon';cfg.mode='idle';cfg.zoom=5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(['breacher','kodiak','heavy','bastion'].includes(inspectID)){cfg.id=['heavy','bastion'].includes(inspectID)?'heavy':'breacher';cfg.weapon=chosen().starter;cfg.mode='wreck';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='assault'||inspectID==='vanguard'){cfg.id='assault';cfg.weapon='cannon';cfg.mode='wreck';cfg.zoom=5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='marksman'||inspectID==='longbow'){cfg.id='marksman';cfg.weapon='missile';cfg.mode='wreck';cfg.zoom=6;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='scout'||inspectID==='wraith'){cfg.id='scout';cfg.weapon='machine';cfg.mode='wreck';cfg.zoom=6;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(['hostile','boss'].includes(inspectID)){cfg.id=inspectID;cfg.weapon=inspectID==='boss'?'heavy':'cannon';cfg.mode='idle';cfg.zoom=inspectID==='boss'?2.5:5;cfg.hit=cfg.anchors=cfg.ref=false;inspect();}
 })();
 </script><script src="src/progression/requisitions.js?v=148"></script>
-<script src="src/campaign/coordination.js?v=150"></script>
+<script src="src/campaign/frontier.js?v=154"></script>
+<script src="src/campaign/coordination.js?v=154"></script>
 <script src="src/campaign/events.js?v=151"></script>
 <script src="src/campaign/director.js?v=151"></script>
-<script src="src/campaign/continuous.js?v=152"></script>
+<script src="src/campaign/continuous.js?v=154"></script>
 <script src="src/ui/reward-cards.js?v=153"></script>
-<script src="src/ui/operations.js?v=153"></script>
+<script src="src/ui/operations.js?v=154"></script>
 </body></html>

@@ -1,7 +1,8 @@
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.
 function createContinuousRun(ui){
-  const run={level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
-    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),events:createBattlefieldEvents(),orders:createCoordination(),
+  const frontier=createFrontier();
+  const run={frontier,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
+    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),events:createBattlefieldEvents(),orders:createCoordination(frontier),
     service:0,installTime:0,dropDue:0,requested:0};
   function supply(dt){
     if(run.requested && elapsed>=run.dropDue){
@@ -40,7 +41,7 @@ function createContinuousRun(ui){
   }
   function mission(dt){
     if(!run.secured && elapsed>=110 && (!objective||objective.phase==='expired')){
-      objective={kind:'hold',phase:'pending',delay:1,time:Infinity,progress:0,done:false,reroutes:0,arrival:0,wait:0};
+      objective={frontierSite:frontier.uplink,kind:'hold',phase:'pending',delay:1,time:Infinity,progress:0,done:false,reroutes:0,arrival:0,wait:0};
     }
     if(!run.secured && objective?.phase==='complete'){
       run.secured=true;
@@ -53,10 +54,11 @@ function createContinuousRun(ui){
       cue73('objectiveIn',null,700,1);
     }
     if(run.commander?.hp<=0&&!run.exit&&!dying.some(d=>d.unit===run.commander)){
-      const q=objectiveSite(320,820,62,p,'supply')||{x:W/2,y:H/2};
+      const q=frontier.lz;
       run.exit={...q,phase:'active',marker:'EXTRACT',pursuitAt:elapsed+20};
       toast('EXTRACT // 20s UNTIL PURSUIT');
     }
+    frontier.tick(dt,run);
     if(run.exit){
       run.progress=dist(p,run.exit)<64?run.progress+dt:0;
       run.exit.marker='EXTRACT • '+Math.ceil(Math.max(0,3-run.progress))+' s';

@@ -1,6 +1,6 @@
 // R8d. Orders last only for this deployment. Group across reinforcement packets,
 // while keeping the existing pilot, pathfinding and weapon controllers in charge.
-function createCoordination(){
+function createCoordination(frontier){
   let nextPlan=0,airReady=0,fireReady=0;
   const stats={screens:0,escorts:0,flanks:0,passes:0,calls:0};
   const active=e=>ca64Alive(e)&&!(e.stun>0);
@@ -8,14 +8,14 @@ function createCoordination(){
     if(now<airReady)return false;
     // Include the warning and the complete pass, even for the dual-mode gunship.
     airReady=now+(rocket?ROCKET_VTOL114.warning+(ROCKET_VTOL114.count-1)*ROCKET_VTOL114.gap:
-      VTOL113.warning+VTOL113.run)+.45;
+      VTOL113.warning+VTOL113.run)+.45+(frontier?.air.done?4:0);
     stats.passes++;
     return true;
   }
   function indirect(now,radio){
     if(now<fireReady)return false;
     // A radio request needs 1.8 seconds to transmit. Never move an existing impact.
-    fireReady=now+(radio?5.6:2.8);
+    fireReady=now+(radio?5.6:2.8)+(frontier?.relay.done?5:0);
     stats.calls++;
     return true;
   }

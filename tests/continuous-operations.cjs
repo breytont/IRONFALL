@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/coordination','campaign/events','campaign/director','campaign/continuous','ui/reward-cards','ui/operations']
+const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -74,8 +74,10 @@ const stale=r.cards[0];r.reroll();r.choose(stale);
 check(r.rerolls===1&&state==='requisition','stale');
 r.ban(r.cards[1]);check(r.banned&&r.cards.every(c=>c.id!==r.banned),'exclusion');
 r.choose(r.cards[2]);check(state==='play'&&p.weapons.length===2,'mount');
-pause();check(state==='pause','pause');pause();
-p.inv=10000;elapsed=111;step(370);check(objective?.phase==='active','uplink');
+pause();check(state==='pause'&&panel.innerHTML.includes('frontier-map'),'pause chart');
+$('route-0').onclick();check(state==='play'&&r.frontier.selected===r.frontier.air,'mark site');
+pause();$('route-0').onclick();check(state==='play'&&!r.frontier.selected,'clear marker');
+p.inv=10000;elapsed=111;step(370);check(objective?.phase==='active'&&dist(objective,r.frontier.uplink)===0,'north uplink');
 p.x=objective.x;p.y=objective.y;
 for(let i=0;i<550;i++){if(state==='requisition')r.choose(r.cards[0]);step(1)}
 check(r.secured&&r.pods.length===1,'secured');
@@ -86,7 +88,7 @@ check(panel.innerHTML.includes('pod-issue'),'pod presentation');check(r.bonus&&r
 elapsed=541;step(10);check(r.commander?.hp>0,'boss');draw();
 hitEnemy(r.commander,1e6,1);
 for(let i=0;i<300;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
-check(r.exit,'exit');
+check(r.exit&&dist(r.exit,r.frontier.lz)===0,'south exit');
 // Simulate staying after the boss. No new loot even for transports or delayed aircraft crashes.
 const savedEnemies=enemies,oldTime=elapsed;
 enemies=[];
@@ -109,6 +111,7 @@ enemies=savedEnemies;elapsed=oldTime;
 p.x=r.exit.x;p.y=r.exit.y;for(let i=0;i<190;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
 check(state==='end'&&r.progress>=3,'win '+state);
 $('op-again').onclick();$('op-start').onclick();
+check(continuous.frontier!==r.frontier&&continuous.frontier.sites.every(s=>!s.done),'fresh sites');
 check(continuous!==r&&continuous.level===1&&scrap===0&&state==='play','replay');
 step(170);
 playerDamage(1e6,1);
@@ -149,7 +152,7 @@ elapsed+=2.7;attack(rocketVTOLAI114,rocket);attack(heavyVTOLAI116,ship);
 check(rocket.phase===1&&ship.phase===0,'rocket slot');
 elapsed+=2.3;attack(heavyVTOLAI116,ship);check(ship.phase===1,'gunship slot');
 // Exercise the real formation factory without relying on pilot survival or an exact random seed.
-check(W===2880&&H===2160,'trial bounds');
+check(W===3600&&H===2700,'trial bounds');
 const seen=new Set(),formations=createDirector();
 const roles={mechAssault:'assault',mechSkirmisher:'skirmisher',mechHunter:'hunter',
  mechJuggernaut:'heavyJuggernaut',mechSiege:'heavySiege',mechDestroyer:'heavyDestroyer'};
@@ -219,6 +222,29 @@ for(let i=0;i<5;i++){
    canceled.update(80,end,()=>true);
    check(!canceled.label(80)&&!canceled.log[0].sent,'event cancellation');
  }
+}
+{
+ const f=createFrontier(),orders=createCoordination(f),run={requested:0};
+ const [airfield,relay,cache,bay]=f.sites;
+ check(ingressPorts(battlefieldRoads,W,H,'forest').length===8,'forest entry roads');
+ for(let seed=1;seed<=24;seed++){
+   reseed(seed);
+   const world=composeBattlefield('forest',0,W,H,f.network);
+   check(world.props.every(o=>f.available(o,o.r)),'blocked installation '+seed);
+ }
+ const visit=(s,dt)=>{p.x=s.x;p.y=s.y;f.tick(dt,run)};
+ visit(airfield,3);visit(relay,1);
+ check(airfield.progress===0&&!airfield.done,'interrupted hold');
+ visit(airfield,5);visit(relay,5);
+ const gap=VTOL113.warning+VTOL113.run+.45;
+ check(orders.air(0,false)&&!orders.air(gap+3,false)&&orders.air(gap+4,false),'VTOL suppression');
+ check(orders.indirect(0,false)&&!orders.indirect(7,false)&&orders.indirect(8,true)&&!orders.indirect(18,false),'relay suppression');
+ f.selected=cache;visit(cache,2);visit(cache,3);
+ check(!f.selected&&run.requested===1,'one-time cache');
+ p.hp=p.maxhp;visit(bay,3);check(!bay.done,'wasted repair');
+ p.hp=p.maxhp*.2;visit(bay,2);visit(bay,3);
+ check(Math.abs(p.hp-p.maxhp*.6)<.001&&bay.done,'one-time repair');
+ check(!createFrontier().sites.some(s=>s.done),'run isolation');
 }
 return 'Continuous operations smoke passed';
 `;
