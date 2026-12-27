@@ -250,7 +250,7 @@ return 'Continuous operations smoke passed';
 `;
 // Optional deterministic movement pilot, with no skips, extra HP or forced kills.
 const pilot=`reseed(13);$('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
-const r=continuous,times=[];let stuck=0,lastX=0,lastY=0,peak=0;
+const r=continuous,times=[];let samples=0,contact=0,gap=0,worst=0,stuck=0,lastX=0,lastY=0,peak=0;
 for(let i=0;i<60*680;i++){
  if(r.cards){
    times.push(Math.round(elapsed));
@@ -260,6 +260,7 @@ for(let i=0;i<60*680;i++){
  if(i%12===0){
    const nearest=a=>a.reduce((b,e)=>!b||dist(e,p)<dist(b,p)?e:b,null);
    const e=nearest(enemies.filter(e=>!e.ingress&&e.hp>0)),d=e?dist(e,p):Infinity,drop=nearest(drops);
+   samples++;if(d<430){contact++;gap=0}else worst=Math.max(worst,++gap);
    const threat=strikes.find(s=>s.time<1.8&&dist(s,p)<s.r+90);
    const target=r.exit||(objective?.phase==='active'?objective:null)||r.pods[0]||(drop&&dist(drop,p)<700?drop:null);
    let h=0,v=0;
@@ -275,7 +276,7 @@ for(let i=0;i<60*680;i++){
  perfInUpdate=true;step(1);perfInUpdate=false;
  peak=Math.max(peak,enemies.length);
 }
-return {events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
+return {contact:contact/samples,gap:worst/5,events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(!process.argv.includes('--pilot')){
  const sceneTest=`

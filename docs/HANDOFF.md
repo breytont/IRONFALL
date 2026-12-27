@@ -1,5 +1,17 @@
 # IRONFALL • Current handoff
 
+**v0.11.154 • R10 • implementation a596005 • PR #184**
+
+[Play Verdant Frontier](https://breytont.github.io/IRONFALL/?mode=continuous&rev=154). Pause for the map and select one optional waypoint. The north uplink begins its approach at 1:50. Destroy the Colossus from minute nine and extract at the south LZ. The campaign and proving ground keep their own maps.
+
+Continuous smoke and ten regression groups passed in the simulated harness. Clearance passed on 24 seeds. Adjacent roads took 5.9–7.5 seconds with patrols disabled. A seeded pilot reached level 11 and died at 6:15. A separate damage-disabled run extracted at 10:10. See PR for CI. Android frame time and player-perceived difficulty need a device playtest.
+
+Next task is owner feedback on map scale, tactical choices and combat pressure. R8e warnings remain unresolved. R11 branching and multi-map build retention are separate. No approval pending for new assets.
+
+## Previous handoff
+
+# IRONFALL • Current handoff
+
 **v0.11.153 • R9b • implementation c1558b5 • PR #183**
 
 [Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=153) or [play Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=153). The owner liked the cards and wanted a bigger visual payoff. The strongest offer drives the panel and particles. Legendary installations also gain a segmented ring. Audio and reward odds remain unchanged.

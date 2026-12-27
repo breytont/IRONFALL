@@ -1,3 +1,9 @@
+## R10 • Frontier (v0.11.154)
+
+src/campaign/frontier.js owns the per-deployment road plan and objectives. The generator takes an optional road configuration. Its clearance predicate protects the sites and primary zones during prop placement. The pod search excludes these areas. Scale the static terrain cache inversely with trial width to retain the previous pixel budget. The tactical SVG reads actual polylines on pause. The world view draws nearby pads and at most one optional navigation marker.
+
+Run node tests/continuous-operations.cjs for coverage including 24 layouts, interruption, repairs, cooldowns and replay. With --pilot and seed 13, sampling every 0.2 s for an active enemy within 430 units gave 75.5% on v0.11.153 and 80.1% on R10. Both had a six-second longest gap. First offers arrived at 22 and 27 seconds respectively. This measures proximity only, without line of sight. It is one comparison, not a performance benchmark.
+
 ## R9b • Reveal and visual preview (v0.11.153)
 
 RewardCards.celebrate picks the highest grade without changing the draft. present rebuilds the decorative layer on each reveal and screenOps clears it on navigation. Animations run only under no-preference motion settings. No random draws, simulation ticks or new timers drive the effect.
