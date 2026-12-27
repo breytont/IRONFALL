@@ -2,7 +2,7 @@
 function createContinuousRun(ui){
   const frontier=createFrontier();
   const run={frontier,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
-    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),events:createBattlefieldEvents(),orders:createCoordination(frontier),
+    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
   function supply(dt){
     if(run.requested && elapsed>=run.dropDue){
@@ -58,7 +58,6 @@ function createContinuousRun(ui){
       run.exit={...q,phase:'active',marker:'EXTRACT',pursuitAt:elapsed+20};
       toast('EXTRACT // 20s UNTIL PURSUIT');
     }
-    frontier.tick(dt,run);
     if(run.exit){
       run.progress=dist(p,run.exit)<64?run.progress+dt:0;
       run.exit.marker='EXTRACT • '+Math.ceil(Math.max(0,3-run.progress))+' s';

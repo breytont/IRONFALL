@@ -133,16 +133,13 @@
 .frontier-map{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
 .frontier-map svg{display:block;width:100%;background:repeating-linear-gradient(90deg,#77988614 0 1px,transparent 1px 10%),repeating-linear-gradient(#77988614 0 1px,transparent 1px 10%),#142524;border:1px solid #55726c}
 .frontier-map text{font:900 148px monospace;text-anchor:middle;stroke:#132122;stroke-width:35px;paint-order:stroke}
-.frontier-map button{display:grid;gap:2px;width:100%;text-align:left;margin-top:7px;min-height:44px}
 .frontier-map strong{color:#9fe5cf}
 .frontier-map small{font-size:12px;color:#c4cdca}
 @media(max-width:610px){
  .frontier-map{grid-template-columns:1fr;gap:6px}
  .frontier-map svg{max-height:28dvh}
- .frontier-map button{padding:5px 8px;margin-top:4px;font-size:13px}
 }
 @media(max-height:510px) and (min-width:611px){
  .frontier-map svg{max-height:42dvh}
- .frontier-map button{font-size:13px;padding:3px 6px;margin-top:3px}
  .frontier-map~p{display:inline;font-size:12px}
 }

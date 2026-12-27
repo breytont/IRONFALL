@@ -1,8 +1,8 @@
-## R10 • Frontier (v0.11.154)
+## R10 • Frontier (v0.11.155)
 
-src/campaign/frontier.js owns the per-deployment road plan and objectives. The generator takes an optional road configuration. Its clearance predicate protects the sites and primary zones during prop placement. The pod search excludes these areas. Scale the static terrain cache inversely with trial width to retain the previous pixel budget. The tactical SVG reads actual polylines on pause. The world view draws nearby pads and at most one optional navigation marker.
+src/campaign/frontier.js owns the per-deployment road plan and objectives. The generator takes an optional road configuration. Its clearance predicate protects open junctions and primary zones during prop placement. The pod search excludes these areas. Scale the static terrain cache inversely with trial width to retain the previous pixel budget. The tactical SVG reads actual polylines on pause. The pause panel shows the required mission beside the map. Coordination uses the standard intervals throughout.
 
-Run node tests/continuous-operations.cjs for coverage including 24 layouts, interruption, repairs, cooldowns and replay. With --pilot and seed 13, sampling every 0.2 s for an active enemy within 430 units gave 75.5% on v0.11.153 and 80.1% on R10. Both had a six-second longest gap. First offers arrived at 22 and 27 seconds respectively. This measures proximity only, without line of sight. It is one comparison, not a performance benchmark.
+Run node tests/continuous-operations.cjs for coverage including 24 layouts, map labels, standard cooldowns and replay. With --pilot and seed 13, sampling every 0.2 s for an active enemy within 430 units gave 75.5% on v0.11.153 and 80.1% on R10. Both had a six-second longest gap. First offers arrived at 22 and 27 seconds respectively. This measures proximity only, without line of sight. It is one comparison, not a performance benchmark.
 
 ## R9b • Reveal and visual preview (v0.11.153)
 

@@ -1,15 +1,6 @@
 ## R10 • Verdant Frontier
 
-The trial starts at the center of a 3600 × 2700 forest. Two roads on each axis link four optional junctions. The north road hosts the uplink, the south road hosts extraction. Secure the antenna for eight seconds, defeat the Colossus from minute nine and hold the LZ for three seconds. No side site is required. Pause to mark or clear one destination. Leaving a side capture circle resets its progress.
-
-| Junction | Hold | One-time result |
-| --- | --- | --- |
-| NW airfield | 5 s | Add four seconds between coordinated VTOL attack commitments |
-| NE relay | 5 s | Add five seconds between coordinated mortar and radio requests |
-| SW cache | 2 s | Request a standard orbital supply pod near the player |
-| SE repair bay | 2 s | Restore up to 40% of maximum hull. Full hull leaves the bay unused |
-
-Existing attacks finish normally. Optional sites close at extraction.
+Deploy in the center of the 3600 × 2700 forest. Use the four main roads to move between engagements. Pause to see the road network, current mission, mech, supply pods, uplink, boss and extraction point. Hold the north antenna for eight seconds, defeat the Colossus from minute nine and hold the south LZ for three seconds. Junctions are open terrain. Repairs and upgrades remain available through normal progression and supply pods.
 
 ## R9b • Rare equipment reveal
 

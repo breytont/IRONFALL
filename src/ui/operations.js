@@ -11,9 +11,9 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.154','Verdant Frontier',
+    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.155','Verdant Frontier',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
-      '<p>Collect scrap for upgrades. Pause to mark an optional site. Take the northern junctions to disrupt air and artillery support, or head south for supplies and repairs.</p>'+
+      '<p>Collect scrap for upgrades. Recover supply pods for repairs and equipment. Pause to check the tactical map.</p>'+
       '<p>Hold the north uplink for 8 seconds from 1:50. Destroy the Siege Colossus from minute 9, then hold the south landing zone for 3 seconds.</p>'+
       '<small>WASD / arrows or touch stick • Space to dash • Automatic fire • No campaign saves</small>',
       '<a href="./">Campaign</a><button id="op-start" class="primary">Deploy Vanguard ›</button>');
@@ -63,20 +63,15 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       r.secured?'COMMANDER IN '+clock(Math.ceil(540-elapsed)):objective?.phase==='active'?
       'CAPTURE UPLINK • '+Math.min(100,Math.floor(objective.progress*100/OBJECTIVE_CONFIG.hold))+'%':
       elapsed>=110?'UPLINK INBOUND':'NORTH UPLINK IN '+clock(Math.ceil(110-elapsed));
-    const f=r.frontier;
-    if(f.near)task.textContent+='  /  '+f.prompt(f.near);
-    else if(!r.exit&&!f.selected&&elapsed<15)task.textContent+='  /  PAUSE FOR MAP';
+    if(!r.exit&&elapsed<15)task.textContent+='  /  PAUSE FOR MAP';
   }
   function markers(r,c){
     const mark=o=>drawObjectiveMarker(c,o,p,camera,scale,vw,vh,elapsed);
-    const site=r.frontier.selected;
-    if(site&&!r.frontier.near)mark({...site,marker:site.name.toUpperCase()+' • '+Math.round(dist(p,site))+' u'});
     for(const pod of r.pods)mark(pod);
     if(r.exit)mark(r.exit);
     else if(r.commander?.hp>0)mark({x:r.commander.x,y:r.commander.y,marker:'COLOSSUS'});
   }
   function world(r,c){
-    if(!r.exit)r.frontier.world(c);
     for(const pod of r.pods){
       drawObjectiveWorld(c,pod,elapsed);
       if(!pod.arrival)objectivePod(c,pod.x,pod.y,1.3,elapsed);
@@ -112,32 +107,24 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       '<text x="'+o.x+'" y="'+(o.y+offset)+'" fill="'+color+'">'+name+'</text>';
     const svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="North up. White dot is your mech.">'+roads+
       pin(f.uplink,r.secured?'SECURED':'UPLINK','#ffd47a')+pin(f.lz,'LZ','#ffd47a',216)+
-      f.sites.map((s,i)=>pin(s,(i+1)+(s.done?' ✓':''),s.done?'#859995':s===f.selected?'#ffcd70':'#88f3dc',i>1?216:-130)).join('')+
       r.pods.map(o=>pin(o,'','#97c6ff')).join('')+
       (r.commander?.hp>0?pin(r.commander,'BOSS','#ff9182'):'')+
       '<circle cx="'+p.x+'" cy="'+p.y+'" r="82" fill="white" stroke="#152323" stroke-width="32"/></svg>';
     return '<div class="frontier-map"><div>'+svg+'<small>↑ North • White dot = you • Blue = pod</small></div>'+
-      '<div><small>'+(r.exit?'Head to the south LZ':'Select a site to mark it and resume')+'</small>'+
-      f.sites.map((s,i)=>'<button id="route-'+i+'" '+(s.done||r.exit?'disabled':'')+'><strong>'+
-        (i+1)+'  '+s.name+(s.done?' • Secured':s===f.selected?' • Clear marker':' • '+s.hold+'s')+
-        '</strong><small>'+s.effect+'</small></button>').join('')+'</div></div>';
+      '<div><strong>MISSION</strong><p>'+
+      (r.exit?'Hold the south LZ for 3 seconds.':r.commander?'Destroy the Siege Colossus.':
+        r.secured?'Uplink secured. Survive until 9:00.':'Hold the north uplink for 8 seconds when it goes online.')+
+      '</p><small>After 9 seconds without a hit, field repairs restore up to 55% hull.</small></div></div>';
   }
   function pauseOps(r){
     if(state==='pause'){setState('play');return}
     if(state!=='play')return;
     setState('pause');
     screenOps('FIELD TRIAL   /   '+clock(elapsed),'Operation paused',
-      chart(r)+'<small>After 9 seconds without a hit, field repairs restore up to 55% hull.</small><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      chart(r)+'<p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
       p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv).join(' / ')+'</p>',
       '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
     $('op-resume').onclick=()=>setState('play');
-    r.frontier.sites.forEach((s,i)=>{
-      $('route-'+i).onclick=()=>{
-        if(state!=='pause'||s.done||r.exit)return;
-        r.frontier.selected=s===r.frontier.selected?null:s;
-        setState('play');
-      };
-    });
     $('op-end').onclick=()=>{if(confirm('End this trial?')){r.aborted=true;finish(false)}};
   }
   function result(r,win){
