@@ -1,5 +1,15 @@
 # IRONFALL • Current handoff
 
+**v0.11.155 • implementation 0afe6f5**
+
+[Play Verdant Frontier](https://breytont.github.io/IRONFALL/?mode=continuous&rev=155). The owner likes the expanded battlefield, tactical map and combat. Removed optional installations and their effects. The map now includes the current mission in place of the site controls.
+
+Continuous smoke passed, including map clearance across 24 seeds, standard attack intervals, uplink, boss and extraction. Check GitHub for CI and deployment. No Android performance measurements. Next proposed task is R11 build transfer between two operations, then branching. R8e readability remains open.
+
+## Previous handoff
+
+# IRONFALL • Current handoff
+
 **v0.11.154 • R10 • implementation a596005 • PR #184**
 
 [Play Verdant Frontier](https://breytont.github.io/IRONFALL/?mode=continuous&rev=154). Pause for the map and select one optional waypoint. The north uplink begins its approach at 1:50. Destroy the Colossus from minute nine and extract at the south LZ. The campaign and proving ground keep their own maps.

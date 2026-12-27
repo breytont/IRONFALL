@@ -1,3 +1,7 @@
+## v0.11.155 • Frontier
+
+Removed optional junction objectives, waypoints and their rewards. The larger map, required mission, tactical view, supply pods and standard combat remain.
+
 ## v0.11.154 • R10
 
 Verdant Frontier grows to 3600 × 2700. Pause to plot a route between the airfield, relay, cache and repair bay. Secure the north uplink and extract on the south road. Other modes keep their existing layouts.
