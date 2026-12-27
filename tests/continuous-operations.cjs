@@ -75,8 +75,9 @@ check(r.rerolls===1&&state==='requisition','stale');
 r.ban(r.cards[1]);check(r.banned&&r.cards.every(c=>c.id!==r.banned),'exclusion');
 r.choose(r.cards[2]);check(state==='play'&&p.weapons.length===2,'mount');
 pause();check(state==='pause'&&panel.innerHTML.includes('frontier-map'),'pause chart');
-$('route-0').onclick();check(state==='play'&&r.frontier.selected===r.frontier.air,'mark site');
-pause();$('route-0').onclick();check(state==='play'&&!r.frontier.selected,'clear marker');
+check(!/route-|Airfield|Relay|Repair bay|Cache/.test(panel.innerHTML),'side objectives removed');
+check(['UPLINK','LZ','polyline','MISSION'].every(label=>panel.innerHTML.includes(label)),'map landmarks');
+$('op-resume').onclick();check(state==='play','resume from chart');
 p.inv=10000;elapsed=111;step(370);check(objective?.phase==='active'&&dist(objective,r.frontier.uplink)===0,'north uplink');
 p.x=objective.x;p.y=objective.y;
 for(let i=0;i<550;i++){if(state==='requisition')r.choose(r.cards[0]);step(1)}
@@ -111,7 +112,7 @@ enemies=savedEnemies;elapsed=oldTime;
 p.x=r.exit.x;p.y=r.exit.y;for(let i=0;i<190;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
 check(state==='end'&&r.progress>=3,'win '+state);
 $('op-again').onclick();$('op-start').onclick();
-check(continuous.frontier!==r.frontier&&continuous.frontier.sites.every(s=>!s.done),'fresh sites');
+check(continuous.frontier!==r.frontier&&!('sites' in continuous.frontier),'fresh map');
 check(continuous!==r&&continuous.level===1&&scrap===0&&state==='play','replay');
 step(170);
 playerDamage(1e6,1);
@@ -224,27 +225,16 @@ for(let i=0;i<5;i++){
  }
 }
 {
- const f=createFrontier(),orders=createCoordination(f),run={requested:0};
- const [airfield,relay,cache,bay]=f.sites;
+ const f=createFrontier(),orders=createCoordination();
  check(ingressPorts(battlefieldRoads,W,H,'forest').length===8,'forest entry roads');
  for(let seed=1;seed<=24;seed++){
    reseed(seed);
    const world=composeBattlefield('forest',0,W,H,f.network);
-   check(world.props.every(o=>f.available(o,o.r)),'blocked installation '+seed);
+   check(world.props.every(o=>f.available(o,o.r)),'blocked road or mission zone '+seed);
  }
- const visit=(s,dt)=>{p.x=s.x;p.y=s.y;f.tick(dt,run)};
- visit(airfield,3);visit(relay,1);
- check(airfield.progress===0&&!airfield.done,'interrupted hold');
- visit(airfield,5);visit(relay,5);
  const gap=VTOL113.warning+VTOL113.run+.45;
- check(orders.air(0,false)&&!orders.air(gap+3,false)&&orders.air(gap+4,false),'VTOL suppression');
- check(orders.indirect(0,false)&&!orders.indirect(7,false)&&orders.indirect(8,true)&&!orders.indirect(18,false),'relay suppression');
- f.selected=cache;visit(cache,2);visit(cache,3);
- check(!f.selected&&run.requested===1,'one-time cache');
- p.hp=p.maxhp;visit(bay,3);check(!bay.done,'wasted repair');
- p.hp=p.maxhp*.2;visit(bay,2);visit(bay,3);
- check(Math.abs(p.hp-p.maxhp*.6)<.001&&bay.done,'one-time repair');
- check(!createFrontier().sites.some(s=>s.done),'run isolation');
+ check(orders.air(0,false)&&orders.air(gap,false),'standard VTOL interval');
+ check(orders.indirect(0,false)&&orders.indirect(2.8,true),'standard mortar interval');
 }
 return 'Continuous operations smoke passed';
 `;
