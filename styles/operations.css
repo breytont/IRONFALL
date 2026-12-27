@@ -2,7 +2,7 @@
 .continuous #overlay{background:#080f12a8}
 .continuous #scraptext{padding:3px 5px;background:linear-gradient(90deg,#b7e2bf var(--filled),#425552 var(--filled)) bottom/100% 3px no-repeat}
 .continuous #clock09{display:none}
-.op-kicker,.op-cards button span:first-child,.op-map{font:700 12px/1.4 monospace;letter-spacing:.11em;color:#dfbf85;text-transform:uppercase}
+.op-kicker,.op-map{font:700 12px/1.4 monospace;letter-spacing:.11em;color:#dfbf85;text-transform:uppercase}
 #panel[data-screen=operations] h2{font-size:clamp(22px,4vw,36px);margin:8px 0 16px;line-height:1.1}
 #panel[data-screen=operations] p{font-size:15px;line-height:1.55;color:#d5ddd8}
 .op-map.keyart09{display:flex;justify-content:flex-end;flex-direction:column;padding:16px;box-shadow:inset 0 -80px 50px -35px #020a0c;color:white;text-shadow:0 1px 4px black;background-size:cover}
@@ -11,30 +11,63 @@
 .op-actions a{color:#c2d2ca}
 .op-actions button{min-height:44px}
 .op-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#panel .op-cards button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;white-space:normal;min-height:195px;padding:15px;border:1px solid #475756;border-top:3px solid var(--grade);background:linear-gradient(155deg,color-mix(in srgb,var(--grade) 12%,#182122),#121a1d 75%);color:#eef4ee;animation:op-reveal .21s ease-out var(--delay) backwards}
-#panel .op-cards button:is(:hover,:focus-visible){border-color:var(--grade);box-shadow:inset 0 0 22px #ffffff12}
-#panel .op-cards button span:first-child{color:var(--grade);margin-bottom:10px}
-.op-cards strong{font-size:18px;line-height:1.12}
-.op-cards small{font:12px monospace;text-transform:uppercase;color:#b4c0bc}
-.op-cards span:last-child{font:14px/1.34 system-ui;color:#c1cfca}
-@keyframes op-reveal{from{opacity:.15;transform:translateY(9px)}}
+#panel .op-cards .issue{
+  display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:8px;
+  padding:13px;white-space:normal;overflow-wrap:anywhere;color:#eef4ee;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--grade) 11%,#162123),#10181b 72%);
+  border:1px solid #536263;border-top:3px solid var(--grade);border-radius:3px;
+}
+#panel .issue:is(:hover,:focus-visible){outline:2px solid var(--grade);outline-offset:1px}
+.issue .rank,.issue small,.issue .readout{font:700 12px/1.3 monospace;color:var(--grade)}
+.issue .rank,.issue small{text-transform:uppercase;letter-spacing:.045em}
+.issue .rank,.issue .rank i{display:flex;align-items:center;gap:6px}
+.issue .rank kbd{border:1px solid #81959770;padding:1px 4px;color:#ecf1ee}
+.issue .rank i{margin-left:auto;gap:3px;transform:skewX(-18deg)}
+.issue .rank b{background:currentColor;width:5px;height:11px}
+.issue .scope{display:grid;place-items:center;position:relative;overflow:hidden;height:86px;
+  background:linear-gradient(#87beb413 1px,transparent 1px),linear-gradient(90deg,#87beb413 1px,transparent 1px),#071214;
+  background-size:16px 16px;border:1px solid #354848;color:var(--grade)}
+.issue .scope canvas{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.issue small{font-size:11px;color:#c3d2ce}
+.issue strong{font-size:18px;line-height:1.14}
+.issue .readout{background:#07111299;padding:6px;border-left:2px solid var(--grade);margin-top:auto}
+.issue .effect{font:14px/1.34 system-ui;color:#cbd6d2;min-height:3.99em}
+.issue.mount .scope{border-style:dashed}
+.issue.experimental .scope{border:3px double var(--grade)}
+.issue.chassis .scope{border-radius:24px 3px}
+:is(.tier-2,.tier-3,.tier-4) canvas{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--grade) 55%,transparent))}
+#panel .issue:is(.tier-3,.tier-4){border-color:var(--grade);box-shadow:inset 0 0 23px color-mix(in srgb,var(--grade) 14%,transparent)}
+#panel .issue.tier-4{border-top:5px double var(--grade);box-shadow:0 0 14px #ffc55640,inset 0 0 30px #ffba4229}
+@media(prefers-reduced-motion:no-preference){
+  .issue .scope::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,currentColor 50%,transparent 52%);animation:op-scan .4s ease-out var(--delay) both}
+  :is(.tier-3,.tier-4) .scope::before{content:"";width:58px;height:58px;border:2px solid currentColor;border-radius:50%;animation:op-pulse .6s ease-out .16s both}
+  .tier-4 .scope::before{box-shadow:0 0 22px 7px currentColor;animation-duration:.86s}
+  .pod-issue .scope{animation:op-unlock .42s ease-out both}
+}
+@keyframes op-scan{from{transform:translateY(-65%);opacity:.8}to{transform:translateY(65%);opacity:0}}
+@keyframes op-pulse{from{transform:scale(.4);opacity:.86}to{transform:scale(3.3);opacity:0}}
+@keyframes op-unlock{from{box-shadow:inset 70px 0 #91c5b75c,inset -70px 0 #91c5b75c}to{box-shadow:inset 0 0 transparent}}
 @media(max-width:610px){
-.op-cards{grid-template-columns:1fr;gap:7px}
-#panel .op-cards button{min-height:0;display:grid;grid-template-columns:auto 1fr;padding:10px;gap:4px 8px}
-#panel .op-cards button span:first-child{margin:0}
-.op-cards small{text-align:right}
-.op-cards strong,.op-cards span:last-child{grid-column:1/-1}
+  .op-cards{grid-template-columns:1fr;gap:6px}
+  #panel .op-cards .issue{display:grid;grid-template-columns:27% 1fr;gap:3px 9px;padding:8px}
+  .issue .scope{grid-column:1;grid-row:2/5;height:auto;min-height:62px}
+  .issue .rank,.issue .effect{grid-column:1/-1}
+  .issue small,.issue strong,.issue .readout{grid-column:2}
+  .issue .readout{padding:3px}
+  .issue strong{font-size:16px}
+  .issue .effect{min-height:0;font-size:12px}
+  .op-actions small{flex-basis:100%}
 }
 @media(max-height:510px){
-#panel[data-screen=operations] h2{margin:4px 0 8px;font-size:22px}
-#panel .op-cards button{min-height:0;padding:9px;gap:4px}
-.op-cards strong{font-size:15px}
-.op-cards span:last-child{font-size:12px}
-.op-map.keyart09{height:58px;padding:6px}
-.op-actions{margin-top:8px}
+  .continuous #panel[data-screen=operations]{padding:8px}
+  #panel[data-screen=operations] h2{margin:4px 0 8px;font-size:22px}
+  #panel .op-cards .issue{padding:7px;gap:4px}
+  .issue strong{font-size:15px}
+  .issue .effect,.issue .readout{font-size:12px;min-height:0}
+  .issue .scope{height:46px}
+  .op-map.keyart09{height:58px;padding:6px}
+  .op-actions{margin-top:8px}
 }
-@media(prefers-reduced-motion:reduce){#panel .op-cards button{animation:none}}
-
 .op-actions{flex-wrap:wrap}
 
 .continuous #hud .mission90 #fieldEvent:not([hidden]){

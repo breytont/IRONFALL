@@ -85,12 +85,14 @@ function createContinuousRun(ui){
     if(!Requisitions.install(run,card))return;
     run.service=elapsed+4;
     run.installTime=1.3;
+    run.installCard=card;
+    run.reduceFx=RewardCards.reduced();
     p.hp=Math.min(p.maxhp,p.hp+p.maxhp*.13);
     p.inv=Math.max(p.inv,.85);
     setState('play');
-    burst(p.x,p.y,card.color,16);
-    fx.push({type:'ring',x:p.x,y:p.y,r:90,life:.55,max:.55,color:card.color});
-    cue73('objectiveComplete',null,700,1);
+    if(!run.reduceFx)burst(p.x,p.y,card.color,16);
+    if(!run.reduceFx)fx.push({type:'ring',x:p.x,y:p.y,r:90,life:.55,max:.55,color:card.color});
+    RewardCards.signal(run,card);
     toast('INSTALLED // '+card.name.toUpperCase());
     updateHUD();
   }

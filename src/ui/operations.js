@@ -9,7 +9,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.151','Verdant Frontier',
+    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.152','Verdant Frontier',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
       '<p>Collect scrap to authorize upgrades. Choose one of three packages. Drive over supply pods for repairs and rare equipment.</p>'+
       '<p>Hold the uplink for 8 seconds when it arrives. Destroy the Siege Colossus from minute 9, then hold the extraction zone for 3 seconds.</p>'+
@@ -20,11 +20,8 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   function reveal(r){
     const batch=r.cards;
     screenOps((r.bonus?'ORBITAL SUPPLY   /   25% REPAIR':'REQUISITION  /  LEVEL '+r.level)+'   •   SIMULATION PAUSED',
-      r.bonus?'Supply pod recovered':'Select field upgrade',
-      '<div class="op-cards">'+batch.map((card,i)=>
-        '<button id="op-'+i+'" style="--grade:'+card.color+';--delay:'+i*65+'ms">'+
-        '<span>0'+(i+1)+' &nbsp; '+card.grade+'</span><small>'+card.target+'</small><strong>'+card.name+
-        '</strong><span>'+card.detail+'</span></button>').join('')+'</div>',
+      r.bonus?'Supply pod • Rare or better':'Select field upgrade',
+      '<div class="op-cards'+(r.bonus?' pod-issue':'')+'">'+batch.map(RewardCards.markup).join('')+'</div>',
       '<small>Tap or press 1 / 2 / 3 &nbsp; • &nbsp; '+Math.ceil(p.hp)+' / '+p.maxhp+' HP</small>'+
       (r.banned?'':'<button id="op-ban">Exclude one</button>')+
       '<button id="op-roll" '+(r.rerolls?'':'disabled')+'>Reroll × '+r.rerolls+'</button>');
@@ -35,7 +32,8 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       panel.querySelector('h2').textContent=r.banning?'Exclude from this run':r.bonus?'Supply pod recovered':'Select field upgrade';
     };
     $('op-roll').onclick=()=>{if(batch===r.cards)r.reroll()};
-    sound09(290,580+Math.max(...batch.map(c=>c.tier))*105,.19,.09,.08,1700);
+    batch.forEach(RewardCards.paint);
+    RewardCards.signal(r);
   }
   function hud(r){
     const cost=Requisitions.cost(r.level);
@@ -75,6 +73,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     }
     if(r.installTime>0){
       const t=1-r.installTime/1.3;
+      RewardCards.sparks(c,r,t);
       const x=p.x+Math.sin(7*t)*27,y=p.y-12-125*Math.pow(2*t-1,4);
       c.save();c.translate(x,y);
       c.fillStyle='#8b9994';c.fillRect(-11,-5,22,10);
