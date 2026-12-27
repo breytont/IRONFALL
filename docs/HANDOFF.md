@@ -1,5 +1,17 @@
 # IRONFALL • Current handoff
 
+**v0.11.152 • R9 presentation • implementation b64d984 • PR #182**
+
+[Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=152) shows actual equipment on grade-marked cards with numeric previews, tiered effects, a supply reveal and drone sparks. No balance or campaign changes. Existing art is reused.
+
+The smoke suite covers stat previews, card labels, grade bars, sound scheduling, exclusions, rerolls and pod recovery. The seeded pilot again reached level 12 and three pods before dying at 6:19. Check GitHub CI and Pages for final deployment. Android performance and perceived audio balance require a device playtest.
+
+Next task is owner feedback on R9 clarity and reward impact. Keep R8e open. The owner could barely distinguish events from patrols or perceive the warnings. No event changes in this build. Catalog balance and expanded jackpot rewards remain pending.
+
+## Previous handoff
+
+# IRONFALL • Current handoff
+
 **v0.11.151 • R8e • implementation 43e541d • PR #181**
 
 [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=151) adds five timed attacks with radio cues, approach directions and a countdown. The standard campaign remains separate.

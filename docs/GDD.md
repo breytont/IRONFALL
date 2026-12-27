@@ -1,3 +1,9 @@
+## R9 • Field upgrade presentation
+
+Identify equipment by its in-game silhouette, action and target. Grade names and one to five bars communicate rarity even with sound off. Compare current and proposed values for installed equipment. Show damage and range on new weapons and include both benefits and tradeoffs on experimental conversions.
+
+Keep all choices immediately available. A scan and confirmation tone build into a luminous projection, electronic chirps, a release mechanism and an expanding pulse as grade increases. Supply pods open with a separate mechanical cue. Epic and Legendary installations add welding sparks to the existing service drone.
+
 ## R8e • Battlefield events
 
 Continuous Operations uses mission time to introduce five opportunities to change tactics. Each radio cue gives five seconds to react to the marked approach roads. Watch for a second front during the infantry push (1:15–1:25), intercept a loaded APC behind two tanks (2:40–2:50), dodge staggered VTOL attacks (4:10–4:20), break a three-mech attack (6:00–6:10) and pick apart an escorted heavy (7:25–7:35). The heavy can be a Juggernaut, Siege or Destroyer.
