@@ -19,7 +19,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R8d | Implemented in v0.11.150 | Local formation assignments, paired approaches, spaced VTOL runs and indirect fire. Playtest extraction pursuit and denial of new scrap |
 | R8e | Implemented, visibility unresolved | Owner missed both the warnings and formation changes. Revisit radio/HUD prominence and contrast with routine spawns. Test player recognition in combat, beyond dispatch counts |
 | R9 | Cards received positively in v0.11.152. R9b visuals in v0.11.153 | Compare the five grade reveals, especially Epic and Legendary. Catalog tuning and new rewards remain separate |
-| R10 | Mission design and scale | Tune larger maps with measured travel times, routes, installations, caches, repairs and optional objectives. Test airfields and communications sites reducing enemy capabilities |
+| R10 | Verdant Frontier trial implemented in v0.11.154 | Playtest the 3600 × 2700 road loop, north uplink, south extraction, four optional stops and tactical map. Check travel, contact and phone performance before expanding to more environments |
 | R11 | Branching operations | Retain the build between maps and weigh optional objectives against extraction risk |
 | R12 | Research | Permanent progression, economy and profile migration |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
@@ -35,7 +35,11 @@ Revisit audio across the game as a dedicated pass. Review weapon and impact weig
 
 For rewards, synchronize escalating authorization clicks with the rank bars, a distinct mechanical release with the grade reveal, then a short tool and latch sequence on installation. Give Epic and Legendary distinct signatures. Protect the payoff from combat noise, cancel interrupted cues and keep mute and visual-only feedback intact. R9b retains the existing audio.
 
-**Next decision** after R9b playtesting is whether the visual contrast is sufficient. Keep R8e visibility open. R10 owns map size and layout. Earlier milestones below are historical.
+### R10 • Verdant Frontier playtest
+
+The owner approved R9b visuals. R10 tests whether taking a detour is worthwhile. Pause to mark one junction. The airfield and relay slow follow-up attacks. A cache and repair bay provide one-time recovery opportunities. The primary mission can be completed without visiting any of them.
+
+**Next decision** after R10 testing is whether to adjust scale, objective placement or rewards before R11 branching and build retention. R8e event visibility remains open. Earlier milestones below are historical.
 
 ## Historical roadmap
 

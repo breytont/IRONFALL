@@ -1,3 +1,7 @@
+## v0.11.154 • R10
+
+Verdant Frontier grows to 3600 × 2700. Pause to plot a route between the airfield, relay, cache and repair bay. Secure the north uplink and extract on the south road. Other modes keep their existing layouts.
+
 ## v0.11.153 • R9b
 
 Rare, Epic and Legendary offers trigger staged rank lights and a full-panel celebration. Legendary installs add a segmented ring. Added a visual grade preview. Upgrade odds and audio are unchanged.
