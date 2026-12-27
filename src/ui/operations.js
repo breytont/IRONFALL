@@ -2,6 +2,8 @@
 if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams101.get('inspect')){
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   function screenOps(kicker,title,body,footer){
+    $('op-salute').innerHTML='';
+    delete panel.dataset.clearance;
     panel.dataset.screen='operations';
     panel.innerHTML='<div class="op-kicker">'+kicker+'</div><h2>'+title+'</h2>'+body+
       '<div class="op-actions">'+footer+'</div>';
@@ -9,7 +11,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.152','Verdant Frontier',
+    screenOps('IRONFALL   /   FIELD TRIAL 01     •     V0.11.153','Verdant Frontier',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
       '<p>Collect scrap to authorize upgrades. Choose one of three packages. Drive over supply pods for repairs and rare equipment.</p>'+
       '<p>Hold the uplink for 8 seconds when it arrives. Destroy the Siege Colossus from minute 9, then hold the extraction zone for 3 seconds.</p>'+
@@ -17,22 +19,31 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       '<a href="./">Campaign</a><button id="op-start" class="primary">Deploy Vanguard ›</button>');
     $('op-start').onclick=()=>{if(state==='briefing'){continuous=createContinuousRun(ui);continuous.deploy()}};
   }
+  function present(batch,kicker,title,footer,bonus){
+    const scene=RewardCards.celebrate(batch);
+    screenOps(kicker,scene.title||title,
+      '<div class="op-cards'+(bonus?' pod-issue':'')+'">'+batch.map(RewardCards.markup).join('')+'</div>',footer);
+    if(scene.scene){
+      panel.dataset.clearance=Math.max(...batch.map(c=>c.tier));
+      $('op-salute').innerHTML=scene.scene;
+    }
+    batch.forEach(RewardCards.paint);
+    return scene.title||title;
+  }
   function reveal(r){
     const batch=r.cards;
-    screenOps((r.bonus?'ORBITAL SUPPLY   /   25% REPAIR':'REQUISITION  /  LEVEL '+r.level)+'   •   SIMULATION PAUSED',
+    const title=present(batch,(r.bonus?'ORBITAL SUPPLY   /   25% REPAIR':'REQUISITION  /  LEVEL '+r.level)+'   •   SIMULATION PAUSED',
       r.bonus?'Supply pod • Rare or better':'Select field upgrade',
-      '<div class="op-cards'+(r.bonus?' pod-issue':'')+'">'+batch.map(RewardCards.markup).join('')+'</div>',
       '<small>Tap or press 1 / 2 / 3 &nbsp; • &nbsp; '+Math.ceil(p.hp)+' / '+p.maxhp+' HP</small>'+
       (r.banned?'':'<button id="op-ban">Exclude one</button>')+
-      '<button id="op-roll" '+(r.rerolls?'':'disabled')+'>Reroll × '+r.rerolls+'</button>');
+      '<button id="op-roll" '+(r.rerolls?'':'disabled')+'>Reroll × '+r.rerolls+'</button>',r.bonus);
     batch.forEach((c,i)=>$('op-'+i).onclick=()=>r.banning?r.ban(c):r.choose(c));
     if(!r.banned)$('op-ban').onclick=()=>{
       r.banning=!r.banning;
       $('op-ban').textContent=r.banning?'Cancel':'Exclude one';
-      panel.querySelector('h2').textContent=r.banning?'Exclude from this run':r.bonus?'Supply pod recovered':'Select field upgrade';
+      panel.querySelector('h2').innerHTML=r.banning?'Exclude from this run':title;
     };
     $('op-roll').onclick=()=>{if(batch===r.cards)r.reroll()};
-    batch.forEach(RewardCards.paint);
     RewardCards.signal(r);
   }
   function hud(r){
@@ -112,5 +123,25 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     if(state==='requisition'&&!e.repeat&&['1','2','3'].includes(e.key))$('op-'+(Number(e.key)-1)).click();
   });
   document.body.classList.add('continuous');
-  ready();
+  // Separate visual test. The draft is never assigned to a playable run.
+  function preview(tier){
+    const rolls=[.2,.7,.88,.97,.995];
+    let first=true;
+    const batch=Requisitions.draft({level:1},false,()=>{
+      if(!first)return .12;
+      first=false;return rolls[tier];
+    });
+    present(batch,'EQUIPMENT PREVIEW   /   NO INSTALLATION','Standard equipment',
+      '<a href="?mode=continuous">Play trial</a><button id="op-repeat">Replay</button>'+
+      '<button class="primary" id="op-cycle">Next grade</button>',false);
+    batch.forEach((card,i)=>$('op-'+i).onclick=()=>preview(tier));
+    $('op-repeat').onclick=()=>preview(tier);
+    $('op-cycle').onclick=()=>preview((tier+1)%rolls.length);
+  }
+  if(sandboxParams101.get('preview')==='rewards'){
+    continuous=createContinuousRun(ui);
+    continuous.deploy();
+    setState('briefing');
+    preview(4);
+  }else ready();
 }
