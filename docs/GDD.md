@@ -1,3 +1,7 @@
+## R9b • Rare equipment reveal
+
+Keep everyday requisitions quick. When a high-grade offer appears, light the rank bars in sequence and highlight the best available grade across the panel. Increase the scale of the burst for Epic and Legendary offers. Individual labels still show the actual grade of each option. The player selects one item at any time. Visual recognition must work with sound disabled.
+
 ## R9 • Field upgrade presentation
 
 Identify equipment by its in-game silhouette, action and target. Grade names and one to five bars communicate rarity even with sound off. Compare current and proposed values for installed equipment. Show damage and range on new weapons and include both benefits and tradeoffs on experimental conversions.

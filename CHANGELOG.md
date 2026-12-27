@@ -1,3 +1,7 @@
+## v0.11.153 • R9b
+
+Rare, Epic and Legendary offers trigger staged rank lights and a full-panel celebration. Legendary installs add a segmented ring. Added a visual grade preview. Upgrade odds and audio are unchanged.
+
 ## v0.11.152 • R9
 
 Continuous Operations upgrade cards show equipment sprites, action labels, stat comparisons and grade bars. Higher grades add holographic pulses, mechanical effects and installation sparks. Pod openings have a distinct reveal. Upgrade odds are unchanged.
