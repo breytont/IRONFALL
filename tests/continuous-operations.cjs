@@ -110,7 +110,46 @@ for(const id of ['inf','vtol','apc','tank']){
 }
 enemies=savedEnemies;elapsed=oldTime;
 p.x=r.exit.x;p.y=r.exit.y;for(let i=0;i<190;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
-check(state==='end'&&r.progress>=3,'win '+state);
+check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first extraction');
+{
+ const onward=$('op-next').onclick;
+ const oldWeapon=p.weapons[0];
+ applyWeaponComponent(oldWeapon,{id:'damage',grade:'Rare',units:4});
+ oldWeapon.experimental='sabot';oldWeapon.volley80={pending:true};oldWeapon.cd=3;
+ applyChassisComponent({id:'hull',grade:'Rare',units:4});
+ p.hp-=37;scrap=44;bullets.push({});strikes.push({});drops.push({});
+ const stats=()=>JSON.stringify([p.hp,p.maxhp,p.armor,p.speed,p.power,p.magnet,p.up,p.chassisHistory,
+   p.weapons.map(w=>[w.id,w.lv,w.experimental,w.components,w.fieldHistory,getWeapon(w)]),
+   scrap,kills,continuous.level,continuous.installs,continuous.banned,continuous.rerolls,continuous.recovered]);
+ const before=stats(),duration=elapsed;
+ onward();
+ const next=continuous;
+ check(next.industrial&&sector===2&&route[sector]==='industrial'&&state==='play','second deployment');
+ check(before===stats(),'build transfer');
+ check(!elapsed&&next.priorTime===duration&&!next.commander&&!next.exit&&!next.secured,'local clock');
+ check(!bullets.length&&!enemies.length&&!drops.length&&!strikes.length&&!dying.length&&!wrecks.length&&!next.pods.length,'local state');
+ check(!p.weapons[0].cd&&!p.weapons[0].volley80&&!next.events.log.length,'old attack state');
+ check(objective.kind==='depot'&&objective.prop.hp===1800&&props.includes(objective.prop),'east depot');
+ check(ingressPorts(battlefieldRoads,W,H,'industrial').length===12,'industrial roads');
+ onward();check(next===continuous,'double deploy');
+ step(270);draw();pause();
+ check(panel.innerHTML.includes('DEPOT')&&!panel.innerHTML.includes('UPLINK'),'industrial map');
+ pause();
+ check(next.director.stats.byType.tank>0,'early armor');
+ p.x=objective.x-105;p.y=objective.y;
+ for(let i=0;i<240;i++){p.inv=100;if(next.cards)next.choose(next.cards[0]);step(1)}
+ check(objective.prop.hp<1800,'automatic depot damage');
+ if(next.cards)next.choose(next.cards[0]);
+ if(!objective.done)hitProp(objective.prop,1e6);
+ step(2);check(next.secured,'industrial objective');
+ elapsed=541;step(8);check(next.commander?.hp>0,'second boss');
+ hitEnemy(next.commander,1e6,1);
+ for(let i=0;i<300;i++){if(next.cards)next.choose(next.cards[0]);step(1)}
+ check(next.exit&&dist(next.exit,next.frontier.lz)===0,'west LZ');
+ p.x=next.exit.x;p.y=next.exit.y;
+ for(let i=0;i<195;i++){if(next.cards)next.choose(next.cards[0]);step(1)}
+ check(state==='end'&&panel.innerHTML.includes('Both operations complete')&&!panel.innerHTML.includes('op-next'),'terminal extraction');
+}
 $('op-again').onclick();$('op-start').onclick();
 check(continuous.frontier!==r.frontier&&!('sites' in continuous.frontier),'fresh map');
 check(continuous!==r&&continuous.level===1&&scrap===0&&state==='play','replay');
@@ -240,10 +279,13 @@ return 'Continuous operations smoke passed';
 `;
 // Optional deterministic movement pilot, with no skips, extra HP or forced kills.
 const pilot=`reseed(13);$('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
-const r=continuous,times=[];let samples=0,contact=0,gap=0,worst=0,stuck=0,lastX=0,lastY=0,peak=0;
-for(let i=0;i<60*680;i++){
+let r=continuous;const times=[];let samples=0,contact=0,gap=0,worst=0,stuck=0,lastX=0,lastY=0,peak=0;
+for(let i=0;i<60*1360;i++){
+ if(state==='end'&&!r.industrial&&r.progress>=3){
+   $('op-next').onclick();r=continuous;stuck=0;
+ }
  if(r.cards){
-   times.push(Math.round(elapsed));
+   times.push(Math.round(r.priorTime+elapsed));
    r.choose(r.cards.find(c=>c.type==='mount')||r.cards.find(c=>['power','damage','cycle','armor','hull'].includes(c.id))||r.cards[0]);
  }
  if(state!=='play')break;
@@ -266,7 +308,7 @@ for(let i=0;i<60*680;i++){
  perfInUpdate=true;step(1);perfInUpdate=false;
  peak=Math.max(peak,enemies.length);
 }
-return {contact:contact/samples,gap:worst/5,events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
+return {map:r.title,prior:r.priorTime,contact:contact/samples,gap:worst/5,events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(!process.argv.includes('--pilot')){
  const sceneTest=`

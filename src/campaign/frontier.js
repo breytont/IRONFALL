@@ -2,7 +2,15 @@
 function frontierRoads(){
   return {x:[.29,.71],y:[.28,.72],wx:[108,108],wy:[108,108],bend:0};
 }
-function createFrontier(){
+function createFrontier(industrial=false){
+  if(industrial){
+    const network=battlefieldRoadPlan('industrial',W,H);
+    const y=network.yb[1].center;
+    const depot={x:network.xb[2].center,y},lz={x:network.xb[0].center,y};
+    const available=(q,r)=>dist(q,depot)>r+125&&dist(q,lz)>r+88;
+    network.frontier={available};
+    return {network,depot,lz,available};
+  }
   const network=battlefieldRoadPlan('forest',W,H,frontierRoads());
   const {xb,yb}=network;
   const [west,east]=xb.map(b=>b.center),[north,south]=yb.map(b=>b.center);
