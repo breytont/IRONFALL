@@ -20,7 +20,11 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R8e | Implemented, visibility unresolved | Owner missed both the warnings and formation changes. Revisit radio/HUD prominence and contrast with routine spawns. Test player recognition in combat, beyond dispatch counts |
 | R9 | Cards received positively in v0.11.152. R9b visuals in v0.11.153 | Compare the five grade reveals, especially Epic and Legendary. Catalog tuning and new rewards remain separate |
 | R10 | Verdant Frontier v0.11.155 | Keep the 3600 × 2700 loop, tactical map, north uplink and south extraction. Optional installations removed by owner request |
-| R11 | Branching operations | Carry the build through extraction. Validate one transition before offering a choice of destinations |
+| R11a | Implemented v0.11.156 | Carry the build, damage and run economy through extraction. Verify recovery and power growth in play |
+| R11b | Implemented v0.11.156 | Redline Industrial adds dense streets, early armor, a fortified east depot and west LZ |
+| R11c | Branching operations | Present two destinations after extraction with terrain and threat previews |
+| R11d | Difficulty across operations | Tune roster, pressure, health, upgrade cadence and late builds |
+| R11e | Full run structure | Third operation, finale and run summary |
 | R12 | Research | Permanent progression, economy and profile migration |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
@@ -39,7 +43,7 @@ For rewards, synchronize escalating authorization clicks with the rank bars, a d
 
 Keep the larger battlefield and combat pacing. The pause map tracks the mission, player, pods and boss. No optional junction captures or combat modifiers.
 
-**Next milestone** is R11. Verify that weapons, installed components, experimental modifications, chassis stats, level and scrap survive a map transition. Reset local enemies, objectives and mission timers. Then test branching routes. R8e event visibility remains open.
+**Next decision** after the two-map playtest is whether to tune Redline before R11c. No side captures. R8e event visibility remains open. Earlier milestones below are historical.
 
 ## Historical roadmap
 
