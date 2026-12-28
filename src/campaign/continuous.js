@@ -1,8 +1,8 @@
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.
-function createContinuousRun(ui,map='forest'){
+function createContinuousRun(ui,map='forest',drill=false){
   const frontier=createFrontier(map);
   const stage=operationRoutes.findIndex(pair=>pair.includes(map));
-  const run={frontier,map,stage,options:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
+  const run={frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
     title:operationNames[map],priorTime:0,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
     commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(stage>0,map),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
@@ -49,13 +49,12 @@ function createContinuousRun(ui,map='forest'){
       run.secured=true;
       run.requested++;
     }
-    if(run.secured && elapsed>=540 && !run.commander){
-      run.commander=spawn('boss');
-      run.commander.commander=true;
-      toast('SIEGE COLOSSUS // BREAK THE GUNS');
-      cue73('objectiveIn',null,700,1);
+    if(run.secured && (drill||elapsed>=540) && !run.commander){
+      Commanders.deploy(run);
     }
+    Commanders.update(run);
     if(run.commander?.hp<=0&&!run.exit&&!dying.some(d=>d.unit===run.commander)){
+      if(drill){finish(true);return}
       const q=frontier.lz;
       run.exit={...q,phase:'active',marker:'EXTRACT',pursuitAt:elapsed+20};
       toast('EXTRACT // 20s UNTIL PURSUIT');
@@ -71,9 +70,10 @@ function createContinuousRun(ui,map='forest'){
     if(elapsed-p.lastHit>9 && p.hp<p.maxhp*.55)p.hp=Math.min(p.maxhp*.55,p.hp+dt*p.maxhp*.018);
     run.installTime=Math.max(0,run.installTime-dt);
     ageCasualties(run);
-    wave=stage*4+Math.min(4,1+Math.floor(elapsed/150));
-    run.director.advance(elapsed,run);
+    wave=drill?stage*4+4:stage*4+Math.min(4,1+Math.floor(elapsed/150));
+    if(!drill)run.director.advance(elapsed,run);
     mission(dt);
+    if(drill)return;
     if(state!=='play')return;
     supply(dt);
     if(state!=='play'||elapsed<run.service)return;
@@ -110,9 +110,13 @@ function createContinuousRun(ui,map='forest'){
     const next=createContinuousRun(ui,destination);
     for(const key of ['level','installs','rerolls','banned','recovered'])next[key]=run[key];
     next.priorTime=run.priorTime+elapsed;
+    next.history=run.history.concat(record());
     const carry={chassis,weapons,scrap,kills,auto};
     continuous=next;
     next.deploy(carry);
+  }
+  function record(){
+    return {title:run.title,time:elapsed,kills:kills-(run.initialKills||0),boss:run.boss.name,down:run.commander?.hp<=0};
   }
   function deploy(carry){
     selected='assault';startMap=map;
@@ -125,7 +129,15 @@ function createContinuousRun(ui,map='forest'){
       scrap=carry.scrap;kills=carry.kills;auto=carry.auto;
       wave=stage*4+1;
     }
-    if(frontier.depot){
+    run.initialKills=kills;
+    if(drill){
+      run.secured=true;
+      mountWeapon('machine');mountWeapon('missile');
+      for(const w of p.weapons)for(const id of ['damage','cycle','range']){
+        applyWeaponComponent(w,{id,units:4+stage*2,grade:'Drill'});
+      }
+      for(const id of ['armor','hull','power'])applyChassisComponent({id,units:4+stage*2,grade:'Drill'});
+    }else if(frontier.depot){
       // The depot occupies a reserved yard before the first reinforcement arrives.
       objective={...frontier.depot,kind:'depot',phase:'active',time:Infinity,progress:0,done:false};
       activateObjective(objective);
@@ -134,7 +146,7 @@ function createContinuousRun(ui,map='forest'){
     }
     updateHUD();
   }
-  return Object.assign(run,{deploy,advance,tick,choose,salvage:run.director.salvage,
+  return Object.assign(run,{deploy,advance,record,tick,choose,salvage:run.director.salvage,
     ban(card){
       if(state!=='requisition'||run.banned||!run.cards?.includes(card))return;
       run.banned=card.id;

@@ -33,7 +33,7 @@ function createDirector(advanced=false,map='forest'){
     for(const e of enemies){
       if(e.hp<=0)continue;
       if(!e.ingress&&!e.flee)active++;
-      if(e.id==='boss')continue;
+      if(e.id==='boss'||e.commander)continue;
       count+=1+(e.passengers||0);
       if(e.id==='vtol')air++;
       else if(!isInf(e.id))armor++;
@@ -176,7 +176,7 @@ function createDirector(advanced=false,map='forest'){
     nextSquad=now+(rest?7:b.cadence*(live.active<b.floor ? .56 : 1));
   }
   function salvage(e){
-    if(e.id==='boss')return ENEMIES.boss.scrap;
+    if(e.id==='boss'||e.commander)return ENEMIES.boss.scrap;
     if(isInf(e.id))return elapsed<40?(e.id==='inf'?2:3):e.id==='inf'?1:2;
     return Math.max(4,Math.round((costs[e.variant]||5)*1.65));
   }

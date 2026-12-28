@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/continuous','ui/reward-cards','ui/operations']
+const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -159,6 +159,7 @@ check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first e
  p.x=port.exit.x;p.y=port.exit.y;
  for(let i=0;i<195;i++){if(port.cards)port.choose(port.cards[0]);step(1)}
  check(state==='end'&&panel.innerHTML.includes('Three operations complete')&&!panel.innerHTML.includes('op-next'),'terminal extraction');
+ check(['Siege Colossus','Foundry','Osprey'].every(name=>panel.innerHTML.includes(name+' destroyed')),'sector history');
 }
 $('op-again').onclick();$('op-start').onclick();
 check(continuous.frontier!==r.frontier&&!('sites' in continuous.frontier),'fresh map');
@@ -195,6 +196,23 @@ for(const id of ['desert','city','fort']){
  pile();arcs=images=0;pile();
  check(!arcs&&images===600,'cached casualty and salvage drawing');
  ctx.arc=arc;ctx.drawImage=paint;
+ // Isolate offscreen work from the mock main canvas.
+ const create=document.createElement,render=drawWreck,main=ctx;
+ let builds=0;
+ document.createElement=()=>({getContext:()=>Object.create(main)});
+ drawWreck=()=>{if(ctx!==main)builds++};
+ const vehicle={id:'tank',x:200,y:100,r:32};
+ for(let i=0;i<60;i++){beginWreckFrame(continuous);drawFieldWreck(vehicle)}
+ check(builds===1&&ctx===main,'static wreck reused');
+ vehicle.crushed=true;drawFieldWreck(vehicle);
+ check(builds===2,'crushing refreshes wreck');
+ for(let i=0;i<140;i++){beginWreckFrame(continuous);drawFieldWreck({...vehicle})}
+ check(continuous.hulks.slots.size===96,'bounded wreck cache');
+ drawWreck=render;document.createElement=create;
+ const savedScrap=scrap;
+ drops=Array.from({length:50},()=>({x:p.x,y:p.y,value:2,...scrapTier(2)}));
+ continuous.pickup=null;updateDrops(1/60);
+ check(scrap===savedScrap+100&&continuous.pickup.value===100&&!drops.length,'grouped scrap');
  check(movementWrecks().length===1&&wrecks.at(-1).lostGuns.join()==='true,false','wreck gun state');
  elapsed+=91;ageCasualties(continuous);addWreck({id:'tank',x:60,y:60,r:25},'tank');
  check(wrecks.length===2&&movementWrecks().length===2,'casualty retirement');
@@ -373,6 +391,42 @@ for(let i=0;i<60*2060;i++){
 return {map:r.title,prior:r.priorTime,contact:contact/samples,gap:worst/5,events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(!process.argv.includes('--pilot')){
+ const drillTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ function step(n){for(let i=0;i<n&&state==='play';i++)update(1/60)}
+ for(const map of operationRoutes.flat()){
+  $('drill-'+map).onclick();step(155);
+  const r=continuous,e=r.commander;
+  check(e&&e.commander&&r.drill&&r.map===map&&!r.options&&p.weapons.length===3,map+' drop');
+  check(enemies.length===1&&e.id===r.boss.id&&!objective,map+' solo');
+  pause();check(panel.innerHTML.includes(r.boss.hint),map+' briefing');pause();
+  p.inv=100;
+  if(map!=='forest'){
+    e.x=p.x+290;e.y=p.y;e.nextSalvo=elapsed;
+    Commanders.update(r);
+    const first={desert:3,industrial:1,city:1,coast:3,fort:5}[map];
+    check(strikes.length===first,map+' opening attack');
+    const {x,y}=strikes[0];
+    p.x+=15;
+    draw();step(2);
+    check(strikes[0].x===x&&strikes[0].y===y,'fixed warning');
+    e.hp=e.maxhp*.49;e.nextSalvo=elapsed;
+    Commanders.update(r);
+    check(e.secondPhase&&strikes.length>first,map+' phase two');
+    if(map==='fort')check(e.loadout134==='heavyDestroyer','mount swap');
+    draw();step(230);
+  }
+  if(e.hp>0)hitEnemy(e,1e6,1);
+  step(180);
+  check(state==='end'&&panel.innerHTML.includes('Commander destroyed'),map+' clear');
+  $('op-roster').onclick();
+ }
+ const w={id:'cannon',lv:1};
+ check(fieldStats(w).spread===.205&&fieldStats({...w,components:{spread:4}}).spread<.11,'autocannon stabilization');
+ `;
+ const trial=vals.slice();
+ trial[names.indexOf('location')]={search:'?mode=continuous&preview=commanders'};
+ new Function(...names,[script,...modules,drillTest].join('\n'))(...trial);
  const sceneTest=`
   const assert=(ok,msg)=>{if(!ok)throw Error(msg)};
   for(const grade of ['Legendary','Common','Uncommon','Rare','Epic','Legendary']){
