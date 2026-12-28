@@ -1,5 +1,5 @@
 // Continuous Operations. Schedule by simulation time, never by kill or wave completion.
-function createDirector(){
+function createDirector(industrial=false){
   // Each band lasts two minutes. Strength includes transported infantry.
   const bands=[
     {floor:15,cap:30,strength:39,armor:2,air:0,cadence:2.5},
@@ -16,6 +16,13 @@ function createDirector(){
     {at:262,interval:31,group:'armor',choices:['mechAssault','mechSkirmisher','mechHunter']},
     {at:375,interval:54,group:'armor',choices:['mechJuggernaut','mechSiege','mechDestroyer']}
   ];
+  if(industrial){
+    // Stagger the first column, air cover and walkers. Keep shared spawn budgets.
+    const starts=[9,22,2,14,39],intervals=[18,28,20,24,43];
+    tracks.forEach((track,i)=>{track.at=starts[i];track.interval=intervals[i]});
+    tracks[0].choices=['apc','light','apc'];
+    tracks[2].choices=['tank','tankHeavy','tank'];
+  }
   const costs={light:4,apc:9,tank:8,tankHeavy:13,vtol:7,vtolRocket:8,vtolHeavy:13,
     mechAssault:10,mechSkirmisher:9,mechHunter:11,mechJuggernaut:17,mechSiege:18,mechDestroyer:18};
   const footCosts={rocketInf:2,mortar:5,radio:5};
@@ -77,7 +84,7 @@ function createDirector(){
   function advance(now,run){
     if(now<next)return;
     next=now+.25;
-    const stage=Math.min(4,Math.floor(now/120)),b=bands[stage],live=census();
+    const stage=Math.min(4,(industrial?3:0)+Math.floor(now/120)),b=bands[stage],live=census();
     stats.peak=Math.max(stats.peak,live.active);
     const event=run.events?.update(now,run,group=>dispatch(group,b,live));
     if(event&&event!=='lull'){

@@ -1,3 +1,9 @@
+## R11a–b • Two-map state (v0.11.156)
+
+createContinuousRun allocates a fresh director, events, coordination, map and mission state per operation. The guarded advance action takes durable fields from the extracted build and passes them through a fresh startRun. The trial overrides the campaign sector lookup for the active operation. Sector 2 selects the existing industrial generator. Redline starts in director band four, ramps to band five after two minutes and uses combat wave values 5–8. The first tank is scheduled at 2 seconds, a standard mech at 14 and a heavy at 39, subject to budgets and travel. The depot is active at deployment with 1800 HP.
+
+Run node tests/continuous-operations.cjs for a controlled transfer, firing, both mission gates, final result and replay. The --pilot simulation continues after a successful first extraction. The run clock accumulates simulation time. Timers for mission triggers and attack coordination are local.
+
 ## R10 • Frontier (v0.11.155)
 
 src/campaign/frontier.js owns the per-deployment road plan and objectives. The generator takes an optional road configuration. Its clearance predicate protects open junctions and primary zones during prop placement. The pod search excludes these areas. Scale the static terrain cache inversely with trial width to retain the previous pixel budget. The tactical SVG reads actual polylines on pause. The pause panel shows the required mission beside the map. Coordination uses the standard intervals throughout.

@@ -1,3 +1,9 @@
+## R11a–b • Two-operation trial
+
+Verdant Frontier extraction opens a deployment summary. Continue to Redline Industrial or begin a new trial. Carry actual hull, chassis upgrades, weapon mounts, installed components, experimental modifications, level, scrap, exclusion and remaining rerolls. Uncollected drops and unclaimed pods stay on the previous battlefield. New trial or defeat ends that build. No persistent research writes in this mode.
+
+Redline uses the industrial road grid and earlier armored reinforcements. Destroy the depot in the east. Automatic fire prioritizes it within 260 units when it is a legal target. Defeat the Siege Colossus after the nine-minute mark and hold the west LZ for three seconds. Both operations use the same withdrawal rules.
+
 ## R10 • Verdant Frontier
 
 Deploy in the center of the 3600 × 2700 forest. Use the four main roads to move between engagements. Pause to see the road network, current mission, mech, supply pods, uplink, boss and extraction point. Hold the north antenna for eight seconds, defeat the Colossus from minute nine and hold the south LZ for three seconds. Junctions are open terrain. Repairs and upgrades remain available through normal progression and supply pods.

@@ -1,3 +1,7 @@
+## v0.11.156 • R11a–b
+
+Continuous Operations now continues from Verdant Frontier into Redline Industrial. Keep your build and hull through extraction. Fight early mechanized reinforcements, destroy the east depot and extract at the west LZ.
+
 ## v0.11.155 • Frontier
 
 Removed optional junction objectives, waypoints and their rewards. The larger map, required mission, tactical view, supply pods and standard combat remain.

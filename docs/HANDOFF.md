@@ -1,5 +1,15 @@
 # IRONFALL • Current handoff
 
+**v0.11.156 • R11a–b • implementation 399073f • PR #186**
+
+[Play the two-map trial](https://breytont.github.io/IRONFALL/?mode=continuous&rev=156). Extract from Verdant Frontier, select Deploy to Redline, destroy the east depot, eliminate the Colossus from minute nine and extract in the west. Redline opens with armor and walkers. Current hull and run upgrades carry forward. No permanent saves or branching yet.
+
+Two-map smoke and ten other regression groups passed. With normal damage the seeded pilot lost at 6:15 on map one. A damage-disabled pilot completed both maps in 20:28, reaching level 36. These checks do not establish difficulty or device performance. See GitHub for final CI and publication status.
+
+Next task is player feedback on transition, depot targeting, hull pressure and Redline pacing before R11c destination choice. R8e warning visibility remains open. Existing industrial and depot assets reused.
+
+# IRONFALL • Current handoff
+
 **v0.11.155 • implementation 0afe6f5**
 
 [Play Verdant Frontier](https://breytont.github.io/IRONFALL/?mode=continuous&rev=155). The owner likes the expanded battlefield, tactical map and combat. Removed optional installations and their effects. The map now includes the current mission in place of the site controls.
