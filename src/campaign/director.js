@@ -86,7 +86,7 @@ function createDirector(advanced=false,map='forest'){
   const preferred={forest:'foot',desert:'recon',industrial:'armor',city:'foot',fort:'armor',coast:'flight'}[map];
   const schedule=[
     [advanced?46:50,advanced?preferred:map==='desert'?'recon':'foot'],
-    [112,advanced?'flight':'recon'],[207,advanced?preferred:'armor'],
+    [132,advanced?'flight':'recon'],[207,advanced?preferred:'armor'],
     [299,'flight'],[330,'foot'],[397,'recon'],[419,'armor'],
     [482,'flight'],[509,preferred],[529,'foot']
   ];

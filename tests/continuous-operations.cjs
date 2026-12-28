@@ -184,6 +184,17 @@ for(const id of ['desert','city','fort']){
  enemies=[];wrecks=[];
  for(let i=0;i<800;i++)addWreck({id:'inf',r:9,x:i,y:i},'inf');
  addWreck({id:'boss',x:10,y:10,r:55,boss143:{guns:[0,55]}},'boss');
+ const sprite=casualtyImages.inf;
+ Object.assign(sprite,{complete:true,naturalWidth:64,naturalHeight:49});
+ const arc=ctx.arc,paint=ctx.drawImage;
+ let arcs=0,images=0;
+ ctx.arc=()=>arcs++;ctx.drawImage=()=>images++;
+ const pile=()=>{for(let i=0;i<300;i++){
+   drawWreck(wrecks[i]);drawSalvage60(ctx,{x:i,y:0,value:1,...scrapTier(1)},0);
+ }};
+ pile();arcs=images=0;pile();
+ check(!arcs&&images===600,'cached casualty and salvage drawing');
+ ctx.arc=arc;ctx.drawImage=paint;
  check(movementWrecks().length===1&&wrecks.at(-1).lostGuns.join()==='true,false','wreck gun state');
  elapsed+=91;ageCasualties(continuous);addWreck({id:'tank',x:60,y:60,r:25},'tank');
  check(wrecks.length===2&&movementWrecks().length===2,'casualty retirement');
@@ -269,6 +280,7 @@ for(let i=0;i<5;i++){
   const s=control.census();
   check(s.count<=[30,45,60,80,100][i]&&s.strength<=[39,63,88,121,153][i],'cap '+i);
   check(s.air<=6&&s.armor<=10&&s.heavy<=2,'combined arms limits');
+  if(t<[50,132,299,397,482][i])check(s.air<=[0,1,2,2,3][i]&&s.armor<=2+i,'ordinary limits');
  }
  check(control.census().count>=[15,25,35,45,60][i],'underfilled band '+i);
 }
