@@ -124,7 +124,7 @@ check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first e
  const before=stats(),duration=elapsed;
  onward();
  const next=continuous;
- check(next.industrial&&sector===2&&route[sector]==='industrial'&&state==='play','second deployment');
+ check(next.map==='industrial'&&sector===2&&route[sector]==='industrial'&&state==='play','second deployment');
  check(before===stats(),'build transfer');
  check(!elapsed&&next.priorTime===duration&&!next.commander&&!next.exit&&!next.secured,'local clock');
  check(!bullets.length&&!enemies.length&&!drops.length&&!strikes.length&&!dying.length&&!wrecks.length&&!next.pods.length,'local state');
@@ -148,7 +148,17 @@ check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first e
  check(next.exit&&dist(next.exit,next.frontier.lz)===0,'west LZ');
  p.x=next.exit.x;p.y=next.exit.y;
  for(let i=0;i<195;i++){if(next.cards)next.choose(next.cards[0]);step(1)}
- check(state==='end'&&panel.innerHTML.includes('Both operations complete')&&!panel.innerHTML.includes('op-next'),'terminal extraction');
+ check(state==='end'&&panel.innerHTML.includes('Breakwater Port'),'final choice');
+ const total=next.priorTime+elapsed;
+ $('op-next').onclick();
+ const port=continuous;
+ check(port.map==='coast'&&port.priorTime===total&&route[sector]==='coast','port transfer');
+ step(170);hitProp(objective.prop,1e6);step(2);elapsed=541;step(5);
+ hitEnemy(port.commander,1e6,1);
+ for(let i=0;i<300;i++){if(port.cards)port.choose(port.cards[0]);step(1)}
+ p.x=port.exit.x;p.y=port.exit.y;
+ for(let i=0;i<195;i++){if(port.cards)port.choose(port.cards[0]);step(1)}
+ check(state==='end'&&panel.innerHTML.includes('Three operations complete')&&!panel.innerHTML.includes('op-next'),'terminal extraction');
 }
 $('op-again').onclick();$('op-start').onclick();
 check(continuous.frontier!==r.frontier&&!('sites' in continuous.frontier),'fresh map');
@@ -157,8 +167,58 @@ step(170);
 playerDamage(1e6,1);
 for(let i=0;i<300&&state==='dying';i++)updateDeath(1/60);
 check(state==='end','loss');
+const verifyOtherRoutes=()=>{
+$('op-again').onclick();$('op-desert').onclick();
+for(const id of ['desert','city','fort']){
+ const op=continuous;
+ check(op.map===id&&route[sector]===id&&op.frontier.network&&W===3600&&H===2700,id+' map');
+ step(150);draw();pause();check(panel.innerHTML.includes('frontier-map'),id+' chart');pause();
+ check(enemies.length&&enemies.every(e=>e.ingress||!onScreen(e)),id+' opening lane');
+ if(op.frontier.uplink){
+   elapsed=111;step(370);check(objective.phase==='active'&&dist(objective,op.frontier.uplink)===0,id+' uplink');
+ }else check(objective.prop.hp===1800,id+' depot');
+ if(op.options){op.progress=3;finish(true);$('op-alt').onclick()}
+}
+{
+ const original=elapsed;
+ enemies=[];wrecks=[];
+ for(let i=0;i<800;i++)addWreck({id:'inf',r:9,x:i,y:i},'inf');
+ addWreck({id:'boss',x:10,y:10,r:55,boss143:{guns:[0,55]}},'boss');
+ const sprite=casualtyImages.inf;
+ Object.assign(sprite,{complete:true,naturalWidth:64,naturalHeight:49});
+ const arc=ctx.arc,paint=ctx.drawImage;
+ let arcs=0,images=0;
+ ctx.arc=()=>arcs++;ctx.drawImage=()=>images++;
+ const pile=()=>{for(let i=0;i<300;i++){
+   drawWreck(wrecks[i]);drawSalvage60(ctx,{x:i,y:0,value:1,...scrapTier(1)},0);
+ }};
+ pile();arcs=images=0;pile();
+ check(!arcs&&images===600,'cached casualty and salvage drawing');
+ ctx.arc=arc;ctx.drawImage=paint;
+ check(movementWrecks().length===1&&wrecks.at(-1).lostGuns.join()==='true,false','wreck gun state');
+ elapsed+=91;ageCasualties(continuous);addWreck({id:'tank',x:60,y:60,r:25},'tank');
+ check(wrecks.length===2&&movementWrecks().length===2,'casualty retirement');
+ elapsed=original;
+ for(const [t,id,n] of [[299,'vtol',6],[397,'light',8],[419,'tank',6],[330,'inf',30]]){
+   const d=createDirector();enemies=[];
+   for(let i=0;i<48;i++)d.advance(t+i/4,{});
+   check(enemies.filter(e=>e.id===id).length>=n,id+' formation');
+   if(id==='vtol')check(enemies.filter(e=>e.heavyVTOL116).length===2,'heavy flight');
+   if(id==='tank')check(enemies.filter(e=>e.heavyTank122).length===2,'heavy column');
+ }
+ const d=createDirector();enemies=[];
+ for(let i=0;i<240;i++)d.advance(540+i/4,{commander:{hp:50}});
+ check(['inf','light','vtol','tank'].every(id=>enemies.some(e=>e.id===id)),'boss reinforcements');
+ const q=fieldStats({id:'missile'}),guided=fieldStats({id:'missile',components:{tracking:2}});
+ check(q.turn===1.85&&guided.turn>q.turn,'tracking');
+ for(let tier=0;tier<=4;tier++){
+   const w={id:'machine',lv:1};if(tier)applyWeaponComponent(w,{id:'damage',units:tier});
+   check(fieldStats(w).dmg===WEAPONS.machine.dmg*(1+.06*tier),'grade damage');
+ }
+}
 
 
+};
 // Cross-packet support and deconfliction without changing established weapon behavior.
 p.x=W/2;p.y=H/2;
 const net=createCoordination();
@@ -219,7 +279,8 @@ for(let i=0;i<5;i++){
   control.advance(t,{});
   const s=control.census();
   check(s.count<=[30,45,60,80,100][i]&&s.strength<=[39,63,88,121,153][i],'cap '+i);
-  check(s.air<=[0,1,2,2,3][i]&&s.armor<=2+i&&s.heavy<=2,'combined arms limits');
+  check(s.air<=6&&s.armor<=10&&s.heavy<=2,'combined arms limits');
+  if(t<[50,132,299,397,482][i])check(s.air<=[0,1,2,2,3][i]&&s.armor<=2+i,'ordinary limits');
  }
  check(control.census().count>=[15,25,35,45,60][i],'underfilled band '+i);
 }
@@ -275,13 +336,14 @@ for(let i=0;i<5;i++){
  check(orders.air(0,false)&&orders.air(gap,false),'standard VTOL interval');
  check(orders.indirect(0,false)&&orders.indirect(2.8,true),'standard mortar interval');
 }
+verifyOtherRoutes();
 return 'Continuous operations smoke passed';
 `;
 // Optional deterministic movement pilot, with no skips, extra HP or forced kills.
 const pilot=`reseed(13);$('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
 let r=continuous;const times=[];let samples=0,contact=0,gap=0,worst=0,stuck=0,lastX=0,lastY=0,peak=0;
-for(let i=0;i<60*1360;i++){
- if(state==='end'&&!r.industrial&&r.progress>=3){
+for(let i=0;i<60*2060;i++){
+ if(state==='end'&&r.options&&r.progress>=3){
    $('op-next').onclick();r=continuous;stuck=0;
  }
  if(r.cards){

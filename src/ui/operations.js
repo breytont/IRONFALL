@@ -11,13 +11,15 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   OPERATION 01 / 02     •     V0.11.156','Verdant Frontier',
+    screenOps('IRONFALL   /   OPERATION 01 / 03     •     V0.11.157','Choose drop zone',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
-      '<p>Extract with your upgrades and deploy to Redline Industrial. Collect scrap for upgrades and recover supply pods for repairs.</p>'+
+      '<p>Verdant Frontier • woodland and rifle teams<br>Saffron Wastes • open desert and recon vehicles<br>Keep your hull and upgrades through three operations.</p>'+
       '<p>Hold the north uplink for 8 seconds from 1:50. Destroy the Siege Colossus from minute 9, then hold the south landing zone for 3 seconds.</p>'+
       '<small>WASD / arrows or touch stick • Space to dash • Automatic fire • No campaign saves</small>',
-      '<a href="./">Campaign</a><button id="op-start" class="primary">Deploy Vanguard ›</button>');
-    $('op-start').onclick=()=>{if(state==='briefing'){continuous=createContinuousRun(ui);continuous.deploy()}};
+      '<a href="./">Campaign</a><button id="op-desert">Saffron Wastes ›</button><button id="op-start" class="primary">Verdant Frontier ›</button>');
+    const launch=map=>{if(state==='briefing'){continuous=createContinuousRun(ui,map);continuous.deploy()}};
+    $('op-start').onclick=()=>launch('forest');
+    $('op-desert').onclick=()=>launch('desert');
   }
   function present(batch,kicker,title,footer,bonus){
     const scene=RewardCards.celebrate(batch);
@@ -61,7 +63,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     task.hidden=false;
     task.textContent=r.exit?(elapsed<r.exit.pursuitAt?'EXTRACT • PURSUIT IN '+Math.ceil(r.exit.pursuitAt-elapsed)+'s':'EXTRACT • PURSUIT ACTIVE'):r.commander?'COLOSSUS • '+Math.max(0,Math.ceil(100*r.commander.hp/r.commander.maxhp))+'%':
       r.secured?'COMMANDER IN '+clock(Math.max(0,Math.ceil(540-elapsed))):
-      r.industrial?'EAST DEPOT • '+(objective?.prop?objectiveHealthPercent(objective.prop):100)+'%':objective?.phase==='active'?
+      r.frontier.depot?'EAST DEPOT • '+(objective?.prop?objectiveHealthPercent(objective.prop):100)+'%':objective?.phase==='active'?
       'CAPTURE UPLINK • '+Math.min(100,Math.floor(objective.progress*100/OBJECTIVE_CONFIG.hold))+'%':
       elapsed>=110?'UPLINK INBOUND':'NORTH UPLINK IN '+clock(Math.ceil(110-elapsed));
     if(!r.exit&&elapsed<15)task.textContent+='  /  PAUSE FOR MAP';
@@ -107,14 +109,14 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     const pin=(o,name,color,offset=-130)=>'<circle cx="'+o.x+'" cy="'+o.y+'" r="64" fill="'+color+'"/>'+
       '<text x="'+o.x+'" y="'+(o.y+offset)+'" fill="'+color+'">'+name+'</text>';
     const svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="North up. White dot is your mech.">'+roads+
-      pin(f.depot||f.uplink,r.secured?'SECURED':r.industrial?'DEPOT':'UPLINK','#ffd47a')+pin(f.lz,'LZ','#ffd47a',216)+
+      pin(f.depot||f.uplink,r.secured?'SECURED':r.frontier.depot?'DEPOT':'UPLINK','#ffd47a')+pin(f.lz,'LZ','#ffd47a',216)+
       r.pods.map(o=>pin(o,'','#97c6ff')).join('')+
       (r.commander?.hp>0?pin(r.commander,'BOSS','#ff9182'):'')+
       '<circle cx="'+p.x+'" cy="'+p.y+'" r="82" fill="white" stroke="#152323" stroke-width="32"/></svg>';
     return '<div class="frontier-map"><div>'+svg+'<small>↑ North • White dot = you • Blue = pod</small></div>'+
       '<div><strong>MISSION</strong><p>'+
-      (r.exit?(r.industrial?'Hold the west LZ for 3 seconds.':'Hold the south LZ for 3 seconds.'):r.commander?'Destroy the Siege Colossus.':
-        r.secured?'Survive until 9:00.':r.industrial?'Destroy the east depot. Close to 260 units to prioritize it with automatic fire.':'Hold the north uplink for 8 seconds when it goes online.')+
+      (r.exit?(r.frontier.depot?'Hold the west LZ for 3 seconds.':'Hold the south LZ for 3 seconds.'):r.commander?'Destroy the Siege Colossus.':
+        r.secured?'Survive until 9:00.':r.frontier.depot?'Destroy the east depot. Close to 260 units to prioritize it with automatic fire.':'Hold the north uplink for 8 seconds when it goes online.')+
       '</p><small>After 9 seconds without a hit, field repairs restore up to 55% hull.</small></div></div>';
   }
   function pauseOps(r){
@@ -130,18 +132,27 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function result(r,win){
     setState('end');
-    const next=win&&!r.industrial;
+    const next=win&&r.options;
+    const briefs={
+      industrial:'Factory corridors • tank columns • east depot',
+      city:'City blocks • massed infantry • north uplink',
+      coast:'Cargo yards • VTOL flights • east depot',
+      fort:'Bunker lines • heavy armor • east depot'
+    };
     const time=clock(r.priorTime+elapsed);
     screenOps(r.title+'   /   '+clock(elapsed)+'   •   RUN '+time,
-      next?'Next drop • Redline Industrial':win?'Both operations complete':r.aborted?'Trial ended':'Vanguard lost',
+      next?'Choose operation 0'+(r.stage+2):win?'Three operations complete':r.aborted?'Trial ended':'Vanguard lost',
       '<p>Level '+r.level+' • '+kills+' kills • '+r.installs+' upgrades • '+r.recovered+' pods</p>'+
       '<p>'+Math.ceil(p.hp)+' / '+p.maxhp+' HP • '+scrap+' scrap • '+r.rerolls+' rerolls</p>'+
       '<p>'+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+EXP[w.experimental][0]:'')).join(' / ')+'</p>'+
-      (next?'<p>Your build and current hull carry over. Expect armor in the first seconds and mechs soon after. Destroy the east depot, defeat the Colossus from minute 9 and extract at the west LZ.</p>':
+      (next?'<p>Current hull and upgrades carry over. Defeat the Colossus from 9:00.</p>'+next.map(id=>'<p><b>'+operationNames[id]+'</b> • '+briefs[id]+'</p>').join(''):
       '<p>Peak hostiles this map • '+r.director.stats.peak+' / Battlefield events • '+r.events.log.filter(event=>event.sent).length+'</p>'),
       '<a href="./">Campaign</a><button id="op-again">New trial</button>'+
-      (next?'<button id="op-next" class="primary">Deploy to Redline ›</button>':''));
-    if(next)$('op-next').onclick=r.advance;
+      (next?'<button id="op-alt">'+operationNames[next[1]]+' ›</button><button id="op-next" class="primary">'+operationNames[next[0]]+' ›</button>':''));
+    if(next){
+      $('op-next').onclick=()=>r.advance(next[0]);
+      $('op-alt').onclick=()=>r.advance(next[1]);
+    }
     $('op-again').onclick=ready;
   }
   const ui={hud,markers,world,reveal,pause:pauseOps,finish:result};

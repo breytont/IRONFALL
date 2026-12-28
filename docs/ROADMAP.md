@@ -1,6 +1,6 @@
 # IRONFALL development roadmap
 
-## Active plan • 27 December 2026
+## Active plan • 28 December 2026
 
 Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The Phase 3.7a local-contact lab remains separate. Continuous Operations now includes R8d coordination and R8e events. The owner approved the R3–R7 loop, reward cadence and supply pod concept. Keep the card layout.
 
@@ -22,9 +22,9 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R10 | Verdant Frontier v0.11.155 | Keep the 3600 × 2700 loop, tactical map, north uplink and south extraction. Optional installations removed by owner request |
 | R11a | Implemented v0.11.156 | Carry the build, damage and run economy through extraction. Verify recovery and power growth in play |
 | R11b | Implemented v0.11.156 | Redline Industrial adds dense streets, early armor, a fortified east depot and west LZ |
-| R11c | Branching operations | Present two destinations after extraction with terrain and threat previews |
-| R11d | Difficulty across operations | Tune roster, pressure, health, upgrade cadence and late builds |
-| R11e | Full run structure | Third operation, finale and run summary |
+| R11c | v0.11.157 | Two choices per drop across all six expanded environments |
+| R11d | In playtest | Concentrated infantry, recon, tank and VTOL groups, periodic escorts. Check contact timing, upgrade cadence and late builds |
+| R11e | Three-operation trial | Third deployment and cumulative result implemented. Check pacing and repeated Colossus encounters before deciding on a finale |
 | R12 | Research | Permanent progression, economy and profile migration |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
@@ -43,7 +43,7 @@ For rewards, synchronize escalating authorization clicks with the rank bars, a d
 
 Keep the larger battlefield and combat pacing. The pause map tracks the mission, player, pods and boss. No optional junction captures or combat modifiers.
 
-**Next decision** after the two-map playtest is whether to tune Redline before R11c. No side captures. R8e event visibility remains open. Earlier milestones below are historical.
+**Next decision** after the three-map trial is whether to adjust formation sizes and weapon handling. Check desktop frame times in casualty-heavy fights and after tab switches, then mobile. No side captures. R8e event visibility remains open. Earlier milestones below are historical.
 
 ## Historical roadmap
 

@@ -1,5 +1,13 @@
 # IRONFALL • Current handoff
 
+**v0.11.157 • implementation 2e8d7de • PR #187**
+
+[Play the three-operation trial](https://breytont.github.io/IRONFALL/?mode=continuous&rev=157). Owner approved the map transition. Trial now offers all six environments in pairs, with no optional sites. The sparse VTOL and boss-support feedback prompted recurring concentrated groups. Keep solid wrecks. Infantry fades after 60 seconds. Stabilization and guidance remain in play with revised baselines.
+
+Controlled smoke and isolated navigation passed locally. At steady state the mock canvas skipped 3,000 arc calls for 300 infantry and 300 low-value drops. No hardware frame-time or Android measurements. See PR for CI and deployment. Next check is desktop and mobile playtesting, especially first contact, late pileups, switching tabs, high-level columns and boss support. No new art assets. Check lost guns in the live renderer. R8e signal visibility remains open.
+
+# IRONFALL • Current handoff
+
 **v0.11.156 • R11a–b • implementation 399073f • PR #186**
 
 [Play the two-map trial](https://breytont.github.io/IRONFALL/?mode=continuous&rev=156). Extract from Verdant Frontier, select Deploy to Redline, destroy the east depot, eliminate the Colossus from minute nine and extract in the west. Redline opens with armor and walkers. Current hull and run upgrades carry forward. No permanent saves or branching yet.

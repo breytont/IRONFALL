@@ -1,3 +1,9 @@
+## Continuous Operations • six-sector trial
+
+Choose one battlefield at each deployment. Verdant Frontier or Saffron Wastes leads to Redline Industrial or Ashgate City, then Breakwater Port or Ironwall Fortress. All use expanded bounds, tactical pause, primary mission, a Siege Colossus from minute nine and extraction. Uplink sectors extract south. Depot sectors extract west. Hull damage, build and run economy carry across both transfers. There are no optional objectives or permanent saves in this mode.
+
+Ordinary groups can concentrate on one enemy family without an announcement. The commander receives periodic support. Infantry fades for 30 seconds starting one minute after death. Equipment and vehicle wrecks persist. New weapon grades add 0, 6, 12, 18 or 24 percent base damage. Standard upgrade grades give 2 through 6 component units. Experimental effects are fixed by specialization.
+
 ## R11a–b • Two-operation trial
 
 Verdant Frontier extraction opens a deployment summary. Continue to Redline Industrial or begin a new trial. Carry actual hull, chassis upgrades, weapon mounts, installed components, experimental modifications, level, scrap, exclusion and remaining rerolls. Uncollected drops and unclaimed pods stay on the previous battlefield. New trial or defeat ends that build. No persistent research writes in this mode.
