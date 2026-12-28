@@ -12,7 +12,7 @@ const Requisitions = (() => {
     const pick=list=>list[Math.floor(rng()*list.length)];
     const fresh=Object.keys(WEAPONS).filter(id=>id!==run.banned&&!p.weapons.some(w=>w.id===id));
     const paths=p.weapons.flatMap(w=>FIELD_PATHS[w.id]
-      .filter(id=>id!==run.banned&&(id!=='link'||p.weapons.length>1)).map(id=>({w,id})));
+      .filter(id=>id!==run.banned&&!(id==='spread'&&w.id==='missile')&&(id!=='link'||p.weapons.length>1)).map(id=>({w,id})));
     const chassis=Object.keys(UPGRADES).filter(id=>id!==run.banned);
     const experimental=p.weapons.flatMap(w=>specializationOffers(w).filter(id=>id!==run.banned).map(id=>({w,id})));
     const cards=[];
@@ -27,7 +27,7 @@ const Requisitions = (() => {
       }else if(i===2 && p.weapons.length<3 && fresh.length && (run.level<=2||rng()<.68)){
         const id=pick(fresh);
         card={type:'mount',id,target:'New mount 0'+(p.weapons.length+1),name:WEAPONS[id].name,
-          detail:WEAPONS[id].desc+(tier?' • +'+(tier*6)+'% damage':'')};
+          detail:(tier?'+'+tier*6+'% base damage':'Base damage')+' • '+WEAPONS[id].desc};
       }else if(i===1 || (i===2 && rng()<.35)){
         const id=pick(chassis);
         chassis.splice(chassis.indexOf(id),1);
@@ -35,7 +35,7 @@ const Requisitions = (() => {
       }else{
         const option=pick(paths),{w,id}=option;
         paths.splice(paths.indexOf(option),1);
-        card={type:'field',id,w,target:WEAPONS[w.id].name,name:FIELD_ATTRIBUTES[id].name,detail:fieldEffect(id,units,w,fieldRank(w,id))};
+        card={type:'field',id,w,target:WEAPONS[w.id].name,name:FIELD_ATTRIBUTES[id].name,detail:id==='spread'?(w.id==='rocket'?'Tighter salvo. Less area covered.':'Tighter fire at long range.'):id==='tracking'?'Tighter turns against crossing targets.':fieldEffect(id,units,w,fieldRank(w,id))};
       }
       cards.push({...card,tier,units,grade:grades[tier],color:colors[tier]});
     }

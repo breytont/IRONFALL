@@ -1,5 +1,5 @@
 // Continuous Operations. Schedule by simulation time, never by kill or wave completion.
-function createDirector(industrial=false){
+function createDirector(advanced=false,map='forest'){
   // Each band lasts two minutes. Strength includes transported infantry.
   const bands=[
     {floor:15,cap:30,strength:39,armor:2,air:0,cadence:2.5},
@@ -16,7 +16,7 @@ function createDirector(industrial=false){
     {at:262,interval:31,group:'armor',choices:['mechAssault','mechSkirmisher','mechHunter']},
     {at:375,interval:54,group:'armor',choices:['mechJuggernaut','mechSiege','mechDestroyer']}
   ];
-  if(industrial){
+  if(advanced){
     // Stagger the first column, air cover and walkers. Keep shared spawn budgets.
     const starts=[9,22,2,14,39],intervals=[18,28,20,24,43];
     tracks.forEach((track,i)=>{track.at=starts[i];track.interval=intervals[i]});
@@ -81,10 +81,55 @@ function createDirector(industrial=false){
     }
     return false;
   }
+  // Untitled formations replace ordinary arrivals for short stretches. Leave
+  // quiet space around the radio events. Spent slots free up again on kills.
+  const preferred={forest:'foot',desert:'recon',industrial:'armor',city:'foot',fort:'armor',coast:'flight'}[map];
+  const schedule=[
+    [advanced?46:50,advanced?preferred:map==='desert'?'recon':'foot'],
+    [112,advanced?'flight':'recon'],[207,advanced?preferred:'armor'],
+    [299,'flight'],[330,'foot'],[397,'recon'],[419,'armor'],
+    [482,'flight'],[509,preferred],[529,'foot']
+  ];
+  const packs={
+    foot:['inf','inf','inf','inf','inf','inf'],
+    recon:['light','light','light','light','light','light','light','light'],
+    armor:['tank','tankHeavy','tank','tank','tankHeavy','tank'],
+    flight:['vtol','vtolRocket','vtolHeavy','vtolRocket','vtol','vtolHeavy']
+  };
+  let cursor=0,pack=null,escortAt=null,escort=0;
+  function reinforce(now,run,b,live){
+    if(run.commander){
+      if(escortAt===null){escortAt=now+3;pack=null}
+      if(now>=escortAt){
+        const groups=[['inf','inf'],['light','light','light'],['vtol','vtolRocket'],['tank','tankHeavy']];
+        pack={queue:groups[escort++%groups.length].slice(),next:now,end:now+11};
+        escortAt=now+15;
+      }
+    }else{
+      while(cursor<schedule.length&&schedule[cursor][0]<=now){
+        const [at,kind]=schedule[cursor++];
+        pack={queue:packs[kind].slice(),next:now,end:at+18};
+      }
+    }
+    if(!pack||now>=pack.end)return false;
+    if(now<pack.next||!pack.queue.length)return true;
+    const variant=pack.queue[0],id=variant.startsWith('vtol')?'vtol':variant.startsWith('tank')?'tank':variant;
+    const group=id==='inf'?{id,size:run.commander?7:8,charge:true}:{id,size:1,variant};
+    const limits=run.commander?{...b,cap:48,armor:5,air:3}:
+      {...b,armor:id==='light'?Math.max(b.armor,advanced||now>=360?10:6):Math.max(7,b.armor),air:6};
+    if(dispatch(group,limits,live)){
+      pack.queue.shift();
+      pack.next=now+(id==='inf'?2.25:id==='vtol'?1.6:1);
+    }else if(variant==='tankHeavy'||variant==='vtolHeavy'){
+      // A surviving heavy from a previous group should not stall the column.
+      pack.queue[0]=id;
+    }
+    return true;
+  }
   function advance(now,run){
     if(now<next)return;
     next=now+.25;
-    const stage=Math.min(4,(industrial?3:0)+Math.floor(now/120)),b=bands[stage],live=census();
+    const stage=Math.min(4,(advanced?3:0)+Math.floor(now/120)),b=bands[stage],live=census();
     stats.peak=Math.max(stats.peak,live.active);
     const event=run.events?.update(now,run,group=>dispatch(group,b,live));
     if(event&&event!=='lull'){
@@ -109,24 +154,26 @@ function createDirector(industrial=false){
       }
       return;
     }
+    if(reinforce(now,run,b,live)||run.commander){
+      stats.pressure=run.commander?'commander':'advance';
+      return;
+    }
     const rest=event==='lull'||now%70>=60;
-    stats.pressure=run.commander?'commander':rest?'recovery':'advance';
-    if(!rest&&!run.commander&&vehicle(now,b,live,run.orders))return;
+    stats.pressure=rest?'recovery':'advance';
+    if(!rest&&vehicle(now,b,live,run.orders))return;
     if(now<nextSquad)return;
-    const target=run.commander?26:rest?b.floor:b.cap;
+    const target=rest?b.floor:b.cap;
     const size=Math.min(6+stage,target-live.count,Math.floor(b.strength-live.strength));
     if(size<4)return;
     let special;
-    if(now>=95&&now>=support&&live.indirect<(stage>=3?2:1)&&live.strength+size+4<=b.strength&&!run.commander){
+    if(now>=95&&now>=support&&live.indirect<(stage>=3?2:1)&&live.strength+size+4<=b.strength){
       special=indirectSent++%2?'radio':'mortar';
       support=now+39;
     }else if(now>=40&&squadsSent%4===1&&live.strength+size<b.strength)special='rocketInf';
     const group={id:'inf',size,special,charge:!special&&squadsSent%3===0};
-    // Start in contact. All subsequent groups use the existing rotating edge entry lanes.
-    if(squadsSent<2)spawnGroup(group);
-    else spawnFormationGroup(group);
+    spawnFormationGroup(group);
     squadsSent++;
-    nextSquad=now+(run.commander?6:rest?7:b.cadence*(live.active<b.floor ? .56 : 1));
+    nextSquad=now+(rest?7:b.cadence*(live.active<b.floor ? .56 : 1));
   }
   function salvage(e){
     if(e.id==='boss')return ENEMIES.boss.scrap;

@@ -1,9 +1,10 @@
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.
-function createContinuousRun(ui,industrial=false){
-  const frontier=createFrontier(industrial);
-  const run={frontier,industrial,sectorIndex:industrial?2:0,
-    title:industrial?'Redline Industrial':'Verdant Frontier',priorTime:0,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
-    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(industrial),events:createBattlefieldEvents(),orders:createCoordination(),
+function createContinuousRun(ui,map='forest'){
+  const frontier=createFrontier(map);
+  const stage=operationRoutes.findIndex(pair=>pair.includes(map));
+  const run={frontier,map,stage,options:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
+    title:operationNames[map],priorTime:0,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
+    commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(stage>0,map),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
   function supply(dt){
     if(run.requested && elapsed>=run.dropDue){
@@ -41,7 +42,7 @@ function createContinuousRun(ui,industrial=false){
     ui.reveal(run);
   }
   function mission(dt){
-    if(!industrial && !run.secured && elapsed>=110 && (!objective||objective.phase==='expired')){
+    if(frontier.uplink && !run.secured && elapsed>=110 && (!objective||objective.phase==='expired')){
       objective={frontierSite:frontier.uplink,kind:'hold',phase:'pending',delay:1,time:Infinity,progress:0,done:false,reroutes:0,arrival:0,wait:0};
     }
     if(!run.secured && objective?.phase==='complete'){
@@ -69,7 +70,8 @@ function createContinuousRun(ui,industrial=false){
     // Recover a damaged reactor only after breaking contact.
     if(elapsed-p.lastHit>9 && p.hp<p.maxhp*.55)p.hp=Math.min(p.maxhp*.55,p.hp+dt*p.maxhp*.018);
     run.installTime=Math.max(0,run.installTime-dt);
-    wave=industrial?Math.min(8,5+Math.floor(elapsed/150)):Math.min(4,1+Math.floor(elapsed/150));
+    ageCasualties(run);
+    wave=stage*4+Math.min(4,1+Math.floor(elapsed/150));
     run.director.advance(elapsed,run);
     mission(dt);
     if(state!=='play')return;
@@ -98,35 +100,37 @@ function createContinuousRun(ui,industrial=false){
     toast('INSTALLED // '+card.name.toUpperCase());
     updateHUD();
   }
-  function advance(){
-    if(industrial||continuous!==run||state!=='end'||run.progress<3||run.aborted)return;
+  function advance(destination){
+    if(!run.options?.includes(destination)||continuous!==run||state!=='end'||run.progress<3||run.aborted)return;
     // Only durable build fields cross the boundary. Never retain a target, a burst or a cooldown.
     const chassis={};
     for(const key of ['hp','maxhp','armor','speed','power','magnet','up','chassisHistory'])chassis[key]=p[key];
     const weapons=p.weapons.map(({id,lv,components,fieldHistory,experimental})=>
       ({id,lv,components,fieldHistory,experimental,cd:0}));
-    const next=createContinuousRun(ui,true);
+    const next=createContinuousRun(ui,destination);
     for(const key of ['level','installs','rerolls','banned','recovered'])next[key]=run[key];
-    next.priorTime=elapsed;
+    next.priorTime=run.priorTime+elapsed;
     const carry={chassis,weapons,scrap,kills,auto};
     continuous=next;
     next.deploy(carry);
   }
   function deploy(carry){
-    selected='assault';startMap='forest';
+    selected='assault';startMap=map;
     meta={best:0,cores:0,perks:{}};
     startRun();
     scrap=0;
     p.magnet=155;
-    if(industrial){
+    if(carry){
       Object.assign(p,carry.chassis,{weapons:carry.weapons});
       scrap=carry.scrap;kills=carry.kills;auto=carry.auto;
-      wave=5;
+      wave=stage*4+1;
+    }
+    if(frontier.depot){
       // The depot occupies a reserved yard before the first reinforcement arrives.
       objective={...frontier.depot,kind:'depot',phase:'active',time:Infinity,progress:0,done:false};
       activateObjective(objective);
       objective.prop.hp=objective.prop.maxhp=1800;
-      toast('REDLINE // DESTROY EAST DEPOT');
+      toast(run.title.toUpperCase()+' // DESTROY EAST DEPOT');
     }
     updateHUD();
   }

@@ -7,7 +7,7 @@ const RewardCards=(()=>{
     damage:['Damage',q=>q.dmg],cycle:['Shots/s',q=>1/q.rate],range:['Range',q=>q.range],
     velocity:['Speed',q=>q.speed],spread:['Spread',q=>q.spread*180/Math.PI,'°'],
     penetration:['Penetration',q=>q.pen*100,'%'],blast:['Radius',q=>q.splash],
-    tracking:['Turn rad/s',q=>q.turn],critical:['Crit chance',q=>q.critical*100,'%'],
+    tracking:['Turn radius',q=>q.speed/q.turn,' units'],critical:['Crit chance',q=>q.critical*100,'%'],
     stagger:['Delay chance',q=>q.stagger*100,'%'],link:['Crossfire',q=>q.link*100,'%']
   };
   function preview(card){
@@ -40,6 +40,7 @@ const RewardCards=(()=>{
     // Include installed specializations and soft caps without mutating live history.
     const next={...w,components:{...w.components},fieldHistory:[]};
     applyWeaponComponent(next,card);
+    if(id==='spread'&&w.id==='rocket')return change('Salvo arc',... [w,next].map(m=>{const q=getWeapon(m);return (q.burst-1)*q.spread*180/Math.PI}),'°');
     const [label,value,suffix]=metrics[id];
     return change(label,value(getWeapon(w)),value(getWeapon(next)),suffix);
   }
