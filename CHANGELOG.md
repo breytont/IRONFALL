@@ -1,3 +1,7 @@
+## v0.11.157 • Three-operation trial
+
+Choose from six enlarged maps. Fight concentrated formations and periodic Colossus reinforcements. Opening squads enter via roads. Broken guns stay broken. Cached salvage and fading infantry reduce repeated drawing. Revised weapon cards explain grade damage, shot spread and missile turn radius.
+
 ## v0.11.156 • R11a–b
 
 Continuous Operations now continues from Verdant Frontier into Redline Industrial. Keep your build and hull through extraction. Fight early mechanized reinforcements, destroy the east depot and extract at the west LZ.

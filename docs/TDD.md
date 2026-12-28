@@ -1,3 +1,11 @@
+## Continuous Operations • v0.11.157
+
+operationRoutes defines three paired drops. Map identity drives the road generator and mission clearing, stage drives combat scaling (1–4, 5–8, 9–12). Each transfer validates the destination and accumulates priorTime. All regular opening infantry enter through road ports. APC troops still deploy at the carrier. The director replaces standard traffic for 18-second windows, raising family caps under unchanged strength and population ceilings. Boss escort groups rotate every 15 seconds starting after three seconds, subject to capacity. Extraction pursuit is separate.
+
+Continuous mode allows one infantry path search per simulation tick, four catch-up ticks per frame and resets the accumulator across visibility changes. Navigation filters obstacles by local cell before exact swept tests. Fallen infantry and small scrap reuse canvas stamps. ageCasualties compacts once per simulated second and invalidates the solid wreck cursor. Mortar equipment persists. Both the dying assembly and the final Colossus wreck respect destroyed arms.
+
+Run node tests/continuous-operations.cjs and node tests/infantry-navigation.cjs. The optional --pilot runs normal damage through the primary route. Mock canvas checks count draw commands only.
+
 ## R11a–b • Two-map state (v0.11.156)
 
 createContinuousRun allocates a fresh director, events, coordination, map and mission state per operation. The guarded advance action takes durable fields from the extracted build and passes them through a fresh startRun. The trial overrides the campaign sector lookup for the active operation. Sector 2 selects the existing industrial generator. Redline starts in director band four, ramps to band five after two minutes and uses combat wave values 5–8. The first tank is scheduled at 2 seconds, a standard mech at 14 and a heavy at 39, subject to budgets and travel. The depot is active at deployment with 1800 HP.
