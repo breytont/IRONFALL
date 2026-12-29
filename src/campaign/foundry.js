@@ -15,33 +15,9 @@ const Foundry=(()=>{
     e.r=56;e.nextSalvo=elapsed+1.85;
     e.foundry={hp:parts.map(m=>m.hp),mode:'hunt',phase:0,until:0,h:e.a,serial:0};
   }
-  function mount(e,i){
-    const q=parts[i],co=Math.cos(e.a),si=Math.sin(e.a);
-    return {x:e.x+e.r*(co*q.x-si*q.y),y:e.y+e.r*(si*q.x+co*q.y)};
-  }
-  function aim(e,from){
-    const a=angle(e,from)-e.a;
-    const i=Math.cos(a)<-.74?2:Math.abs(Math.sin(a))>.54?(Math.sin(a)<0?0:1):-1;
-    return e.foundry.hp[i]?mount(e,i):e;
-  }
   function radius(s){
     const lost=Number(!s.hp[0])+Number(!s.hp[1]);
     return stages[s.phase].radius-40*lost;
-  }
-  function impact(e,q,dmg,pen){
-    if(e.hp<=0||e.ingress||dmg<=0)return;
-    const s=e.foundry;
-    for(let i=0;i<3;i++){
-      const m=mount(e,i);
-      if(!s.hp[i]||dist(q,m)>.49*e.r+(q.pad||0))continue;
-      const factor=i===2&&s.mode==='vent'?1.75:1;
-      s.hp[i]=Math.max(0,s.hp[i]-dmg*factor*(.72+.28*clamp(pen,0,1)));
-      if(!s.hp[i]){
-        blastVisual(m.x,m.y,30,4);
-        toast('FOUNDRY // '+parts[i].name+' OFFLINE');
-      }
-      break;
-    }
   }
   function update(e){
     const s=e.foundry,ratio=e.hp/e.maxhp,phase=ratio<=.33?2:ratio<=.67?1:0;
@@ -121,20 +97,7 @@ const Foundry=(()=>{
       }
       c.restore();
     }
-    for(const side of [-1,1]){
-      c.save();c.rotate(e.body);c.scale(r,r*side);
-      const stride=dead?.45:s.mode==='charge'?.24:Math.sin(e.gaitRender||0)*.4;
-      c.drawImage(art.stomp162,-.88+stride*side,.18,1.66,.8);
-      c.restore();
-    }
-    if(!dead){
-      const target=p?{x:p.x-e.x,y:p.y-e.y}:null;
-      for(const q of enemyMechMounts({...e,x:0,y:0},target,e.a)){
-        c.save();c.translate(q.x,q.y);c.scale(q.scale,q.scale);
-        drawMount(c,q.weapon,1,q.aim,q.recoil,q.mountR);c.restore();
-      }
-    }
-    c.rotate(e.a);c.scale(r,r);
+    chassis(c,e,dead,art.stomp162,s.mode==='charge');
     c.drawImage(art.foundry162,-1.12,-1.16,2.24,2.32);
     for(let i=0;i<3;i++){
       const m=parts[i],live=s.hp[i]&&!crushed,drive=i===2;
@@ -160,21 +123,7 @@ const Foundry=(()=>{
     }
     c.restore();
   }
-  function status(e){
-    return parts.map((q,i)=>q.name+' '+(e.foundry.hp[i]?Math.ceil(e.foundry.hp[i]*100/q.hp)+'%':'OFFLINE')).join(' • ');
-  }
-  const baseEnemy=drawEnemy,baseAdd=addWreck,baseWreck=drawWreck;
-  drawEnemy=function(e,dead=false){
-    if(e.foundry)return draw(ctx,e,dead);
-    return baseEnemy(e,dead);
-  };
-  addWreck=function(e,id){
-    baseAdd(e,id);
-    if(e.foundry)wrecks.at(-1).foundry={hp:e.foundry.hp.slice(),a:e.a};
-  };
-  drawWreck=function(w){
-    if(!w.foundry)return baseWreck(w);
-    draw(ctx,{...w,body:w.a,a:w.foundry.a},true,w.crushed);
-  };
+  const {mount,aim,impact,status,chassis,baseEnemy}=walkerModules('foundry',parts,draw,
+    (s,i)=>i===2&&s.mode==='vent'?1.75:1);
   return {fit,update,order,move,resolve,aim,impact,mount,draw,status};
 })();
