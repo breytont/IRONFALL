@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/walker','campaign/foundry','campaign/spotter','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
+const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/walker','campaign/foundry','campaign/spotter','campaign/castellan','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -484,10 +484,57 @@ if(!process.argv.includes('--pilot')){
     pause();check(panel.innerHTML.includes('LEFT UPLINK OFFLINE')&&panel.innerHTML.includes('TRACKER OFFLINE'),'spotter diagnostics');pause();
     p.x=5;p.y=5;e.x=300;e.y=50;s.hp=intact;
     flight(.3,5);s.hp=[0,0,0];
+  }else if(map==='fort'){
+    const s=e.castellan,full=s.hp.slice();
+    p.x=W/2;p.y=H/2;e.x=p.x-310;e.y=p.y;e.a=e.body=0;props=[];enemies=[e];
+    function start(hull){
+      elapsed=Math.max(elapsed,s.until)+1;strikes=[];e.nextSalvo=elapsed;
+      e.hp=e.maxhp*hull;e.lastFix={x:p.x,y:p.y,at:elapsed};
+      const old=s.pattern;
+      Commanders.update(r);
+      check(s.pattern!==old&&strikes.length&&Castellan.order(e).v===0,'brace and vary pattern');
+      draw();return e.nextSalvo-elapsed;
+    }
+    function finishVolley(){
+      const first=strikes[0],x=first.x,y=first.y;
+      p.x+=18;elapsed+=2.1;Commanders.update(r);p.x-=18;
+      check(first.x===x&&first.y===y&&!s.queue.length,'released shells stay fixed');
+      return strikes.length;
+    }
+    const counts={SWEEP:[5,7,9],RING:[7,8,9],PURSUIT:[4,5,6]};
+    let prev=Infinity;
+    for(const [phase,hull] of [1,.6,.31].entries()){
+      const seen=new Set();
+      for(let j=0;j<32&&seen.size<3;j++){
+        const cd=start(hull);
+        if(!j){check(cd<prev,'faster salvos');prev=cd}
+        seen.add(s.pattern);
+        if(s.pattern==='RING'){
+          const q=s.gap;
+          check(q&&strikes.every(b=>dist(b,{x:q.x+215*Math.cos(q.a),y:q.y+215*Math.sin(q.a)})>b.r+p.r),'ring opening');
+        }
+        check(finishVolley()===counts[s.pattern][phase],'battery escalation '+s.pattern);
+      }
+      check(seen.size===3,'all patterns');
+    }
+    check(e.loadout134==='heavyDestroyer','mount swap');
+    s.pattern='RING';start(.3);
+    const launched=strikes.length,cd=e.nextSalvo;
+    e.hp=e.maxhp;
+    for(let i=0;i<3;i++){
+      const m=Castellan.mount(e,i);
+      check(dist(m,Castellan.aim(e,m))<1,'exposed hardpoint');
+      combatHit86(e,1200,.5,m,null,m);
+      check(!s.hp[i],'disabled hardpoint');
+    }
+    check(e.nextSalvo>cd+1.6&&finishVolley()===launched,'cooling delay and interrupted salvo');
+    start(.3);check(finishVolley()===1,'backup mortar only');
+    pause();check(panel.innerHTML.includes('LEFT BATTERY OFFLINE')&&panel.innerHTML.includes('COOLER OFFLINE'),'siege diagnostics');pause();
+    s.hp=full;step(180);s.hp=[0,0,0];
   }else if(map!=='forest'){
     e.x=p.x+290;e.y=p.y;e.nextSalvo=elapsed;
     Commanders.update(r);
-    const first={desert:1,coast:3,fort:5}[map];
+    const first={desert:1,coast:3}[map];
     check(strikes.length===first,map+' opening attack');
     const {x,y}=strikes[0];
     p.x+=15;
@@ -500,12 +547,16 @@ if(!process.argv.includes('--pilot')){
     if(map==='coast'){
       pause();check(panel.innerHTML.includes('LEFT BAY')&&panel.innerHTML.includes('REAR DRIVE'),'bay diagnostics');pause();
     }
-    if(map==='fort')check(e.loadout134==='heavyDestroyer','mount swap');
+
     draw();step(230);
   }
   if(map==='coast')e.osprey.hp[1]=0;
   if(e.hp>0)hitEnemy(e,1e6,1);
   step(180);
+  if(map==='fort'){
+    const wreck=wrecks.find(w=>w.castellan);
+    check(wreck&&wreck.castellan.hp.every(v=>!v),'siege wreck damage');drawWreck(wreck);
+  }
   if(map==='city'){
     const wreck=wrecks.find(w=>w.spotter);
     check(wreck&&wreck.spotter.hp.every(v=>!v),'spotter wreck damage');drawWreck(wreck);
@@ -567,7 +618,8 @@ if(!process.argv.includes('--pilot')){
  const paints=[];
  for(const name of ['tank160','turret160','vtolHeavy116','vtolReviewRotor','scorpion160','rack160','drive160','twin160','brokenRack161','brokenBoost161','flame161','osprey161','bay161','brokenBay161','engine161','brokenEngine161',
    'foundry162','stomp162','coil162','burntCoil162','booster162','burntBooster162',
-   'spotter163','scoutFoot163','uplink163','lostUplink163','tracker163','lostTracker163'])
+   'spotter163','scoutFoot163','uplink163','lostUplink163','tracker163','lostTracker163',
+   'castellan164','siegeFoot164','battery164','lostBattery164','cooler164','lostCooler164'])
    atlas[name]={name,complete:true,naturalWidth:144};
  ctx.drawImage=img=>paints.push(img.name);
  drawEnemy({...unit,scorpion:null,heavyTank122:true});
@@ -639,6 +691,12 @@ if(!process.argv.includes('--pilot')){
    paints.join().includes('spotter163,uplink163,uplink163,tracker163'),'spotter intact');
  scout.spotter.hp=[0,0,0];paints.length=0;drawEnemy(scout);
  check(paints.join().includes('spotter163,lostUplink163,lostUplink163,lostTracker163'),'spotter damaged');
+ const siege={...forge,foundry:null,loadout134:'heavySiege'};
+ Castellan.fit(siege);
+ paints.length=0;drawEnemy(siege);
+ check(paints.filter(n=>n==='siegeFoot164').length===2&&paints.join().includes('castellan164,battery164,battery164,cooler164'),'castellan intact');
+ siege.castellan.hp=[0,0,0];paints.length=0;drawEnemy(siege);
+ check(paints.join().includes('castellan164,lostBattery164,lostBattery164,lostCooler164'),'castellan damaged');
  ctx.drawImage=oldDraw;
  delete atlas.vtolReviewRotor;
  Object.assign(atlas,oldImages);
