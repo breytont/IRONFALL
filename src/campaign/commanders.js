@@ -5,8 +5,8 @@ const Commanders=(()=>{
     forest:{name:'Siege Colossus',id:'boss',hint:'Break the guns, then dodge the ram.'},
     desert:{name:'Scorpion',id:'tank',variant:'tankHeavy',hp:4300,
       hint:'Flank to break the mortar racks. Hit the rear drive to stop boosts.'},
-    industrial:{name:'Foundry',id:'mech',variant:'mechJuggernaut',hp:3400,period:7,
-      hint:'Juggernaut. Clear the marked blast zone around its hull.'},
+    industrial:{name:'Foundry',id:'mech',variant:'mechJuggernaut',hp:7100,
+      hint:'Sidestep the charge. Break shoulder coils to shrink the pulse or the rear booster to slow the rush.'},
     city:{name:'Spotter',id:'mech',variant:'mechHunter',hp:3700,period:11,
       hint:'Hunter. Reverse course when it calls air support.'},
     coast:{name:'Osprey',id:'vtol',variant:'vtolHeavy',hp:6500,
@@ -21,6 +21,7 @@ const Commanders=(()=>{
     unit.commander=true;
     unit.nextSalvo=elapsed+3;
     if(run.map==='desert')Scorpion.fit(unit);
+    if(run.map==='industrial')Foundry.fit(unit);
     if(run.map==='coast')Osprey.fit(unit);
     unit.lastFix={x:p.x,y:p.y,at:elapsed};
     run.commander=unit;
@@ -31,6 +32,7 @@ const Commanders=(()=>{
     const e=run.commander,spec=roster[run.map];
     if(!e||e.hp<=0)return;
     if(e.scorpion)return Scorpion.update(e);
+    if(e.foundry)return Foundry.update(e);
     if(e.osprey)return Osprey.update(e);
     if(!spec.period)return;
     if(!e.secondPhase&&e.hp<=e.maxhp*.5){
@@ -52,10 +54,6 @@ const Commanders=(()=>{
       strikes.push({kind,x:clamp(x,0,W),y:clamp(y,0,H),sx:e.x,sy:e.y,r,a:heading,time:delay,max:delay});
     }
     switch(run.map){
-      case 'industrial':
-        if(dist(e,p)>365)return;
-        target(e.x,e.y,hot?245:195,1.8,'pulse');
-        break;
       case 'city': {
         const dx=e.vxFix||0,dy=e.vyFix||0,lead=Math.min(1,150/Math.max(1,Math.hypot(dx,dy)));
         target(p.x+dx*lead,p.y+dy*lead,hot?175:145,3.1,'airstrike',a);

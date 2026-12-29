@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
+const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/foundry','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -413,10 +413,46 @@ if(!process.argv.includes('--pilot')){
   check(enemies.length===1&&e.id===r.boss.id&&!objective,map+' solo');
   pause();check(panel.innerHTML.includes(r.boss.hint),map+' briefing');pause();
   p.inv=100;
-  if(map!=='forest'){
+  if(map==='industrial'){
+    const s=e.foundry;
+    props=[];enemies=[e];p.x=W/2;p.y=H/2;
+    function startRush(hull){
+      e.x=W/2-300;e.y=H/2;e.a=e.body=0;e.hp=e.maxhp*hull;
+      p.x=W/2;p.y=H/2;e.lastFix={x:p.x,y:p.y,at:elapsed};
+      s.vx=s.vy=0;s.mode='hunt';e.nextSalvo=elapsed;strikes=[];
+      Commanders.update(r);
+      check(s.mode==='brace'&&!strikes.length,'locked rush');
+      draw();return e.nextSalvo-elapsed;
+    }
+    const first=startRush(1);
+    step(65);check(s.mode==='charge','boosting');draw();
+    step(33);
+    check(s.mode==='vent'&&dist(e,p)<=e.r+p.r&&dist(strikes[0],e)<1,'contact anchors pulse');
+    const opening=strikes[0];
+    pause();check(panel.innerHTML.includes('LEFT COIL')&&panel.innerHTML.includes('BOOSTER'),'foundry diagnostics');pause();
+    step(85);check(!strikes.includes(opening),'discharge resolves');
+    const second=startRush(.6);
+    p.y+=320;step(94);
+    const miss=strikes[0];
+    check(miss&&dist(p,miss)>miss.r&&e.x>W/2,'sidestep clears locked path');
+    const final=startRush(.3);
+    props=[{type:'tree',x:e.x+155,y:e.y,r:30,hp:500}];
+    step(66);
+    const blocked=strikes[0];
+    check(blocked&&dist(e,p)>180&&dist(e,blocked)<4,'cover stops charge');
+    check(first>second&&second>final&&opening.r<miss.r&&miss.r<blocked.r&&opening.max>blocked.max,'three attack stages');
+    props=[];e.hp=e.maxhp;
+    for(let i=0;i<3;i++){
+      const m=Foundry.mount(e,i);
+      combatHit86(e,1500,.5,m,null,m);
+      check(!s.hp[i],'module lost '+i);
+    }
+    startRush(.3);step(65);check(s.mode==='charge'&&s.step<=235/60+.01,'slower damaged drive');
+    step(50);check(strikes[0]?.r===blocked.r-80,'broken coils shrink pulse');draw();
+  }else if(map!=='forest'){
     e.x=p.x+290;e.y=p.y;e.nextSalvo=elapsed;
     Commanders.update(r);
-    const first={desert:1,industrial:1,city:1,coast:3,fort:5}[map];
+    const first={desert:1,city:1,coast:3,fort:5}[map];
     check(strikes.length===first,map+' opening attack');
     const {x,y}=strikes[0];
     p.x+=15;
@@ -435,6 +471,10 @@ if(!process.argv.includes('--pilot')){
   if(map==='coast')e.osprey.hp[1]=0;
   if(e.hp>0)hitEnemy(e,1e6,1);
   step(180);
+  if(map==='industrial'){
+    const wreck=wrecks.find(w=>w.foundry);
+    check(wreck&&wreck.foundry.hp.every(v=>!v),'foundry wreck damage');drawWreck(wreck);
+  }
   if(map==='coast'){
     const wreck=wrecks.find(w=>w.osprey);
     check(wreck&&wreck.osprey.hp[1]===0,'crash retained broken bay');
@@ -486,7 +526,8 @@ if(!process.argv.includes('--pilot')){
  // Exercise the actual drawing paths with loaded textures and a recording canvas.
  const atlas=RASTER10.images,oldImages={...atlas},oldDraw=ctx.drawImage;
  const paints=[];
- for(const name of ['tank160','turret160','vtolHeavy116','vtolReviewRotor','scorpion160','rack160','drive160','twin160','brokenRack161','brokenBoost161','flame161','osprey161','bay161','brokenBay161','engine161','brokenEngine161'])
+ for(const name of ['tank160','turret160','vtolHeavy116','vtolReviewRotor','scorpion160','rack160','drive160','twin160','brokenRack161','brokenBoost161','flame161','osprey161','bay161','brokenBay161','engine161','brokenEngine161',
+   'foundry162','stomp162','coil162','burntCoil162','booster162','burntBooster162'])
    atlas[name]={name,complete:true,naturalWidth:144};
  ctx.drawImage=img=>paints.push(img.name);
  drawEnemy({...unit,scorpion:null,heavyTank122:true});
@@ -542,6 +583,15 @@ if(!process.argv.includes('--pilot')){
  check(airLayers().includes('brokenBay161,brokenBay161,brokenEngine161')&&!airLayers().includes('flame161'),'battle damage');
  for(let i=0;i<45;i++)Osprey.fly(air,1/60,250,0);
  check(air.vx<180,'lost thrust');
+ const forge={...unit,id:'mech',scorpion:null,loadout134:'mechJuggernaut',r:56,a:0,body:0};
+ Foundry.fit(forge);
+ forge.foundry.mode='charge';
+ paints.length=0;drawEnemy(forge);
+ check(paints.filter(n=>n==='stomp162').length===2&&paints.includes('foundry162')&&
+   paints.filter(n=>n==='coil162').length===2&&paints.includes('booster162')&&
+   paints.filter(n=>n==='flame161').length===2,'foundry thrust layers');
+ forge.foundry.hp=[0,0,0];paints.length=0;drawEnemy(forge);
+ check(paints.join().includes('burntCoil162,burntCoil162,burntBooster162')&&!paints.includes('flame161'),'foundry disabled layers');
  ctx.drawImage=oldDraw;
  delete atlas.vtolReviewRotor;
  Object.assign(atlas,oldImages);
