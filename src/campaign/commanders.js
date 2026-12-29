@@ -8,7 +8,7 @@ const Commanders=(()=>{
     industrial:{name:'Foundry',id:'mech',variant:'mechJuggernaut',hp:7100,
       hint:'Sidestep the charge. Break shoulder coils to shrink the pulse or the rear booster to slow the rush.'},
     city:{name:'Spotter',id:'mech',variant:'mechHunter',hp:6200,
-      hint:'Reverse out of the markers. Break uplinks for fewer strikes and the rear tracker to stop targeting ahead.'},
+      hint:'Watch for return passes. Break uplinks to thin flights or the tracker to stop movement prediction.'},
     coast:{name:'Osprey',id:'vtol',variant:'vtolHeavy',hp:6500,
       hint:'Break wing bays to thin the pattern. Hit the rear drive to slow passes.'},
     fort:{name:'Castellan',id:'mech',variant:'mechSiege',hp:8400,
