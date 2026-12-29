@@ -3,8 +3,8 @@
 const Commanders=(()=>{
   const roster={
     forest:{name:'Siege Colossus',id:'boss',hint:'Break the guns, then dodge the ram.'},
-    desert:{name:'Scorpion',id:'tank',variant:'tankHeavy',hp:2250,period:8,
-      hint:'Heavy tank. Step sideways out of its walking barrage.'},
+    desert:{name:'Scorpion',id:'tank',variant:'tankHeavy',hp:4300,
+      hint:'Flank to break the mortar racks. Hit the rear drive to stop boosts.'},
     industrial:{name:'Foundry',id:'mech',variant:'mechJuggernaut',hp:3400,period:7,
       hint:'Juggernaut. Clear the marked blast zone around its hull.'},
     city:{name:'Spotter',id:'mech',variant:'mechHunter',hp:3700,period:11,
@@ -20,6 +20,7 @@ const Commanders=(()=>{
     if(spec.hp)unit.hp=unit.maxhp=spec.hp;
     unit.commander=true;
     unit.nextSalvo=elapsed+3;
+    if(run.map==='desert')Scorpion.fit(unit);
     unit.lastFix={x:p.x,y:p.y,at:elapsed};
     run.commander=unit;
     toast(spec.name.toUpperCase()+' // '+spec.hint);
@@ -27,7 +28,9 @@ const Commanders=(()=>{
   }
   function update(run){
     const e=run.commander,spec=roster[run.map];
-    if(!e||e.hp<=0||!spec.period)return;
+    if(!e||e.hp<=0)return;
+    if(e.scorpion)return Scorpion.update(e);
+    if(!spec.period)return;
     if(!e.secondPhase&&e.hp<=e.maxhp*.5){
       e.secondPhase=true;
       if(run.map==='fort'){
@@ -49,13 +52,10 @@ const Commanders=(()=>{
     function line(heading,spacing,r,delay){
       const count=hot?2:1;
       for(let i=-count;i<=count;i++){
-        target(p.x+i*Math.cos(heading)*spacing,p.y+i*Math.sin(heading)*spacing,r,delay+(i+count)*.32,run.map==='coast'?'bomb':'mortar');
+        target(p.x+i*Math.cos(heading)*spacing,p.y+i*Math.sin(heading)*spacing,r,delay+(i+count)*.32,'bomb');
       }
     }
     switch(run.map){
-      case 'desert':
-        line(a,98,62,1.55);
-        break;
       case 'industrial':
         if(dist(e,p)>365)return;
         target(e.x,e.y,hot?245:195,1.8,'pulse');

@@ -1,3 +1,9 @@
+## v0.11.159 • Scorpion
+
+src/campaign/scorpion.js loads before commanders.js. Saffron alone fits Scorpion to the heavy tank, retaining tankMove121 swept collision, heading, independent turret, armor facing, and the normal death chain. Hull 4300, armor 88, radius 47. The two racks (830 each) and rear drive (680) use rotating impact zones. Component damage uses the direct impact before armor scaled by penetration. Damage to the hull is still resolved separately. Destroyed racks cancel only pending launches. The drive gates alignment, warning, burst and braking. Wreck snapshots retain component states.
+
+At 67% and 33% hull the next salvo is brought forward to within 0.65 seconds subject to an ongoing salvo, stun and range. Nominal intervals are 5.2/3.9/2.8 seconds. Patterns lock at salvo start, later phases lead the observed trajectory. Each projectile creates its own warning when fired. The pause diagram uses the live renderer in a fixed heading. Run node tests/continuous-operations.cjs for the six drills and component regression.
+
 ## v0.11.158 • Sector commanders
 
 src/campaign/commanders.js runs after the objective and time gate in Continuous Operations. Existing chassis handle movement, primary weapons and death. Commander flags exclude the unit from support budgets and award the boss salvage value. Fixed strike coordinates use existing warning and impact timing. A pulse damages the player only. At half hull Castellan clears weapon state before changing arms. Solo drills use the same combat functions with scaled test gear and an immediate finish after death effects. They disable normal traffic, carryover, requisitions and extraction.

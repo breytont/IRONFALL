@@ -1,3 +1,15 @@
+# IRONFALL • Scorpion
+
+**v0.11.159 • R11f • implementation 66e1bf2**
+
+[Commander drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=159) • [Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=159)
+
+Scorpion first, one commander per pass. Other bosses remain unchanged. New live assembly uses existing heavy tank running gear and turret with independent procedural components. Check the pause readout, whether the boost feels substantial and whether the final mortar pattern survives long enough to matter. Art and balance pending owner feedback.
+
+Controlled tests passed for all drills, blocked and clear boosts, damage, wrecks and salvo escalation. Eight seeded moving pilots using dash cleared the solo drill in 49–54 seconds, one of eight without dash lost. No device timing claims. See GitHub for CI and publication.
+
+Next is owner feedback on Scorpion. Review each subsequent commander for faster specials and durability. Preserve existing progression.
+
 # IRONFALL • Commander playtest
 
 **v0.11.158 • implementation 14cede9**

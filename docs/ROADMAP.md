@@ -25,6 +25,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R11c | v0.11.157 | Two choices per drop across all six expanded environments |
 | R11d | In playtest | Concentrated infantry, recon, tank and VTOL groups, periodic escorts. Check contact timing, upgrade cadence and late builds |
 | R11e | Sector commanders • v0.11.158 | Three drops and per-sector results. Playtest all six commander drills, then compare discoveries against full builds and escorts. Review dedicated silhouettes after behavior approval |
+| R11f | Individual commander overhaul • Scorpion v0.11.159 | Test armor, speed, component loss, and how often late attacks occur. Review each other boss separately for survivability and faster specials, especially after phase transitions |
 | R12 | Research | Permanent progression, economy and profile migration |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
@@ -43,7 +44,7 @@ For rewards, synchronize escalating authorization clicks with the rank bars, a d
 
 Keep the larger battlefield and combat pacing. The pause map tracks the mission, player, pods and boss. No optional junction captures or combat modifiers.
 
-**Next decision** is commander difficulty and attack readability, particularly Osprey solo versus escorted. Confirm cannon accuracy and dense wreck performance on desktop and phone. R12 follows with research choices and profile migration design. No side captures. R8e event visibility remains open. Earlier milestones below are historical.
+**Next decision** is Scorpion feedback before the next individual boss. Osprey remains a candidate due to the weak solo encounter. Confirm cannon accuracy and dense wreck performance on desktop and phone. R12 follows with research choices and profile migration design. No side captures. R8e event visibility remains open. Earlier milestones below are historical.
 
 ## Historical roadmap
 

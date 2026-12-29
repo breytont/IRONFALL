@@ -16,7 +16,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   function drills(){
     setState('briefing');
     const maps=operationRoutes.flat();
-    screenOps('PROVING GROUND   /   V0.11.158','Commander drills',
+    screenOps('PROVING GROUND   /   V0.11.159','Commander drills',
       '<p>Solo engagement • Vanguard with autocannon, machine gun and guided missiles. Equipment scales by operation. No saves or rewards.</p>'+
       maps.map(map=>'<div class="op-actions"><button id="drill-'+map+'">'+Commanders.roster[map].name+' ›</button><span>'+operationNames[map]+'</span></div>').join(''),
       '<a href="?mode=continuous">Continuous Operations</a>');
@@ -24,7 +24,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   OPERATION 01 / 03     •     V0.11.158','Choose drop zone',
+    screenOps('IRONFALL   /   OPERATION 01 / 03     •     V0.11.159','Choose drop zone',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
       '<p>Verdant Frontier • woodland • Siege Colossus<br>Saffron Wastes • open desert • Scorpion tank<br>Keep your hull and upgrades through three operations.</p>'+
       '<p>Hold the north uplink for 8 seconds from 1:50. Defeat the sector commander from minute 9, then hold the south landing zone for 3 seconds.</p>'+
@@ -67,7 +67,8 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles';
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
-    const signal=$('fieldEvent'),message=r.events.label(elapsed);
+    const signal=$('fieldEvent'),sc=r.commander?.scorpion;
+    const message=sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
     if(signal.textContent!==message){
       signal.textContent=message;
       signal.hidden=!message;
@@ -137,9 +138,13 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     if(state!=='play')return;
     setState('pause');
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
-      chart(r)+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      chart(r)+(r.commander?.scorpion&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+Scorpion.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
       p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv).join(' / ')+'</p>',
       '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
+    if(r.commander?.scorpion&&r.commander.hp>0){
+      const e=r.commander;
+      Scorpion.draw($('sc-hull').getContext('2d'),{...e,x:141,y:122,r:106,a:0,body:0,scorpion:{...e.scorpion,mode:'patrol'}});
+    }
     $('op-resume').onclick=()=>setState('play');
     $('op-end').onclick=()=>{if(confirm('End this trial?')){r.aborted=true;finish(false)}};
   }
