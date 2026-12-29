@@ -1,3 +1,19 @@
+# IRONFALL • R11f complete
+
+**29 December 2026 · v0.11.165 · [playable commit 104d74a](https://github.com/breytont/IRONFALL/commit/104d74ab24b957c60aa5d054c9b62b6a23530ddb)**
+
+[Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=165) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=165) · [Active roadmap](ROADMAP.md)
+
+The owner confirmed that Spotter feels much better after [PR #195](https://github.com/breytont/IRONFALL/pull/195). Close the individual commander work. The Scorpion-only checkpoint below is historical. All six encounters are playable. The five newer commanders have dedicated components and damaged sprites. Do not infer final art approval for every asset.
+
+**Next recommended task** is a two-route campaign test using the current unresearched Vanguard. Follow the R11d and R8e checklist in the roadmap, comparing actual carried builds and support groups against drills. Check event recognition and dense wrecks on a physical phone. No optional objectives. No new gameplay scope was approved by this closeout.
+
+**Next development milestone** is R12. Continuous Operations currently resets in-memory research at deployment and skips campaign saves. Inventory the legacy ironfall.v1 profile, unlocks and economy before proposing a migration. Keep existing saves intact and drills isolated. The unlock and payout rules remain open.
+
+All five checks and the Pages deployment passed for the playable commit. The Spotter retest was positive. Simulated pilot results and camera checks do not establish mobile performance. This closeout changes documentation only.
+
+## Historical checkpoints
+
 # IRONFALL • Scorpion
 
 **v0.11.159 • R11f • implementation 66e1bf2**

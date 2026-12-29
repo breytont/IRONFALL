@@ -1,10 +1,16 @@
 # IRONFALL
 
-Top-down military sci-fi mech roguelite. Pilot a specialized mech through a branching, twelve-wave operation against escalating combined-arms forces. Destroy and salvage the battlefield, refit between waves, and unlock permanent research.
+Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**[Play IRONFALL](https://breytont.github.io/IRONFALL/)** · Current version: **v0.11.146 (Local Contact)** · **[Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.146)** · **[Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.146)**
+**v0.11.165** · [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=165) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=165) · [Classic twelve-wave game](https://breytont.github.io/IRONFALL/) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.165) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.165)
 
-Current update: v0.11.146 adds a Local contact trial to the Enemy Proving Ground. One rifleman can see past the east bunker. The others receive his last sighting at different times, move to separate positions, and need a clear shot of their own. Break sight behind the west bunker and watch the tracking and searching counts. [Play the four-rifleman Weaponless trial](https://breytont.github.io/IRONFALL/index.html?rev=146-local-contact&sandbox=1&proving=1&enemy=localContact&count=4&chassis=assault&mode=weaponless).
+The commander overhaul is complete. Spotter now varies its bombing patterns and can send a second pass. Bombers fly across the whole battlefield. Continuous Operations and solo drills leave classic research saves untouched.
+
+See the [active roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md) for current work.
+
+## Earlier updates
+
+v0.11.146 adds a Local contact trial to the Enemy Proving Ground. One rifleman can see past the east bunker. The others receive his last sighting at different times, move to separate positions, and need a clear shot of their own. Break sight behind the west bunker and watch the tracking and searching counts. [Play the four-rifleman Weaponless trial](https://breytont.github.io/IRONFALL/index.html?rev=146-local-contact&sandbox=1&proving=1&enemy=localContact&count=4&chassis=assault&mode=weaponless).
 
 Previous update: v0.11.145 replaces the Colossus damage markers with scorched twin rails, broken mounts, cracked rear armor and exposed reactor coils. Smoke and short spark bursts accompany the damage. The solo and escorted Proving Ground trials retain the same attacks, targeting, component health and charge timing. [Compare damage states](docs/art/colossus-preview-145.png).
 
