@@ -13,8 +13,9 @@ const names=['document','window','localStorage','innerWidth','innerHeight','devi
 const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 const config=[];
 let profileWrites=0;
-const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/walker','campaign/foundry','campaign/spotter','campaign/castellan','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
+const storage=new Map();
+const vals=[document,window,{getItem:key=>storage.get(key)??null,setItem:(key,value)=>{storage.set(key,value);if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
+const modules=['progression/research','progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/walker','campaign/foundry','campaign/spotter','campaign/castellan','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -92,6 +93,7 @@ $('op-resume').onclick();check(state==='play','resume from chart');
 p.inv=10000;elapsed=111;step(370);check(objective?.phase==='active'&&dist(objective,r.frontier.uplink)===0,'north uplink');
 p.x=objective.x;p.y=objective.y;
 for(let i=0;i<550;i++){if(state==='requisition')r.choose(r.cards[0]);step(1)}
+check(ResearchBank.read()===1,'objective once');
 check(r.secured&&r.pods.length===1,'secured');
 step(165);
 if(r.cards)r.choose(r.cards[0]);
@@ -100,6 +102,7 @@ check(panel.innerHTML.includes('pod-issue'),'pod presentation');check(r.bonus&&r
 elapsed=541;step(10);check(r.commander?.hp>0,'boss');draw();
 hitEnemy(r.commander,1e6,1);
 for(let i=0;i<300;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
+check(ResearchBank.read()===3,'commander once');
 check(r.exit&&dist(r.exit,r.frontier.lz)===0,'south exit');
 // Simulate staying after the boss. No new loot even for transports or delayed aircraft crashes.
 const savedEnemies=enemies,oldTime=elapsed;
@@ -121,6 +124,7 @@ for(const id of ['inf','vtol','apc','tank']){
 }
 enemies=savedEnemies;elapsed=oldTime;
 p.x=r.exit.x;p.y=r.exit.y;for(let i=0;i<190;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
+check(ResearchBank.read()===4,'first extraction payout');
 check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first extraction');
 {
  const onward=$('op-next').onclick;
@@ -170,6 +174,7 @@ check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first e
  p.x=port.exit.x;p.y=port.exit.y;
  for(let i=0;i<195;i++){if(port.cards)port.choose(port.cards[0]);step(1)}
  check(state==='end'&&panel.innerHTML.includes('Three operations complete')&&!panel.innerHTML.includes('op-next'),'terminal extraction');
+ check(ResearchBank.read()===15&&panel.innerHTML.includes('Run +15'),'full campaign bank');
  check(['Siege Colossus','Foundry','Osprey'].every(name=>panel.innerHTML.includes(name+' destroyed')),'sector history');
 }
 $('op-again').onclick();$('op-start').onclick();
@@ -178,7 +183,7 @@ check(continuous!==r&&continuous.level===1&&scrap===0&&state==='play','replay');
 step(170);
 playerDamage(1e6,1);
 for(let i=0;i<300&&state==='dying';i++)updateDeath(1/60);
-check(state==='end','loss');
+check(state==='end'&&ResearchBank.read()===15,'loss retains bank');
 const verifyOtherRoutes=()=>{
 $('op-again').onclick();$('op-desert').onclick();
 for(const id of ['desert','city','fort']){
@@ -440,6 +445,77 @@ for(let i=0;i<60*2060;i++){
 return {map:r.title,prior:r.priorTime,contact:contact/samples,gap:worst/5,events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
 if(!process.argv.includes('--pilot')){
+ const bank=store=>new Function('localStorage',modules[0]+'\nreturn ResearchBank')(store);
+ for(const raw of [null,'{','{"version":2,"cores":4}','{"version":1,"cores":-1}']){
+   let writes=0;
+   const account=bank({getItem:()=>raw,setItem:()=>{writes++;throw Error('denied')}});
+   const run={paid:{},earned:0};
+   for(const flag of ['drill','aborted'])account.bank({...run,[flag]:true},'objective');
+   if(run.paid.objective)throw Error('ineligible reward');
+   account.bank(run,'objective');account.bank(run,'objective');
+   if(account.read()!==1||!account.temporary||writes!==Number(raw===null))throw Error('temporary ledger');
+ }
+ const kitTest=`
+ $('op-start').onclick();
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const balance=ResearchBank.read();
+ check(balance>=15,'reload balance');
+ p.x=W/2;p.y=H/2;p.body=p.torso=0;auto=true;enemies=[];
+ const target={x:p.x+220,y:p.y,id:'inf',uid:550};
+ for(const id of Object.keys(WEAPONS)){
+   const w={id,lv:1,components:{},cd:0};
+   p.weapons=[w];
+   for(const level of [3,7,11]){
+     const cards=Requisitions.draft({level},false,()=>0);
+     check(cards[1].type==='chassis'&&cards[0].id!==cards[2].id&&[0,2].every(i=>cards[i].type==='experimental'&&cards[i].w===w),'fork '+id);
+   }
+   for(const key of specializationOffers(w)){
+     const run={level:3,installs:0};
+     run.cards=Requisitions.draft(run,false,()=>0);
+     setState('requisition');
+     check(Requisitions.install(run,run.cards.find(c=>c.id===key))&&!specializationOffers(w).length,'install '+key);
+     setState('play');bullets=[];
+     const spec=getWeapon(w);
+     fire(w,target,0);
+     if(id==='rocket')advanceRocket80(w,1);
+     if(!spec.laser)check(bullets.length===(spec.burst||1),'projectile count '+key);
+     if(key==='saturation')check(bullets.every((b,i)=>!i||b.range>bullets[i-1].range),'walking barrage');
+     if(key==='airburst'||key==='hypervelocity')check(bullets[0].splash>=54&&!bullets[0].pierce,'blast '+key);
+     if(key==='sabot'||key==='throughline')check(bullets[0].pierce===(id==='heavy'?4:1),'piercing '+key);
+     if(key==='rotary'){
+       check(getWeapon(w).rate<spec.rate,'spin up');elapsed+=1;
+       check(getWeapon(w).rate===spec.rate,'spin reset');
+     }
+     if(key==='thermal')check(Requisitions.heat(w,target,4)===4&&Requisitions.heat(w,target,4)===5&&Requisitions.heat(w,{uid:2},4)===4,'heat');
+     if(id==='missile'){
+       const near={...target,hp:10,x:p.x+110},far={...target,id:key==='tandem'?'tank':'vtol',hp:10,uid:551};
+       enemies=[near,far];bullets=[];w.cd=0;updatePlayerWeapons(.1);
+       check(bullets[0]?.target===551,'seeker '+key);
+       enemies=[near];w.cd=0;updatePlayerWeapons(.1);
+       check(bullets.at(-1).target===550,'fallback');enemies=[];
+     }
+     delete w.experimental;
+   }
+ }
+ const tube={x:p.x+300,y:p.y,hp:20,crewHeading:0},guard={id:'inf',r:9,slot:1};
+ const fixed=ca64Screen(guard,tube);
+ p.y+=240;
+ check(fixed&&dist(fixed,ca64Screen(guard,tube))===0,'planted mortar escort');
+ const net=createCoordination();strikes=[];elapsed=300;
+ for(let i=0;i<3;i++){
+   check(net.indirect(300+i*.2,false,tube),'join salvo');
+   mortarBarrage(tube);p.y+=15;
+ }
+ check(strikes.length===6&&strikes.every(s=>s.time>=2.5)&&!net.indirect(301,true),'barrage timing');
+ check(new Set(strikes.map(s=>s.x+','+s.y)).size===6,'separate impact sites');
+ for(const [time,count] of [[95,1],[245,2],[493,3]]){
+   enemies=[];const director=createDirector();
+   for(let n=0;n<40&&!director.census().mortars;n++)director.advance(time+n*.25,{orders:createCoordination()});
+   check(director.census().mortars===count,'mortar cap '+time);
+ }
+ check(ResearchBank.read()===balance,'no farming');
+ `;
+ new Function(...names,[script,...modules,kitTest].join('\n'))(...vals);
  const drillTest=`
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  function step(n){for(let i=0;i<n&&state==='play';i++)update(1/60)}

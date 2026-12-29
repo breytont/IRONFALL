@@ -8,6 +8,53 @@ const Requisitions = (() => {
     const grade=roll<55?0:roll<82?1:roll<95?2:roll<99?3:4;
     return pod?Math.max(2,grade):grade;
   }
+  // Operations keeps the classic specialization IDs for sector carry.
+  const kits={
+    rotary:['Rotary feed','Sustained fire ramps to +64% fire rate. Idle 0.7s to reset. −15% damage, +40% spread.'],
+    hardened:['Flechette belt','Three rounds in a fan. Each deals 42% damage. Best up close.'],
+    airburst:['Airburst shells','Blast groups on impact. −30% damage, −12 points of penetration.'],
+    sabot:['Discarding sabot','Punch through to a second target. +32 penetration points, +25% speed. −10% damage, −5% fire rate.'],
+    hypervelocity:['Demolition slug','Detonate on first contact. Lose all piercing and 15% damage.'],
+    throughline:['Through-line rail','Pierce two more targets. −22% damage, −15% fire rate.'],
+    thermal:['Heat lance','Repeat hits within 1s add 25% each, up to +75%. −15% range, −30% fire rate.'],
+    refractor:['Line refractor','Cut through a second enemy at 80% power. −25% damage, −10% range.'],
+    tandem:['Tank hunter','Auto favors armor. +40 penetration points, +15% damage. −45% radius, −15% fire rate.'],
+    interceptor:['Interceptor','Auto favors VTOLs. +55% guidance, +35% speed. −25% damage, −20% radius.'],
+    saturation:['Rolling barrage','Six rockets sweep near to far. +30% spread, −25% damage each, −10% fire rate.'],
+    focused:['Strike rack','Three rockets in a tighter arc. +25% damage, +12 penetration points. −20% radius.']
+  };
+  function kit(id){
+    const [name,detail]=kits[id];
+    return {name,detail};
+  }
+  function tune(w,q){
+    switch(w.experimental){
+      case 'hardened':q.burst=3;q.dmg*=.42;break;
+      case 'rotary':
+        q.rate/=1+(elapsed-w.lastSpin<.7?w.spin*.08:0);
+        q.spread*=1.4;q.dmg*=.85;break;
+      case 'hypervelocity':q.splash=76;q.pierce=0;q.dmg*=.85;break;
+      case 'thermal':q.range*=.85;q.rate/=.7;break;
+      default:
+        applySpecialization(w,q);
+        if(w.experimental==='airburst')q.splash=54;
+        if(w.experimental==='sabot')q.pierce=1;
+    }
+    return q;
+  }
+  function heat(w,e,damage){
+    w.heat=w.hotTarget===e.uid&&elapsed-w.lastPulse<1?Math.min(3,w.heat+1):0;
+    w.hotTarget=e.uid;w.lastPulse=elapsed;
+    return damage*(1+w.heat*.25);
+  }
+  function spin(w){
+    w.spin=elapsed-w.lastSpin<.7?Math.min(8,w.spin+1):1;
+    w.lastSpin=elapsed;
+  }
+  const seekers={
+    interceptor:e=>e.id==='vtol',
+    tandem:e=>['boss','mech','tank','apc'].includes(e.id)
+  };
   function draft(run,pod,rng=Math.random){
     const pick=list=>list[Math.floor(rng()*list.length)];
     const fresh=Object.keys(WEAPONS).filter(id=>id!==run.banned&&!p.weapons.some(w=>w.id===id));
@@ -15,15 +62,22 @@ const Requisitions = (() => {
       .filter(id=>id!==run.banned&&!(id==='spread'&&w.id==='missile')&&(id!=='link'||p.weapons.length>1)).map(id=>({w,id})));
     const chassis=Object.keys(UPGRADES).filter(id=>id!==run.banned);
     const experimental=p.weapons.flatMap(w=>specializationOffers(w).filter(id=>id!==run.banned).map(id=>({w,id})));
+    const mount=!pod&&!run.cards&&[3,7,11].includes(run.level)&&
+      p.weapons.find(w=>experimental.filter(o=>o.w===w).length===2);
+    const pair=mount&&experimental.filter(o=>o.w===mount);
     const cards=[];
     for(let i=0;i<3;i++){
       let tier=rarity(run.level,pod,rng);
       const units=2+tier;
       let card;
-      if(i===2 && experimental.length && (pod||tier===4)){
+      if(pair&&i!==1){
+        const {w,id}=pair[i/2];
+        tier=2;
+        card={type:'experimental',id,w,target:WEAPONS[w.id].name,...kit(id)};
+      }else if(i===2 && experimental.length && (pod||tier===4)){
         const {w,id}=pick(experimental);
         tier=Math.max(3,tier);
-        card={type:'experimental',id,w,target:WEAPONS[w.id].name,name:EXP[id][0],detail:EXP[id][1]};
+        card={type:'experimental',id,w,target:WEAPONS[w.id].name,...kit(id)};
       }else if(i===2 && p.weapons.length<3 && fresh.length && (run.level<=2||rng()<.68)){
         const id=pick(fresh);
         card={type:'mount',id,target:'New mount 0'+(p.weapons.length+1),name:WEAPONS[id].name,
@@ -35,9 +89,9 @@ const Requisitions = (() => {
       }else{
         const option=pick(paths),{w,id}=option;
         paths.splice(paths.indexOf(option),1);
-        card={type:'field',id,w,target:WEAPONS[w.id].name,name:FIELD_ATTRIBUTES[id].name,detail:id==='spread'?(w.id==='rocket'?'Tighter salvo. Less area covered.':'Tighter fire at long range.'):id==='tracking'?'Tighter turns against crossing targets.':fieldEffect(id,units,w,fieldRank(w,id))};
+        card={type:'field',id,w,target:WEAPONS[w.id].name,name:id==='link'?'Coordinated fire':FIELD_ATTRIBUTES[id].name,detail:id==='link'?'Bonus if a different weapon hit this enemy last within 1.25s. Auto favors these targets. Cyan ring on hit.':id==='spread'?(w.id==='rocket'?'Tighter salvo. Less area covered.':'Tighter fire at long range.'):id==='tracking'?'Tighter turns against crossing targets.':fieldEffect(id,units,w,fieldRank(w,id))};
       }
-      cards.push({...card,tier,units,grade:grades[tier],color:colors[tier]});
+      cards.push({...card,tier,units:2+tier,grade:grades[tier],color:colors[tier]});
     }
     return cards;
   }
@@ -58,5 +112,5 @@ const Requisitions = (() => {
     run.installs++;
     return true;
   }
-  return {draft,install,cost};
+  return {draft,install,cost,kit,tune,heat,spin,seekers};
 })();

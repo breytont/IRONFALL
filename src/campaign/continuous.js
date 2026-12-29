@@ -2,7 +2,7 @@
 function createContinuousRun(ui,map='forest',drill=false){
   const frontier=createFrontier(map);
   const stage=operationRoutes.findIndex(pair=>pair.includes(map));
-  const run={frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
+  const run={paid:{},earned:0,frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
     title:operationNames[map],priorTime:0,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
     commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(stage>0,map),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
@@ -47,12 +47,14 @@ function createContinuousRun(ui,map='forest',drill=false){
     }
     if(!run.secured && objective?.phase==='complete'){
       run.secured=true;
+      ResearchBank.bank(run,'objective');
       run.requested++;
     }
     if(run.secured && (drill||elapsed>=540) && !run.commander){
       Commanders.deploy(run);
     }
     Commanders.update(run);
+    if(run.commander?.hp<=0)ResearchBank.bank(run,'commander');
     if(run.commander?.hp<=0&&!run.exit&&!dying.some(d=>d.unit===run.commander)){
       if(drill){finish(true);return}
       const q=frontier.lz;
@@ -62,7 +64,11 @@ function createContinuousRun(ui,map='forest',drill=false){
     if(run.exit){
       run.progress=dist(p,run.exit)<64?run.progress+dt:0;
       run.exit.marker='EXTRACT • '+Math.ceil(Math.max(0,3-run.progress))+' s';
-      if(run.progress>=3)finish(true);
+      if(run.progress>=3){
+        ResearchBank.bank(run,'extract');
+        if(!run.options)ResearchBank.bank(run,'clear');
+        finish(true);
+      }
     }
   }
   function tick(dt){
@@ -116,7 +122,7 @@ function createContinuousRun(ui,map='forest',drill=false){
     next.deploy(carry);
   }
   function record(){
-    return {title:run.title,time:elapsed,kills:kills-(run.initialKills||0),boss:run.boss.name,down:run.commander?.hp<=0};
+    return {cores:run.earned,title:run.title,time:elapsed,kills:kills-(run.initialKills||0),boss:run.boss.name,down:run.commander?.hp<=0};
   }
   function deploy(carry){
     selected='assault';startMap=map;

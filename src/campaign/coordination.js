@@ -1,3 +1,22 @@
+// Mark a strip of ground, leaving the perpendicular direction open.
+function mortarBarrage(crew){
+  const line=crew.fireLine;
+  crew.fireLine=null;
+  const offsets=line.count===0?[0,126]:line.count===1?[-126,-252]:[252,378];
+  const double=continuous.stage>0||elapsed>=240;
+  let fired=0;
+  for(const offset of double?offsets:[0]){
+    const x=line.x+Math.cos(line.a)*offset,y=line.y+Math.sin(line.a)*offset;
+    if(x<0||y<0||x>W||y>H)continue;
+    const time=2.5+line.count*.18+fired*.46;
+    strikes.push({kind:'mortar',x,y,sx:crew.x,sy:crew.y,r:85,a:line.a,time,max:time});
+    fired++;
+  }
+  if(!line.count){
+    if(double)toast('WARNING // MORTAR BARRAGE');
+    cue73('mortarWarning',line,650,.8);
+  }
+}
 // R8d. Orders last only for this deployment. Group across reinforcement packets,
 // while keeping the existing pilot, pathfinding and weapon controllers in charge.
 function createCoordination(){
@@ -12,7 +31,19 @@ function createCoordination(){
     stats.passes++;
     return true;
   }
-  function indirect(now,radio){
+  // Crews share a fixed firing line for a short window. A late crew
+  // never drags earlier warnings onto a player who already dodged.
+  let line=null;
+  function indirect(now,radio,crew){
+    const joining=crew&&line&&now-line.start<2.4&&line.count<3;
+    if(crew&&(joining||now>=fireReady)){
+      if(!joining)line={start:now,x:p.x,y:p.y,a:rand(0,TAU),count:0};
+      crew.fireLine={...line};
+      line.count++;
+      fireReady=now+3.2;
+      stats.calls++;
+      return true;
+    }
     if(now<fireReady)return false;
     // A radio request needs 1.8 seconds to transmit. Never move an existing impact.
     fireReady=now+(radio?5.6:2.8);

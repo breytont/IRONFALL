@@ -1,6 +1,6 @@
 // Continuous Operations • read-only equipment previews and confirmation cues.
 const RewardCards=(()=>{
-  const actions={field:'Weapon upgrade',mount:'New weapon',chassis:'Chassis',experimental:'Experimental'};
+  const actions={field:'Weapon upgrade',mount:'New weapon',chassis:'Chassis',experimental:'Conversion • one per mount'};
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const num=n=>String(Number(n.toFixed(2)));
   const metrics={
@@ -8,16 +8,20 @@ const RewardCards=(()=>{
     velocity:['Speed',q=>q.speed],spread:['Spread',q=>q.spread*180/Math.PI,'°'],
     penetration:['Penetration',q=>q.pen*100,'%'],blast:['Radius',q=>q.splash],
     tracking:['Turn radius',q=>q.speed/q.turn,' units'],critical:['Crit chance',q=>q.critical*100,'%'],
-    stagger:['Delay chance',q=>q.stagger*100,'%'],link:['Crossfire',q=>q.link*100,'%']
+    stagger:['Delay chance',q=>q.stagger*100,'%'],link:['Hit bonus',q=>q.link*100,'%']
   };
   function preview(card){
     const {type,id,w,units,tier}=card;
     const change=(label,a,b,suffix='')=>label+'  '+num(a)+suffix+' → '+num(b)+suffix;
     if(type==='experimental'){
       const before=getWeapon(w),after=getWeapon({...w,experimental:id});
-      if(before.burst!==after.burst)return change('Salvo',before.burst,after.burst);
-      if(before.pierce!==after.pierce)return change('Pierce',before.pierce||0,after.pierce);
+      if(id==='rotary')return change('Peak shots/s',1/before.rate,1.64/before.rate);
+      if(id==='thermal')return change('Peak damage',before.dmg,after.dmg*1.75);
+      if(id==='interceptor')return change('Guidance',before.turn,after.turn);
+      if(id==='tandem')return change('Penetration',before.pen*100,after.pen*100,'%');
+      if(before.burst!==after.burst)return change('Salvo',before.burst||1,after.burst);
       if(!before.splash&&after.splash)return change('Radius',0,after.splash);
+      if(before.pierce!==after.pierce)return change('Pierce',before.pierce||0,after.pierce);
       return change('Damage',before.dmg,after.dmg);
     }
     if(type==='mount'){

@@ -22,13 +22,27 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       '<a href="?mode=continuous">Continuous Operations</a>');
     for(const map of maps)$('drill-'+map).onclick=()=>{if(state==='briefing')launchDrill(map)};
   }
+  function ledger(r){
+    if(r?.drill)return '';
+    const total=ResearchBank.read();
+    const earned=r?r.history.reduce((sum,item)=>sum+item.cores,r.earned):0;
+    const note=ResearchBank.temporary?'Storage unavailable or incompatible. Session only.':
+      'Saved on this device. Spending opens in a later update.';
+    const a=ResearchBank.awards;
+    return '<section class="op-bank"><header><b>RESEARCH CORES</b>'+
+      (r?'<span>Run +'+earned+'</span>':'')+'<strong>'+total+(ResearchBank.temporary?' session':' banked')+'</strong></header>'+
+      '<div>'+Object.entries({Objective:a.objective,Commander:a.commander,Extraction:a.extract,'Full clear':a.clear}).map(([name,n],i)=>
+        '<span class="'+(r?.paid[Object.keys(a)[i]]?'earned':'')+'">'+name+' <b>+'+n+'</b></span>').join('')+'</div>'+
+      '<small>'+note+'</small></section>';
+  }
   function ready(){
     setState('briefing');
     screenOps('IRONFALL   /   OPERATION 01 / 03     •     V'+BUILD_VERSION,'Choose drop zone',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
       '<p>Verdant Frontier • woodland • Siege Colossus<br>Saffron Wastes • open desert • Scorpion tank<br>Keep your hull and upgrades through three operations.</p>'+
       '<p>Hold the north uplink for 8 seconds from 1:50. Defeat the sector commander from minute 9, then hold the south landing zone for 3 seconds.</p>'+
-      '<small>WASD / arrows or touch stick • Space to dash • Automatic fire • No campaign saves</small>',
+      ledger()+
+      '<small>WASD / arrows or touch stick • Space to dash • Automatic fire • Run progress resets on defeat</small>',
       '<a href="?mode=continuous&preview=commanders">Commander drills</a><a href="./">Campaign</a><button id="op-desert">Saffron Wastes ›</button><button id="op-start" class="primary">Verdant Frontier ›</button>');
     const launch=map=>{if(state==='briefing'){continuous=createContinuousRun(ui,map);continuous.deploy()}};
     $('op-start').onclick=()=>launch('forest');
@@ -48,7 +62,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   function reveal(r){
     const batch=r.cards;
     const title=present(batch,(r.bonus?'ORBITAL SUPPLY   /   25% REPAIR':'REQUISITION  /  LEVEL '+r.level)+'   •   SIMULATION PAUSED',
-      r.bonus?'Supply pod • Rare or better':'Select field upgrade',
+      r.bonus?'Supply pod • Rare or better':batch[0].pair?'Choose a conversion or keep your current weapon':'Select field upgrade',
       '<small>Tap or press 1 / 2 / 3 &nbsp; • &nbsp; '+Math.ceil(p.hp)+' / '+p.maxhp+' HP</small>'+
       (r.banned?'':'<button id="op-ban">Exclude one</button>')+
       '<button id="op-roll" '+(r.rerolls?'':'disabled')+'>Reroll × '+r.rerolls+'</button>',r.bonus);
@@ -171,8 +185,8 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     setState('pause');
     const model=r.commander?.castellan?Castellan:r.commander?.spotter?Spotter:r.commander?.foundry?Foundry:r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
-      chart(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
-      p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv).join(' / ')+'</p>',
+      chart(r)+ledger(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>',
       '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
     if(model&&r.commander.hp>0){
       const e=r.commander;
@@ -205,11 +219,11 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     const time=clock(r.priorTime+elapsed);
     screenOps(r.title+'   /   '+clock(elapsed)+'   •   RUN '+time,
       next?'Choose operation 0'+(r.stage+2):win?'Three operations complete':r.aborted?'Trial ended':'Vanguard lost',
-      '<p>Level '+r.level+' • '+kills+' kills • '+r.installs+' upgrades • '+r.recovered+' pods</p>'+
+      ledger(r)+'<p>Level '+r.level+' • '+kills+' kills • '+r.installs+' upgrades • '+r.recovered+' pods</p>'+
       '<p>'+Math.ceil(p.hp)+' / '+p.maxhp+' HP • '+scrap+' scrap • '+r.rerolls+' rerolls</p>'+
-      '<p>'+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+EXP[w.experimental][0]:'')).join(' / ')+'</p>'+
+      '<p>'+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>'+
       (next?'<p>Current hull and upgrades carry over. Defeat the sector commander from 9:00.</p>'+next.map(id=>'<p><b>'+operationNames[id]+'</b> • '+briefs[id]+' • '+Commanders.roster[id].name+'</p>').join(''):
-      r.history.concat(r.record()).map(item=>'<p><b>'+item.title+'</b> • '+clock(item.time)+' • '+item.kills+' kills'+(item.down?' • '+item.boss+' destroyed':'')+'</p>').join('')+'<p>Peak hostiles this map • '+r.director.stats.peak+' / Battlefield events • '+r.events.log.filter(event=>event.sent).length+'</p>'),
+      r.history.concat(r.record()).map(item=>'<p><b>'+item.title+'</b> • '+clock(item.time)+' • '+item.kills+' kills • +'+item.cores+' cores'+(item.down?' • '+item.boss+' destroyed':'')+'</p>').join('')+'<p>Peak hostiles this map • '+r.director.stats.peak+' / Battlefield events • '+r.events.log.filter(event=>event.sent).length+'</p>'),
       '<a href="./">Campaign</a><button id="op-again">New trial</button>'+
       (next?'<button id="op-alt">'+operationNames[next[1]]+' ›</button><button id="op-next" class="primary">'+operationNames[next[0]]+' ›</button>':''));
     if(next){
