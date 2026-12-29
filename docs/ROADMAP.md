@@ -1,6 +1,6 @@
 # IRONFALL development roadmap
 
-## Active plan • 28 December 2026
+## Active plan • 29 December 2026
 
 Continuous Operations takes priority. Keep the twelve-wave operation playable for comparison. The Phase 3.7a local-contact lab remains separate. Continuous Operations now includes R8d coordination and R8e events. The owner approved the R3–R7 loop, reward cadence and supply pod concept. Keep the card layout.
 
@@ -24,8 +24,8 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R11b | Implemented v0.11.156 | Redline Industrial adds dense streets, early armor, a fortified east depot and west LZ |
 | R11c | v0.11.157 | Two choices per drop across all six expanded environments |
 | R11d | In playtest | Concentrated infantry, recon, tank and VTOL groups, periodic escorts. Check contact timing, upgrade cadence and late builds |
-| R11e | Sector commanders • v0.11.158 | Three drops and per-sector results. Playtest all six commander drills, then compare discoveries against full builds and escorts. Review dedicated silhouettes after behavior approval |
-| R11f | Individual commander overhaul • Scorpion v0.11.159 | Test armor, speed, component loss, and how often late attacks occur. Review each other boss separately for survivability and faster specials, especially after phase transitions |
+| R11e | Shipped v0.11.158 | Three drops, sector results and six solo commander drills. Compare the isolated encounters with real builds and support groups under R11d. |
+| R11f | **Complete • v0.11.165** | Five individual commander overhauls, new component sprites, stronger escorts and full-map bomber flights. Owner confirmed the revised Spotter feels much better. |
 | R12 | Research | Permanent progression, economy and profile migration |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
@@ -44,7 +44,38 @@ For rewards, synchronize escalating authorization clicks with the rank bars, a d
 
 Keep the larger battlefield and combat pacing. The pause map tracks the mission, player, pods and boss. No optional junction captures or combat modifiers.
 
-**Next decision** is Scorpion feedback before the next individual boss. Osprey remains a candidate due to the weak solo encounter. Confirm cannon accuracy and dense wreck performance on desktop and phone. R12 follows with research choices and profile migration design. No side captures. R8e event visibility remains open. Earlier milestones below are historical.
+### R11f closeout • 29 December 2026
+
+[Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=165) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=165)
+
+The Siege Colossus remains the forest encounter. The five other commanders now have dedicated sprites, breakable systems, persistent wreck damage and escalating attacks. The solo drills use preset equipment and omit escorts. Campaign fights retain the player's build and add periodic support.
+
+| Sector | Commander | What changes the fight |
+| --- | --- | --- |
+| Verdant Frontier | Siege Colossus | Break the guns, then dodge the ram. |
+| Saffron Wastes | Scorpion | Disable a mortar rack or stop boosts by hitting the rear drive. |
+| Redline Industrial | Foundry | Sidestep the rush. Coils control pulse radius and the booster controls charge speed. |
+| Ashgate City | Spotter | Three, five, then seven possible formations. Uplinks limit follow-ups and the tracker predicts turns. |
+| Breakwater Port | Osprey | Break bomb bays to thin attack runs or the drive to slow passes. |
+| Ironwall Fortress | Castellan | Read sweep, ring and pursuit markers. Batteries control salvo density and the cooler controls reload time. |
+
+The first Spotter rewarded the same reversal every time. The revised fight varies bearings, timing and formations, with separately warned second passes. All bombers now enter and leave beyond the map. The owner liked the revision. Final visual sign-off and balance across devices remain separate from implementation.
+
+### Recommended next playtest • R11d and R8e
+
+Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant → Industrial → Port** and **Saffron → City → Fortress** to cover every map in two runs. Keep the existing primary objectives. No optional captures.
+
+- Record the build and hull on arrival, time to first upgrade, companion enemy mix, commander fight duration and which late attacks actually fire. Compare a weak run with a strong one. Flag a boss that dies before its signature move or a single dodge that beats every pattern.
+- Ask what changed during an event before revealing its name. Compare the answer with the dispatched groups. If players miss it, adjust the warning and formation contrast together.
+- Compare frame times in fresh and wreck-heavy combat on desktop and a physical phone, including a return from another tab. Check autocannon accuracy and whether reward choices stay useful into the third drop.
+
+### R12–R14 • remaining work
+
+1. **R12 research and profiles.** First inventory the existing core economy, perks and chassis unlocks. Propose what persists, what resets and how failure versus extraction pays out. Favor new starting options over compounding stat bonuses. Agree on the rules before changing saves. Test fresh, established and malformed profiles, preserve prior purchases, and keep drills reward-free.
+2. **R13 presentation.** Improve interface readability, feedback, accessibility and audio. Retain the approved card layout and review weak upgrade choices separately.
+3. **R14 release balance.** Recheck route difficulty, late builds, performance and regressions on desktop and phones with fresh and researched profiles.
+
+Earlier milestones below are historical.
 
 ## Historical roadmap
 

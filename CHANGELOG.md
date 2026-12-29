@@ -1,3 +1,27 @@
+## v0.11.165 • Spotter follow-up
+
+Seven formations unlock across three hull phases. Late attacks can send a second flight after the player dodges. Bomber routes now start and end off-map for both Spotter and radio operators.
+
+## v0.11.164 • Castellan
+
+Ironwall's siege walker alternates sweep, ring and pursuit volleys. Break the batteries or the rear cooler. Direct weapons switch at half hull.
+
+## v0.11.163 • Spotter
+
+Ashgate's air controller gains synchronized strikes, flanking movement, breakable uplinks and a rear tracker. Spotter and Foundry share walker drawing and component handling.
+
+## v0.11.162 • Foundry
+
+Redline's assault walker charges along a locked lane and discharges at its stopping point. Breaking the shoulder coils shrinks the pulse. Rear booster loss slows the rush.
+
+## v0.11.161 • Osprey
+
+Breakwater's gunship gains escalating bombing passes, independent bays and a rear drive. Scorpion gains damaged module and exhaust sprites.
+
+## v0.11.160 • Heavy vehicle art and escorts
+
+Dedicated Scorpion, heavy tank and heavy VTOL sprites. Larger campaign support groups retain shared spawn limits. Commander drills remain solo.
+
 ## v0.11.159 • R11f Scorpion
 
 The Saffron Wastes commander has heavier armor, telegraphed high-speed relocations and three stages of mortar fire. Break the two side launchers and rear drive. Pause to inspect damage. Other commanders retain their previous behavior.

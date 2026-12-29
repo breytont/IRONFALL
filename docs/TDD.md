@@ -1,3 +1,11 @@
+## v0.11.165 • Continuous Operations commanders
+
+The sector roster in `src/campaign/commanders.js` dispatches the five named commander modules. The forest retains the existing Siege Colossus. Foundry, Spotter and Castellan register their two shoulder systems and rear module through `src/campaign/walker.js`. It shares impact tests, targeting, diagnostic text, chassis rendering and wreck snapshots. Each commander owns attack timing and component effects.
+
+Spotter draws without replacement from three, five or seven formations and introduces a new tactic at each threshold. A follow-up samples movement again and checks surviving uplinks. In `index.html`, bomberRoute computes a padded map crossing. advanceBombers runs with updateStrikes and drawBombers renders in world space. Flights outlive their damage markers and reset on map creation. Keep outbound aircraft separate from pending damage and pooled effects.
+
+Run `node tests/continuous-operations.cjs` for drill, formation, component, flight endpoint and moving-camera checks. Use real devices for frame timing. The continuous deploy path selects Vanguard and clears in-memory meta before applying carried equipment. Research persistence is a separate R12 design decision.
+
 ## v0.11.159 • Scorpion
 
 src/campaign/scorpion.js loads before commanders.js. Saffron alone fits Scorpion to the heavy tank, retaining tankMove121 swept collision, heading, independent turret, armor facing, and the normal death chain. Hull 4300, armor 88, radius 47. The two racks (830 each) and rear drive (680) use rotating impact zones. Component damage uses the direct impact before armor scaled by penetration. Damage to the hull is still resolved separately. Destroyed racks cancel only pending launches. The drive gates alignment, warning, burst and braking. Wreck snapshots retain component states.
