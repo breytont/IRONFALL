@@ -1,3 +1,9 @@
+## v0.11.166 • Battlefield radio and reinforcement timing
+
+In Continuous Operations, events.js chooses the operation sequence and distinct road approaches. director.js checks the same body, strength and heavy limits as ordinary groups, with the concentration allowances used for formation packs. It reserves six seconds before the five-second warning, retries blocked groups without holding eligible escorts and pauses routine dispatch for seven seconds of recovery. Live enemies continue fighting.
+
+The director tags new event units with a deployment-local eventId. The radio signal is separate from the dispatch clock. Contact requires a living event unit out of ingress, not fleeing, within 520 world units. The report expires even if the player evades the group. The HUD and tactical map read the same ports. Check the simulation with `node tests/continuous-operations.cjs`. Human recognition and phone layout need live review.
+
 ## v0.11.165 • Continuous Operations commanders
 
 The sector roster in `src/campaign/commanders.js` dispatches the five named commander modules. The forest retains the existing Siege Colossus. Foundry, Spotter and Castellan register their two shoulder systems and rear module through `src/campaign/walker.js`. It shares impact tests, targeting, diagnostic text, chassis rendering and wreck snapshots. Each commander owns attack timing and component effects.

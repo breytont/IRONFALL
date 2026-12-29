@@ -1,3 +1,15 @@
+# IRONFALL • R8e and R11d campaign playtest
+
+**29 December 2026 · v0.11.166 · branch r11d-event-pacing · base b8da689**
+
+[Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=166) · [Roadmap](ROADMAP.md)
+
+The five radio events now have a countdown, unit silhouette, staging and contact states, distinct entry roads on pause, and larger staggered formations. Routine arrivals vary by map and pause around events. The first warning starts 75–85 seconds into simulation time. R11f remains complete.
+
+Local smoke and directed checks passed. Two instrumented routes used invulnerable pilots, carried builds and forced transfers at 524 seconds to cover the pre-commander windows. All 30 event groups reached contact within about 6–15 seconds of the warning. Four ordinary simulated pilots lost on the first map under both the previous and revised directors. This does not establish human difficulty, phone performance or recognition. Check the PR for CI and Pages status.
+
+**Next** is owner feedback on whether events are unmistakable in a busy fight and whether the recovery beats feel right. Test the radio with sound muted and check the pause map on a phone. Keep R12 out of this pass. R12d should make zero-point starts significantly harder, give permanent research a meaningful advantage and preserve a winning route for skilled zero-point players with strong rare field upgrades. No research or profile changes shipped here.
+
 # IRONFALL • R11f complete
 
 **29 December 2026 · v0.11.165 · [playable commit 104d74a](https://github.com/breytont/IRONFALL/commit/104d74ab24b957c60aa5d054c9b62b6a23530ddb)**

@@ -2,9 +2,9 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.165** · [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=165) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=165) · [Classic twelve-wave game](https://breytont.github.io/IRONFALL/) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.165) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.165)
+**v0.11.166** · [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=166) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=166) · [Classic twelve-wave game](https://breytont.github.io/IRONFALL/) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.166) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.166)
 
-The commander overhaul is complete. Spotter now varies its bombing patterns and can send a second pass. Bombers fly across the whole battlefield. Continuous Operations and solo drills leave classic research saves untouched.
+Watch the radio warning for incoming formations. Pause to see their entry roads on the tactical map. Later sectors change event order and bring different reinforcements. Continuous Operations and solo drills leave classic research saves untouched.
 
 See the [active roadmap](docs/ROADMAP.md) and [changelog](CHANGELOG.md) for current work.
 

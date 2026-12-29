@@ -143,3 +143,36 @@
  .frontier-map svg{max-height:42dvh}
  .frontier-map~p{display:inline;font-size:12px}
 }
+
+/* Battlefield radio. No pointer target or flashing loop over combat. */
+.continuous #hud .mission90 #fieldEvent[data-phase]:not([hidden]){
+  display:flex;align-items:center;gap:9px;padding:6px 9px;background:#191e1ff5;
+  border:1px solid #ae8048;border-left:4px solid #ffb654;color:#ffce85;
+  text-align:left;line-height:1.15;letter-spacing:.02em;pointer-events:none;
+}
+#fieldEvent[data-phase] svg{width:26px;flex:none}
+#fieldEvent[data-phase] b{font-size:13px;color:#fff5db}
+#fieldEvent[data-phase] small{display:block;font:600 11px/1.25 system-ui;text-transform:none;letter-spacing:0}
+#fieldEvent[data-phase] strong{margin-left:auto;text-align:right;white-space:nowrap}
+#fieldEvent[data-phase] strong small{font:bold 12px/1.3 monospace;color:#ffecc5;text-transform:uppercase}
+#fieldEvent[data-phase=inbound] span small,#fieldEvent[data-phase=contact] span small{display:none}
+.continuous #hud .mission90 #fieldEvent[data-phase=contact]:not([hidden]){border-color:#ff8f61;color:#ffac77}
+.frontier-map strong.op-threat{color:#ffb654;text-transform:uppercase}
+@media(min-width:1120px){
+  .continuous #hud .mission90 #fieldEvent[data-phase]:not([hidden]){
+    position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    width:340px;justify-content:space-between;padding:9px 12px;
+  }
+  #fieldEvent[data-phase] b{font-size:15px}
+  #fieldEvent[data-phase] svg{width:32px}
+}
+@media(max-width:440px){
+  .continuous #hud .mission90 #fieldEvent[data-phase]:not([hidden]){gap:5px;padding:3px 5px}
+  #fieldEvent[data-phase] svg{width:18px}
+  #fieldEvent[data-phase] b,#fieldEvent[data-phase] strong small{font-size:11px}
+  #fieldEvent[data-phase] small{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #fieldEvent[data-phase=warning],#fieldEvent[data-phase=contact]{animation:radioReceive .36s ease-out}
+  @keyframes radioReceive{from{box-shadow:inset 0 0 24px #ffae5266}to{box-shadow:inset 0 0 0 transparent}}
+}

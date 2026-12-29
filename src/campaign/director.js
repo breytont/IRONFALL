@@ -54,7 +54,11 @@ function createDirector(advanced=false,map='forest'){
       if(id==='vtol'?live.air>=b.air:live.armor>=b.armor)return false;
       if(strength>=13&&live.heavy>=2)return false;
     }
+    const first=enemies.length;
     spawnFormationGroup(group);
+    if(group.eventId){
+      for(let i=first;i<enemies.length;i++)enemies[i].eventId=group.eventId;
+    }
     if(variant)stats.byType[variant]=(stats.byType[variant]||0)+1;
     return true;
   }
@@ -83,14 +87,22 @@ function createDirector(advanced=false,map='forest'){
   }
   // Untitled formations replace ordinary arrivals for short stretches. Leave
   // quiet space around the radio events. Spent slots free up again on kills.
-  const preferred={forest:'foot',desert:'recon',industrial:'armor',city:'foot',fort:'armor',coast:'flight'}[map];
+  const preferred={forest:'foot',desert:'recon',industrial:'recon',city:'recon',fort:'foot',coast:'recon'}[map];
+  // Rotate the middle push by terrain. Keep these formations untitled.
+  const local={forest:'patrol',desert:'raid',industrial:'convoy',city:'street',coast:'squadron',fort:'siege'}[map];
   const schedule=[
     [advanced?46:50,advanced?preferred:map==='desert'?'recon':'foot'],
-    [132,advanced?'flight':'recon'],[207,advanced?preferred:'armor'],
+    [132,advanced?'flight':'recon'],[207,local],
     [299,'flight'],[330,'foot'],[397,'recon'],[419,'armor'],
-    [482,'flight'],[509,preferred],[529,'foot']
+    [482,'flight'],[509,local],[529,'foot']
   ];
   const packs={
+    patrol:['inf','inf','light','inf','light','inf'],
+    street:['mechSkirmisher','inf','light','mechAssault','inf'],
+    raid:['light','light','light','tank','light','light'],
+    convoy:['tank','apc','tank','tankHeavy','apc'],
+    squadron:['vtolRocket','vtol','vtolRocket','vtolHeavy','vtol'],
+    siege:['tankHeavy','mechSiege','tank','mechAssault','tank'],
     foot:['inf','inf','inf','inf','inf','inf'],
     recon:['light','light','light','light','light','light','light','light'],
     armor:['tank','tankHeavy','tank','tank','tankHeavy','tank'],
@@ -120,7 +132,7 @@ function createDirector(advanced=false,map='forest'){
     }
     if(!pack||now>=pack.end)return false;
     if(now<pack.next||!pack.queue.length)return true;
-    const variant=pack.queue[0],id=variant.startsWith('vtol')?'vtol':variant.startsWith('tank')?'tank':variant;
+    const variant=pack.queue[0],id=variant.startsWith('mech')?'mech':variant.startsWith('vtol')?'vtol':variant.startsWith('tank')?'tank':variant;
     const group=id==='inf'?{id,size:8,charge:true}:{id,size:1,variant};
     const limits=run.commander?{...b,cap:64,armor:8,air:4}:
       {...b,armor:id==='light'?Math.max(b.armor,advanced||now>=360?10:6):Math.max(7,b.armor),air:6};
@@ -130,7 +142,7 @@ function createDirector(advanced=false,map='forest'){
     }else if(variant==='tankHeavy'||variant==='vtolHeavy'){
       // A surviving heavy from a previous group should not stall the column.
       pack.queue[0]=id;
-    }else if(run.commander){
+    }else{
       pack.queue.push(pack.queue.shift());
     }
     return true;
@@ -140,8 +152,14 @@ function createDirector(advanced=false,map='forest'){
     next=now+.25;
     const stage=Math.min(4,(advanced?3:0)+Math.floor(now/120)),b=bands[stage],live=census();
     stats.peak=Math.max(stats.peak,live.active);
-    const event=run.events?.update(now,run,group=>dispatch(group,b,live));
-    if(event&&event!=='lull'){
+    const event=run.events?.update(now,run,group=>{
+      // Event concentrations use the same category allowances as ordinary
+      // packs. Total bodies, strength and heavy limits are never relaxed.
+      return dispatch(group,{...b,armor:Math.max(7,b.armor),air:6},live);
+    });
+    if(event){
+      pack=null;
+      if(event==='lull'){stats.pressure='recovery';return}
       stats.pressure=event;
       return;
     }
@@ -167,7 +185,7 @@ function createDirector(advanced=false,map='forest'){
       stats.pressure=run.commander?'commander':'advance';
       return;
     }
-    const rest=event==='lull'||now%70>=60;
+    const rest=now%70>=60;
     stats.pressure=rest?'recovery':'advance';
     if(!rest&&vehicle(now,b,live,run.orders))return;
     if(now<nextSquad)return;

@@ -1,3 +1,7 @@
+## v0.11.166 • Battlefield events and pacing
+
+Five named threats now announce their approach, show entry roads on pause and report nearby contact. Larger formations draw from the existing strength and population budgets. Routine spawns ease before and after major attacks. Later sectors vary event order and each map has a distinct unannounced formation. Research, saves and commander behavior are unchanged.
+
 ## v0.11.165 • Spotter follow-up
 
 Seven formations unlock across three hull phases. Late attacks can send a second flight after the player dodges. Bomber routes now start and end off-map for both Spotter and radio operators.
