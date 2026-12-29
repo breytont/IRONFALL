@@ -225,8 +225,20 @@ for(const id of ['desert','city','fort']){
    if(id==='tank')check(enemies.filter(e=>e.heavyTank122).length===2,'heavy column');
  }
  const d=createDirector();enemies=[];
- for(let i=0;i<240;i++)d.advance(540+i/4,{commander:{hp:50}});
+ for(let i=0;i<240;i++){
+   d.advance(540+i/4,{commander:{hp:50}});
+   const live=d.census();
+   check(live.count<=64&&live.air<=4&&live.armor<=8&&live.strength<=153,'escort limits');
+   if(i===32)check(live.count===26&&live.armor===2,'first commander screen');
+ }
+ check(d.census().air===4&&d.census().count>40,'sustained boss support');
  check(['inf','light','vtol','tank'].every(id=>enemies.some(e=>e.id===id)),'boss reinforcements');
+ const blocked=createDirector();
+ enemies=enemies.filter(e=>e.id==='tank'||e.id==='light');
+ check(enemies.length===8,'armor saturated');
+ for(let i=0;i<32;i++)blocked.advance(540+i/4,{commander:{}});
+ check(blocked.census().count===32,'infantry bypass blocked armor');
+
  const q=fieldStats({id:'missile'}),guided=fieldStats({id:'missile',components:{tracking:2}});
  check(q.turn===1.85&&guided.turn>q.turn,'tracking');
  for(let tier=0;tier<=4;tier++){
@@ -462,6 +474,20 @@ if(!process.argv.includes('--pilot')){
    check(b[1]<a[1]&&b[2]<a[2]&&b[3]>a[3],'tempo and width');
  }
  unit.hp=unit.maxhp;unit.body=Math.PI/2;
+ // Exercise the actual drawing paths with loaded textures and a recording canvas.
+ const atlas=RASTER10.images,oldImages={...atlas},oldDraw=ctx.drawImage;
+ const paints=[];
+ for(const name of ['tank160','turret160','vtolHeavy116','vtolReviewRotor','scorpion160','rack160','drive160','twin160'])
+   atlas[name]={name,complete:true,naturalWidth:144};
+ ctx.drawImage=img=>paints.push(img.name);
+ drawEnemy({...unit,scorpion:null,heavyTank122:true});
+ RASTER10.drawVTOL(ctx,0,1,20,false,true,0,1,0,'heavy');
+ check(paints.join()==='tank160,turret160,vtolReviewRotor,vtolReviewRotor,vtolHeavy116','armor and rotor layers '+paints.join());
+ const layers=()=>{
+   paints.length=0;Scorpion.draw(ctx,unit);
+   return paints.join();
+ };
+ check(layers()==='scorpion160,rack160,rack160,drive160,twin160','full Scorpion');
  const shoot=i=>{
    const q=Scorpion.mount(unit,i);
    check(dist(Scorpion.aim(unit,q),q)<.1,'exposed mount');
@@ -470,10 +496,15 @@ if(!process.argv.includes('--pilot')){
  };
  strikes=[];unit.nextSalvo=elapsed;Scorpion.update(unit);
  shoot(0);
+ check(layers()==='scorpion160,rack160,drive160,twin160','missing rack');
  check(s.hp[1]>0&&s.queue.length&&s.queue.every(q=>q.rack===1),'rack isolation');
  shoot(1);
  check(!s.queue.length&&strikes.length===1,'launched mortar must persist');
  s.mode='burst';unit.tankVelocity121=300;shoot(2);s.ready=elapsed;
+ check(layers()==='scorpion160,twin160','disabled drive and racks');
+ ctx.drawImage=oldDraw;
+ delete atlas.vtolReviewRotor;
+ Object.assign(atlas,oldImages);
  check(!Scorpion.order(unit,310,0)&&unit.tankVelocity121<40,'drive disabled');
  elapsed+=8;Scorpion.update(unit);
  check(!s.queue.length&&strikes.length===1,'disabled tubes refired');

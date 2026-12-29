@@ -157,8 +157,11 @@ const Scorpion=(()=>{
     c.save();c.translate(e.x,e.y);c.rotate(e.body);c.scale(r,r);
     if(dead)c.filter='grayscale(.85) brightness(.5)';
     c.fillStyle='#161b1b80';c.beginPath();c.ellipse(.06,.1,1.16,1.06,0,0,TAU);c.fill();
-    heavyHull122(c,e.track||0,crushed);
-    for(const side of [-1,1]){
+    const art=RASTER10.ready('scorpion160','twin160','rack160','drive160');
+    const sprites=RASTER10.images;
+    if(art)c.drawImage(sprites.scorpion160,-1.13,-.665,2.26,1.33);
+    else heavyHull122(c,e.track||0,crushed);
+    if(!art)for(const side of [-1,1]){
       c.save();c.scale(1,side);
       plate([[.15,.48],[.85,.29],[1.04,.52],[.83,.77],[.27,.84]],'#ab956c');
       plate([[.39,.51],[.78,.4],[.89,.53],[.75,.64],[.39,.70]],'#786949');
@@ -169,6 +172,20 @@ const Scorpion=(()=>{
       const part=parts[i],live=s.hp[i]>0&&!crushed,lit=!dead&&s.flash[i]>elapsed;
       c.save();c.translate(part.x,part.y);
       if(i===2)c.rotate(Math.PI/2);
+      if(live&&art){
+        if(i===2){
+          c.drawImage(sprites.drive160,-.5,-.29,1,.58);
+          if(!dead&&(s.mode==='prime'||s.mode==='burst')){
+            for(const x of [-.28,0,.28]){
+              box(x-.085,.19,.17,s.mode==='burst'?.38:.12,'#fa872a');
+              box(x-.06,.19,.12,.11,'#fff7b9');
+            }
+          }
+        }else{
+          c.drawImage(sprites.rack160,-.56,-.24,1.12,.48);
+          if(lit)for(const x of [-.217,0,.217])circle(c,x,0,.076,'#ffd38a');
+        }
+      }else{
       plate([[-.46,-.12],[-.36,-.25],[.32,-.25],[.44,-.13],[.44,.16],[.34,.25],[-.39,.25]],live?'#9a8866':'#443930');
       box(-.36,-.17,.72,.34,'#242927');
       if(!live){
@@ -189,6 +206,7 @@ const Scorpion=(()=>{
           circle(c,j*.23,0,.078,lit?'#ffd38a':'#111617');
         }
       }
+      }
       if(live&&!dead){
         const f=s.hp[i]/part.hp;
         box(-.32,.17,.64,.055,'#281e18');
@@ -197,9 +215,13 @@ const Scorpion=(()=>{
       c.restore();
     }
     if(!crushed){
-      c.rotate(e.a-e.body);heavyTurret122(c,dead?0:e.recoil122||0);
+      c.rotate(e.a-e.body);
+      if(art)c.drawImage(sprites.twin160,-.59-(dead?0:(e.recoil122||0)*.1),-.55,1.88,1.10);
+      else{
+      heavyTurret122(c,dead?0:e.recoil122||0);
       box(-.08,-.29,.23,.58,'#997f57');box(-.04,-.28,.068,.56,'#692f28');
       box(.15,-.09,.21,.18,dead?'#292620':e.flash>0?'#fffbd9':'#d4be8c');
+      }
     }
     c.restore();
     if(!dead&&s.mode==='prime'){
