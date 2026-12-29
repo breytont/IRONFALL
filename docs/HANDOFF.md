@@ -1,3 +1,13 @@
+# IRONFALL • Commander playtest
+
+**v0.11.158 • implementation 14cede9**
+
+[Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=158) • [Solo drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=158)
+
+Five new commander encounters use existing chassis artwork. The Colossus stays in Verdant. Drills bypass the timer, upgrades and escorts. Controlled tests cover each attack, phase changes, victory, history and bounded wreck caching. The stationary drill pilot lost five and beat Osprey. Verify difficulty with player movement and actual builds. No approval of new visuals or measured hardware frame rates. Review final CI on GitHub.
+
+Next check is cannon accuracy, fights around wrecks and sector commander readability before R12 research design. Keep persistent progression out of trials until profile migration is agreed.
+
 # IRONFALL • Current handoff
 
 **v0.11.157 • implementation 2e8d7de • PR #187**

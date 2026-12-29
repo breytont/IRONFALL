@@ -1,3 +1,7 @@
+## v0.11.158 • Sector commanders
+
+Five new commander encounters join the Siege Colossus. Practice any encounter solo and review sector times, kills and defeated bosses at the end of a run. Continuous Operations also widens autocannon dispersion, caches vehicle wrecks and groups salvage popups.
+
 ## v0.11.157 • Three-operation trial
 
 Choose from six enlarged maps. Fight concentrated formations and periodic Colossus reinforcements. Opening squads enter via roads. Broken guns stay broken. Cached salvage and fading infantry reduce repeated drawing. Revised weapon cards explain grade damage, shot spread and missile turn radius.
