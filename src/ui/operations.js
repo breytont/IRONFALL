@@ -16,7 +16,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   function drills(){
     setState('briefing');
     const maps=operationRoutes.flat();
-    screenOps('PROVING GROUND   /   V0.11.159','Commander drills',
+    screenOps('PROVING GROUND   /   V'+BUILD_VERSION,'Commander drills',
       '<p>Solo engagement • Vanguard with autocannon, machine gun and guided missiles. Equipment scales by operation. No saves or rewards.</p>'+
       maps.map(map=>'<div class="op-actions"><button id="drill-'+map+'">'+Commanders.roster[map].name+' ›</button><span>'+operationNames[map]+'</span></div>').join(''),
       '<a href="?mode=continuous">Continuous Operations</a>');
@@ -24,7 +24,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function ready(){
     setState('briefing');
-    screenOps('IRONFALL   /   OPERATION 01 / 03     •     V0.11.159','Choose drop zone',
+    screenOps('IRONFALL   /   OPERATION 01 / 03     •     V'+BUILD_VERSION,'Choose drop zone',
       '<div class="op-map keyart09"><b>CONTINUOUS OPERATIONS</b><span>VANGUARD &nbsp; / &nbsp; AUTOCANNON</span></div>'+
       '<p>Verdant Frontier • woodland • Siege Colossus<br>Saffron Wastes • open desert • Scorpion tank<br>Keep your hull and upgrades through three operations.</p>'+
       '<p>Hold the north uplink for 8 seconds from 1:50. Defeat the sector commander from minute 9, then hold the south landing zone for 3 seconds.</p>'+

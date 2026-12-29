@@ -96,14 +96,21 @@ function createDirector(advanced=false,map='forest'){
     armor:['tank','tankHeavy','tank','tank','tankHeavy','tank'],
     flight:['vtol','vtolRocket','vtolHeavy','vtolRocket','vtol','vtolHeavy']
   };
+  // Alternate combined arms with concentrated armor and aircraft.
+  // A blocked vehicle slot must not hold the foot escort behind it.
+  const escorts=[
+    ['inf','light','inf','light','inf'],
+    ['light','light','light','inf','light','light'],
+    ['vtol','vtolRocket','inf','vtol','vtolRocket'],
+    ['tank','inf','tankHeavy','tank','inf']
+  ];
   let cursor=0,pack=null,escortAt=null,escort=0;
   function reinforce(now,run,b,live){
     if(run.commander){
-      if(escortAt===null){escortAt=now+3;pack=null}
+      if(escortAt===null){escortAt=now+1.5;pack=null}
       if(now>=escortAt){
-        const groups=[['inf','inf'],['light','light','light'],['vtol','vtolRocket'],['tank','tankHeavy']];
-        pack={queue:groups[escort++%groups.length].slice(),next:now,end:now+11};
-        escortAt=now+15;
+        pack={queue:escorts[escort++%escorts.length].slice(),next:now,end:now+9};
+        escortAt=now+10;
       }
     }else{
       while(cursor<schedule.length&&schedule[cursor][0]<=now){
@@ -114,15 +121,17 @@ function createDirector(advanced=false,map='forest'){
     if(!pack||now>=pack.end)return false;
     if(now<pack.next||!pack.queue.length)return true;
     const variant=pack.queue[0],id=variant.startsWith('vtol')?'vtol':variant.startsWith('tank')?'tank':variant;
-    const group=id==='inf'?{id,size:run.commander?7:8,charge:true}:{id,size:1,variant};
-    const limits=run.commander?{...b,cap:48,armor:5,air:3}:
+    const group=id==='inf'?{id,size:8,charge:true}:{id,size:1,variant};
+    const limits=run.commander?{...b,cap:64,armor:8,air:4}:
       {...b,armor:id==='light'?Math.max(b.armor,advanced||now>=360?10:6):Math.max(7,b.armor),air:6};
     if(dispatch(group,limits,live)){
       pack.queue.shift();
-      pack.next=now+(id==='inf'?2.25:id==='vtol'?1.6:1);
+      pack.next=now+(run.commander?1.25:id==='inf'?2.25:id==='vtol'?1.6:1);
     }else if(variant==='tankHeavy'||variant==='vtolHeavy'){
       // A surviving heavy from a previous group should not stall the column.
       pack.queue[0]=id;
+    }else if(run.commander){
+      pack.queue.push(pack.queue.shift());
     }
     return true;
   }
