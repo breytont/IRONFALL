@@ -68,7 +68,8 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const signal=$('fieldEvent'),sc=r.commander?.scorpion;
-    const message=sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
+    const air=r.commander?.osprey;
+    const message=air&&r.commander.hp>0&&air.mode==='line'?'OSPREY • INBOUND':sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
     if(signal.textContent!==message){
       signal.textContent=message;
       signal.hidden=!message;
@@ -137,13 +138,15 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     if(state==='pause'){setState('play');return}
     if(state!=='play')return;
     setState('pause');
+    const model=r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
-      chart(r)+(r.commander?.scorpion&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+Scorpion.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      chart(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
       p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv).join(' / ')+'</p>',
       '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
-    if(r.commander?.scorpion&&r.commander.hp>0){
+    if(model&&r.commander.hp>0){
       const e=r.commander;
-      Scorpion.draw($('sc-hull').getContext('2d'),{...e,x:141,y:122,r:106,a:0,body:0,scorpion:{...e.scorpion,mode:'patrol'}});
+      if(e.osprey)Osprey.draw($('sc-hull').getContext('2d'),{...e,x:150,y:122,r:84,body:0,bank:0,bob:0,osprey:{...e.osprey,mode:'orbit'}});
+      else Scorpion.draw($('sc-hull').getContext('2d'),{...e,x:141,y:122,r:106,a:0,body:0,scorpion:{...e.scorpion,mode:'patrol'}});
     }
     $('op-resume').onclick=()=>setState('play');
     $('op-end').onclick=()=>{if(confirm('End this trial?')){r.aborted=true;finish(false)}};
