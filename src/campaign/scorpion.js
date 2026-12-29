@@ -1,3 +1,9 @@
+// Each frame is a separate 48 px column. Local +Y points out of the nozzle.
+function jetPlume161(c,x,y,w,h,offset){
+  if(!RASTER10.ready('flame161'))return;
+  const frame=(Math.floor(elapsed*22)+offset)%4;
+  c.drawImage(RASTER10.images.flame161,48*frame,0,48,160,x-w/2,y,w,h);
+}
 // Saffron Wastes command vehicle. All timers use local simulation time.
 const Scorpion=(()=>{
   const phases=[
@@ -172,41 +178,16 @@ const Scorpion=(()=>{
       const part=parts[i],live=s.hp[i]>0&&!crushed,lit=!dead&&s.flash[i]>elapsed;
       c.save();c.translate(part.x,part.y);
       if(i===2)c.rotate(Math.PI/2);
-      if(live&&art){
-        if(i===2){
-          c.drawImage(sprites.drive160,-.5,-.29,1,.58);
-          if(!dead&&(s.mode==='prime'||s.mode==='burst')){
-            for(const x of [-.28,0,.28]){
-              box(x-.085,.19,.17,s.mode==='burst'?.38:.12,'#fa872a');
-              box(x-.06,.19,.12,.11,'#fff7b9');
-            }
-          }
-        }else{
-          c.drawImage(sprites.rack160,-.56,-.24,1.12,.48);
-          if(lit)for(const x of [-.217,0,.217])circle(c,x,0,.076,'#ffd38a');
-        }
-      }else{
-      plate([[-.46,-.12],[-.36,-.25],[.32,-.25],[.44,-.13],[.44,.16],[.34,.25],[-.39,.25]],live?'#9a8866':'#443930');
-      box(-.36,-.17,.72,.34,'#242927');
-      if(!live){
-        for(let j=0;j<5;j++){
-          c.save();c.translate(j*.14-.29,.045*Math.sin(j*6+i));c.rotate(j*1.27);
-          box(-.13,-.08,.27,.13,j%2?'#141718':'#554d40');c.restore();
-        }
-      }else if(i===2){
-        const hot=!dead&&(s.mode==='prime'||s.mode==='burst');
-        for(let k=-1;k<=1;k++){
-          box(k*.22-.08,-.18,.16,.37,'#121a1b');
-          box(k*.22-.06,-.23,.12,.16,hot?'#fff4b0':'#675d50');
-          if(hot)box(k*.22-.05,-.37,.1,.14,'#f89439');
-        }
-      }else{
-        for(let j=-1;j<=1;j++){
-          circle(c,j*.23,0,.11,'#857f72');
-          circle(c,j*.23,0,.078,lit?'#ffd38a':'#111617');
-        }
+      const hot=!dead&&live&&(s.mode==='prime'||s.mode==='burst');
+      if(i===2&&hot){
+        for(let k=-1;k<=1;k++)jetPlume161(c,k*.28,.21,.28,s.mode==='burst'?1.03:.37,k+1);
       }
-      }
+      const key=i===2?(live?'drive160':'brokenBoost161'):(live?'rack160':'brokenRack161');
+      if(RASTER10.ready(key)){
+        if(i===2)c.drawImage(sprites[key],-.5,-.29,1,.58);
+        else c.drawImage(sprites[key],-.56,-.24,1.12,.48);
+      }else box(-.4,-.18,.8,.36,'#242927');
+      if(live&&lit&&i!==2)for(const x of [-.217,0,.217])circle(c,x,0,.076,'#ffd38a');
       if(live&&!dead){
         const f=s.hp[i]/part.hp;
         box(-.32,.17,.64,.055,'#281e18');

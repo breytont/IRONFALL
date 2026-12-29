@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
+const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -426,11 +426,20 @@ if(!process.argv.includes('--pilot')){
     Commanders.update(r);
     if(map==='desert')step(85);
     check(e.secondPhase&&strikes.length>first,map+' phase two');
+    if(map==='coast'){
+      pause();check(panel.innerHTML.includes('LEFT BAY')&&panel.innerHTML.includes('REAR DRIVE'),'bay diagnostics');pause();
+    }
     if(map==='fort')check(e.loadout134==='heavyDestroyer','mount swap');
     draw();step(230);
   }
+  if(map==='coast')e.osprey.hp[1]=0;
   if(e.hp>0)hitEnemy(e,1e6,1);
   step(180);
+  if(map==='coast'){
+    const wreck=wrecks.find(w=>w.osprey);
+    check(wreck&&wreck.osprey.hp[1]===0,'crash retained broken bay');
+    drawWreck(wreck);
+  }
   check(state==='end'&&panel.innerHTML.includes('Commander destroyed'),map+' clear');
   $('op-roster').onclick();
  }
@@ -477,7 +486,7 @@ if(!process.argv.includes('--pilot')){
  // Exercise the actual drawing paths with loaded textures and a recording canvas.
  const atlas=RASTER10.images,oldImages={...atlas},oldDraw=ctx.drawImage;
  const paints=[];
- for(const name of ['tank160','turret160','vtolHeavy116','vtolReviewRotor','scorpion160','rack160','drive160','twin160'])
+ for(const name of ['tank160','turret160','vtolHeavy116','vtolReviewRotor','scorpion160','rack160','drive160','twin160','brokenRack161','brokenBoost161','flame161','osprey161','bay161','brokenBay161','engine161','brokenEngine161'])
    atlas[name]={name,complete:true,naturalWidth:144};
  ctx.drawImage=img=>paints.push(img.name);
  drawEnemy({...unit,scorpion:null,heavyTank122:true});
@@ -488,6 +497,9 @@ if(!process.argv.includes('--pilot')){
    return paints.join();
  };
  check(layers()==='scorpion160,rack160,rack160,drive160,twin160','full Scorpion');
+ s.mode='burst';
+ check(layers().split('flame161').length===4,'three boost jets');
+ s.mode='patrol';
  const shoot=i=>{
    const q=Scorpion.mount(unit,i);
    check(dist(Scorpion.aim(unit,q),q)<.1,'exposed mount');
@@ -496,12 +508,40 @@ if(!process.argv.includes('--pilot')){
  };
  strikes=[];unit.nextSalvo=elapsed;Scorpion.update(unit);
  shoot(0);
- check(layers()==='scorpion160,rack160,drive160,twin160','missing rack');
+ check(layers()==='scorpion160,brokenRack161,rack160,drive160,twin160','missing rack');
  check(s.hp[1]>0&&s.queue.length&&s.queue.every(q=>q.rack===1),'rack isolation');
  shoot(1);
  check(!s.queue.length&&strikes.length===1,'launched mortar must persist');
  s.mode='burst';unit.tankVelocity121=300;shoot(2);s.ready=elapsed;
- check(layers()==='scorpion160,twin160','disabled drive and racks');
+ check(layers()==='scorpion160,brokenRack161,brokenRack161,brokenBoost161,twin160','disabled drive and racks');
+ const air={...unit,scorpion:null,id:'vtol',hp:6500,maxhp:6500,body:0,bank:0,bob:0,ingress:false,stun:0,x:p.x-250,y:p.y,lastFix:{x:p.x,y:p.y,at:elapsed}};
+ Osprey.fit(air);
+ const airLayers=()=>{paints.length=0;Osprey.draw(ctx,air);return paints.join()};
+ check(airLayers().split('vtolReviewRotor').length===5&&airLayers().includes('osprey161,bay161,bay161,engine161'),'quad fans and stores');
+ const release=n=>{
+   strikes=[];air.nextSalvo=elapsed;Osprey.update(air);
+   check(strikes.length===n,'osprey bombs '+n+' got '+strikes.length);
+   return air.nextSalvo-elapsed;
+ };
+ const firstPass=release(3);
+ for(let i=0;i<45;i++)Osprey.fly(air,1/60,250,0);
+ check(air.vx>285&&airLayers().includes('flame161'),'afterburner pass');
+ air.x=p.x-250;air.hp=4100;
+ Osprey.update(air);
+ check(air.nextSalvo<=elapsed+.66,'accelerate current pass');
+ const middle=release(5);
+ air.hp=2050;
+ check(release(7)<middle&&middle<firstPass,'bomb tempo');
+ for(let i=0;i<3;i++){
+   const q=Osprey.mount(air,i);
+   check(dist(q,Osprey.aim(air,q))<1,'exposed bay');
+   Osprey.impact(air,q,2000,1);
+   if(i===0){check(strikes.length===7,'bombs recalled');release(4)}
+ }
+ release(1);
+ check(airLayers().includes('brokenBay161,brokenBay161,brokenEngine161')&&!airLayers().includes('flame161'),'battle damage');
+ for(let i=0;i<45;i++)Osprey.fly(air,1/60,250,0);
+ check(air.vx<180,'lost thrust');
  ctx.drawImage=oldDraw;
  delete atlas.vtolReviewRotor;
  Object.assign(atlas,oldImages);

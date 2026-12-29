@@ -9,8 +9,8 @@ const Commanders=(()=>{
       hint:'Juggernaut. Clear the marked blast zone around its hull.'},
     city:{name:'Spotter',id:'mech',variant:'mechHunter',hp:3700,period:11,
       hint:'Hunter. Reverse course when it calls air support.'},
-    coast:{name:'Osprey',id:'vtol',variant:'vtolHeavy',hp:3600,period:9,
-      hint:'Gunship. Cross its bombing run before impact.'},
+    coast:{name:'Osprey',id:'vtol',variant:'vtolHeavy',hp:6500,
+      hint:'Break wing bays to thin the pattern. Hit the rear drive to slow passes.'},
     fort:{name:'Castellan',id:'mech',variant:'mechSiege',hp:5400,period:10,
       hint:'Siege walker. Dodge diagonally. Laser and rocket mounts come online at half hull.'}
   };
@@ -21,6 +21,7 @@ const Commanders=(()=>{
     unit.commander=true;
     unit.nextSalvo=elapsed+3;
     if(run.map==='desert')Scorpion.fit(unit);
+    if(run.map==='coast')Osprey.fit(unit);
     unit.lastFix={x:p.x,y:p.y,at:elapsed};
     run.commander=unit;
     toast(spec.name.toUpperCase()+' // '+spec.hint);
@@ -30,6 +31,7 @@ const Commanders=(()=>{
     const e=run.commander,spec=roster[run.map];
     if(!e||e.hp<=0)return;
     if(e.scorpion)return Scorpion.update(e);
+    if(e.osprey)return Osprey.update(e);
     if(!spec.period)return;
     if(!e.secondPhase&&e.hp<=e.maxhp*.5){
       e.secondPhase=true;
@@ -49,12 +51,6 @@ const Commanders=(()=>{
     function target(x,y,r,delay,kind='mortar',heading=a){
       strikes.push({kind,x:clamp(x,0,W),y:clamp(y,0,H),sx:e.x,sy:e.y,r,a:heading,time:delay,max:delay});
     }
-    function line(heading,spacing,r,delay){
-      const count=hot?2:1;
-      for(let i=-count;i<=count;i++){
-        target(p.x+i*Math.cos(heading)*spacing,p.y+i*Math.sin(heading)*spacing,r,delay+(i+count)*.32,'bomb');
-      }
-    }
     switch(run.map){
       case 'industrial':
         if(dist(e,p)>365)return;
@@ -65,9 +61,6 @@ const Commanders=(()=>{
         target(p.x+dx*lead,p.y+dy*lead,hot?175:145,3.1,'airstrike',a);
         break;
       }
-      case 'coast':
-        line(e.body,123,82,1.65);
-        break;
       case 'fort':
         target(p.x,p.y,80,1.85);
         for(let i=0;i<4;i++){
