@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
+const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -404,7 +404,7 @@ if(!process.argv.includes('--pilot')){
   if(map!=='forest'){
     e.x=p.x+290;e.y=p.y;e.nextSalvo=elapsed;
     Commanders.update(r);
-    const first={desert:3,industrial:1,city:1,coast:3,fort:5}[map];
+    const first={desert:1,industrial:1,city:1,coast:3,fort:5}[map];
     check(strikes.length===first,map+' opening attack');
     const {x,y}=strikes[0];
     p.x+=15;
@@ -412,6 +412,7 @@ if(!process.argv.includes('--pilot')){
     check(strikes[0].x===x&&strikes[0].y===y,'fixed warning');
     e.hp=e.maxhp*.49;e.nextSalvo=elapsed;
     Commanders.update(r);
+    if(map==='desert')step(85);
     check(e.secondPhase&&strikes.length>first,map+' phase two');
     if(map==='fort')check(e.loadout134==='heavyDestroyer','mount swap');
     draw();step(230);
@@ -421,6 +422,64 @@ if(!process.argv.includes('--pilot')){
   check(state==='end'&&panel.innerHTML.includes('Commander destroyed'),map+' clear');
   $('op-roster').onclick();
  }
+ $('drill-desert').onclick();step(155);
+ const unit=continuous.commander,s=unit.scorpion;
+ check(unit.maxhp===4300&&s.armor>HEAVY_TANK122.armor,'reinforced Scorpion');
+ props=[];enemies=[unit];p.x=W/2;p.y=H/2;unit.x=p.x-300;unit.y=p.y;unit.body=0;
+ unit.tankVelocity121=0;s.ready=elapsed;
+ const ox=unit.x,oy=unit.y;
+ let top=0,warned=false;
+ for(let k=0;k<260;k++){
+   elapsed+=1/60;
+   const order=Scorpion.order(unit,dist(unit,p),angle(unit,p));
+   if(!order)break;
+   if(s.mode==='prime')warned=true;
+   if(s.mode==='burst')check(warned,'unannounced burst');
+   tankMove121(unit,order,47,1/60);
+   top=Math.max(top,unit.tankVelocity121);
+ }
+ check(top>=330&&Math.hypot(unit.x-ox,unit.y-oy)>220&&unit.tankVelocity121===0,'burst and brake');
+ unit.x=ox;unit.y=oy;unit.body=0;
+ props=[{type:'tree',x:ox+120,y:oy,r:30,hp:500}];
+ for(let k=0;k<40;k++)tankMove121(unit,{v:1,h:0,drive:{yaw:2,accel:780,brake:880}},47,1/60);
+ check(unit.x<ox+60,'boost through cover');
+ props=[];unit.x=ox;
+ const volleys=[];
+ for(const ratio of [1,.60,.29]){
+   unit.hp=unit.maxhp*ratio;unit.nextSalvo=elapsed+8;
+   Scorpion.update(unit);
+   if(ratio<1)check(unit.nextSalvo<=elapsed+.66,'old cooldown retained');
+   unit.nextSalvo=elapsed;strikes=[];s.queue.length=0;
+   Scorpion.update(unit);
+   const period=unit.nextSalvo-elapsed,delay=s.queue[0].at-elapsed;
+   for(let j=0;j<80;j++){elapsed+=1/60;Scorpion.update(unit)}
+   const ys=strikes.map(q=>q.y);
+   volleys.push([strikes.length,period,delay,Math.max(...ys)-Math.min(...ys)]);
+ }
+ check(volleys.map(v=>v[0]).join()==='3,5,7','round count');
+ for(let i=1;i<=2;i++){
+   const a=volleys[i-1],b=volleys[i];
+   check(b[1]<a[1]&&b[2]<a[2]&&b[3]>a[3],'tempo and width');
+ }
+ unit.hp=unit.maxhp;unit.body=Math.PI/2;
+ const shoot=i=>{
+   const q=Scorpion.mount(unit,i);
+   check(dist(Scorpion.aim(unit,q),q)<.1,'exposed mount');
+   combatHit86(unit,1300,.1,q,null,q);
+   check(s.hp[i]===0,'module survived '+i);
+ };
+ strikes=[];unit.nextSalvo=elapsed;Scorpion.update(unit);
+ shoot(0);
+ check(s.hp[1]>0&&s.queue.length&&s.queue.every(q=>q.rack===1),'rack isolation');
+ shoot(1);
+ check(!s.queue.length&&strikes.length===1,'launched mortar must persist');
+ s.mode='burst';unit.tankVelocity121=300;shoot(2);s.ready=elapsed;
+ check(!Scorpion.order(unit,310,0)&&unit.tankVelocity121<40,'drive disabled');
+ elapsed+=8;Scorpion.update(unit);
+ check(!s.queue.length&&strikes.length===1,'disabled tubes refired');
+ pause();check(panel.innerHTML.includes('BOOST DRIVE OFFLINE'),'pause diagnostics');pause();
+ hitEnemy(unit,1e6,1);draw();
+ check(wrecks.at(-1).scorpion.hp.every(n=>n===0),'wreck restored modules');
  const w={id:'cannon',lv:1};
  check(fieldStats(w).spread===.205&&fieldStats({...w,components:{spread:4}}).spread<.11,'autocannon stabilization');
  `;
