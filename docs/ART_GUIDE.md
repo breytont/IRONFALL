@@ -304,3 +304,8 @@ Generated independent orthographic airframe with empty ducts, nose +X, shared ap
 | boss145_core | 738,647,404,580 | 112 × 161 | same as plate |
 
 Both guns inherit the production mount at ±0.92r, scale 1.55, with the live muzzle at +40 local units. The rear plate rotates with the torso. Run PREVIEW=docs/art/colossus-preview-145.png python tests/colossus-art.py with Playwright Chromium to regenerate the comparison.
+
+
+## Scorpion • v0.11.159 • provisional
+
+Live top-down assembly shares the heavy tank hull and independently aiming turret at a 47-unit radius. The nose points right at angle zero. Added paired sand-colored cheek plates, lateral three-tube racks and rear drive with boost exhaust. Each module shows its own condition, including burnt sockets after destruction. Tactical pause reuses the same renderer at a fixed heading. Existing tank primitives are shared with the standard renderer. No new raster assets or final visual approval claimed.

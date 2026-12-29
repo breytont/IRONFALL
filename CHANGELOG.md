@@ -1,3 +1,7 @@
+## v0.11.159 • R11f Scorpion
+
+The Saffron Wastes commander has heavier armor, telegraphed high-speed relocations and three stages of mortar fire. Break the two side launchers and rear drive. Pause to inspect damage. Other commanders retain their previous behavior.
+
 ## v0.11.158 • Sector commanders
 
 Five new commander encounters join the Siege Colossus. Practice any encounter solo and review sector times, kills and defeated bosses at the end of a run. Continuous Operations also widens autocannon dispersion, caches vehicle wrecks and groups salvage popups.
