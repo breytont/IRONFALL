@@ -1,3 +1,9 @@
+## v0.11.158 • Sector commanders
+
+src/campaign/commanders.js runs after the objective and time gate in Continuous Operations. Existing chassis handle movement, primary weapons and death. Commander flags exclude the unit from support budgets and award the boss salvage value. Fixed strike coordinates use existing warning and impact timing. A pulse damages the player only. At half hull Castellan clears weapon state before changing arms. Solo drills use the same combat functions with scaled test gear and an immediate finish after death effects. They disable normal traffic, carryover, requisitions and extraction.
+
+The Continuous Operations autocannon rolls uniformly over a 0.205 radian full cone before stabilization. Vehicle wrecks cache at most 96 rotated stamps of 128 × 128 pixels per operation with three builds per frame. Crushing invalidates the stamp. Scrap text combines pickups within 160 ms without delaying collection. Run node tests/continuous-operations.cjs for drills, mission and cache checks.
+
 ## Continuous Operations • v0.11.157
 
 operationRoutes defines three paired drops. Map identity drives the road generator and mission clearing, stage drives combat scaling (1–4, 5–8, 9–12). Each transfer validates the destination and accumulates priorTime. All regular opening infantry enter through road ports. APC troops still deploy at the carrier. The director replaces standard traffic for 18-second windows, raising family caps under unchanged strength and population ceilings. Boss escort groups rotate every 15 seconds starting after three seconds, subject to capacity. Extraction pursuit is separate.
