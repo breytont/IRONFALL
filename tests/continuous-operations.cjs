@@ -454,6 +454,7 @@ if(!process.argv.includes('--pilot')){
     props=[];enemies=[e];p.x=W/2;p.y=H/2;
     e.x=p.x-330;e.y=p.y;e.a=e.body=0;
     function flight(ratio,count){
+      s.returnAt=0;s.vx=0;s.vy=0;
       e.hp=e.maxhp*ratio;elapsed=Math.max(elapsed,s.until)+1;strikes=[];
       e.lastFix={x:p.x,y:p.y-100,at:elapsed-.5};e.nextSalvo=elapsed;
       const flank=s.side;
@@ -465,13 +466,42 @@ if(!process.argv.includes('--pilot')){
       draw();return [e.nextSalvo-elapsed,strikes[0].max];
     }
     const a=flight(1,2);
-    check(strikes[1].y>p.y+180,'tracking player velocity');
+    check(['LEAD','FLANK','TRAIL'].includes(s.pattern),'opening pair');
     const lock=strikes[0].x,ox=e.x,oy=e.y;
     p.x+=60;e.hp=.6*e.maxhp;step(35);
     check(strikes.length===2&&strikes[0].x===lock&&Math.hypot(ox-e.x,oy-e.y)>5,'locked while relocating');
     step(130);check(!strikes.length,'first flight detonated');
     const b=flight(.6,3),d=flight(.31,5);
     check(a[0]>b[0]&&b[0]>d[0]&&a[1]>b[1]&&b[1]>d[1],'strike tempo');
+    // Exercise each unlocked formation, including corner placement and a real reversal.
+    const seen=new Set();
+    for(let i=0;i<80;i++){
+      const old=s.pattern;
+      flight(.3,5);
+      check(s.pattern!==old,'no consecutive repeats');
+      seen.add(s.pattern);
+      if(s.pattern==='CROSS')check(Math.abs(Math.cos(strikes[1].a-strikes[0].a))<.01,'crossing axes');
+      if(s.pattern==='BACKCUT')check(strikes[1].y<p.y-200&&strikes[2].y>p.y+200,'both directions covered');
+      if(s.returnAt){
+        const marks=strikes.map(q=>[q.x,q.y]);
+        e.lastFix={x:p.x,y:p.y,at:s.returnAt-.4};
+        elapsed=s.returnAt;p.y-=75;Commanders.update(r);
+        check(strikes.length===7&&strikes[5].y<p.y-200&&strikes[5].time===1.8,'reacquired reversal');
+        check(marks.every(([x,y],j)=>strikes[j].x===x&&strikes[j].y===y),'no retarget after release');
+        p.y+=75;
+      }
+    }
+    check(seen.size===7,'all attack layouts');
+    for(const x of [4,W-4])for(const y of [4,H-4]){
+      p.x=x;p.y=y;e.x=x<10?275:W-275;e.y=y;
+      for(let j=0;j<16;j++)flight(.3,5);
+    }
+    p.x=W/2;p.y=H/2;e.x=p.x-330;e.y=p.y;
+    for(let j=0;j<40&&!s.returnAt;j++)flight(.3,5);
+    check(s.returnAt,'follow-up queued');
+    s.hp=[0,0,0];elapsed=s.returnAt;Commanders.update(r);
+    check(strikes.length===5&&!s.returnAt,'broken uplinks cancel second pass');
+    s.hp=intact.slice();flight(.3,5);
     for(const i of [0,1,2]){
       e.hp=e.maxhp;
       const m=Spotter.mount(e,i);
@@ -480,10 +510,51 @@ if(!process.argv.includes('--pilot')){
       check(!s.hp[i]&&strikes.length===(i===0?5:i===1?4:3),'damage preserves inbound flight');
       flight(.3,i===0?4:3);
     }
-    check(Math.abs(angle(p,strikes[1])-angle(e,p))<.01,'no velocity lead');
+    // Same seed and geometry, opposite movement. A dead tracker ignores velocity.
+    s.pattern='';s.deck=[];reseed(104);flight(.3,3);
+    const locked=strikes.map(q=>[q.x,q.y]);
+    reseed(104);s.pattern='';s.deck=[];s.returnAt=0;s.until=0;e.nextSalvo=elapsed;
+    strikes=[];e.lastFix={x:p.x,y:p.y+100,at:elapsed-.5};Commanders.update(r);
+    check(locked.every(([x,y],i)=>strikes[i].x===x&&strikes[i].y===y),'no velocity lead');
     pause();check(panel.innerHTML.includes('LEFT UPLINK OFFLINE')&&panel.innerHTML.includes('TRACKER OFFLINE'),'spotter diagnostics');pause();
     p.x=5;p.y=5;e.x=300;e.y=50;s.hp=intact;
     flight(.3,5);s.hp=[0,0,0];
+    // Full flight path including fast corner approaches, across all strike timers.
+    const outside=(x,y)=>x< -110||x>W+110||y< -110||y>H+110;
+    for(const x of [0,W/2,W])for(const y of [0,H/2,H])
+      for(const max of [1.8,2.05,2.3,2.65,3.6,5])for(let i=0;i<32;i++){
+        const j=bomberRoute({x,y,a:i*TAU/32,max,time:max});
+        check(outside(x+j.vx*j.t,y+j.vy*j.t)&&outside(x+j.vx*j.exit,y+j.vy*j.exit),'off-map flight endpoints');
+      }
+    // Follow the aircraft through the old appearance and despawn boundaries.
+    const drawPlane=drawJet,viewX=camera.x,viewY=camera.y;
+    let shown=null,frames=0;
+    drawJet=(x,y)=>{shown={x,y}};
+    bomberFlights.length=0;strikes=[{kind:'airstrike',x:W/2,y:H/2,sx:0,sy:0,a:0,r:119,time:3.6,max:3.6}];
+    p.x=W/2;p.y=H/2;
+    for(let i=0;i<480;i++){
+      updateStrikes(1/60);
+      const center=W/2+((i+1)/60-3.42)*730;
+      camera.x=clamp(center-vw/(2*scale),0,Math.max(0,W-vw/scale));
+      camera.y=clamp(H/2-vh/(2*scale),0,Math.max(0,H-vh/scale));
+      shown=null;drawBombers();
+      if(center>0&&center<W){
+        check(shown&&Math.abs(shown.x-center)<.01&&shown.y===H/2,'bomber missing or jumped during pass');
+        frames++;
+      }
+    }
+    check(frames>200&&!bomberFlights.length,'full width flyover');
+    drawJet=drawPlane;camera.x=viewX;camera.y=viewY;
+    bomberFlights.length=0;strikes=[];p.x=W/2;p.y=H/2;
+    scheduleStrike({...e,elite65:'controller'},'airstrike');
+    check(strikes.length===2,'radio pair');
+    updateStrikes(.01);
+    const jet=bomberFlights[0];
+    check(bomberFlights.length===2&&outside(jet.x+jet.vx*jet.t,jet.y+jet.vy*jet.t),'off-map approach');
+    for(let i=0;i<360;i++)updateStrikes(.01);
+    check(strikes.length===1&&bomberFlights.includes(jet)&&Math.abs(jet.t-.19)<.001,'continuous over impact');
+    for(let i=0;i<1200;i++)updateStrikes(.01);
+    check(!strikes.length&&!bomberFlights.length,'all flights finished');
   }else if(map==='fort'){
     const s=e.castellan,full=s.hp.slice();
     p.x=W/2;p.y=H/2;e.x=p.x-310;e.y=p.y;e.a=e.body=0;props=[];enemies=[e];

@@ -73,7 +73,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     const flight=r.commander?.spotter;
     const siege=r.commander?.castellan;
     const message=siege&&elapsed<siege.until?'CASTELLAN • '+siege.pattern:
-      flight&&elapsed<flight.until?'SPOTTER • AIRSTRIKE ×'+flight.count:
+      flight&&elapsed<flight.until?'SPOTTER • '+(flight.following?'SECOND PASS':flight.pattern)+' ×'+flight.count:
       forge&&forge.mode!=='hunt'?(forge.mode==='vent'?'FOUNDRY • DISCHARGE':'FOUNDRY • CHARGE'):air&&r.commander.hp>0&&air.mode==='line'?'OSPREY • INBOUND':sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
     if(signal.textContent!==message){
       signal.textContent=message;
