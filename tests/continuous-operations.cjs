@@ -14,7 +14,7 @@ const math=Object.create(Math);let seed=1;math.random=()=>{seed=(Math.imul(seed,
 const config=[];
 let profileWrites=0;
 const vals=[document,window,{getItem:()=>null,setItem:(key)=>{if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
-const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/foundry','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
+const modules=['progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/walker','campaign/foundry','campaign/spotter','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
@@ -449,10 +449,45 @@ if(!process.argv.includes('--pilot')){
     }
     startRush(.3);step(65);check(s.mode==='charge'&&s.step<=235/60+.01,'slower damaged drive');
     step(50);check(strikes[0]?.r===blocked.r-80,'broken coils shrink pulse');draw();
+  }else if(map==='city'){
+    const s=e.spotter,intact=s.hp.slice();
+    props=[];enemies=[e];p.x=W/2;p.y=H/2;
+    e.x=p.x-330;e.y=p.y;e.a=e.body=0;
+    function flight(ratio,count){
+      e.hp=e.maxhp*ratio;elapsed=Math.max(elapsed,s.until)+1;strikes=[];
+      e.lastFix={x:p.x,y:p.y-100,at:elapsed-.5};e.nextSalvo=elapsed;
+      const flank=s.side;
+      Commanders.update(r);
+      check(e.cd>=strikes[0]?.time&&s.side===-flank&&strikes.length===count,'spotter formation '+count);
+      check(strikes.every((q,i)=>q.kind==='airstrike'&&q.time===strikes[0].time&&
+        q.wingman===(i>0)&&q.x>=0&&q.x<=W&&q.y>=0&&q.y<=H&&
+        strikes.slice(0,i).every(b=>dist(q,b)>=168)),'synchronized distinct markers');
+      draw();return [e.nextSalvo-elapsed,strikes[0].max];
+    }
+    const a=flight(1,2);
+    check(strikes[1].y>p.y+180,'tracking player velocity');
+    const lock=strikes[0].x,ox=e.x,oy=e.y;
+    p.x+=60;e.hp=.6*e.maxhp;step(35);
+    check(strikes.length===2&&strikes[0].x===lock&&Math.hypot(ox-e.x,oy-e.y)>5,'locked while relocating');
+    step(130);check(!strikes.length,'first flight detonated');
+    const b=flight(.6,3),d=flight(.31,5);
+    check(a[0]>b[0]&&b[0]>d[0]&&a[1]>b[1]&&b[1]>d[1],'strike tempo');
+    for(const i of [0,1,2]){
+      e.hp=e.maxhp;
+      const m=Spotter.mount(e,i);
+      check(dist(m,Spotter.aim(e,m))<1,'exposed module');
+      combatHit86(e,1500,.5,m,null,m);
+      check(!s.hp[i]&&strikes.length===(i===0?5:i===1?4:3),'damage preserves inbound flight');
+      flight(.3,i===0?4:3);
+    }
+    check(Math.abs(angle(p,strikes[1])-angle(e,p))<.01,'no velocity lead');
+    pause();check(panel.innerHTML.includes('LEFT UPLINK OFFLINE')&&panel.innerHTML.includes('TRACKER OFFLINE'),'spotter diagnostics');pause();
+    p.x=5;p.y=5;e.x=300;e.y=50;s.hp=intact;
+    flight(.3,5);s.hp=[0,0,0];
   }else if(map!=='forest'){
     e.x=p.x+290;e.y=p.y;e.nextSalvo=elapsed;
     Commanders.update(r);
-    const first={desert:1,city:1,coast:3,fort:5}[map];
+    const first={desert:1,coast:3,fort:5}[map];
     check(strikes.length===first,map+' opening attack');
     const {x,y}=strikes[0];
     p.x+=15;
@@ -471,6 +506,10 @@ if(!process.argv.includes('--pilot')){
   if(map==='coast')e.osprey.hp[1]=0;
   if(e.hp>0)hitEnemy(e,1e6,1);
   step(180);
+  if(map==='city'){
+    const wreck=wrecks.find(w=>w.spotter);
+    check(wreck&&wreck.spotter.hp.every(v=>!v),'spotter wreck damage');drawWreck(wreck);
+  }
   if(map==='industrial'){
     const wreck=wrecks.find(w=>w.foundry);
     check(wreck&&wreck.foundry.hp.every(v=>!v),'foundry wreck damage');drawWreck(wreck);
@@ -527,7 +566,8 @@ if(!process.argv.includes('--pilot')){
  const atlas=RASTER10.images,oldImages={...atlas},oldDraw=ctx.drawImage;
  const paints=[];
  for(const name of ['tank160','turret160','vtolHeavy116','vtolReviewRotor','scorpion160','rack160','drive160','twin160','brokenRack161','brokenBoost161','flame161','osprey161','bay161','brokenBay161','engine161','brokenEngine161',
-   'foundry162','stomp162','coil162','burntCoil162','booster162','burntBooster162'])
+   'foundry162','stomp162','coil162','burntCoil162','booster162','burntBooster162',
+   'spotter163','scoutFoot163','uplink163','lostUplink163','tracker163','lostTracker163'])
    atlas[name]={name,complete:true,naturalWidth:144};
  ctx.drawImage=img=>paints.push(img.name);
  drawEnemy({...unit,scorpion:null,heavyTank122:true});
@@ -592,6 +632,13 @@ if(!process.argv.includes('--pilot')){
    paints.filter(n=>n==='flame161').length===2,'foundry thrust layers');
  forge.foundry.hp=[0,0,0];paints.length=0;drawEnemy(forge);
  check(paints.join().includes('burntCoil162,burntCoil162,burntBooster162')&&!paints.includes('flame161'),'foundry disabled layers');
+ const scout={...forge,foundry:null,loadout134:'hunter'};
+ Spotter.fit(scout);
+ paints.length=0;drawEnemy(scout);
+ check(paints.filter(n=>n==='scoutFoot163').length===2&&
+   paints.join().includes('spotter163,uplink163,uplink163,tracker163'),'spotter intact');
+ scout.spotter.hp=[0,0,0];paints.length=0;drawEnemy(scout);
+ check(paints.join().includes('spotter163,lostUplink163,lostUplink163,lostTracker163'),'spotter damaged');
  ctx.drawImage=oldDraw;
  delete atlas.vtolReviewRotor;
  Object.assign(atlas,oldImages);
