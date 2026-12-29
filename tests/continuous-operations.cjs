@@ -20,6 +20,17 @@ const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
 const r=continuous,check=(ok,msg)=>{if(!ok)throw Error(msg)};
 step(130);
+{
+ const saveTime=elapsed,original=r.events;
+ r.events=createBattlefieldEvents(()=>0);elapsed=75;
+ r.events.update(elapsed,r,()=>false);r.hud();
+ check($('fieldEvent').innerHTML.includes('Infantry offensive')&&$('fieldEvent').innerHTML.includes('IN 5s'),'radio HUD');
+ r.pause();
+ check(panel.innerHTML.includes('Orange arrows mark entry roads')&&panel.innerHTML.includes('Infantry offensive'),'event on tactical map');
+ r.pause();
+ r.events=original;elapsed=saveTime;r.hud();
+ check(!$('fieldEvent').dataset.report,'radio HUD clears');
+}
 check(state==='play'&&intermission===-1&&spawnQueue.length===0,'deployment');
 scrap=Requisitions.cost(1)+7;step(1);
 check(scrap===7&&state==='requisition'&&r.cards.length===3,'overflow');
@@ -318,18 +329,23 @@ for(let i=0;i<5;i++){
  const drills=createBattlefieldEvents(()=>0), training={events:drills,orders:createCoordination()};
  const scheduler=createDirector();
  for(const [at,lanes,count,variants] of [
-   [75,2,24,['rocketInf']],[160,1,8,['tank','tank','apc']],[250,2,2,['vtol','vtolRocket']],
-   [360,3,3,['mechHunter','mechAssault','mechSkirmisher']],[445,1,9,['mechJuggernaut','tank','rocketInf']]
+   [75,2,28,['rocketInf','rocketInf']],[160,1,15,['tank','tank','tankHeavy','apc','apc']],
+   [250,2,6,['vtol','vtol','vtolRocket','vtolRocket','vtolHeavy','vtolHeavy']],
+   [360,3,4,['mechHunter','mechAssault','mechSkirmisher','mechSkirmisher']],
+   [445,2,17,['mechJuggernaut','tank','tankHeavy','rocketInf','rocketInf']]
  ]){
    enemies=[];
+   scheduler.advance(at-5,training);
+   check(!enemies.length&&scheduler.stats.pressure==='reserve','reserve before warning');
    scheduler.advance(at,training);
    check(!enemies.length&&drills.label(at).includes('5s'),'event warning '+at);
    const entry=drills.log.at(-1);
    check(new Set(entry.groups.map(g=>g.supportPort)).size===lanes,'entry lanes '+at);
+   check(new Set(entry.directions.split(' / ')).size===lanes,'different approach sides');
    scheduler.advance(at+4.5,training);
    check(!enemies.length,'early event '+at);
    for(let i=0;i<entry.groups.length;i++){
-     scheduler.advance(at+5+i*2,training);
+     scheduler.advance(entry.next,training);
      check(entry.sent===i+1,'event spacing '+at);
    }
    check(scheduler.census().count===count,'event size '+at+' '+scheduler.census().count);
@@ -338,10 +354,31 @@ for(let i=0;i<5;i++){
      check(units.includes(v),'missing event unit '+v+' '+units.join(','));
      units.splice(units.indexOf(v),1);
    }
+   check(enemies.every(e=>e.eventId===entry.id&&e.ingress),'tagged off-map arrivals');
+   const unit=enemies[0];unit.ingress=null;unit.x=p.x;unit.y=p.y;
+   scheduler.advance(entry.end-1,training);
+   check(drills.signal?.contact===entry.end-1,'detect actual contact');
    scheduler.advance(entry.end,training);
+   const held=enemies.length;
+   scheduler.advance(entry.end+6,training);
+   check(enemies.length===held,'no refills in recovery');
    check(!drills.label(entry.end)&&scheduler.stats.pressure==='recovery','event recovery');
  }
  check(drills.log.length===5,'event count');
+ for(const [map,kind] of Object.entries({industrial:'armor',city:'foot',fort:'armor',coast:'air'})){
+   const script=createBattlefieldEvents(()=>0),run={map};
+   for(const at of [75,160,250,360,445]){
+     script.update(at,run,()=>true);
+     const q=script.signal;
+     for(const group of q.groups)script.update(q.next,run,()=>true);
+     script.update(q.end,run,()=>true);
+   }
+   check(script.log[0].kind===kind&&new Set(script.log.map(q=>q.kind)).size===5,'sector mix '+map);
+ }
+ const bypass=createBattlefieldEvents(()=>0),sent=[];
+ bypass.update(160,{},()=>false);
+ bypass.update(165,{},group=>{if(group.id!=='apc')return false;sent.push(group.id);return true});
+ check(sent[0]==='apc','blocked tanks do not hold APCs');
  const blocked=createBattlefieldEvents(()=>0);
  for(const t of [75,80,96])blocked.update(t,{},()=>false);
  check(blocked.log[0].sent===0,'blocked event');

@@ -1,3 +1,9 @@
+## Continuous Operations • campaign tuning
+
+Five named radio events punctuate each operation. Reserve ordinary group names for the director, keeping routine arrivals unannounced. The warning counts down to dispatch. The contact signal means an event unit has closed to combat range. Tactical pause shows entry roads. These are threats, not secondary objectives.
+
+**Planned for R12d.** The owner wants materially higher difficulty at zero research points. Permanent research should give a real edge while a strong run with rare field upgrades can still succeed at zero points. This is a future balance target. The current trial uses Vanguard without permanent bonuses.
+
 ## Continuous Operations • six-sector trial
 
 Choose one battlefield at each deployment. Verdant Frontier or Saffron Wastes leads to Redline Industrial or Ashgate City, then Breakwater Port or Ironwall Fortress. All use expanded bounds, tactical pause, primary mission, a sector commander from minute nine and extraction. The Colossus defends the forest. Scorpion uses timed boost runs and increasingly wide mortar patterns. Flank to disable the launcher on that side or attack the rear to disable its drive. Both launchers down leaves a faster main cannon. Foundry charges along a locked lane and pulses where it stops. Spotter mixes lead, flank and trailing strikes, then adds crossing attacks and return passes as it takes damage. Osprey bombs the port along its heading. Castellan alternates sweep, ring and pursuit salvos and switches direct weapons at half hull. Destroying a module can prevent future launches. Marked shots retain their targets. Aircraft enter and exit beyond the battlefield. Uplink sectors extract south. Depot sectors extract west. Hull damage, build and run economy carry across both transfers. There are no optional objectives or permanent saves in this mode.

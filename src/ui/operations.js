@@ -61,6 +61,27 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     $('op-roll').onclick=()=>{if(batch===r.cards)r.reroll()};
     RewardCards.signal(r);
   }
+  // One silhouette per radio net. Keep attack warnings and event traffic
+  // in the same HUD slot so they never obscure one another.
+  const insignia={
+    foot:'M2 9 16 2 30 9V15L16 8 2 15ZM2 20 16 13 30 20V26L16 19 2 26Z',
+    armor:'M2 15H30V22L26 26H6L2 22ZM7 13L11 7H21L23 9H32V12H22V13Z',
+    air:'M14 4L16 1 18 4 19 12 31 18V21L19 18 18 25 22 28V30L16 28 10 30V28L14 25 13 18 1 21V18L13 12Z',
+    mech:'M8 5H24V14L19 18H13L8 14ZM1 8H6V20H1ZM26 8H31V20H26ZM8 18L14 21 12 29H4ZM24 18L18 21 20 29H28Z',
+    heavy:'M2 3H30V16L16 30 2 16ZM7 8V14L16 23 25 14V8H21V13L16 18 11 13V8Z'
+  };
+  function radio(signal,q){
+    const left=Math.ceil(q.first-elapsed);
+    const phase=left>0?'warning':q.contact?'contact':'inbound';
+    const status=left>0?'IN '+left+'s':q.contact?'CONTACT':q.sent?'INBOUND':'STAGING';
+    const key=q.name+q.directions+status;
+    if(signal.dataset.report===key)return;
+    signal.dataset.report=key;signal.dataset.phase=phase;
+    signal.hidden=false;
+    signal.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="'+insignia[q.kind]+'"/></svg>'+
+      '<span><b>'+q.name+'</b><small>'+q.dispatch+'</small></span>'+
+      '<strong>'+q.directions+'<small>'+status+'</small></strong>';
+  }
   function hud(r){
     const cost=Requisitions.cost(r.level);
     $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level;
@@ -75,7 +96,9 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     const message=siege&&elapsed<siege.until?'CASTELLAN • '+siege.pattern:
       flight&&elapsed<flight.until?'SPOTTER • '+(flight.following?'SECOND PASS':flight.pattern)+' ×'+flight.count:
       forge&&forge.mode!=='hunt'?(forge.mode==='vent'?'FOUNDRY • DISCHARGE':'FOUNDRY • CHARGE'):air&&r.commander.hp>0&&air.mode==='line'?'OSPREY • INBOUND':sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
-    if(signal.textContent!==message){
+    if(r.events.signal&&!r.commander)radio(signal,r.events.signal);
+    else if(signal.dataset.report||signal.textContent!==message){
+      delete signal.dataset.report;delete signal.dataset.phase;
       signal.textContent=message;
       signal.hidden=!message;
     }
@@ -128,13 +151,16 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       (road.type==='main'?'#789489':'#435b51')+'" stroke-width="'+road.width*.58+'" fill="none"/>').join('');
     const pin=(o,name,color,offset=-130)=>'<circle cx="'+o.x+'" cy="'+o.y+'" r="64" fill="'+color+'"/>'+
       '<text x="'+o.x+'" y="'+(o.y+offset)+'" fill="'+color+'">'+name+'</text>';
+    const q=r.events.signal;
+    const arrows=q?q.ports.map(o=>'<path transform="translate('+o.x+' '+o.y+') rotate('+
+      Math.atan2(o.ny,o.nx)*180/Math.PI+')" fill="#ffae52" stroke="#311c0f" stroke-width="18" d="M10 -100L215 0 10 100 56 0Z"/>').join(''):'';
     const svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="North up. White dot is your mech.">'+roads+
       (r.drill?'':pin(f.depot||f.uplink,r.secured?'SECURED':r.frontier.depot?'DEPOT':'UPLINK','#ffd47a')+pin(f.lz,'LZ','#ffd47a',216))+
       r.pods.map(o=>pin(o,'','#97c6ff')).join('')+
       (r.commander?.hp>0?pin(r.commander,'BOSS','#ff9182'):'')+
-      '<circle cx="'+p.x+'" cy="'+p.y+'" r="82" fill="white" stroke="#152323" stroke-width="32"/></svg>';
+      arrows+'<circle cx="'+p.x+'" cy="'+p.y+'" r="82" fill="white" stroke="#152323" stroke-width="32"/></svg>';
     return '<div class="frontier-map"><div>'+svg+'<small>↑ North • White dot = you • Blue = pod</small></div>'+
-      '<div><strong>MISSION</strong><p>'+
+      '<div>'+(q?'<strong class="op-threat">'+q.name+' • '+q.directions+'</strong><p>'+q.dispatch+'. Orange arrows mark entry roads.</p>':'')+'<strong>MISSION</strong><p>'+
       (r.exit?(r.frontier.depot?'Hold the west LZ for 3 seconds.':'Hold the south LZ for 3 seconds.'):r.commander?'Destroy '+r.boss.name+'.':
         r.secured?'Survive until 9:00.':r.frontier.depot?'Destroy the east depot. Close to 260 units to prioritize it with automatic fire.':'Hold the north uplink for 8 seconds when it goes online.')+
       '</p><small>After 9 seconds without a hit, field repairs restore up to 55% hull.</small></div></div>';

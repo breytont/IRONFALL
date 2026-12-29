@@ -17,13 +17,13 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R8b | Encounter director | Budget both strength and bodies. Alternate entry points, pressure and recovery. Limit indirect fire, armor and aircraft |
 | R8c | Density, performance and salvage | Test 15–30, 25–45, 35–60, 45–80 and 60–100 across successive two-minute bands. Measure actual contacts and upgrade timing. Trial larger bounds before R10 |
 | R8d | Implemented in v0.11.150 | Local formation assignments, paired approaches, spaced VTOL runs and indirect fire. Playtest extraction pursuit and denial of new scrap |
-| R8e | Implemented, visibility unresolved | Owner missed both the warnings and formation changes. Revisit radio/HUD prominence and contrast with routine spawns. Test player recognition in combat, beyond dispatch counts |
+| R8e | Revised v0.11.166 | Five-second radio warning, approach arrows on pause, contact call and distinct forces. Verify recognition during live play with and without audio. |
 | R9 | Cards received positively in v0.11.152. R9b visuals in v0.11.153 | Compare the five grade reveals, especially Epic and Legendary. Catalog tuning and new rewards remain separate |
 | R10 | Verdant Frontier v0.11.155 | Keep the 3600 × 2700 loop, tactical map, north uplink and south extraction. Optional installations removed by owner request |
 | R11a | Implemented v0.11.156 | Carry the build, damage and run economy through extraction. Verify recovery and power growth in play |
 | R11b | Implemented v0.11.156 | Redline Industrial adds dense streets, early armor, a fortified east depot and west LZ |
 | R11c | v0.11.157 | Two choices per drop across all six expanded environments |
-| R11d | In playtest | Concentrated infantry, recon, tank and VTOL groups, periodic escorts. Check contact timing, upgrade cadence and late builds |
+| R11d | Revised v0.11.166 | Map-specific formations, staggered arrivals and recovery around events. Compare campaign contact gaps, upgrade cadence and escort pressure. |
 | R11e | Shipped v0.11.158 | Three drops, sector results and six solo commander drills. Compare the isolated encounters with real builds and support groups under R11d. |
 | R11f | **Complete • v0.11.165** | Five individual commander overhauls, new component sprites, stronger escorts and full-map bomber flights. Owner confirmed the revised Spotter feels much better. |
 | R12 | Research | Permanent progression, economy and profile migration |
@@ -61,7 +61,7 @@ The Siege Colossus remains the forest encounter. The five other commanders now h
 
 The first Spotter rewarded the same reversal every time. The revised fight varies bearings, timing and formations, with separately warned second passes. All bombers now enter and leave beyond the map. The owner liked the revision. Final visual sign-off and balance across devices remain separate from implementation.
 
-### Recommended next playtest • R11d and R8e
+### Current playtest • R11d and R8e
 
 Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant → Industrial → Port** and **Saffron → City → Fortress** to cover every map in two runs. Keep the existing primary objectives. No optional captures.
 
@@ -71,9 +71,15 @@ Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant
 
 ### R12–R14 • remaining work
 
-1. **R12 research and profiles.** First inventory the existing core economy, perks and chassis unlocks. Propose what persists, what resets and how failure versus extraction pays out. Favor new starting options over compounding stat bonuses. Agree on the rules before changing saves. Test fresh, established and malformed profiles, preserve prior purchases, and keep drills reward-free.
+1. **R12 research and profiles.** First inventory the existing core economy, perks and chassis unlocks. Propose what persists, what resets and how failure versus extraction pays out. Include both new starting options and meaningful permanent combat advantages. Agree on the rules before changing saves. Test fresh, established and malformed profiles, preserve prior purchases, and keep drills reward-free.
 2. **R13 presentation.** Improve interface readability, feedback, accessibility and audio. Retain the approved card layout and review weak upgrade choices separately.
 3. **R14 release balance.** Recheck route difficulty, late builds, performance and regressions on desktop and phones with fresh and researched profiles.
+
+### R12d • owner direction on difficulty
+
+Make a zero-point run **significantly harder** than the current unresearched trial. Permanent research should give a meaningful combat advantage. A skilled player with a strong combination of rare field upgrades should still have a credible path to extraction without spending points. Do not require a particular rare card to counter an enemy.
+
+Before setting values, compare the same routes and encounter seeds with zero, partial and mature research. At each level, compare ordinary offers with a strong rare-upgrade build. Record sector reached, damage taken, time in each commander phase and extraction rate. Verify both the advantage from research and the viability of a strong zero-point run. Exact bonuses and difficulty targets are undecided.
 
 Earlier milestones below are historical.
 
