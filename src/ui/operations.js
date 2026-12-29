@@ -69,7 +69,8 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const signal=$('fieldEvent'),sc=r.commander?.scorpion;
     const air=r.commander?.osprey;
-    const message=air&&r.commander.hp>0&&air.mode==='line'?'OSPREY • INBOUND':sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
+    const forge=r.commander?.hp>0&&r.commander.foundry;
+    const message=forge&&forge.mode!=='hunt'?(forge.mode==='vent'?'FOUNDRY • DISCHARGE':'FOUNDRY • CHARGE'):air&&r.commander.hp>0&&air.mode==='line'?'OSPREY • INBOUND':sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
     if(signal.textContent!==message){
       signal.textContent=message;
       signal.hidden=!message;
@@ -138,14 +139,15 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     if(state==='pause'){setState('play');return}
     if(state!=='play')return;
     setState('pause');
-    const model=r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
+    const model=r.commander?.foundry?Foundry:r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
       chart(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
       p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv).join(' / ')+'</p>',
       '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
     if(model&&r.commander.hp>0){
       const e=r.commander;
-      if(e.osprey)Osprey.draw($('sc-hull').getContext('2d'),{...e,x:150,y:122,r:84,body:0,bank:0,bob:0,osprey:{...e.osprey,mode:'orbit'}});
+      if(e.foundry)Foundry.draw($('sc-hull').getContext('2d'),{...e,x:150,y:122,r:85,body:0,a:0,foundry:{...e.foundry,mode:'hunt'}});
+      else if(e.osprey)Osprey.draw($('sc-hull').getContext('2d'),{...e,x:150,y:122,r:84,body:0,bank:0,bob:0,osprey:{...e.osprey,mode:'orbit'}});
       else Scorpion.draw($('sc-hull').getContext('2d'),{...e,x:141,y:122,r:106,a:0,body:0,scorpion:{...e.scorpion,mode:'patrol'}});
     }
     $('op-resume').onclick=()=>setState('play');
