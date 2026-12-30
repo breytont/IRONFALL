@@ -45,13 +45,13 @@ if(wideTrial){
     missile:['Missile','Homing warhead with splash damage.'],
     rocket:['Rockets','Four weaving rockets cover a wide area.']
   };
-  function armory(mech,id){
+  function armory(mech,id,tech){
     const spec=WEAPONS[id],damage=Math.round(spec.dmg*mech.damage*10)/10;
-    return '<div class="op-armory"><b>STARTING WEAPON</b> • Stock / one of three mounts'+
+    return '<div class="op-armory"><b>STARTING WEAPON</b> • One of three mounts'+
       '<div class="op-weapons">'+Object.keys(roles).map(key=>
         '<button id="op-gun-'+key+'" aria-pressed="'+(key===id)+'">'+roles[key][0]+
         (key===mech.starter?'<small>Signature</small>':'')+'</button>').join('')+'</div>'+
-      '<div class="op-figures">DMG '+damage+(spec.burst?' × '+spec.burst:'')+'　RANGE '+spec.range+'　CYCLE '+spec.rate+'s</div>'+
+      '<div class="op-figures">DMG '+damage+(spec.burst?' × '+spec.burst:'')+'　RANGE '+spec.range+'　CYCLE '+Number((spec.rate/tech.cycle).toFixed(3))+'s　PEN '+Math.round(Math.min(1,spec.pen+tech.pen)*100)+'%</div>'+
       roles[id][1]+'</div>';
   }
   function settings(){
@@ -82,11 +82,58 @@ if(wideTrial){
     return '<div class="op-recon"><span><b>Recon Sweep</b> Dash start and landing tag enemies within 300 units. Green brackets mean +20% weapon damage for 3s.</span>'+
       '<span><b>Slipstream</b> Move for 0.6s or dash for +60% pickup range. Lasts 1.5s after stopping.</span></div>';
   }
+  function research(review=null,message=''){
+    const page=++briefing,balance=ResearchBank.read();
+    const current=()=>state==='briefing'&&briefing===page;
+    const {branches,prices,rank,temporary}=ResearchBank;
+    const count=Object.keys(branches).reduce((sum,id)=>sum+rank(id),0);
+    const heading='ARMORY   /   '+balance+' CORES   •   '+count+' / 12 INSTALLED';
+    if(review){
+      const {id,n,quote}=review,cost=prices[n];
+      const [name,effect]=branches[id].nodes[n];
+      screenOps(heading,'Confirm research',
+        '<section class="op-tech-confirm"><b>'+branches[id].title+' / '+name+'</b><p>'+effect+'</p>'+
+        '<strong>'+quote+' → '+(quote-cost)+' cores</strong><p>Permanent for all chassis in this browser. Purchases cannot be refunded.</p></section>',
+        '<button id="tech-cancel">Cancel</button><button class="primary" id="tech-buy">Spend '+cost+' '+(cost===1?'core':'cores')+'</button>');
+      $('tech-cancel').onclick=()=>{if(current())research()};
+      $('tech-buy').onclick=()=>{
+        if(!current())return;
+        const ok=ResearchBank.train(id,n,quote);
+        research(null,ok?name+' installed.':'Purchase cancelled. Check your balance and browser storage.');
+      };
+      return;
+    }
+    const cards=Object.entries(branches).map(([id,branch])=>{
+      const n=rank(id);
+      return '<section><h3>'+branch.title+' <small>'+n+'/3</small></h3>'+
+        branch.nodes.map(([name,effect],i)=>{
+          const cost=prices[i],done=i<n,next=i===n,buy=next&&!temporary&&balance>=cost;
+          const tag=done?'Installed':(next?'':'Locked · ')+cost+(cost===1?' core':' cores');
+          return '<button id="tech-'+id+'-'+i+'" class="'+(done?'owned':next?'next':'later')+'" '+(buy?'':'disabled')+'>'+
+            '<strong>'+name+'</strong><small>'+effect+'</small><b>'+(buy?'Review · ':'')+tag+'</b></button>';
+        }).join('')+'</section>';
+    }).join('');
+    screenOps(heading,'Combat research',
+      '<div class="op-tech-intro">Shared by all chassis. Buy each branch in order. Uses the same cores as chassis unlocks. Commander drills stay stock.</div>'+
+      (message||temporary?'<p role="status">'+(temporary?'Purchases unavailable. Saved data could not be read or written.':message)+'</p>':'')+
+      '<div class="op-tech">'+cards+'</div>',
+      '<button id="tech-back">Return to hangar</button><small>Earn cores from objectives, commanders and extraction.</small>');
+    $('tech-back').onclick=()=>{if(current())ready()};
+    for(const id of Object.keys(branches)){
+      const n=rank(id);
+      if(!temporary&&balance>=prices[n])$('tech-'+id+'-'+n).onclick=()=>{
+        if(current())research({id,n,quote:balance});
+      };
+    }
+  }
   function ready(confirming=false,message=''){
     setState('briefing');
     const page=++briefing,balance=ResearchBank.read();
     const roster=MECHS.filter(m=>Object.hasOwn(ResearchBank.costs,m.id));
     const mech=roster.find(m=>m.id===focus),cost=ResearchBank.costs[focus],owned=ResearchBank.owned(focus);
+    const tech=ResearchBank.equipment();
+    const fitted={...mech,hp:mech.hp+tech.hull,armor:mech.armor+tech.armor,
+      speed:Math.round(mech.speed*(1+tech.speed)),damage:mech.damage*(1+tech.power)};
     const starter=loadouts.get(focus)||mech.starter,drive=OperationDash.profiles[focus];
     const canBuy=!owned&&balance>=cost&&!ResearchBank.temporary;
     const confirm=confirming===true&&canBuy;
@@ -100,16 +147,17 @@ if(wideTrial){
         (ResearchBank.classic(m.id)?'Owned':ResearchBank.owned(m.id)?(m.id===focus?'Selected':'Available'):ResearchBank.costs[m.id]+' cores')+'</small></button>').join('')+'</div>'+
       '<section class="op-spec"><canvas id="op-model" width="250" height="90" aria-label="'+mech.name+'"></canvas>'+
       '<div><b>'+mech.role+' • '+WEAPONS[starter].name+'</b>'+
-      '<div class="op-figures">HULL '+mech.hp+'　ARM '+mech.armor+'　SPD '+mech.speed+'　DMG '+Math.round(mech.damage*100)+'%</div>'+
-      '<span><b>'+drive.name+' • '+drive.cooldown+'s</b> '+drive.hint+'</span></div></section>'+
+      '<div class="op-figures">HULL '+fitted.hp+'　ARM '+fitted.armor+'　SPD '+fitted.speed+'　DMG '+Math.round(fitted.damage*100)+'%</div>'+
+      '<span><b>'+drive.name+' • '+Number((drive.cooldown*tech.cooldown).toFixed(2))+'s</b> '+drive.hint+'</span></div></section>'+
       passives(focus)+
-      (owned?armory(mech,starter):'')+
+      (owned?armory(fitted,starter,tech):'')+
       (message||shop?'<div class="op-shop" role="status">'+message+shop+'</div>':'')+
       ledger()+
       '<small>Choose a drop zone • Hold the uplink from 1:50. Destroy the commander from 9:00 and extract south. Carry your build through three sectors.</small>',
-      '<button id="op-settings">Settings</button><a href="?preview=commanders">Commander drills</a>'+
+      '<button id="op-research">Combat research</button><button id="op-settings">Settings</button><a href="?preview=commanders">Commander drills</a>'+
       (owned?'<button id="op-desert">Saffron Wastes ›</button><button id="op-start" class="primary">Verdant Frontier ›</button>':'<button id="op-free">Select Vanguard</button>'));
     $('op-settings').onclick=settings;
+    $('op-research').onclick=()=>{if(current())research()};
     const canvas=$('op-model');
     mechIcon(canvas,{...mech,starter});
     if(document.readyState!=='complete')window.addEventListener('load',()=>{

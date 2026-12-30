@@ -158,7 +158,7 @@ const OperationDash=(()=>{
     heavy:{name:'Armored thrust',cooldown:6,duration:.2,start:3.5,end:2.5,hint:'Short burst, then 40% damage reduction for 1s.'}
   };
   const capacity=()=>1+(p.systems?.reserve||0);
-  const period=()=>profiles[p.m.id].cooldown*(1-(p.systems?.cooling||0)/100);
+  const period=()=>profiles[p.m.id].cooldown*(continuous?.combat?.cooldown??1)*(1-(p.systems?.cooling||0)/100);
   function recharge(seconds){
     if(!p.dashcd)return;
     p.dashcd-=seconds;
@@ -197,6 +197,7 @@ const OperationDash=(()=>{
     if(p.dash>0&&p.m.id==='breacher')Kodiak.sweep(continuous,dt,profiles.breacher.duration);
     if(p.dash>0&&p.dash<=dt+1e-8){
       p.dash=0;
+      if(continuous.combat?.landing)p.inv=Math.max(p.inv,continuous.combat.landing+dt);
       if(p.m.id==='scout')Wraith.sweep(continuous);
       if(p.m.id==='heavy'){
         p.guard=1;
@@ -329,7 +330,7 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',sta
     run.installTime=1.3;
     run.installCard=card;
     run.reduceFx=RewardCards.reduced();
-    p.hp=Math.min(p.maxhp,p.hp+p.maxhp*.13);
+    p.hp=Math.min(p.maxhp,p.hp+p.maxhp*(run.combat?.repair??.13));
     p.inv=Math.max(p.inv,.85);
     setState('play');
     if(!run.reduceFx)burst(p.x,p.y,card.color,16);
@@ -346,7 +347,7 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',sta
     const weapons=p.weapons.map(({id,lv,components,fieldHistory,experimental})=>
       ({id,lv,components,fieldHistory,experimental,cd:0}));
     const next=createContinuousRun(ui,destination);
-    next.chassisId=run.chassisId;next.starter=run.starter;
+    next.combat=run.combat;next.chassisId=run.chassisId;next.starter=run.starter;
     for(const key of ['level','installs','rerolls','banned','recovered'])next[key]=run[key];
     next.priorTime=run.priorTime+elapsed;
     next.history=run.history.concat(record());
@@ -363,6 +364,13 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',sta
     startRun();
     scrap=0;
     p.magnet=155;
+    // Snapshot only on the first deployment. Sector transfers already carry these stats.
+    if(!drill&&!carry){
+      const tech=run.combat=ResearchBank.equipment();
+      p.hp+=tech.hull;p.maxhp+=tech.hull;p.armor+=tech.armor;
+      p.power+=p.m.damage*tech.power;p.speed+=p.m.speed*tech.speed;
+      p.magnet+=tech.pickup;run.rerolls+=tech.reroll;
+    }
     if(carry){
       Object.assign(p,carry.chassis,{weapons:carry.weapons});
       scrap=carry.scrap;kills=carry.kills;auto=carry.auto;

@@ -1,3 +1,16 @@
+## v0.11.177 • R12d combat research
+
+Combat research is available in the deployment hangar. Each branch costs 1, 3 and 6 cores in order. All 12 upgrades cost 40 cores total, separate from chassis purchases but using the same balance. Purchases are permanent in this browser and apply to every chassis from the next deployment. Commander drills stay stock.
+
+| Branch | 1 core | 3 cores | 6 cores |
+| --- | --- | --- | --- |
+| Protection | +15 hull | +5 armor | 10% less incoming damage |
+| Fire control | +6% base weapon damage | +8 penetration points | 8% faster cycling |
+| Mobility | +5% base speed | 10% shorter dash recharge | 0.25s damage immunity on landing |
+| Field support | +35 pickup range | One extra reroll per operation | Refits restore 18% of maximum hull instead of 13% |
+
+The campaign increases incoming damage by 15% and regular enemy hull by 10% at every research level. Commander hull, field rarity and core awards are unchanged.
+
 ## v0.11.176 • Chassis balance before R12d
 
 Wraith starts with 110 hull and no armor. Bastion deploys Siege Feed and Active Protection after 0.75 seconds at rest. Blue brackets and a progress bar show setup. Siege Anchors still require one second. Kodiak recharges Breach Charge in five seconds. Amber brackets indicate the projected endpoint on open ground, accounting for speed upgrades and map limits. Obstacles can shorten the charge.

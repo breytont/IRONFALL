@@ -1,3 +1,20 @@
+# IRONFALL • R12d combat research
+
+**v0.11.177 · base e77111d** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=177)
+
+Combat research is available in the deployment hangar. Each branch costs 1, 3 and 6 cores in order. All 12 upgrades cost 40 cores total, separate from chassis purchases but using the same balance. Purchases are permanent in this browser and apply to every chassis from the next deployment. Commander drills stay stock.
+
+| Branch | 1 core | 3 cores | 6 cores |
+| --- | --- | --- | --- |
+| Protection | +15 hull | +5 armor | 10% less incoming damage |
+| Fire control | +6% base weapon damage | +8 penetration points | 8% faster cycling |
+| Mobility | +5% base speed | 10% shorter dash recharge | 0.25s damage immunity on landing |
+| Field support | +35 pickup range | One extra reroll per operation | Refits restore 18% of maximum hull instead of 13% |
+
+The campaign increases incoming damage by 15% and regular enemy hull by 10% at every research level. Commander hull, field rarity and core awards are unchanged.
+
+Local campaign suite, 18 openings and 54 controlled commander routes completed. [Results and limitations](RESEARCH_BALANCE.md). Check real player outcomes, especially reaching Foundry with ordinary builds. Next is R12e, showing upgrade progress and affordable next purchases in the debrief.
+
 # IRONFALL • Pre-R12d chassis handling
 
 **v0.11.176 · base ccb9567** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=176)

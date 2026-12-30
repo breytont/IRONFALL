@@ -17,6 +17,19 @@ const storage=new Map();
 const vals=[document,window,{getItem:key=>storage.get(key)??null,setItem:(key,value)=>{storage.set(key,value);if(key==='ironfall.v1')profileWrites++}},900,600,1,()=>({matches:false,addEventListener:noop}),{now:()=>0},class{complete=false;naturalWidth=0;naturalHeight=0;addEventListener(){} decode(){return Promise.resolve()}},noop,noop,noop,noop,{}, {search:'?mode=continuous'},math,URLSearchParams,config,x=>{seed=x}];
 const modules=['progression/research','progression/requisitions','campaign/frontier','campaign/coordination','campaign/events','campaign/director','campaign/scorpion','campaign/osprey','campaign/walker','campaign/foundry','campaign/spotter','campaign/castellan','campaign/commanders','campaign/continuous','ui/reward-cards','ui/operations']
  .map(file=>fs.readFileSync(path.join(__dirname,'../src/'+file+'.js'),'utf8'));
+// Optional, seeded R12d comparison. No localStorage outside this test process.
+if(process.argv[2]==='--research'){
+ const seed=Number(process.argv[3]||13);
+ const simulate=require('./research-matrix.cjs');
+ for(const rank of [0,2,3])for(const grade of ['common','mixed','rare']){
+   storage.clear();
+   const combat={protection:rank,fire:rank,mobility:rank,support:rank};
+   storage.set('ironfall.operations.research.v1',JSON.stringify({version:2,chassis:[],cores:0,combat}));
+   const code=[script,...modules,'return ('+simulate.toString()+')('+seed+','+JSON.stringify(grade)+')'].join('\n');
+   console.log(JSON.stringify({seed,rank,grade,results:new Function(...names,code)(...vals)}));
+ }
+ return;
+}
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
 const r=continuous,check=(ok,msg)=>{if(!ok)throw Error(msg)};
@@ -493,6 +506,18 @@ if(frame)return {frame,mode,trial,gun,t:Math.round(elapsed),kills,level:r.level,
  active:Math.round(active/60),stops:Math.round(stops/60),blocks,rams,dashes:p.structureDash||0,damage,kit:p.weapons.map(w=>w.id)};
 return {map:r.title,prior:r.priorTime,contact:contact/samples,gap:worst/5,events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
 // Optional first-sector balance trials, separate from the smoke suite and full pilot.
+if(process.argv[2]==='--opening'){
+ const trial=Number(process.argv[3]||13);
+ for(const rank of [0,2,3]){
+   storage.clear();
+   const combat={protection:rank,fire:rank,mobility:rank,support:rank};
+   storage.set('ironfall.operations.research.v1',JSON.stringify({version:2,chassis:[],cores:0,combat}));
+   config.splice(0,3,'assault',0,trial);
+   const result=new Function(...names,[script,...modules,pilot].join('\n'))(...vals);
+   console.log(JSON.stringify({rank,...result}));
+ }
+ return;
+}
 if(process.argv[2]==='--balance'){
  const trial=Number(process.argv[3]||13);
  for(const mode of [0,1,2,3])for(const id of ['scout','assault','heavy','breacher','marksman']){
@@ -533,6 +558,54 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
    const denied=bank({...store,setItem:()=>{throw Error('quota')}});
    if(denied.purchase('breacher',10)||denied.read()!==10||denied.owned('breacher')||!denied.temporary)throw Error('failed purchase');
  }
+ // The same bank backs chassis and combat spending. Never rewrite unknown data.
+ for(const combat of [{fire:4},{support:-1},{fire:1.1},{bogus:2},null,[]]){
+   const malformed=bank({getItem:()=>JSON.stringify({version:2,chassis:[],cores:40,combat}),setItem:()=>{throw Error('bad write')}});
+   if(malformed.read()||!malformed.temporary||malformed.train('fire',0,40))throw Error('invalid combat profile');
+ }
+ const techStore=new Map([[accountKey,'{"version":2,"cores":40,"chassis":["breacher"]}']]);
+ const techArgs=vals.slice();
+ const techStorage={getItem:k=>techStore.get(k)??null,setItem:(k,v)=>techStore.set(k,v)};
+ techArgs[names.indexOf('localStorage')]=techStorage;
+ const techTest=`
+ const click=id=>$(id).onclick(),check=(ok,msg)=>{if(!ok)throw Error(msg)},near=(x,y)=>Math.abs(x-y)<1e-6;
+ const bank=ResearchBank;
+ check(bank.owned('breacher')&&!bank.train('bogus',0,40)&&!bank.train('fire',1,40)&&!bank.train('fire',0,39),'research validation');
+ click('op-research');click('tech-fire-0');click('tech-cancel');check(bank.read()===40,'cancel research');
+ for(const id of ['protection','fire','mobility','support']){
+   for(let i=0;i<3;i++){
+     const balance=bank.read();click('tech-'+id+'-'+i);
+     const confirm=$('tech-buy').onclick;confirm();confirm();
+     check(bank.read()===balance-[1,3,6][i]&&bank.rank(id)===i+1,'single purchase '+id+i);
+   }
+   check(!bank.train(id,3,bank.read()),'rank cap');
+ }
+ check(bank.read()===0&&bank.owned('breacher'),'full tree cost and unlock');
+ click('tech-back');check(panel.innerHTML.includes('HULL 170'),'preview hull');
+ click('op-start');deployment=null;
+ const r=continuous;
+ check(p.maxhp===170&&p.hp===170&&p.armor===17&&p.speed===210&&near(p.power,1.06),'permanent chassis');
+ check(r.rerolls===3&&p.magnet===190&&near(OperationDash.period(),4.05),'utility');
+ const spec=getWeapon(p.weapons[0]);
+ check(near(spec.dmg,28*1.06)&&near(spec.rate,.52/1.08)&&near(spec.pen,.32),'weapon tech');
+ const enemy=spawn('light');check(near(enemy.hp,85*1.10),'campaign pressure');
+ p.inv=0;playerDamage(20,1,'blast');check(near(170-p.hp,20*1.15*.9),'mitigation');
+ p.inv=0;dash();for(let i=0;i<15;i++)movePlayer(1/60);
+ check(near(p.inv,.25),'landing screen');
+ p.hp=50;r.cards=[{type:'field',id:'damage',units:2,grade:'Common',w:p.weapons[0],name:'test',color:'#fff'}];
+ setState('requisition');r.choose(r.cards[0]);check(near(p.hp,50+170*.18),'refit repair');
+ r.rerolls=0;r.progress=3;setState('end');r.advance('industrial');
+ check(p.maxhp===170&&p.armor===17&&!continuous.rerolls&&continuous.combat===r.combat,'no double application');
+ bank.bank(continuous,'objective');check(bank.read()===1&&bank.rank('support')===3,'award preserves tree');
+ `;
+ new Function(...names,[script,...modules,techTest].join('\n'))(...techArgs);
+ const loaded=bank(techStorage);
+ if(loaded.read()!==1||loaded.rank('fire')!==3||!loaded.owned('breacher'))throw Error('research reload');
+ techArgs[names.indexOf('location')]={search:'?mode=continuous&preview=commanders'};
+ new Function(...names,[script,...modules,`
+ $('drill-forest').onclick();
+ if(continuous.combat||p.magnet!==155||continuous.rerolls!==2)throw Error('research in drill');
+ `].join('\n'))(...techArgs);
  const hangarTest=`
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  const click=id=>$(id).onclick();
@@ -615,7 +688,7 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
        check(!p.dash&&(p.guard>0)===(m.id==='heavy'),'guard '+m.id);
        if(m.id==='heavy'){
          p.inv=0;const hp=p.hp;playerDamage(20,1,'blast');
-         check(approx(hp-p.hp,12),'guard mitigation');
+         check(approx(hp-p.hp,12*1.15),'guard mitigation');
        }
        const partial=p.dashcd;
        joy.x=1;dash();joy.x=0;
@@ -723,9 +796,9 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
  dash();drive();
  check(start.hp<hp&&late.hp===behind,'fresh dash only strikes forward');
  p.inv=0;const before=p.hp;playerDamage(20,1,'blast');
- check(near(before-p.hp,14),'refresh without stacking');
+ check(near(before-p.hp,14*1.15),'refresh without stacking');
  elapsed=r.closeUntil;p.inv=0;playerDamage(20,1,'blast');
- check(near(before-p.hp,34),'protection expires');
+ check(near(before-p.hp,34*1.15),'protection expires');
  enemies=[];
  const kill=(x,meta)=>{const e=spawn('inf',{x:p.x+x,y:p.y},null,0,false,true);combatHit86(e,1000,1,p,meta)};
  kill(181,{weapon:'rocket'});kill(90,null);
