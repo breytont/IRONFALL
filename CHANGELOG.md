@@ -1,3 +1,9 @@
+## v0.11.172 • Bastion
+
+Bastion deploys after one second stationary. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
+
+Armored Thrust powers both systems during its one-second landing guard. Hold position to stay deployed and engage Siege Anchors if installed. Moving after guard releases both systems. Changing position never resets the interceptor timer. Inertial Loader and extra dash charges help establish new firing lanes.
+
 ## v0.11.171 • Vanguard combined arms
 
 Vanguard uses Line Drive to reposition and bring several weapons to bear. Assault Window starts on landing and gives 25% more weapon range and double torso turn speed for two seconds. Dash again to refresh it. Gold arcs show the time remaining.

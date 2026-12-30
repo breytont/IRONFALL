@@ -2,9 +2,13 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.171** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=171) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.171) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.171)
+**v0.11.172** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=172) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.172) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.172)
 
 Continuous Operations is the only campaign. The main URL opens the deployment hangar, and old Operations links lead to the same game. Settings includes sound, camera shake, graphics and developer tools. The first gun uses the same arm position and hull layering as combat. Previous chassis unlocks remain valid.
+
+Bastion deploys after one second stationary. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
+
+Armored Thrust powers both systems during its one-second landing guard. Hold position to stay deployed and engage Siege Anchors if installed. Moving after guard releases both systems. Changing position never resets the interceptor timer. Inertial Loader and extra dash charges help establish new firing lanes.
 
 Vanguard uses Line Drive to reposition and bring several weapons to bear. Assault Window starts on landing and gives 25% more weapon range and double torso turn speed for two seconds. Dash again to refresh it. Gold arcs show the time remaining.
 

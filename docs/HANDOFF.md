@@ -1,3 +1,13 @@
+# IRONFALL • Bastion playtest
+
+**v0.11.172 · base 532138e** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=172)
+
+Bastion deploys after one second stationary. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
+
+Armored Thrust powers both systems during its one-second landing guard. Hold position to stay deployed and engage Siege Anchors if installed. Moving after guard releases both systems. Changing position never resets the interceptor timer. Inertial Loader and extra dash charges help establish new firing lanes.
+
+Run `node tests/continuous-operations.cjs`. Local smoke and six-weapon cooldown checks passed. Compare laser and rockets with the machine gun and heavy railgun. Check mobile cue visibility and whether holding ground trivializes tank groups. Next candidate is Kodiak.
+
 # IRONFALL • Vanguard playtest
 
 **v0.11.171 · base 5d783ae** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=171)

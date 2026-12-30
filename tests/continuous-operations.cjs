@@ -589,6 +589,49 @@ if(!process.argv.includes('--pilot')){
    hangarStore.set(k,v);
  }};
  new Function(...names,[script,...modules,hangarTest].join('\n'))(...hangarArgs);
+ const bastionTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)},near=(a,b)=>Math.abs(a-b)<1e-6;
+ $('op-mech-heavy').onclick();
+ check(panel.innerHTML.includes('Siege Feed')&&panel.innerHTML.includes('Active Protection'),'Bastion briefing');
+ $('op-start').onclick();deployment=null;elapsed=10;
+ const r=continuous;enemies=[];p.inv=0;auto=true;
+ const tick=()=>{elapsed+=1/60;OperationDash.tick(1/60);r.tick(1/60)};
+ for(let i=0;i<59;i++)tick();
+ check(!Bastion.online(r),'settling');
+ tick();check(Bastion.online(r)&&!r.braced,'independent of anchors');
+ const orig=p.weapons;
+ for(const id of Object.keys(WEAPONS)){
+   const w={id,lv:1,cd:1,components:{}};
+   p.weapons=[w];updatePlayerWeapons(.1,false);
+   check(near(w.cd,.88),'siege feed '+id);
+ }
+ p.weapons=orig;
+ const shell=()=>launchTankShell110({x:p.x-p.r-12,y:p.y},0,20);
+ const hp=p.hp;
+ shell();updateBullets(.05);
+ check(p.hp===hp&&near(Bastion.remaining(r),5)&&!bullets.length,'tank intercept');
+ r.hud();check($('enemytext').textContent.includes('INTERCEPT'),'intercept cue');
+ shell();updateBullets(.05);
+ check(p.hp<hp,'follow-up lands');
+ p.x+=2;check(!Bastion.online(r),'movement releases before firing');
+ p.systems={reserve:1,brace:15,loader:40};p.charges=2;dash();
+ check(!Bastion.online(r),'in transit');
+ for(let i=0;i<12;i++)tick();
+ check(Bastion.online(r)&&Bastion.remaining(r)>4,'landing without reset');
+ for(let i=0;i<61;i++){tick();check(Bastion.online(r),'guard handoff')}
+ check(r.braced&&!p.guard,'anchored');
+ elapsed=r.apsReady;p.inv=0;
+ const before=p.hp;
+ const splash=shell();splash.life=.001;updateBullets(.01);
+ check(p.hp<before&&!Bastion.remaining(r),'nearby detonation bypass');
+ p.inv=0;const round=shell();round.enemyBlast=0;updateBullets(.05);
+ check(!Bastion.remaining(r),'small arms bypass');
+ p.inv=0;const rocket=shell();rocket.tankShell=false;rocket.kind='rocketInf';
+ updateBullets(.05);check(Bastion.remaining(r)===5,'rocket intercept');
+ r.progress=3;setState('end');r.advance('industrial');
+ check(!Bastion.online(continuous)&&!Bastion.remaining(continuous),'new map resets');
+ `;
+ new Function(...names,[script,...modules,bastionTest].join('\n'))(...hangarArgs);
  const reconTest=`
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  check(wideTrial&&W===3600&&!panel.innerHTML.includes('>Classic<'),'sole campaign');

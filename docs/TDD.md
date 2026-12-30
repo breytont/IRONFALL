@@ -1,3 +1,9 @@
+## v0.11.172 • Bastion
+
+Reuse the stationary timer for Bastion even without anchors. Keep damage reduction gated on installed anchors. Check actual displacement before weapon updates and projectile collision. Landing seeds the last position so the guard can hand off to stationary fire. Scale cooldown consumption only, leaving individual rocket gaps and weapon previews unchanged.
+
+Resolve active protection after nearest collision selection, before hostile detonation. Only hostile enemyBlast contacts directly hitting the player qualify. Ignore invulnerability and dash frames. Spend the interceptor once using a simulation-time deadline on the run. Cover impacts, expiry blasts and scripted area damage bypass this hook.
+
 ## v0.11.171 • Vanguard
 
 OperationDash.tick stamps the run timer on landing. Vanguard.spec derives transient reach for target acquisition and firing. Torso traverse reads the same deadline. Vanguard shots share a single field impact object per trigger across burst, splash and piercing hits. The first live contact consumes eligibility. A successful advance sets a per-source deadline and clamps receiving cooldowns to zero. Neither run timers nor mount deadlines transfer between maps.
