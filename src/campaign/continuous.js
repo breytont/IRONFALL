@@ -1,3 +1,35 @@
+// Only dash endpoints scan the enemy list. Track a tag on the actual unit
+// so subsequent spawns, friendly fire and terrain hits never inherit it.
+const Wraith=(()=>{
+  const radius=300;
+  function sweep(run){
+    run.slipUntil=elapsed+1.5;
+    for(const e of enemies){
+      if(e.hp<=0||e.ingress||e.flee)continue;
+      const dx=e.x-p.x,dy=e.y-p.y;
+      if(dx*dx+dy*dy<=radius*radius)e.reconUntil=elapsed+3;
+    }
+    if(!RewardCards.reduced()&&fx.length<220)
+      fx.push({type:'ring',x:p.x,y:p.y,r:(radius-5)/.85,color:'#7df3bf',life:.32,max:.32});
+  }
+  function move(run,dt){
+    const distance=Math.hypot(p.x-(run.trackX??p.x),p.y-(run.trackY??p.y));
+    run.trackX=p.x;run.trackY=p.y;
+    run.travel=distance>p.speed*dt*.35?(run.travel||0)+dt:0;
+    if(run.travel>=.6)run.slipUntil=elapsed+1.5;
+  }
+  function mark(c,e){
+    const r=e.r+5,d=Math.min(8,r*.4);
+    c.save();c.translate(e.x,e.y);
+    c.globalAlpha=Math.min(.95,(e.reconUntil-elapsed)*3);
+    c.strokeStyle='#7df3bf';c.lineWidth=2;c.beginPath();
+    c.moveTo(-r,-r+d);c.lineTo(-r,-r);c.lineTo(-r+d,-r);
+    c.moveTo(r,r-d);c.lineTo(r,r);c.lineTo(r-d,r);
+    c.stroke();c.restore();
+  }
+  return {sweep,move,mark};
+})();
+
 // Simulation seconds. One capacitor recharges at a time.
 const OperationDash=(()=>{
   const profiles={
@@ -26,6 +58,7 @@ const OperationDash=(()=>{
     p.dx=Math.cos(a);p.dy=Math.sin(a);p.dash=profile.duration;
     p.charges--;
     if(!p.dashcd)p.dashcd=period();
+    if(p.m.id==='scout')Wraith.sweep(continuous);
     continuous.braced=false;continuous.stationary=0;
     if(p.systems?.loader)for(const w of p.weapons)w.cd=Math.max(0,w.cd*(1-p.systems.loader/100));
     burst(p.x,p.y,'#99cbbb',8);
@@ -44,6 +77,7 @@ const OperationDash=(()=>{
     p.guard=Math.max(0,(p.guard||0)-dt);
     if(p.dash>0&&p.dash<=dt+1e-8){
       p.dash=0;
+      if(p.m.id==='scout')Wraith.sweep(continuous);
       if(p.m.id==='heavy')p.guard=1;
     }else if(p.dash>0)p.dash-=dt;
   }
@@ -132,6 +166,7 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',sta
     }
   }
   function tick(dt){
+    if(run.chassisId==='scout')Wraith.move(run,dt);
     if(p.systems?.brace){
       const still=!p.dash&&p.x===run.lastX&&p.y===run.lastY;
       run.lastX=p.x;run.lastY=p.y;

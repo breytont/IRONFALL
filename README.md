@@ -2,9 +2,13 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.169** · [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=169) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=169) · [Classic twelve-wave game](https://breytont.github.io/IRONFALL/) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.169) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.169)
+**v0.11.170** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=170) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.170) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.170)
 
-Choose any of the six stock weapons on any unlocked Operations chassis at no cost. Each mech defaults to its signature weapon and remembers its selection until page reload. One level-one weapon occupies the first mount. Conversions remain run rewards. Classic and commander drills keep their original loadouts.
+Continuous Operations is the only campaign. The main URL opens the deployment hangar, and old Operations links lead to the same game. Settings includes sound, camera shake, graphics and developer tools. The first gun uses the same arm position and hull layering as combat. Previous chassis unlocks remain valid.
+
+Wraith retains 100 hull, zero armor and steerable Vector Jets. Recon Sweep tags active enemies within 300 units at both ends of a dash. Green brackets identify targets taking 20% more weapon damage for three seconds. Another scan refreshes the duration. Slipstream increases pickup range by 60% while moving after a 0.6s buildup or immediately on dash, lingering for 1.5s after stopping.
+
+Choose any of the six stock weapons on any unlocked Operations chassis at no cost. Each mech defaults to its signature weapon and remembers its selection until page reload. One level-one weapon occupies the first mount. Conversions remain run rewards. Commander drills keep their fixed loadout.
 
 Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5.5s). Bastion makes a short burst followed by one second of 40% damage reduction (6s).
 
@@ -12,7 +16,7 @@ At levels 5, 9, 13 and every fourth level thereafter, the initial draft offers e
 
 Continuous Operations banks 1 core for the objective, 2 for the commander, 1 for extraction and another 3 for completing the campaign. A full clear pays 15. Death keeps earned cores. Kills, time and drills pay none.
 
-Open Continuous Operations from the main command deck. Wraith, Vanguard and Bastion are available immediately. Kodiak costs 4 Operations cores and Longbow costs 6. An existing Classic unlock grants access to that chassis. Classic balances and combat perks stay separate. Select a locked mech to review the price, then confirm the permanent unlock in this browser.
+Wraith, Vanguard and Bastion are available immediately. Kodiak costs 4 Operations cores and Longbow costs 6. An existing Classic unlock grants access to that chassis. Classic balances and combat perks stay separate. Select a locked mech to review the price, then confirm the permanent unlock in this browser.
 
 At levels 4, 8, 12 and every fourth level thereafter, the first draw offers one uninstalled chassis system while any remain. You can combine all three on any chassis. Inertial Loader cuts remaining weapon cooldowns when dashing. Salvage Dynamo restores dash cooldown as scrap comes in. Siege Anchors trade mobility for damage reduction after a second at rest. Installed systems last through extraction and reset on a new run.
 

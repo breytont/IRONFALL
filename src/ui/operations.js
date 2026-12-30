@@ -1,5 +1,5 @@
-// Opt in explicitly. The command deck, sandbox and inspection URLs keep their own boot paths.
-if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams101.get('inspect')){
+// The public root and existing Operations links share the same hangar.
+if(wideTrial){
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   function screenOps(kicker,title,body,footer){
     $('op-salute').innerHTML='';
@@ -19,7 +19,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     screenOps('PROVING GROUND   /   V'+BUILD_VERSION,'Commander drills',
       '<p>Solo engagement • Vanguard with autocannon, machine gun and guided missiles. Equipment scales by operation. No saves or rewards.</p>'+
       maps.map(map=>'<div class="op-actions"><button id="drill-'+map+'">'+Commanders.roster[map].name+' ›</button><span>'+operationNames[map]+'</span></div>').join(''),
-      '<a href="?mode=continuous">Continuous Operations</a>');
+      '<a href="./">Continuous Operations</a>');
     for(const map of maps)$('drill-'+map).onclick=()=>{if(state==='briefing')launchDrill(map)};
   }
   function ledger(r){
@@ -54,6 +54,25 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       '<div class="op-figures">DMG '+damage+(spec.burst?' × '+spec.burst:'')+'　RANGE '+spec.range+'　CYCLE '+spec.rate+'s</div>'+
       roles[id][1]+'</div>';
   }
+  function settings(){
+    ++briefing;
+    screenOps('IRONFALL   /   COMMAND DECK','Settings',
+      '<div class="op-tools"><button id="audio09">Sound '+(muted09?'off':'on')+'</button>'+
+      '<label>Camera shake <select id="shakeSetting"><option value="1">Full</option><option value="0.4">Reduced</option><option value="0">Off</option></select></label></div>'+
+      '<div id="op-options"></div><p>Move with WASD, arrow keys or the touch stick. Space or Dash fires the thrusters. M toggles aim. Esc pauses.</p>'+
+      '<div class="op-tools"><a href="?inspect=assets">Asset Lab</a><a href="sound-lab.html">Sound Lab</a><a href="sandbox.html">Combat sandbox</a><a href="proving-ground.html?rev='+encodeURIComponent(BUILD_VERSION)+'">Enemy Proving Ground</a></div>',
+      '<button id="op-back" class="primary">Back to hangar</button>');
+    $('audio09').onclick=toggle09;
+    $('shakeSetting').value=String(shakeFactor);
+    $('shakeSetting').onchange=e=>shakeFactor=+e.target.value;
+    perfControls();
+    $('op-options').append(V10.volumeControls(),$('performanceControls'));
+    $('op-back').onclick=()=>ready();
+  }
+  function passives(){
+    return '<div class="op-recon"><span><b>Recon Sweep</b> Dash start and landing tag enemies within 300 units. Green brackets mean +20% weapon damage for 3s.</span>'+
+      '<span><b>Slipstream</b> Move for 0.6s or dash for +60% pickup range. Lasts 1.5s after stopping.</span></div>';
+  }
   function ready(confirming=false,message=''){
     setState('briefing');
     const page=++briefing,balance=ResearchBank.read();
@@ -69,17 +88,19 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     screenOps('IRONFALL   /   CONTINUOUS OPERATIONS   •   V'+BUILD_VERSION,'Deployment hangar',
       '<div class="op-roster">'+roster.map(m=>
         '<button id="op-mech-'+m.id+'" aria-pressed="'+(m.id===focus)+'"><b>'+m.name+'</b><small>'+
-        (ResearchBank.classic(m.id)?'Classic unlock':ResearchBank.owned(m.id)?(m.id===focus?'Selected':'Available'):ResearchBank.costs[m.id]+' cores')+'</small></button>').join('')+'</div>'+
+        (ResearchBank.classic(m.id)?'Owned':ResearchBank.owned(m.id)?(m.id===focus?'Selected':'Available'):ResearchBank.costs[m.id]+' cores')+'</small></button>').join('')+'</div>'+
       '<section class="op-spec"><canvas id="op-model" width="250" height="90" aria-label="'+mech.name+'"></canvas>'+
       '<div><b>'+mech.role+' • '+WEAPONS[starter].name+'</b>'+
       '<div class="op-figures">HULL '+mech.hp+'　ARM '+mech.armor+'　SPD '+mech.speed+'　DMG '+Math.round(mech.damage*100)+'%</div>'+
       '<span><b>'+drive.name+' • '+drive.cooldown+'s</b> '+drive.hint+'</span></div></section>'+
+      (focus==='scout'?passives():'')+
       (owned?armory(mech,starter):'')+
       (message||shop?'<div class="op-shop" role="status">'+message+shop+'</div>':'')+
       ledger()+
       '<small>Choose a drop zone • Hold the uplink from 1:50. Destroy the commander from 9:00 and extract south. Carry your build through three sectors.</small>',
-      '<a href="./">Classic</a><a href="?mode=continuous&preview=commanders">Commander drills</a>'+
+      '<button id="op-settings">Settings</button><a href="?preview=commanders">Commander drills</a>'+
       (owned?'<button id="op-desert">Saffron Wastes ›</button><button id="op-start" class="primary">Verdant Frontier ›</button>':'<button id="op-free">Select Vanguard</button>'));
+    $('op-settings').onclick=settings;
     const canvas=$('op-model');
     mechIcon(canvas,{...mech,starter});
     if(document.readyState!=='complete')window.addEventListener('load',()=>{
@@ -170,7 +191,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function hud(r){
     const cost=Requisitions.cost(r.level);
-    $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'');
+    $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'')+(r.slipUntil>elapsed?' • SLIPSTREAM':'');
     $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles';
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
@@ -257,10 +278,10 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     setState('pause');
     const model=r.commander?.castellan?Castellan:r.commander?.spotter?Spotter:r.commander?.foundry?Foundry:r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
-      chart(r)+ledger(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      chart(r)+(r.chassisId==='scout'?passives():'')+ledger(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
       OperationDash.profiles[p.m.id].name+' • '+OperationDash.capacity()+' max • '+Number(OperationDash.period().toFixed(2))+'s recharge<br>'+
       (systems()?systems()+'<br>':'')+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>',
-      '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
+      '<button id="op-end">End operation</button><button class="primary" id="op-resume">Resume</button>');
     if(model&&r.commander.hp>0){
       const e=r.commander;
       if(e.castellan)Castellan.draw($('sc-hull').getContext('2d'),{...e,x:150,y:122,r:80,body:0,a:0,castellan:{...e.castellan,gap:null}});
@@ -297,7 +318,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       '<p>'+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>'+
       (next?'<p>Current hull and upgrades carry over. Defeat the sector commander from 9:00.</p>'+next.map(id=>'<p><b>'+operationNames[id]+'</b> • '+briefs[id]+' • '+Commanders.roster[id].name+'</p>').join(''):
       r.history.concat(r.record()).map(item=>'<p><b>'+item.title+'</b> • '+clock(item.time)+' • '+item.kills+' kills • +'+item.cores+' cores'+(item.down?' • '+item.boss+' destroyed':'')+'</p>').join('')+'<p>Peak hostiles this map • '+r.director.stats.peak+' / Battlefield events • '+r.events.log.filter(event=>event.sent).length+'</p>'),
-      '<a href="./">Classic</a><button id="op-again">Hangar</button>'+
+      '<button id="op-again">Hangar</button>'+
       (next?'<button id="op-alt">'+operationNames[next[1]]+' ›</button><button id="op-next" class="primary">'+operationNames[next[0]]+' ›</button>':''));
     if(next){
       $('op-next').onclick=()=>r.advance(next[0]);
@@ -319,7 +340,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       first=false;return rolls[tier];
     });
     present(batch,'EQUIPMENT PREVIEW   /   NO INSTALLATION','Standard equipment',
-      '<a href="?mode=continuous">Play operations</a><button id="op-repeat">Replay</button>'+
+      '<a href="./">Play operations</a><button id="op-repeat">Replay</button>'+
       '<button class="primary" id="op-cycle">Next grade</button>',false);
     batch.forEach((card,i)=>$('op-'+i).onclick=()=>preview(tier));
     $('op-repeat').onclick=()=>preview(tier);

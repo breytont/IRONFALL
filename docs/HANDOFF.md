@@ -1,3 +1,13 @@
+# IRONFALL • Wraith playtest
+
+**v0.11.170 · base 157de84** · [Deployment hangar](https://breytont.github.io/IRONFALL/)
+
+Continuous Operations is the only campaign. The main URL opens the deployment hangar, and old Operations links lead to the same game. Settings includes sound, camera shake, graphics and developer tools. The first gun uses the same arm position and hull layering as combat. Previous chassis unlocks remain valid.
+
+Wraith retains 100 hull, zero armor and steerable Vector Jets. Recon Sweep tags active enemies within 300 units at both ends of a dash. Green brackets identify targets taking 20% more weapon damage for three seconds. Another scan refreshes the duration. Slipstream increases pickup range by 60% while moving after a 0.6s buildup or immediately on dash, lingering for 1.5s after stopping.
+
+Use `node tests/continuous-operations.cjs` and `python tests/menu-layout.py`. Review Wraith mobility on phones, mark visibility and follow-up volleys. Next chassis candidate is Vanguard. The legacy profile remains read-only for unlock access. Historic wave code shared by sandbox and simulation tests is not a campaign entry point.
+
 # IRONFALL • R12c playtest
 
 **v0.11.169 · base c4e7589** · [Operations hangar](https://breytont.github.io/IRONFALL/?mode=continuous&rev=169)

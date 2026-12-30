@@ -2,7 +2,7 @@
 // Time skips and a lethal test hit exercise gates independently of pilot skill.
 const fs=require('node:fs'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-const script=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1].replace('menu();requestAnimationFrame(loop);','');
+const script=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1].replace(/requestAnimationFrame\(loop\);\s*$/, '');
 const noop=()=>{};
 const ctx=new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),getImageData:()=>({data:new Uint8ClampedArray(4)}),measureText:()=>({width:50}),createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),createPattern:()=>({})},{get:(t,k)=>k in t?t[k]:noop});
 function el(){const e={style:{setProperty:noop},dataset:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},addEventListener:noop,append:noop,appendChild:noop,remove:noop,setAttribute:noop,querySelector:()=>el(),querySelectorAll:()=>[],getContext:()=>ctx,insertAdjacentHTML:noop,innerHTML:'',textContent:'',width:100,height:100};e.parentElement=e;e.parentNode=e;return e}
@@ -589,6 +589,53 @@ if(!process.argv.includes('--pilot')){
    hangarStore.set(k,v);
  }};
  new Function(...names,[script,...modules,hangarTest].join('\n'))(...hangarArgs);
+ const reconTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ check(wideTrial&&W===3600&&!panel.innerHTML.includes('>Classic<'),'sole campaign');
+ const restoreRender=mechRender,restoreMount=drawMount,restoreAt=playerMountAt;
+ for(const m of MECHS){
+   let order=[],slot;
+   playerMountAt=(u,i,n)=>{slot=[u.m.id,i,n];return restoreAt(u,i,n)};
+   mechRender=(c,col,body,a,size,walk,armed,id,hostile,opt)=>{
+     check(!armed&&m.id===id,'top gun disabled');
+     opt.beforeBody(c);order.push('hull');
+   };
+   drawMount=(c,id)=>order.push(id);
+   mechIcon($('op-model'),m);
+   check(slot.join(',')===m.id+',0,1'&&order.join(',')===m.starter+',hull','arm layer '+m.id);
+ }
+ mechRender=restoreRender;drawMount=restoreMount;playerMountAt=restoreAt;
+ $('op-mech-scout').onclick();
+ check(panel.innerHTML.includes('Recon Sweep')&&panel.innerHTML.includes('Slipstream'),'passive briefing');
+ $('op-start').onclick();deployment=null;
+ const r=continuous;
+ p.x=1500;p.y=1200;p.body=0;elapsed=10;
+ const unit=x=>({id:'inf',x:p.x+x,y:p.y,hp:100,maxhp:100,armor:0,r:9});
+ const start=unit(-280),both=unit(90),end=unit(400),far=unit(550),hidden=unit(0);
+ hidden.ingress=true;enemies=[start,both,end,far,hidden];
+ joy.x=1;dash();
+ check(start.reconUntil===13&&both.reconUntil===13&&!end.reconUntil&&!hidden.reconUntil,'launch scan');
+ p.x+=180;elapsed+=.2;OperationDash.tick(.2);
+ check(end.reconUntil===13.2&&both.reconUntil===13.2&&start.reconUntil===13&&!far.reconUntil,'landing scan');
+ const hit=meta=>combatHit86(both,10,1,p,meta);
+ hit({weapon:'machine'});check(both.hp===88,'single damage multiplier');
+ hit(null);check(both.hp===78,'non weapon damage');
+ const sample=()=>{drops=[{x:p.x+220,y:p.y,value:1}];updateDrops(1/60);return drops[0].x<p.x+220};
+ check(sample()&&p.magnet===155,'temporary extended pickup');
+ elapsed+=3.1;hit({weapon:'machine'});check(both.hp===68&&!sample(),'expiry');
+ for(let n=0;n<40;n++){elapsed+=1/60;p.x+=4;Wraith.move(r,1/60)}
+ check(sample(),'running pickup');
+ for(let n=0;n<95;n++){elapsed+=1/60;Wraith.move(r,1/60)}
+ check(!sample(),'stopped pickup');
+ r.progress=3;setState('end');r.advance('industrial');
+ check(!continuous.slipUntil&&!continuous.travel,'no stale passives');
+ finish(false);$('op-again').onclick();$('op-mech-assault').onclick();$('op-start').onclick();
+ deployment=null;enemies=[unit(0)];dash();
+ check(!continuous.slipUntil&&!enemies[0].reconUntil,'Wraith only');
+ `;
+ const rootArgs=vals.slice();
+ rootArgs[names.indexOf('location')]={search:''};
+ new Function(...names,[script,...modules,reconTest].join('\n'))(...rootArgs);
  const kitTest=`
  $('op-start').onclick();
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
