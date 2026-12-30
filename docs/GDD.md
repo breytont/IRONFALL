@@ -1,3 +1,9 @@
+## Kodiak • close assault
+
+Kodiak's Breach Charge deals 90 to 180 raw damage with 60% armor penetration as it accelerates. Impact Ram strikes each ground vehicle, mech or turret once per charge. Aircraft and commanders are excluded. Orange chevrons show acceleration.
+
+Close Assault reduces incoming damage by 30% for two seconds after a ram, infantry crush or weapon kill within 180 units. Further triggers refresh the orange ring without stacking. Pair rockets and a machine gun with Salvage Dynamo to fight through crowds. Pair a railgun and autocannon with Inertial Loader and a reserve charge to finish armor and disengage.
+
 ## Bastion • mobile strongpoint
 
 Bastion deploys after one second stationary. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.

@@ -589,6 +589,45 @@ if(!process.argv.includes('--pilot')){
    hangarStore.set(k,v);
  }};
  new Function(...names,[script,...modules,hangarTest].join('\n'))(...hangarArgs);
+ const kodiakTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)},near=(x,y)=>Math.abs(x-y)<1e-6;
+ $('op-mech-breacher').onclick();
+ check(panel.innerHTML.includes('Impact Ram')&&panel.innerHTML.includes('Close Assault'),'Kodiak briefing');
+ $('op-start').onclick();deployment=null;elapsed=10;props=[];enemies=[];
+ const r=continuous;joy.x=1;joy.y=0;p.x=W/2;p.y=H/2;
+ const unit=(id,x)=>({id,x:p.x+x,y:p.y,hp:1000,maxhp:1000,r:20,body:Math.PI});
+ const start=unit('tank',p.r+20),late=unit('tank',p.r+20+170),rear=unit('light',-10);
+ const excluded=['boss','vtol','inf'].map(id=>unit(id,80)),inbound=unit('mech',80);inbound.ingress=true;
+ const rest=['light','apc','turret','mech'].map(id=>unit(id,105));
+ enemies=[start,late,rear,...excluded,inbound,...rest];
+ const drive=()=>{for(let i=0;i<21;i++){elapsed+=1/60;movePlayer(1/60)}};
+ p.systems={reserve:1,loader:40};p.charges=2;p.weapons[0].cd=1;dash();drive();
+ check(!p.dash&&near(p.weapons[0].cd,.6),'breach loader');
+ check(near(start.hp,1000-enemyDamage80(90,38,.6)),'single early impact');
+ check(late.hp<start.hp-50&&late.hp>=1000-enemyDamage80(180,38,.6),'late impact');
+ check(rest.every(e=>e.hp<1000)&&[rear,inbound,...excluded].every(e=>e.hp===1000),'ground only');
+ r.hud();check($('enemytext').textContent.includes('RAM'),'ram cue');
+ joy.x=-1;const hp=start.hp,behind=late.hp;dash();drive();
+ check(start.hp<hp&&late.hp===behind,'fresh dash only strikes forward');
+ p.inv=0;const before=p.hp;playerDamage(20,1,'blast');
+ check(near(before-p.hp,14),'refresh without stacking');
+ elapsed=r.closeUntil;p.inv=0;playerDamage(20,1,'blast');
+ check(near(before-p.hp,34),'protection expires');
+ enemies=[];
+ const kill=(x,meta)=>{const e=spawn('inf',{x:p.x+x,y:p.y},null,0,false,true);combatHit86(e,1000,1,p,meta)};
+ kill(181,{weapon:'rocket'});kill(90,null);
+ check(r.closeUntil===elapsed,'distance and non-weapon exclusions');
+ for(const weapon of Object.keys(WEAPONS)){
+   elapsed+=.2;kill(180,{weapon});check(r.closeUntil===elapsed+2,'close kill '+weapon);
+ }
+ elapsed+=3;joy.x=0;enemies=[];p.weapons[0].cd=5;
+ const foot=spawn('inf',{x:p.x+3,y:p.y},null,0,false,true);
+ update(1/60);
+ check(foot.hp<=0&&r.closeUntil>elapsed,'infantry crush');
+ r.progress=3;setState('end');r.advance('industrial');
+ check(!continuous.closeUntil&&!continuous.ramUntil,'new map resets');
+ `;
+ new Function(...names,[script,...modules,kodiakTest].join('\n'))(...hangarArgs);
  const bastionTest=`
  const check=(ok,msg)=>{if(!ok)throw Error(msg)},near=(a,b)=>Math.abs(a-b)<1e-6;
  $('op-mech-heavy').onclick();

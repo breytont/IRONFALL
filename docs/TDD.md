@@ -1,3 +1,9 @@
+## v0.11.173 • Kodiak
+
+OperationDash.tick sweeps the resolved movement segment against eligible ground targets before expiring the dash. Interpolate the first circle contact to scale damage by dash progress. The existing structureDash serial limits repeat hits per enemy. Route ram damage through hitEnemy with the approach position for armor facing and normal salvage.
+
+Close Assault stores one simulation deadline per map. Refresh through direct ram contact, both existing infantry crush paths or a lethal weapon impact with the target center within 180 units at impact. Multiply incoming damage by 0.7 before armor while active.
+
 ## v0.11.172 • Bastion
 
 Reuse the stationary timer for Bastion even without anchors. Keep damage reduction gated on installed anchors. Check actual displacement before weapon updates and projectile collision. Landing seeds the last position so the guard can hand off to stationary fire. Scale cooldown consumption only, leaving individual rocket gaps and weapon previews unchanged.
