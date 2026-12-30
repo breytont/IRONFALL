@@ -1,3 +1,7 @@
+## v0.11.171 • Vanguard
+
+OperationDash.tick stamps the run timer on landing. Vanguard.spec derives transient reach for target acquisition and firing. Torso traverse reads the same deadline. Vanguard shots share a single field impact object per trigger across burst, splash and piercing hits. The first live contact consumes eligibility. A successful advance sets a per-source deadline and clamps receiving cooldowns to zero. Neither run timers nor mount deadlines transfer between maps.
+
 ## v0.11.170 • Campaign entry and reconnaissance
 
 Root and mode=continuous use the expanded map. Developer inspection and sandbox routes retain their separate setup. The public hangar loads after campaign modules. Settings reuses V10 volume and graphics controls. mechIcon uses the live player radius, playerMountAt slot zero and the beforeBody renderer callback. Only mounted weapons use the per-target recon multiplier before armor and component resolution.

@@ -2,9 +2,15 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.170** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=170) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.170) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.170)
+**v0.11.171** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=171) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.171) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.171)
 
 Continuous Operations is the only campaign. The main URL opens the deployment hangar, and old Operations links lead to the same game. Settings includes sound, camera shake, graphics and developer tools. The first gun uses the same arm position and hull layering as combat. Previous chassis unlocks remain valid.
+
+Vanguard uses Line Drive to reposition and bring several weapons to bear. Assault Window starts on landing and gives 25% more weapon range and double torso turn speed for two seconds. Dash again to refresh it. Gold arcs show the time remaining.
+
+Fire Relay unlocks its value with a second weapon. A hit advances every other reloading mount by 20% of its own full firing cycle. Each source can trigger once every 1.5 seconds, at most once per volley. Gold bars flash on receiving mounts. A machine gun clearing infantry can cycle a railgun firing at armor. Coordinated Fire still rewards concentrating hits on one target.
+
+Inertial Loader advances cooldowns at launch. Siege Anchors can engage during the second half of the window if you stop on landing. Extra charges and cooling support more frequent changes of position.
 
 Wraith retains 100 hull, zero armor and steerable Vector Jets. Recon Sweep tags active enemies within 300 units at both ends of a dash. Green brackets identify targets taking 20% more weapon damage for three seconds. Another scan refreshes the duration. Slipstream increases pickup range by 60% while moving after a 0.6s buildup or immediately on dash, lingering for 1.5s after stopping.
 
