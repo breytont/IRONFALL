@@ -254,3 +254,29 @@
 .op-tech-confirm{margin:16px auto;padding:16px;background:#142522;border:1px solid #60857f}
 @media(max-width:760px){.op-tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.op-tech{grid-template-columns:1fr}.op-tech section{grid-template-rows:auto}}
+
+/* R12e debrief. Keep the route decisions above the optional ledger. */
+.op-report{text-align:left;font:14px/1.4 system-ui;color:#d8e1dc;overflow-wrap:anywhere}
+.report-summary,.report-note,.report-sector{padding:8px 0;color:#c6d3d0}
+.report-summary{font:700 13px/1.6 monospace;border-block:1px solid #435255;color:#e8eee9}
+#panel .op-report h3,.report-totals,.report-sector{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap}
+#panel .op-report h3{margin:14px 0 6px;font:700 15px/1.4 system-ui}
+.op-report small{color:#abbfbe;font:12px/1.4 system-ui}
+.report-earn{padding:10px 14px;background:#0c1c1d;border:1px solid #3d5c5d;border-left:3px solid #6adac2}
+.report-totals{color:#99edd9;font:700 16px/1.5 monospace}
+.report-totals strong{font-size:19px;color:#ffdb96}
+.report-paid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0;padding-top:8px;border-top:1px solid #344949;color:#9cafb2;font-size:13px}
+.report-paid .credited{color:#e4f3ed}
+.report-paid b{color:#87e2cb}
+.report-items,.report-routes{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#panel .report-item,#panel .report-routes button{display:grid;align-content:start;gap:3px;text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0;min-height:48px;text-transform:none;letter-spacing:normal;font:13px/1.35 system-ui;background:#162327;border:1px solid #415356;color:#bdcdcd;padding:10px 12px}
+#panel .report-item strong,#panel .report-routes strong{font-size:15px;color:#ebf1ed}
+#panel .report-item b,.report-routes b{color:#afc1c0;font:700 12px/1.5 monospace}
+#panel button.report-item,#panel .report-routes button{border-left:3px solid #d5ab67;background:#222a28}
+#panel button.report-item b,#panel .report-routes b{color:#ffd792}
+#panel .op-report button:hover,#panel .op-report button:focus-visible{outline:2px solid #ffe0a6}
+.op-report details{margin-top:10px;border-top:1px solid #425255}
+.op-report summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:700;color:#bad9d5}
+.report-sector{border-bottom:1px solid #344949;font-size:13px}
+@media(min-width:760px){.report-items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.report-paid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-items,.report-routes{grid-template-columns:1fr}.report-totals{font-size:14px}.report-totals strong{font-size:16px}.report-earn{padding:8px}}

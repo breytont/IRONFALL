@@ -82,27 +82,34 @@ if(wideTrial){
     return '<div class="op-recon"><span><b>Recon Sweep</b> Dash start and landing tag enemies within 300 units. Green brackets mean +20% weapon damage for 3s.</span>'+
       '<span><b>Slipstream</b> Move for 0.6s or dash for +60% pickup range. Lasts 1.5s after stopping.</span></div>';
   }
-  function research(review=null,message=''){
+  function coreLabel(n){return n+(n===1?' core':' cores')}
+  function nextTech(id){
+    const branch=ResearchBank.branches[id],n=ResearchBank.rank(id);
+    if(!branch.nodes[n])return null;
+    const [name,effect]=branch.nodes[n];
+    return {id,n,name,effect,cost:ResearchBank.prices[n],group:branch.title+' '+(n+1)+'/3'};
+  }
+  function reviewPurchase(item,quote,back){
+    const page=++briefing,origin=state;
+    const current=()=>origin===state&&page===briefing;
+    const {id,n,cost,name,effect,group,chassis}=item;
+    screenOps('ARMORY   /   '+group,chassis?'Confirm chassis unlock':'Confirm research',
+      '<section class="op-tech-confirm"><b>'+name+'</b><p>'+effect+'</p>'+
+      '<strong>'+quote+' → '+(quote-cost)+' cores</strong><p>Permanent in this browser. Applies from your next deployment. Purchases cannot be refunded.</p></section>',
+      '<button id="tech-cancel">Cancel</button><button class="primary" id="tech-buy">Spend '+coreLabel(cost)+'</button>');
+    $('tech-cancel').onclick=()=>{if(current())back('')};
+    $('tech-buy').onclick=()=>{
+      if(!current())return;
+      const ok=chassis?ResearchBank.purchase(id,quote):ResearchBank.train(id,n,quote);
+      back(ok?name+(chassis?' unlocked':' installed')+' • '+coreLabel(cost)+' spent':'Purchase cancelled. Check your balance and storage.');
+    };
+  }
+  function research(message=''){
     const page=++briefing,balance=ResearchBank.read();
     const current=()=>state==='briefing'&&briefing===page;
     const {branches,prices,rank,temporary}=ResearchBank;
     const count=Object.keys(branches).reduce((sum,id)=>sum+rank(id),0);
     const heading='ARMORY   /   '+balance+' CORES   •   '+count+' / 12 INSTALLED';
-    if(review){
-      const {id,n,quote}=review,cost=prices[n];
-      const [name,effect]=branches[id].nodes[n];
-      screenOps(heading,'Confirm research',
-        '<section class="op-tech-confirm"><b>'+branches[id].title+' / '+name+'</b><p>'+effect+'</p>'+
-        '<strong>'+quote+' → '+(quote-cost)+' cores</strong><p>Permanent for all chassis in this browser. Purchases cannot be refunded.</p></section>',
-        '<button id="tech-cancel">Cancel</button><button class="primary" id="tech-buy">Spend '+cost+' '+(cost===1?'core':'cores')+'</button>');
-      $('tech-cancel').onclick=()=>{if(current())research()};
-      $('tech-buy').onclick=()=>{
-        if(!current())return;
-        const ok=ResearchBank.train(id,n,quote);
-        research(null,ok?name+' installed.':'Purchase cancelled. Check your balance and browser storage.');
-      };
-      return;
-    }
     const cards=Object.entries(branches).map(([id,branch])=>{
       const n=rank(id);
       return '<section><h3>'+branch.title+' <small>'+n+'/3</small></h3>'+
@@ -122,7 +129,7 @@ if(wideTrial){
     for(const id of Object.keys(branches)){
       const n=rank(id);
       if(!temporary&&balance>=prices[n])$('tech-'+id+'-'+n).onclick=()=>{
-        if(current())research({id,n,quote:balance});
+        if(current())reviewPurchase(nextTech(id),balance,research);
       };
     }
   }
@@ -439,7 +446,59 @@ if(wideTrial){
     $('op-resume').onclick=()=>setState('play');
     $('op-end').onclick=()=>{if(confirm('End this operation?')){r.aborted=true;finish(false)}};
   }
-  function result(r,win){
+  function nextPurchases(){
+    const items=Object.keys(ResearchBank.branches).map(nextTech).filter(Boolean);
+    for(const m of MECHS){
+      const cost=ResearchBank.costs[m.id];
+      if(cost&&!ResearchBank.owned(m.id))items.push({
+        id:m.id,name:m.name,effect:m.role+' • '+WEAPONS[m.starter].name,
+        cost,group:'Chassis unlock',chassis:true
+      });
+    }
+    return items.sort((a,b)=>a.cost-b.cost);
+  }
+  function purchaseList(items,balance,between){
+    if(!items.length)return '<div class="report-note">All combat research installed and all chassis unlocked.</div>';
+    const available=items.filter(item=>item.cost<=balance).length;
+    const caption=ResearchBank.temporary?'Purchases unavailable':available?available+' affordable now':
+      coreLabel(items[0].cost-balance)+' to next unlock';
+    const cards=items.map(item=>{
+      const gap=item.cost-balance;
+      const buy=!between&&!ResearchBank.temporary&&gap<=0;
+      const status=gap>0?coreLabel(gap)+' short':ResearchBank.temporary?'Unavailable':buy?'Review ›':'Affordable';
+      const tag=buy?'button':'div';
+      return '<'+tag+' class="report-item"'+(buy?' id="report-'+item.id+'"':'')+'>'+
+        '<small>'+item.group+'</small><strong>'+item.name+'</strong><span>'+item.effect+'</span>'+
+        '<b>'+coreLabel(item.cost)+' • '+status+'</b></'+tag+'>';
+    }).join('');
+    const body='<div class="report-items">'+cards+'</div>';
+    return between?'<details><summary>Next upgrades • '+caption+'</summary><small>Spend cores after the run or return to the hangar to end it.</small>'+body+'</details>':
+      '<h3>Next upgrades <small>'+caption+'</small></h3>'+body;
+  }
+  function earnings(r,rows,balance){
+    const total=rows.reduce((sum,row)=>sum+row.cores,0);
+    const labels={objective:'Objective',commander:'Commander',extract:'Extraction',clear:'Full clear'};
+    const next=!r.paid.objective?'Complete the sector objective for +1 core.':!r.paid.commander?'Destroy the commander for +2 cores.':!r.paid.extract?'Reach extraction for +1 core.':'';
+    const credits=Object.entries(labels).map(([id,label])=>{
+      const amount=rows.reduce((sum,row)=>sum+(row.paid[id]||0),0);
+      return '<span'+(amount?' class="credited"':'')+'>'+label+' <b>'+(amount?'+'+amount:'—')+'</b></span>';
+    }).join('');
+    return '<section class="report-earn" aria-label="Research cores">'+
+      '<div class="report-totals"><span>Sector <b>+'+r.earned+'</b></span><span>Run +'+total+'</span>'+
+      '<strong>'+balance+(ResearchBank.temporary?' session':' banked')+'</strong></div>'+
+      '<div class="report-paid">'+credits+'</div>'+
+      '<small>'+(ResearchBank.temporary?'Storage unavailable. Session balance only.':
+        (total?'Run earnings credited. ':'')+(next||'Unspent cores carry over.'))+'</small></section>';
+  }
+  function recordList(rows,r){
+    return '<details><summary>Sector record and loadout</summary>'+
+      rows.map(row=>'<div class="report-sector"><b>'+row.title+' • +'+coreLabel(row.cores)+'</b>'+
+        '<span>'+clock(row.time)+' • '+row.kills+' kills • '+row.boss+(row.down?' destroyed':row.encountered?' survived':' not encountered')+'</span></div>').join('')+
+      '<div class="report-note">'+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+
+      (systems()?'<br>'+systems():'')+'<br>'+scrap+' scrap • '+r.rerolls+' rerolls • '+r.recovered+' pods'+
+      '<br>Last sector • '+r.director.stats.peak+' peak hostiles • '+r.events.log.filter(event=>event.sent).length+' events</div></details>';
+  }
+  function result(r,win,message=''){
     setState('end');
     if(r.drill){
       screenOps(r.title+'   /   '+clock(elapsed),r.aborted?'Drill ended':win?'Commander destroyed':'Vanguard lost',
@@ -456,21 +515,30 @@ if(wideTrial){
       coast:'Cargo yards • VTOL flights • east depot',
       fort:'Bunker lines • heavy armor • east depot'
     };
-    const time=clock(r.priorTime+elapsed);
-    screenOps(r.title+'   /   '+clock(elapsed)+'   •   RUN '+time,
+    const page=++briefing,balance=ResearchBank.read();
+    const current=()=>state==='end'&&continuous===r&&briefing===page;
+    const rows=r.history.concat(r.record()),items=nextPurchases();
+    const routes=next?'<div class="report-note">Your hull and build carry over. Commander arrives at 9:00.</div>'+
+      '<div class="report-routes">'+next.map((id,i)=>'<button id="'+(i?'op-alt':'op-next')+'"><strong>'+operationNames[id]+' ›</strong>'+
+        '<span>'+briefs[id]+'</span><b>'+Commanders.roster[id].name+'</b></button>').join('')+'</div>':'';
+    const outcome=win?'EXTRACTED':r.aborted?'WITHDRAWN':'CHASSIS LOST';
+    screenOps('DEBRIEF   /   '+outcome+'   •   '+r.title+'   /   '+clock(elapsed),
       next?'Choose operation 0'+(r.stage+2):win?'Three operations complete':r.aborted?'Operation ended':p.m.name+' lost',
-      ledger(r)+'<p>'+p.m.name+(systems()?' • '+systems():'')+'</p><p>Level '+r.level+' • '+kills+' kills • '+r.installs+' upgrades • '+r.recovered+' pods</p>'+
-      '<p>'+Math.ceil(p.hp)+' / '+p.maxhp+' HP • '+scrap+' scrap • '+r.rerolls+' rerolls</p>'+
-      '<p>'+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>'+
-      (next?'<p>Current hull and upgrades carry over. Defeat the sector commander from 9:00.</p>'+next.map(id=>'<p><b>'+operationNames[id]+'</b> • '+briefs[id]+' • '+Commanders.roster[id].name+'</p>').join(''):
-      r.history.concat(r.record()).map(item=>'<p><b>'+item.title+'</b> • '+clock(item.time)+' • '+item.kills+' kills • +'+item.cores+' cores'+(item.down?' • '+item.boss+' destroyed':'')+'</p>').join('')+'<p>Peak hostiles this map • '+r.director.stats.peak+' / Battlefield events • '+r.events.log.filter(event=>event.sent).length+'</p>'),
-      '<button id="op-again">Hangar</button>'+
-      (next?'<button id="op-alt">'+operationNames[next[1]]+' ›</button><button id="op-next" class="primary">'+operationNames[next[0]]+' ›</button>':''));
+      '<div class="op-report"><div class="report-summary">'+p.m.name+' • LV '+r.level+' • '+Math.max(0,Math.ceil(p.hp))+'/'+p.maxhp+' HP'+
+      ' • '+clock(r.priorTime+elapsed)+' total • '+kills+' kills • '+r.installs+' upgrades</div>'+
+      routes+(message?'<div class="report-note" role="status">'+message+'</div>':'')+
+      '<h3>Research cores <small>Sector '+(r.stage+1)+' / 3</small></h3>'+earnings(r,rows,balance)+
+      purchaseList(items,balance,next)+recordList(rows,r)+'</div>',
+      '<button id="op-again" class="'+(next?'':'primary')+'">'+(next?'End run and return to hangar':'Return to hangar')+'</button>');
     if(next){
-      $('op-next').onclick=()=>r.advance(next[0]);
-      $('op-alt').onclick=()=>r.advance(next[1]);
+      $('op-next').onclick=()=>{if(current())r.advance(next[0])};
+      $('op-alt').onclick=()=>{if(current())r.advance(next[1])};
+    }else if(!ResearchBank.temporary){
+      for(const item of items)if(item.cost<=balance)$('report-'+item.id).onclick=()=>{
+        if(current())reviewPurchase(item,balance,note=>result(r,win,note));
+      };
     }
-    $('op-again').onclick=ready;
+    $('op-again').onclick=()=>{if(current())ready()};
   }
   const ui={hud,markers,world,reveal,pause:pauseOps,finish:result};
   window.addEventListener('keydown',e=>{

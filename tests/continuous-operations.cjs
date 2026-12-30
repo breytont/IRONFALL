@@ -146,6 +146,8 @@ for(const id of ['inf','vtol','apc','tank']){
 enemies=savedEnemies;elapsed=oldTime;
 p.x=r.exit.x;p.y=r.exit.y;for(let i=0;i<190;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
 check(ResearchBank.read()===4,'first extraction payout');
+check(panel.innerHTML.includes('Run +4')&&panel.innerHTML.includes('4 banked')&&
+ panel.innerHTML.includes('2 cores short')&&!panel.innerHTML.includes('id="report-'),'mid-run read only');
 check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first extraction');
 {
  const onward=$('op-next').onclick;
@@ -196,6 +198,9 @@ check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first e
  for(let i=0;i<195;i++){if(port.cards)port.choose(port.cards[0]);step(1)}
  check(state==='end'&&panel.innerHTML.includes('Three operations complete')&&!panel.innerHTML.includes('op-next'),'terminal extraction');
  check(ResearchBank.read()===15&&panel.innerHTML.includes('Run +15'),'full campaign bank');
+ for(const label of ['Objective <b>+3','Commander <b>+6','Extraction <b>+3','Full clear <b>+3','Sector <b>+7'])
+   check(panel.innerHTML.includes(label),'run ledger '+label);
+ check(port.history.length===2&&port.history.every(x=>x.paid.extract===1&&!x.paid.clear),'sector snapshots');
  check(['Siege Colossus','Foundry','Osprey'].every(name=>panel.innerHTML.includes(name+' destroyed')),'sector history');
 }
 $('op-again').onclick();$('op-start').onclick();
@@ -205,6 +210,7 @@ step(170);
 playerDamage(1e6,1);
 for(let i=0;i<300&&state==='dying';i++)updateDeath(1/60);
 check(state==='end'&&ResearchBank.read()===15,'loss retains bank');
+check(panel.innerHTML.includes('Run +0')&&panel.innerHTML.includes('15 banked')&&!panel.innerHTML.includes('class="credited"'),'no phantom earnings');
 const verifyOtherRoutes=()=>{
 $('op-again').onclick();$('op-desert').onclick();
 for(const id of ['desert','city','fort']){
@@ -606,6 +612,37 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
  $('drill-forest').onclick();
  if(continuous.combat||p.magnet!==155||continuous.rerolls!==2)throw Error('research in drill');
  `].join('\n'))(...techArgs);
+ const reportTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)},click=id=>$(id).onclick();
+ click('op-start');
+ const r=continuous;
+ ResearchBank.bank(r,'objective');r.aborted=true;finish(false);
+ const shown=word=>panel.innerHTML.includes(word);
+ check(shown('WITHDRAWN')&&shown('Run +1')&&shown('5 banked')&&shown('1 core short'),'withdrawal summary');
+ click('report-fire');click('tech-cancel');
+ check(ResearchBank.read()===5&&shown('Run +1'),'cancel');
+ click('report-fire');const old=$('tech-buy').onclick;old();old();
+ check(ResearchBank.read()===4&&ResearchBank.rank('fire')===1&&shown('Armor analysis')&&shown('Run +1'),'single debit and refresh');
+ click('report-breacher');click('tech-buy');
+ check(ResearchBank.read()===0&&ResearchBank.owned('breacher')&&!shown('id="report-breacher"')&&shown('Run +1'),'chassis unlock');
+ click('op-again');click('op-start');check(nearPower()&&p.m.id==='assault','next deployment');
+ function nearPower(){return Math.abs(p.power-1.06)<1e-6}
+ `;
+ const reportArgs=vals.slice();
+ let profile='{"version":1,"cores":4}';
+ reportArgs[names.indexOf('localStorage')]={getItem:k=>k===accountKey?profile:null,setItem:(k,v)=>{if(k===accountKey)profile=v}};
+ new Function(...names,[script,...modules,reportTest].join('\n'))(...reportArgs);
+ profile='{"version":2,"cores":2,"chassis":["breacher","marksman"],"combat":{"fire":3,"protection":3,"mobility":3,"support":3}}';
+ new Function(...names,[script,...modules,`
+ $('op-start').onclick();finish(false);
+ if(!panel.innerHTML.includes('All combat research installed')||panel.innerHTML.includes('id="report-'))throw Error('complete profile');
+ `].join('\n'))(...reportArgs);
+ profile='{"version":1,"cores":2}';
+ reportArgs[names.indexOf('localStorage')].setItem=()=>{throw Error('read only')};
+ new Function(...names,[script,...modules,`
+ $('op-start').onclick();finish(false);$('report-mobility').onclick();$('tech-buy').onclick();
+ if(!ResearchBank.temporary||ResearchBank.read()!==2||panel.innerHTML.includes('id="report-')||!panel.innerHTML.includes('Session balance only'))throw Error('failed spend');
+ `].join('\n'))(...reportArgs);
  const hangarTest=`
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  const click=id=>$(id).onclick();
@@ -1281,6 +1318,7 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
     drawWreck(wreck);
   }
   check(state==='end'&&panel.innerHTML.includes('Commander destroyed'),map+' clear');
+  check(!panel.innerHTML.includes('report-earn')&&!panel.innerHTML.includes('Next upgrades'),'no drill rewards');
   $('op-roster').onclick();
  }
  approach('desert');

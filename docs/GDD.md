@@ -1,3 +1,9 @@
+## R12e • Operation debrief
+
+The debrief separates sector earnings, total run earnings and the current core balance. Objective, commander, extraction and full-clear credits are summed from actual awards. Expand the sector record for times, kills, commander outcomes and the final loadout.
+
+Between sectors, choose the next route or inspect the read-only upgrade list. Once the run ends, review and confirm the next tier in any branch or unlock a chassis directly from the debrief. The list shows prices and missing cores. Spending changes the balance without changing earned totals. Purchases apply on the next deployment. Drills remain reward-free.
+
 ## R12d • Permanent combat research
 
 Combat research is available in the deployment hangar. Each branch costs 1, 3 and 6 cores in order. All 12 upgrades cost 40 cores total, separate from chassis purchases but using the same balance. Purchases are permanent in this browser and apply to every chassis from the next deployment. Commander drills stay stock.
