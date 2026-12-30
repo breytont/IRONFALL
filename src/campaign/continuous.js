@@ -69,9 +69,9 @@ const Kodiak=(()=>{
 // A stable firing position or the landing guard powers both Bastion systems.
 // Test displacement again before combat because the campaign tick follows fire.
 const Bastion=(()=>{
-  const reload=5;
+  const reload=5,setup=.75;
   function online(run){
-    return !p.dash&&(p.guard>0||(run.stationary>=1&&p.x===run.lastX&&p.y===run.lastY));
+    return !p.dash&&(p.guard>0||(run.stationary>=setup&&p.x===run.lastX&&p.y===run.lastY));
   }
   const remaining=run=>Math.max(0,(run.apsReady||0)-elapsed);
   function intercept(run,b,distance){
@@ -83,7 +83,7 @@ const Bastion=(()=>{
     fx.push({type:'ring',x,y,r:42,color:'#b8f6ff',life:.23,max:.23});
     return true;
   }
-  return {online,intercept,remaining,reload};
+  return {online,intercept,remaining,reload,setup};
 })();
 
 // Share one impact record across every projectile from a trigger pull.
@@ -154,7 +154,7 @@ const OperationDash=(()=>{
     scout:{name:'Vector jets',cooldown:3.5,duration:.2,start:3.9,end:3.3,hint:'Steer mid-dash to curve around danger.'},
     assault:{name:'Line drive',cooldown:4.5,duration:.25,start:3.2,end:3.2,hint:'Steady speed in the chosen direction.'},
     marksman:{name:'Break contact',cooldown:4,duration:.25,start:4.2,end:1.8,hint:'Release movement to dash away from your aim.'},
-    breacher:{name:'Breach charge',cooldown:5.5,duration:.35,start:1.8,end:3.8,hint:'Accelerate into ground armor for a harder impact.'},
+    breacher:{name:'Breach charge',cooldown:5,duration:.35,start:1.8,end:3.8,hint:'Accelerate into ground armor for a harder impact.'},
     heavy:{name:'Armored thrust',cooldown:6,duration:.2,start:3.5,end:2.5,hint:'Short burst, then 40% damage reduction for 1s.'}
   };
   const capacity=()=>1+(p.systems?.reserve||0);
@@ -213,7 +213,13 @@ const OperationDash=(()=>{
     $('dash').textContent='DASH '+count+(wait?'\n'+wait.trim():'');
     $('dash').style.opacity=p.charges===0||p.dash>0?'.64':'1';
   }
-  return {profiles,capacity,period,recharge,start,thrust,tick,hud};
+  // Integral of the remaining linear thrust ramp on clear terrain.
+  function breachReach(){
+    const {start,end,duration}=profiles.breacher;
+    const seconds=p.dash>0?p.dash:duration;
+    return p.speed*seconds*(end-(end-start)*seconds/(2*duration));
+  }
+  return {profiles,capacity,period,recharge,start,thrust,tick,hud,breachReach};
 })();
 
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.

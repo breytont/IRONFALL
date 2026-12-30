@@ -16,7 +16,7 @@ Close Assault reduces incoming damage by 30% for two seconds after a ram, infant
 
 ## Bastion • mobile strongpoint
 
-Bastion deploys after one second stationary. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
+Bastion deploys after 0.75 seconds stationary. Blue brackets and a progress bar show setup. Siege Anchors retain their separate one-second delay. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
 
 Armored Thrust powers both systems during its one-second landing guard. Hold position to stay deployed and engage Siege Anchors if installed. Moving after guard releases both systems. Changing position never resets the interceptor timer. Inertial Loader and extra dash charges help establish new firing lanes.
 
@@ -32,7 +32,7 @@ Inertial Loader advances cooldowns at launch. Siege Anchors can engage during th
 
 Continuous Operations is the only campaign. The main URL opens the deployment hangar, and old Operations links lead to the same game. Settings includes sound, camera shake, graphics and developer tools. The first gun uses the same arm position and hull layering as combat. Previous chassis unlocks remain valid.
 
-Wraith retains 100 hull, zero armor and steerable Vector Jets. Recon Sweep tags active enemies within 300 units at both ends of a dash. Green brackets identify targets taking 20% more weapon damage for three seconds. Another scan refreshes the duration. Slipstream increases pickup range by 60% while moving after a 0.6s buildup or immediately on dash, lingering for 1.5s after stopping.
+Wraith starts with 110 hull, zero armor and steerable Vector Jets. Recon Sweep tags active enemies within 300 units at both ends of a dash. Green brackets identify targets taking 20% more weapon damage for three seconds. Another scan refreshes the duration. Slipstream increases pickup range by 60% while moving after a 0.6s buildup or immediately on dash, lingering for 1.5s after stopping.
 
 Try crossing a column to tag the front and rear with a single dash. Inertial Loader helps exploit the scan. Pickup range compounds with Slipstream and feeds Salvage Dynamo. Siege Anchors engage one second after stopping, overlapping the last half-second of Slipstream.
 
@@ -40,7 +40,7 @@ Try crossing a column to tag the front and rear with a single dash. Inertial Loa
 
 Choose any of the six stock weapons on any unlocked Operations chassis at no cost. Each mech defaults to its signature weapon and remembers its selection until page reload. One level-one weapon occupies the first mount. Conversions remain run rewards. Classic and commander drills keep their original loadouts.
 
-Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5.5s). Bastion makes a short burst followed by one second of 40% damage reduction (6s).
+Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5s). Amber brackets show the projected endpoint on clear ground. Bastion makes a short burst followed by one second of 40% damage reduction (6s).
 
 At levels 5, 9, 13 and every fourth level thereafter, the initial draft offers eligible dash systems. Reserve Capacitor adds a ready dash up to three total. Thruster Cooling cuts recharge by 15–35% once per run. Charges regenerate in sequence. Salvage Dynamo accelerates the queue and Inertial Loader triggers once per successful dash.
 

@@ -1,3 +1,7 @@
+## v0.11.176 • Chassis balance before R12d
+
+Wraith starts with 110 hull and no armor. Bastion deploys Siege Feed and Active Protection after 0.75 seconds at rest. Blue brackets and a progress bar show setup. Siege Anchors still require one second. Kodiak recharges Breach Charge in five seconds. Amber brackets indicate the projected endpoint on open ground, accounting for speed upgrades and map limits. Obstacles can shorten the charge.
+
 ## v0.11.175 • Perimeter entry and balance tests
 
 All six commanders now approach from beyond the map perimeter in operations and commander drills. They follow a road entrance before their attacks activate. Normal mobile reinforcements use perimeter routes. APC passengers still dismount from the rear ramp. No chassis stats changed.

@@ -1,3 +1,11 @@
+# IRONFALL • Pre-R12d chassis handling
+
+**v0.11.176 · base ccb9567** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=176)
+
+Wraith starts with 110 hull and no armor. Bastion deploys Siege Feed and Active Protection after 0.75 seconds at rest. Blue brackets and a progress bar show setup. Siege Anchors still require one second. Kodiak recharges Breach Charge in five seconds. Amber brackets indicate the projected endpoint on open ground, accounting for speed upgrades and map limits. Obstacles can shorten the charge.
+
+Local smoke and [102 balance reruns](CHASSIS_BASELINE.md) completed. Verify the deployment and charge indicators on a phone. No permanent combat bonuses or global difficulty changes in this pass. Next, R12d needs a comparison of ordinary and strong rare builds at zero, partial and mature research. The opening pilot cannot yet measure commander or extraction success.
+
 # IRONFALL • Perimeter entry and chassis comparison
 
 **v0.11.175 · base bd958a3** · [Commander drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=175)
