@@ -196,7 +196,7 @@
 .op-figures{font:700 13px/1.6 monospace;color:#9ddacb;margin:4px 0}
 .op-shop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#ffdb99;font:600 14px system-ui}
 .op-shop button{min-height:44px}
-#panel #op-launch{background:#ebc884;color:#101b1d;white-space:normal}
+
 @media(max-width:620px){
   .op-roster{grid-template-columns:repeat(3,1fr)}
   #panel .op-roster button{padding:7px;font-size:13px}
@@ -213,3 +213,14 @@
 #panel .op-weapons small{display:block;font:11px/1.4 system-ui;color:inherit}
 .continuous #dash{white-space:pre-line;font:700 12px/1.2 monospace}
 @media(max-width:660px){.op-weapons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.op-tools,.op-recon{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#172629;padding:12px;margin:10px 0}
+.op-recon{font:13px/1.45 system-ui;align-items:start;border-left:3px solid #7df3bf}
+.op-recon span{flex:1 1 230px}
+.op-recon b{display:block;color:#91ecc0}
+.op-tools a,.op-tools label{color:#cee6df}
+.op-tools a{padding:10px 0}
+#panel .op-tools button,#panel .op-tools select{min-height:44px}
+#op-options .row{display:flex;flex-wrap:wrap;align-items:center}
+#op-options label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#op-options select{max-width:100%}

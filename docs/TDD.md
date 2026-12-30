@@ -1,3 +1,9 @@
+## v0.11.170 • Campaign entry and reconnaissance
+
+Root and mode=continuous use the expanded map. Developer inspection and sandbox routes retain their separate setup. The public hangar loads after campaign modules. Settings reuses V10 volume and graphics controls. mechIcon uses the live player radius, playerMountAt slot zero and the beforeBody renderer callback. Only mounted weapons use the per-target recon multiplier before armor and component resolution.
+
+Scan active units at dash start and completion only. Each enemy holds one expiry timestamp. No ongoing radius query is required. Track actual displacement each step for Slipstream. Compute the effective pickup radius without changing permanent or installed stats. Temporary tags and movement timers belong to one map.
+
 ## v0.11.169 • Operations movement
 
 The hangar keeps a per-chassis selection in memory. The campaign validates the starter against WEAPONS and applies it before the first HUD update. The original weapon record, components and conversion travel between maps. No profile schema change.
