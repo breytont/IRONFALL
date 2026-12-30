@@ -1,3 +1,9 @@
+## v0.11.174 • Longbow
+
+Longbow's Rangefinder increases weapon damage linearly beyond 180 units from the firing position, up to +30% at 390. A neutral Break Contact dash retreats opposite the torso. On landing, Target Designator marks the visible enemy with the most current HP inside weapon range for three seconds. A purple reticle shows the lock. Hits on the mark gain 30 percentage points of penetration, capped at 100%.
+
+Auto weapons with at least 400 range favor the mark within their firing arcs. Specialized missile seekers retain their target classes. Manual aim stays under pilot control. Pair a guided missile with a machine gun to screen close threats, or combine a heavy railgun with Inertial Loader and a spare charge for repeated attacks from range.
+
 ## v0.11.173 • Kodiak
 
 Kodiak's Breach Charge deals 90 to 180 raw damage with 60% armor penetration as it accelerates. Impact Ram strikes each ground vehicle, mech or turret once per charge. Aircraft and commanders are excluded. Orange chevrons show acceleration.

@@ -589,6 +589,52 @@ if(!process.argv.includes('--pilot')){
    hangarStore.set(k,v);
  }};
  new Function(...names,[script,...modules,hangarTest].join('\n'))(...hangarArgs);
+ const longbowTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)},near=(x,y)=>Math.abs(x-y)<1e-6;
+ $('op-mech-marksman').onclick();
+ check(panel.innerHTML.includes('Rangefinder')&&panel.innerHTML.includes('Target Designator'),'Longbow briefing');
+ $('op-start').onclick();deployment=null;elapsed=10;props=[];enemies=[];auto=true;
+ const r=continuous;joy.x=joy.y=0;p.x=W/2;p.y=H/2;p.body=p.torso=0;
+ const unit=(x,hp,id='inf')=>({id,x:p.x+x,y:p.y,hp,maxhp:hp,r:12,body:Math.PI,uid:x});
+ const shield=unit(80,500),tank=unit(240,900,'tank'),hidden=unit(140,1200),retreat=unit(95,1500);
+ hidden.ingress=true;retreat.flee=true;
+ const far=unit(680,2000),air=unit(-160,400,'vtol');
+ enemies=[shield,tank,far,hidden,retreat,air];
+ const w=p.weapons[0];p.systems={reserve:1,loader:40};p.charges=2;w.cd=1;
+ dash();check(p.dx<0&&near(w.cd,.6)&&!r.designated,'neutral retreat and loader');
+ elapsed+=.25;OperationDash.tick(.25);
+ check(Longbow.active(r)===tank&&tank.designatedUntil===elapsed+3,'highest valid HP');
+ r.hud();check($('enemytext').textContent.includes('LOCK'),'lock cue');
+ p.torso=Math.PI;w.cd=0;updatePlayerWeapons(.01);
+ check(!bullets.length,'hold shot while rotating to mark');
+ p.torso=0;updatePlayerWeapons(.01);
+ check(bullets[0]?.target===tank.uid,'prefer armor over screen');
+ const shot=bullets[0].fieldImpact;
+ const old=p.x;p.x-=200;
+ const hit=(e,meta)=>{const hp=e.hp;combatHit86(e,100,.2,p,meta);return hp-e.hp};
+ check(near(hit(tank,shot),enemyDamage80(100*(1+.3*60/210),38,.5)),'launch origin and penetration');
+ p.x=old;
+ for(const id of Object.keys(WEAPONS)){
+   const meta=fieldImpact86({id},{});
+   for(const [d,n] of [[180,100],[285,115],[390,130],[510,130]])
+     check(near(hit(unit(d,999),meta),n),'range curve '+id+' '+d);
+ }
+ check(near(hit(unit(405,999),null),100),'no collateral buff');
+ bullets=[];w.cd=0;w.experimental='interceptor';
+ for(let i=0;i<30&&!bullets.length;i++)updatePlayerWeapons(1/30);
+ check(bullets[0]?.target===air.uid,'turn for specialized seeker');
+ w.experimental=null;w.id='machine';w.cd=0;p.torso=0;bullets=[];updatePlayerWeapons(.01);
+ check(bullets[0]?.target===shield.uid,'short mount screens');
+ w.id='missile';tank.hp=200;dash();elapsed+=.25;OperationDash.tick(.25);
+ check(Longbow.active(r)===shield&&!tank.designatedUntil,'replace lock');
+ elapsed+=3;check(!Longbow.active(r),'lock expires');
+ Longbow.designate(r);shield.hp=0;check(!Longbow.active(r),'dead lock');
+ r.progress=3;setState('end');r.advance('industrial');
+ check(!continuous.designated&&!continuous.rangeUntil,'no carry');
+ finish(false);$('op-again').onclick();$('op-mech-assault').onclick();$('op-start').onclick();
+ check(!fieldImpact86(p.weapons[0],{}).origin,'Longbow only');
+ `;
+ new Function(...names,[script,...modules,longbowTest].join('\n'))(...hangarArgs);
  const kodiakTest=`
  const check=(ok,msg)=>{if(!ok)throw Error(msg)},near=(x,y)=>Math.abs(x-y)<1e-6;
  $('op-mech-breacher').onclick();

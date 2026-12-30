@@ -29,6 +29,7 @@ Continuous Operations is the sole campaign. Retain the separate developer sandbo
 | R12a | Implemented v0.11.167 | Operations ledger, failure retention, isolated classic saves, reward-free drills. Playtest conversion choices and mortar pressure. |
 | R12b | Implemented v0.11.168 | Five Operations chassis, confirmed core spending, Classic access and three run-only systems. Compare early unlock timing and build diversity. |
 | R12c | Implemented v0.11.169 | All 30 stock combinations, five dash profiles, reserve charges and cooling. Review dash timing, mobile controls and opening weapon balance. |
+| Longbow | v0.11.174 | Check lock visibility, neutral retreat, mixed mount targeting and distance bonuses on phones. |
 | Kodiak | v0.11.173 | Compare early and late impacts, protection uptime and exit options with reserve charges. |
 | Bastion | v0.11.172 | Check direct interception, sustained fire, landing handoff and artillery pressure. |
 | Vanguard | v0.11.171 | Compare mixed mounts against single-target fire. Check dash reach, gold indicators and Siege Anchors. |
@@ -86,7 +87,7 @@ Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant
 
 ### After R12c • chassis identity and roster expansion
 
-Wraith, Vanguard, Bastion and Kodiak are ready for playtesting. Next, review Longbow. Test starting weapon choices against all five chassis and the cross-chassis systems. Keep the signature starter as the default. Compare Wraith with dash cycling, Kodiak with dynamo and rockets, and Bastion with anchors against mobile builds. Revisit each mech individually with the owner before expanding the roster. Give each a distinct behavior and trade-off. Design several additional chassis around uncovered playstyles and test at least two viable system combinations for each before committing artwork or prices.
+All five chassis have their first identity pass. Compare the five before tuning permanent combat research. Test starting weapon choices against all five chassis and the cross-chassis systems. Keep the signature starter as the default. Compare Wraith with dash cycling, Kodiak with dynamo and rockets, and Bastion with anchors against mobile builds. Revisit each mech individually with the owner before expanding the roster. Give each a distinct behavior and trade-off. Design several additional chassis around uncovered playstyles and test at least two viable system combinations for each before committing artwork or prices.
 
 ### R12d • owner direction on difficulty
 

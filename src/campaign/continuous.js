@@ -1,3 +1,41 @@
+// Break Contact picks one target at landing. Normal mount limits still apply.
+const Longbow=(()=>{
+  const priorityRange=400;
+  function designate(run){
+    if(run.designated)run.designated.designatedUntil=0;
+    let best=null,bestDistance=Infinity;
+    const range=Math.max(...p.weapons.map(w=>getWeapon(w).range));
+    for(const e of enemies){
+      if(!(e.hp>0)||e.ingress||e.flee||!onScreen(e))continue;
+      const d=dist(p,e);
+      if(d>=range)continue;
+      if(!best||e.hp>best.hp||(e.hp===best.hp&&d<bestDistance)){
+        best=e;bestDistance=d;
+      }
+    }
+    run.designated=best;
+    if(best)best.designatedUntil=elapsed+3;
+  }
+  function active(run){
+    const e=run.designated;
+    return e?.designatedUntil>elapsed&&e.hp>0&&!e.flee&&!e.ingress?e:null;
+  }
+  function bonus(origin,e){
+    return .3*clamp((dist(origin,e)-180)/210,0,1);
+  }
+  function mark(c,e){
+    const r=e.r+11,span=(e.designatedUntil-elapsed)*.44;
+    c.save();c.translate(e.x,e.y);
+    c.strokeStyle='#c4b0ff';c.lineWidth=2;
+    for(let i=0;i<4;i++){
+      c.rotate(Math.PI/2);c.beginPath();c.arc(0,0,r,-span/2,span/2);
+      c.moveTo(r-5,0);c.lineTo(r+5,0);c.stroke();
+    }
+    c.restore();
+  }
+  return {priorityRange,designate,active,bonus,mark};
+})();
+
 // Breach Charge uses actual travel after terrain resolution. Only scan on dash frames.
 const Kodiak=(()=>{
   const targets=new Set(['light','apc','tank','mech','turret']);
@@ -165,6 +203,7 @@ const OperationDash=(()=>{
         continuous.lastX=p.x;continuous.lastY=p.y;
       }
       if(p.m.id==='assault')Vanguard.land(continuous);
+      if(p.m.id==='marksman')Longbow.designate(continuous);
     }else if(p.dash>0)p.dash-=dt;
   }
   function hud(){

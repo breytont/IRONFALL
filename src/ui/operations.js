@@ -70,6 +70,8 @@ if(wideTrial){
     $('op-back').onclick=()=>ready();
   }
   function passives(id){
+    if(id==='marksman')return '<div class="op-recon op-longbow"><span><b>Rangefinder</b> Weapon damage rises beyond 180 units from launch, up to +30% at 390.</span>'+
+      '<span><b>Target Designator</b> Dash landing marks the visible enemy with most HP in range for 3s. +30 penetration points. Auto weapons with 400+ range favor it within firing arcs and seeker rules.</span></div>';
     if(id==='breacher')return '<div class="op-recon op-kodiak"><span><b>Impact Ram</b> Dash into vehicles, mechs or turrets for 90–180 damage with 60% penetration. Later hits land harder. Once per target. Excludes aircraft and bosses.</span>'+
       '<span><b>Close Assault</b> Rams, infantry crushes and weapon kills within 180 units refresh 30% damage reduction for 2s.</span></div>';
     if(id==='heavy')return '<div class="op-recon op-bastion"><span><b>Siege Feed</b> Stand still for 1s or land a dash for 20% faster weapon cycling. Stay still to keep both systems online.</span>'+
@@ -203,7 +205,9 @@ if(wideTrial){
     const deployed=r.chassisId==='heavy'&&Bastion.online(r);
     const aps=r.interceptUntil>elapsed?' • INTERCEPT':deployed?' • SIEGE '+(Bastion.remaining(r)>0?Math.ceil(Bastion.remaining(r))+'s':'◆'):'';
     const close=r.closeUntil>elapsed?' • '+(r.ramUntil>elapsed?'RAM':'CLOSE')+' '+((r.closeUntil-elapsed).toFixed(1))+'s':'';
-    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles'+close+aps+(r.relayUntil>elapsed?' • RELAY':'');
+    const lock=r.chassisId==='marksman'&&Longbow.active(r);
+    const precision=(lock?' • LOCK '+Math.ceil(lock.designatedUntil-elapsed)+'s':'')+(r.rangeUntil>elapsed?' • +'+r.rangeBonus+'%':'');
+    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles'+precision+close+aps+(r.relayUntil>elapsed?' • RELAY':'');
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const signal=$('fieldEvent'),sc=r.commander?.scorpion;

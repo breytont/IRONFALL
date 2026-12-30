@@ -1,3 +1,13 @@
+# IRONFALL • Longbow playtest
+
+**v0.11.174 · base dae5a23** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=174)
+
+Longbow's Rangefinder increases weapon damage linearly beyond 180 units from the firing position, up to +30% at 390. A neutral Break Contact dash retreats opposite the torso. On landing, Target Designator marks the visible enemy with the most current HP inside weapon range for three seconds. A purple reticle shows the lock. Hits on the mark gain 30 percentage points of penetration, capped at 100%.
+
+Auto weapons with at least 400 range favor the mark within their firing arcs. Specialized missile seekers retain their target classes. Manual aim stays under pilot control. Pair a guided missile with a machine gun to screen close threats, or combine a heavy railgun with Inertial Loader and a spare charge for repeated attacks from range.
+
+Local campaign tests passed. Three simulated mixed builds landed 332 hits on marked targets. Check phone sight lines and how often a retreat carries targets out of view. Next, compare all five chassis without combat research before R12d tuning.
+
 # IRONFALL • Kodiak playtest
 
 **v0.11.173 · base 21f2664** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=173)
