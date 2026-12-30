@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>IRONFALL 0.11.166 // Continuous Operations</title><link rel="stylesheet" href="styles/game.css?v=148"><link rel="stylesheet" href="styles/operations.css?v=166"></head><body><canvas id="game"></canvas><div id="hud"><div class="hudbox mission90"><span class="small" id="wavelabel"></span><b id="enemytext"></b><span id="scraptext" style="color:var(--accent)"></span><span class="small" id="dashtext"></span><span id="objective90" hidden></span><span id="fieldEvent" hidden></span></div><button id="pause">Pause</button><div id="hudbuttons"><button id="aim">Aim: AUTO</button></div></div><div id="wephud"></div><div id="toast"></div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="dash">DASH</button></div><div id="overlay" class="overlay"><div id="op-salute" aria-hidden="true"></div><div id="panel" class="panel"></div></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>IRONFALL 0.11.167 // Continuous Operations</title><link rel="stylesheet" href="styles/game.css?v=148"><link rel="stylesheet" href="styles/operations.css?v=167"></head><body><canvas id="game"></canvas><div id="hud"><div class="hudbox mission90"><span class="small" id="wavelabel"></span><b id="enemytext"></b><span id="scraptext" style="color:var(--accent)"></span><span class="small" id="dashtext"></span><span id="objective90" hidden></span><span id="fieldEvent" hidden></span></div><button id="pause">Pause</button><div id="hudbuttons"><button id="aim">Aim: AUTO</button></div></div><div id="wephud"></div><div id="toast"></div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="dash">DASH</button></div><div id="overlay" class="overlay"><div id="op-salute" aria-hidden="true"></div><div id="panel" class="panel"></div></div>
 <script src="assets/raster-145.js"></script>
 <script src="assets/audio-engine.js?v=93"></script>
 <script src="assets/score.js?v=76"></script>
@@ -91,7 +91,7 @@ function newSquad(charge=false){let sq={id:++uid,heading:0,broken:false,charge};
 function squadOffset(a,back,side){return {x:-Math.cos(a)*back-Math.sin(a)*side,y:-Math.sin(a)*back+Math.cos(a)*side}}
 function squadPosition(anchor,a,back,side){let o=squadOffset(a,back,side);return {x:clamp(anchor.x+o.x,15,W-15),y:clamp(anchor.y+o.y,15,H-15)}}
 function spawnGroup(g,origin=null){if(g.id==='apc'){let lead=spawn('apc',origin,null,0,!!origin),a=angle(lead,p);for(let i=1;i<g.size;i++){let pos=squadPosition(lead,a,Math.floor((i+1)/2)*66,(i%2?1:-1)*62);spawn('apc',pos,null,0,true)}return lead}if(g.id!=='inf')return spawn(g.id);let sq=newSquad(g.charge),size=g.size,firstId=size===1?'leader':g.special==='mortar'?'mortar':'inf';let front=spawn(firstId,origin,sq,0,!!origin);sq.heading=angle(front,p);if(firstId==='leader')sq.commander=front;for(let i=1;i<size;i++){let last=i===size-1,id=last?'leader':i===1&&g.special&&g.special!=='mortar'?g.special:!g.special&&!continuous&&i===2&&wave>=3&&Math.random()<.28?'rocketInf':'inf';let pos=squadPosition(front,sq.heading,last?Math.max(46,Math.ceil((size-2)/2)*23+24):Math.ceil(i/2)*21,i%2?-23:23);let e=spawn(id,pos,sq,i,true);if(last)sq.commander=e}return sq}
-function updateSquads(dt){const grouped=new Map();for(const e of enemies){if(e.hp<=0||e.flee||e.ingress||!e.squad)continue;let members=grouped.get(e.squad);if(!members)grouped.set(e.squad,members=[]);members.push(e)}for(const [sq,members] of grouped){if(sq.broken){sq.lead=sq.mortar=null;for(const e of members)e.formation=null;continue}let mortar=members.find(e=>e.id==='mortar');let front=members.find(e=>e.id==='inf')||members.find(e=>e!==sq.commander)||members[0];let lead=mortar||front;sq.mortar=mortar||null;sq.heading=turnToward(sq.heading,angle(lead,p),dt*2);sq.headingReady126=true;let a=sq.heading;sq.lead=lead;let rank=0;for(let e of members){if(e===lead){e.formation=null;continue}let commander=e===sq.commander||e.id==='leader';let i=++rank,back=commander?Math.max(52,Math.ceil((members.length-2)/2)*23+30):Math.ceil(i/2)*20,side=commander?0:(i%2?-1:1)*23;if(mortar&&!commander)back=-18;e.formation=squadPosition(lead,a,back,side)}}}
+function updateSquads(dt){const grouped=new Map();for(const e of enemies){if(e.hp<=0||e.flee||e.ingress||!e.squad)continue;let members=grouped.get(e.squad);if(!members)grouped.set(e.squad,members=[]);members.push(e)}for(const [sq,members] of grouped){if(sq.broken){sq.lead=sq.mortar=null;for(const e of members)e.formation=null;continue}let mortar=members.find(e=>e.id==='mortar');let front=members.find(e=>e.id==='inf')||members.find(e=>e!==sq.commander)||members[0];let lead=mortar||front;sq.mortar=mortar||null;sq.heading=mortar?.crewHeading??turnToward(sq.heading,angle(lead,p),dt*2);sq.headingReady126=true;let a=sq.heading;sq.lead=lead;let rank=0;for(let e of members){if(e===lead){e.formation=null;continue}let commander=e===sq.commander||e.id==='leader';let i=++rank,back=commander?Math.max(52,Math.ceil((members.length-2)/2)*23+30):Math.ceil(i/2)*20,side=commander?0:(i%2?-1:1)*23;if(mortar&&!commander)back=-18;e.formation=squadPosition(lead,a,back,side)}}}
 // Phase 2: individual, additive components; LV 1 is stock, LV 16 is fifteen installations.
 const FIELD_ATTRIBUTES={
  damage:{name:'Payload',desc:'+6% base damage',step:.06},
@@ -157,6 +157,10 @@ function combatHit86(e,dmg,pen,source,meta,impact=null){
  if(!meta||e.hp<=0||e.ingress){hitEnemy(e,dmg,pen,source);return}
  const effect=resolveFieldImpact86(e,dmg,meta,elapsed);
  hitEnemy(e,effect.damage,pen,source);
+ if(continuous&&effect.linked&&(e.linkCue||0)<=elapsed&&fx.length<220){
+   e.linkCue=elapsed+.25;
+   fx.push({type:'ring',x:e.x,y:e.y,r:Math.min(38,e.r+12),color:'#65f6ff',life:.24,max:.24});
+ }
  if(e.hp<=0)return;
  e.fieldLastWeapon=meta.weapon;e.fieldLinkUntil=elapsed+FIELD_LINK_WINDOW;
  if(effect.delay){e.cd=Math.max(0,e.cd||0)+effect.delay;e.fieldStaggerUntil=elapsed+FIELD_STAGGER_RECOVERY}
@@ -640,6 +644,11 @@ function updatePlayerWeapons(dt,enabled=true){
  const nearest=(range,q=null,w=null,b=null)=>{
    const target=objectiveCandidate?pickMountTarget([objectiveCandidate],range,q):null;
    if(continuous?.frontier.depot&&target&&objectiveCandidate.d2<260*260)return target;
+   const seeker=continuous&&w?.id==='missile'&&Requisitions.seekers[w.experimental];
+   if(seeker){
+     const lock=pickMountTarget(candidates.filter(item=>seeker(item.e)),range,q,w.id,b.link,elapsed);
+     if(lock)return lock;
+   }
    return pickMountTarget(candidates,range,q,w?.id,b?.link,elapsed)||target;
  };
  const manual=auto?null:mouseWorld(),focus=auto?nearest(maxRange):manual;
@@ -665,7 +674,7 @@ function rocketReport80(){
 function launchRocket80(w,v){
  const b=v.spec,mount=mountPosition(w),a=v.aim,muzzle=muzzlePoint(mount,w.id,a),x=muzzle.x,y=muzzle.y;
  const heading=a+(v.index-(v.count-1)/2)*b.spread+rand(-b.spread*.4,b.spread*.4);
- const distance=clamp(v.distance+rand(-20,20),Math.min(45,b.range),b.range);
+ const distance=clamp(v.distance+(continuous&&w.experimental==='saturation'?(v.index-2.5)*32:rand(-20,20)),Math.min(45,b.range),b.range);
  const shot={x,y,px:x,py:y,a:heading,speed:b.speed,dmg:b.dmg,range:distance,life:distance/b.speed,color:b.color,enemy:false,visualWeapon:'rocket',fieldImpact:fieldImpact86(w,b),pen:b.pen,kick:b.kick,splash:b.splash,air:v.air,pierce:0,hit:new Set(),r:3,rocketHeading:heading,rocketAmp:clamp(b.spread/.12,.25,1.2)*rand(.16,.30),rocketPhase:rand(0,TAU),rocketOmega:rand(13,21),rocketAge:0,rocketTrail:[{x,y}],rocketTrailClock:0};
  shot.a=rocketAngle80(shot,0);bullets.push(shot);
  w.a=a;w.recoil=1;p.a=a;shots++;shake=Math.max(shake,b.kick);
@@ -718,7 +727,9 @@ function drawMortarTrail109(c,s,t){
  for(let i=0;i<=4;i++){const q=mortarFlight109(s,t-span+span*i/4);if(i===0)c.moveTo(q.x,q.y);else c.lineTo(q.x,q.y)}
  c.stroke();c.restore();
 }
-function fire(w,target,a){let b=getWeapon(w),mount=mountPosition(w);let airTarget=auto?target?.id==='vtol':enemies.some(e=>e.id==='vtol'&&e.hp>0&&dist(e,mouseWorld())<e.r+18);if(w.id==='rocket'){startRocket80(w,target,a,b,airTarget);return}w.a=a;w.recoil=1;const muzzle=muzzlePoint(mount,w.id,a);let x=muzzle.x,y=muzzle.y;shots++;p.a=a;shake=Math.max(shake,b.kick);fx.push({type:'flash',x,y,r:5+b.kick*1.4,color:b.color,life:.07,max:.07});if(b.laser){let t=b.range,targets=[];for(let e of enemies){if(e.hp<=0||e.ingress||airTarget&&e.id!=='vtol')continue;let d=e.id==='boss'&&bossTrial142(e)?bossContact144(x,y,a,b.range,e,0):lineHit(x,y,a,b.range,e,e.r);if(d<t)targets.push({o:e,d})}for(let o of airTarget?[]:queryCollisionGrid(getPropCollisionGrid(),x,y,x+Math.cos(a)*b.range,y+Math.sin(a)*b.range,0)){if(o.dead)continue;let d=lineHit(x,y,a,b.range,o,o.r);if(d<t)targets.push({o,d})}targets.sort((l,r)=>l.d-r.d);let remaining=b.pierce||0,damage=b.dmg;for(let {o,d} of targets){if(!o.id||!isInf(o.id))queueRasterImpact('bullet',x+Math.cos(a)*d,y+Math.sin(a)*d,9);if(o.id){combatHit86(o,damage,b.pen,{x,y},fieldImpact86(w,b),{x:x+Math.cos(a)*d,y:y+Math.sin(a)*d});if(remaining--<=0){t=d;break}damage*=.8}else{hitProp(o,damage,'heat',{x,y},b.pen||0);t=d;break}}fx.push({type:'beam',x,y,x2:x+Math.cos(a)*t,y2:y+Math.sin(a)*t,color:b.color,life:.11,max:.11});return}for(let j=0;j<(b.burst||1);j++){let aa=a+(b.burst?(j-((b.burst||1)-1)/2)*b.spread:0)+rand(-b.spread*.5,b.spread*.5);bullets.push({x,y,px:x,py:y,a:aa,speed:b.speed,dmg:b.dmg,range:b.range,life:b.range/b.speed,color:b.color,enemy:false,visualWeapon:w.id,...(w.id==='missile'?{missileTrail:[{x,y}],missileTrailClock:0}:{}),fieldImpact:fieldImpact86(w,b),pen:b.pen,kick:b.kick,splash:b.splash,homing:b.homing,turn:b.turn||4.5,target:target?.uid,air:airTarget,pierce:b.pierce||0,hit:new Set(),r:b.splash?4:2})}}
+function fire(w,target,a){let b=getWeapon(w),mount=mountPosition(w);
+ if(continuous&&w.experimental==='rotary')Requisitions.spin(w);
+ let airTarget=auto?target?.id==='vtol':enemies.some(e=>e.id==='vtol'&&e.hp>0&&dist(e,mouseWorld())<e.r+18);if(w.id==='rocket'){startRocket80(w,target,a,b,airTarget);return}w.a=a;w.recoil=1;const muzzle=muzzlePoint(mount,w.id,a);let x=muzzle.x,y=muzzle.y;shots++;p.a=a;shake=Math.max(shake,b.kick);fx.push({type:'flash',x,y,r:5+b.kick*1.4,color:b.color,life:.07,max:.07});if(b.laser){let t=b.range,targets=[];for(let e of enemies){if(e.hp<=0||e.ingress||airTarget&&e.id!=='vtol')continue;let d=e.id==='boss'&&bossTrial142(e)?bossContact144(x,y,a,b.range,e,0):lineHit(x,y,a,b.range,e,e.r);if(d<t)targets.push({o:e,d})}for(let o of airTarget?[]:queryCollisionGrid(getPropCollisionGrid(),x,y,x+Math.cos(a)*b.range,y+Math.sin(a)*b.range,0)){if(o.dead)continue;let d=lineHit(x,y,a,b.range,o,o.r);if(d<t)targets.push({o,d})}targets.sort((l,r)=>l.d-r.d);let remaining=b.pierce||0,damage=b.dmg;for(let {o,d} of targets){if(!o.id||!isInf(o.id))queueRasterImpact('bullet',x+Math.cos(a)*d,y+Math.sin(a)*d,9);if(o.id){combatHit86(o,continuous&&w.experimental==='thermal'?Requisitions.heat(w,o,damage):damage,b.pen,{x,y},fieldImpact86(w,b),{x:x+Math.cos(a)*d,y:y+Math.sin(a)*d});if(remaining--<=0){t=d;break}damage*=.8}else{hitProp(o,damage,'heat',{x,y},b.pen||0);t=d;break}}fx.push({type:'beam',x,y,x2:x+Math.cos(a)*t,y2:y+Math.sin(a)*t,color:b.color,life:.11,max:.11});return}for(let j=0;j<(b.burst||1);j++){let aa=a+(b.burst?(j-((b.burst||1)-1)/2)*b.spread:0)+rand(-b.spread*.5,b.spread*.5);bullets.push({x,y,px:x,py:y,a:aa,speed:b.speed,dmg:b.dmg,range:b.range,life:b.range/b.speed,color:b.color,enemy:false,visualWeapon:w.id,...(w.id==='missile'?{missileTrail:[{x,y}],missileTrailClock:0}:{}),fieldImpact:fieldImpact86(w,b),pen:b.pen,kick:b.kick,splash:b.splash,homing:b.homing,turn:b.turn||4.5,target:target?.uid,air:airTarget,pierce:b.pierce||0,hit:new Set(),r:b.splash?4:2})}}
 function mitigatedDamage(n,armor,pen=0,kind='collision'){let effective=armor*(1-clamp(pen,0,1));let small=kind==='inf'||kind==='leader';let factor=small?5.0:kind==='light'||kind==='apc'?2.0:1.25;let amount=n*100/(100+effective*factor);if(small)amount=Math.max(n*.08,amount-effective*.035);return amount}
 function playerDamage(n,pen=0,kind='collision'){if(state!=='play'||p.inv>0||p.dash>0||intermission>=0)return;const previousHP=p.hp;
  // Rifle volleys are chip damage against the trial Vanguard. Anti-armor weapons retain their penetration.
@@ -1252,7 +1263,7 @@ function ca64Refresh(units){
  }
 }
 function ca64Point(anchor,forward,side,r){
- const h=angle(anchor,p),pad=r+2;
+ const h=anchor.crewHeading??angle(anchor,p),pad=r+2;
  return {x:clamp(anchor.x+Math.cos(h)*forward-Math.sin(h)*side,pad,W-pad),
  y:clamp(anchor.y+Math.sin(h)*forward+Math.cos(h)*side,pad,H-pad)};
 }
@@ -2203,7 +2214,7 @@ function mortarAI130(e,dt,b,d,a,spd){
  if(e.phase===3){
   if(d<close)t.mode='retreat';
   e.action=Math.max(0,e.action-dt);
-  if(e.action<=1e-8){e.action=0;e.phase=0;e.mortarBase=null;t.target=null;t.deadline=null;t.volleys=0}
+  if(e.action<=1e-8){e.action=0;e.phase=0;e.mortarBase=null;e.crewHeading=null;t.target=null;t.deadline=null;t.volleys=0}
   return;
  }
  if(d<close&&e.phase>0){
@@ -2228,7 +2239,7 @@ function mortarAI130(e,dt,b,d,a,spd){
    groundMove(e,angle(e,t.target),Math.min(spd,dist(e,t.target)/Math.max(dt,.001)),dt);return;
   }
   e.coverTarget=null;t.target=null;t.deadline=null;
-  e.phase=1;e.action=3.5;e.mortarBase=mortarBasePoint(e.x,e.y,e.a,e.r);return;
+  e.phase=1;e.action=3.5;e.crewHeading=e.squad?.heading??e.a;e.mortarBase=mortarBasePoint(e.x,e.y,e.a,e.r);return;
  }
  if(e.phase===1){
   e.action=Math.max(0,e.action-dt);
@@ -2237,8 +2248,10 @@ function mortarAI130(e,dt,b,d,a,spd){
  }
  // One wounded relocation and a regular move after two shots; no reload bypass.
  if(!t.wounded&&e.hp<e.maxhp*.46){t.wounded=true;e.phase=3;e.action=.8;t.mode='relocate';return}
- if(e.cd<=0&&(!e.orders150||e.orders150.indirect(elapsed,false))){
-  scheduleStrike(e,'mortar');e.cd=b.rate;t.volleys++;
+ if(e.cd<=0&&(!e.orders150||e.orders150.indirect(elapsed,false,e))){
+  if(e.fireLine)mortarBarrage(e);
+  else scheduleStrike(e,'mortar');
+  e.cd=b.rate;t.volleys++;
   if(t.volleys>=2){e.phase=3;e.action=.8;t.mode='relocate'}
  }
 }
@@ -2706,7 +2719,7 @@ function specialization(w){const s=EXP[w?.experimental];return s?.[2]===w?.id?s:
 function applySpecialization(w,q){const s=specialization(w);if(s){s[3](q);q.pen=clamp(q.pen,0,1)}return q}
 function specializationOffers(w){return w&&!w.experimental?Object.keys(EXP).filter(id=>EXP[id][2]===w.id):[]}
 function installSpecialization(w,id,refitWave){if(state!=='shop'||refitWave!==wave||!w||!p.weapons.includes(w)||objectiveRewards<1||!specializationOffers(w).includes(id))return false;w.experimental=id;objectiveRewards--;return true}
-const baseGet=getWeapon;getWeapon=function(w){let q=baseGet(w);q.rate/=1+.03*rank('cycle');q.range*=1+.03*rank('reach');q.speed*=1+.05*rank('velocity');return applySpecialization(w,q)};
+const baseGet=getWeapon;getWeapon=function(w){let q=baseGet(w);q.rate/=1+.03*rank('cycle');q.range*=1+.03*rank('reach');q.speed*=1+.05*rank('velocity');return continuous&&w.experimental?Requisitions.tune(w,q):applySpecialization(w,q)};
 const baseShop=shop;shop=function(){baseShop();const refitWave=wave;let auxHtml=Object.entries(AUX).filter(([k])=>rank(k)).map(([k,v])=>`<div class="tile"><h3>${v[0]}</h3><p>${v[1]}</p><button data-aux="${k}" ${p.aux===k||scrap<v[2]?'disabled':''}>${p.aux===k?'INSTALLED':'Equip ◆ '+v[2]}</button></div>`).join('');let expHtml=p.weapons.flatMap(w=>specializationOffers(w).map(id=>`<div class="tile"><h3>${WEAPONS[w.id].name} · ${EXP[id][0]}</h3><p>${EXP[id][1]}</p><p class="small">One specialization per weapon · lost on salvage</p><button data-experiment="${w.id}:${id}" ${objectiveRewards<1?'disabled':''}>${objectiveRewards<1?'Objective credit required':'Install · 1 objective credit'}</button></div>`)).join('');panel.querySelector('.footer').insertAdjacentHTML('beforebegin',`<div class="section"><div class="sectiontitle">Auxiliary system · one slot · E to activate</div><div class="grid shopgrid">${auxHtml||'<p>Unlock auxiliary systems in hangar research.</p>'}</div></div><div class="section"><div class="sectiontitle">Specializations · ${objectiveRewards} objective credits</div><div class="grid shopgrid">${expHtml||'<p>All mounted weapons are specialized.</p>'}</div></div>`);panel.querySelectorAll('[data-aux]').forEach(el=>el.onclick=()=>{let k=el.dataset.aux;if(scrap>=AUX[k][2]&&p.aux!==k){scrap-=AUX[k][2];p.aux=k;p.auxCD=0;shop()}});panel.querySelectorAll('[data-experiment]').forEach(el=>{const [wid,id]=el.dataset.experiment.split(':'),w=p.weapons.find(w=>w.id===wid);el.onclick=()=>{if(installSpecialization(w,id,refitWave))shop()}});if(stageFor(wave).transfer){$('next').textContent='CHOOSE NEXT SECTOR';$('next').onclick=routeMenu}};
 function sectorRecovery107(){return Math.floor(drops.reduce((s,d)=>s+d.value,0)*(.30+.05*rank("recovery")))}
 function routeTransfer107(id,transferWave){
@@ -6225,11 +6238,12 @@ drawEnemy=function(e,dead=false){
 
 window.addEventListener('keydown',e=>{if(state==='assetlab'&&e.key==='Escape'){cancelAnimationFrame(raf);menu()}});menu();const inspectID=new URLSearchParams(location.search).get('inspect');if(inspectID==='assets'||inspectID==='units'){reset();inspect()}else if(['structures','warehouse','office','apartments','urban','bunker','house','rural','adobe','workshop'].includes(inspectID)){openStructureLab(inspectID==='workshop'?'workshop':inspectID==='adobe'?'adobe':['house','rural'].includes(inspectID)?'house':inspectID==='bunker'?'bunker':inspectID==='apartments'?'apartments':inspectID==='office'||inspectID==='urban'?'office':'warehouse')}else if(inspectID==='scale'){openScaleLab()}else if(inspectID==='roads'){openRoadLab()}else if(inspectID==='projectiles'){openProjectileLab()}else if(inspectID==='effects'){openEffectsLab()}else if(inspectID==='vehicles'){openVehicleLab()}else if(inspectID==='utilities'){openUtilityLab()}else if(inspectID==='barriers'){openBarrierLab()}else if(inspectID==='industrialProps'){openIndustrialPropLab()}else if(inspectID==='storage'){openStorageLab()}else if(inspectID==='vegetation'){openVegetationLab()}else if(inspectID==='turret'||inspectID==='emplacement'){cfg.id='turret';cfg.mode='turn';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='rifleman'||['leader','rocketInf','radio','mortar'].includes(inspectID)){cfg.id=inspectID==='rifleman'?'rifleReview':inspectID+'Review';cfg.weapon='machine';cfg.mode=inspectID==='mortar'?'fire':'walk';cfg.zoom=8;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='heavyHostile'||inspectID==='heavyMech'){cfg.id='heavyHostile';cfg.weapon='cannon';cfg.mode='walk';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='mounts'){cfg.id='assault';cfg.slots='3';cfg.zoom=3;cfg.anchors=true;cfg.arcs=true;cfg.ref=false;inspect()}else if(inspectID==='vtol'){cfg.id='vtol';cfg.weapon='machine';cfg.mode='idle';cfg.zoom=4.5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='light'){cfg.id='light';cfg.weapon='machine';cfg.mode='idle';cfg.zoom=7;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='apc'){chooseLabUnit('apc')}else if(inspectID==='tank'){cfg.id='tank';cfg.weapon='cannon';cfg.mode='idle';cfg.zoom=5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(['breacher','kodiak','heavy','bastion'].includes(inspectID)){cfg.id=['heavy','bastion'].includes(inspectID)?'heavy':'breacher';cfg.weapon=chosen().starter;cfg.mode='wreck';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='assault'||inspectID==='vanguard'){cfg.id='assault';cfg.weapon='cannon';cfg.mode='wreck';cfg.zoom=5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='marksman'||inspectID==='longbow'){cfg.id='marksman';cfg.weapon='missile';cfg.mode='wreck';cfg.zoom=6;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='scout'||inspectID==='wraith'){cfg.id='scout';cfg.weapon='machine';cfg.mode='wreck';cfg.zoom=6;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(['hostile','boss'].includes(inspectID)){cfg.id=inspectID;cfg.weapon=inspectID==='boss'?'heavy':'cannon';cfg.mode='idle';cfg.zoom=inspectID==='boss'?2.5:5;cfg.hit=cfg.anchors=cfg.ref=false;inspect();}
 })();
-</script><script src="src/progression/requisitions.js?v=157"></script>
+</script><script src="src/progression/research.js?v=167"></script>
+<script src="src/progression/requisitions.js?v=167"></script>
 <script src="src/campaign/frontier.js?v=157"></script>
-<script src="src/campaign/coordination.js?v=157"></script>
+<script src="src/campaign/coordination.js?v=167"></script>
 <script src="src/campaign/events.js?v=166"></script>
-<script src="src/campaign/director.js?v=166"></script>
+<script src="src/campaign/director.js?v=167"></script>
 <script src="src/campaign/scorpion.js?v=161"></script>
 <script src="src/campaign/osprey.js?v=161"></script>
 <script src="src/campaign/walker.js?v=163"></script>
@@ -6237,7 +6251,7 @@ window.addEventListener('keydown',e=>{if(state==='assetlab'&&e.key==='Escape'){c
 <script src="src/campaign/spotter.js?v=165"></script>
 <script src="src/campaign/castellan.js?v=164"></script>
 <script src="src/campaign/commanders.js?v=165"></script>
-<script src="src/campaign/continuous.js?v=158"></script>
-<script src="src/ui/reward-cards.js?v=157"></script>
-<script src="src/ui/operations.js?v=166"></script>
+<script src="src/campaign/continuous.js?v=167"></script>
+<script src="src/ui/reward-cards.js?v=167"></script>
+<script src="src/ui/operations.js?v=167"></script>
 </body></html>

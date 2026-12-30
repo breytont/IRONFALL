@@ -1,3 +1,11 @@
+## v0.11.167 • Research cores, weapon conversions and mortar batteries
+
+Continuous Operations banks 1 core for the objective, 2 for the commander, 1 for extraction and another 3 for completing the campaign. A full clear pays 15. Death keeps earned cores. Kills, time and drills pay none. Spending comes later.
+
+At levels 3, 7 and 11, compare two conversions for the first eligible mount or take a chassis upgrade. Reroll to return to ordinary offers. A conversion lasts for the run and locks that mount’s other path. Coordinated Fire replaces the Crossfire label. A cyan ring marks bonus damage when another weapon hit that enemy last within 1.25 seconds.
+
+Mortar escorts hold their positions while the tube tracks. Later formations can bring two or three crews. Staggered warnings mark a strip of ground. Move across the strip to escape.
+
 ## v0.11.166 • Battlefield events and pacing
 
 Five named threats now announce their approach, show entry roads on pause and report nearby contact. Larger formations draw from the existing strength and population budgets. Routine spawns ease before and after major attacks. Later sectors vary event order and each map has a distinct unannounced formation. Research, saves and commander behavior are unchanged.

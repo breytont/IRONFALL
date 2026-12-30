@@ -1,3 +1,20 @@
+## Continuous Operations • R12a
+
+Continuous Operations banks 1 core for the objective, 2 for the commander, 1 for extraction and another 3 for completing the campaign. A full clear pays 15. Death keeps earned cores. Kills, time and drills pay none. Spending comes later.
+
+At levels 3, 7 and 11, compare two conversions for the first eligible mount or take a chassis upgrade. Reroll to return to ordinary offers. A conversion lasts for the run and locks that mount’s other path. Coordinated Fire replaces the Crossfire label. A cyan ring marks bonus damage when another weapon hit that enemy last within 1.25 seconds.
+
+| Mount | First conversion | Alternative |
+| --- | --- | --- |
+| Machine gun | Spin up during sustained contact | Spread three flechettes at close range |
+| Autocannon | Burst against groups | Fire through two targets |
+| Railgun | Detonate on first impact | Pierce a longer column |
+| Laser | Build heat on repeat hits | Split damage across a line |
+| Guided missile | Prioritize armored targets | Intercept VTOLs |
+| Rocket pod | Sweep near to far | Concentrate three rockets |
+
+Mortar escorts hold their positions while the tube tracks. Later formations can bring two or three crews. Staggered warnings mark a strip of ground. Move across the strip to escape.
+
 ## Continuous Operations • campaign tuning
 
 Five named radio events punctuate each operation. Reserve ordinary group names for the director, keeping routine arrivals unannounced. The warning counts down to dispatch. The contact signal means an event unit has closed to combat range. Tactical pause shows entry roads. These are threats, not secondary objectives.

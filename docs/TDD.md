@@ -1,3 +1,11 @@
+## v0.11.167 • Operations progression
+
+ResearchBank reads a versioned integer balance from `ironfall.operations.research.v1`. Each sector owns a paid set and subtotal. Awards are written immediately. The debrief sums sector history and never pays again. Failed storage or invalid data switches to session memory without overwriting the unreadable profile. Classic `ironfall.v1` remains separate.
+
+Requisitions.tune selects Operations behavior by the existing conversion IDs. Ship only durable weapon fields across sectors. Heat, spin and seeker locks reset. Initial level offers use pairs where available. A redraw sees the pending cards and uses the ordinary table.
+
+Mortar setup records a crew heading shared by squad formation and escort screening. The director budgets four bodies and eight strength per mortar team. Coordination allows three teams to join a fixed line for 2.4 seconds. Each shell owns its warning and impact position. Radio calls remain gated through the last impact.
+
 ## v0.11.166 • Battlefield radio and reinforcement timing
 
 In Continuous Operations, events.js chooses the operation sequence and distinct road approaches. director.js checks the same body, strength and heavy limits as ordinary groups, with the concentration allowances used for formation packs. It reserves six seconds before the five-second warning, retries blocked groups without holding eligible escorts and pauses routine dispatch for seven seconds of recovery. Live enemies continue fighting.

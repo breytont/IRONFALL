@@ -17,7 +17,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R8b | Encounter director | Budget both strength and bodies. Alternate entry points, pressure and recovery. Limit indirect fire, armor and aircraft |
 | R8c | Density, performance and salvage | Test 15–30, 25–45, 35–60, 45–80 and 60–100 across successive two-minute bands. Measure actual contacts and upgrade timing. Trial larger bounds before R10 |
 | R8d | Implemented in v0.11.150 | Local formation assignments, paired approaches, spaced VTOL runs and indirect fire. Playtest extraction pursuit and denial of new scrap |
-| R8e | Revised v0.11.166 | Five-second radio warning, approach arrows on pause, contact call and distinct forces. Verify recognition during live play with and without audio. |
+| R8e | Revised v0.11.166 | Five-second radio warning, approach arrows on pause, contact call and distinct forces. Owner confirmed the revised events feel much better. |
 | R9 | Cards received positively in v0.11.152. R9b visuals in v0.11.153 | Compare the five grade reveals, especially Epic and Legendary. Catalog tuning and new rewards remain separate |
 | R10 | Verdant Frontier v0.11.155 | Keep the 3600 × 2700 loop, tactical map, north uplink and south extraction. Optional installations removed by owner request |
 | R11a | Implemented v0.11.156 | Carry the build, damage and run economy through extraction. Verify recovery and power growth in play |
@@ -26,7 +26,12 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R11d | Revised v0.11.166 | Map-specific formations, staggered arrivals and recovery around events. Compare campaign contact gaps, upgrade cadence and escort pressure. |
 | R11e | Shipped v0.11.158 | Three drops, sector results and six solo commander drills. Compare the isolated encounters with real builds and support groups under R11d. |
 | R11f | **Complete • v0.11.165** | Five individual commander overhauls, new component sprites, stronger escorts and full-map bomber flights. Owner confirmed the revised Spotter feels much better. |
-| R12 | Research | Permanent progression, economy and profile migration |
+| R12a | Implemented v0.11.167 | Operations ledger, failure retention, isolated classic saves, reward-free drills. Playtest conversion choices and mortar pressure. |
+| R12b | Chassis access | Give cores their first use. Compare chassis roles, affordability and existing unlocks. |
+| R12c | Starting weapons | Offer distinct starting loadouts. Keep field conversions exclusive to the run. |
+| R12d | Permanent combat research | Test the difficulty targets below. |
+| R12e | Debrief | Explain unlock progress, rewards and next purchases. |
+| R12f | Profile migration | Preserve classic purchases, validate recovery and prevent double credit. |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
 
@@ -71,7 +76,7 @@ Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant
 
 ### R12–R14 • remaining work
 
-1. **R12 research and profiles.** First inventory the existing core economy, perks and chassis unlocks. Propose what persists, what resets and how failure versus extraction pays out. Include both new starting options and meaningful permanent combat advantages. Agree on the rules before changing saves. Test fresh, established and malformed profiles, preserve prior purchases, and keep drills reward-free.
+1. **R12 research and profiles.** Operations now awards 1 core per primary objective, 2 per commander, 1 per extraction and 3 extra on full clear. One sector yields 4 and three yield 15. Keep completed milestones on death or abort. Review earnings before pricing chassis. Agree on migration rules before touching classic purchases.
 2. **R13 presentation.** Improve interface readability, feedback, accessibility and audio. Retain the approved card layout and review weak upgrade choices separately.
 3. **R14 release balance.** Recheck route difficulty, late builds, performance and regressions on desktop and phones with fresh and researched profiles.
 

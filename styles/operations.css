@@ -176,3 +176,13 @@
   #fieldEvent[data-phase=warning],#fieldEvent[data-phase=contact]{animation:radioReceive .36s ease-out}
   @keyframes radioReceive{from{box-shadow:inset 0 0 24px #ffae5266}to{box-shadow:inset 0 0 0 transparent}}
 }
+
+.op-bank{margin:10px 0;padding:9px 12px;background:#0d171c;border:1px solid #405857;border-left:3px solid #74ddc6;text-align:left;font:12px/1.4 system-ui}
+.op-bank header,.op-bank>div{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.op-bank header{color:#a5c7c2;letter-spacing:.08em;font:bold 12px monospace}
+.op-bank header strong{font-size:15px;color:#99ffe1}
+.op-bank>div{margin:6px 0;color:#b7c5c6}
+.op-bank>div b{color:#ffda98}
+.op-bank .earned,.op-bank .earned b{color:#86ffd2}
+.op-bank small{color:#a8b9bb;font-size:11px}
+@media(max-width:500px){.op-bank>div{display:grid;grid-template-columns:1fr 1fr}.op-bank{padding:7px 9px}}

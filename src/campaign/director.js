@@ -29,7 +29,7 @@ function createDirector(advanced=false,map='forest'){
   let next=0,nextSquad=0,nextVehicle=0,squadsSent=0,support=0,indirectSent=0;
   const stats={byType:{},peak:0,pressure:'patrol'};
   function census(){
-    let count=0,active=0,strength=0,armor=0,air=0,indirect=0,heavy=0;
+    let count=0,active=0,strength=0,armor=0,air=0,indirect=0,mortars=0,heavy=0;
     for(const e of enemies){
       if(e.hp<=0)continue;
       if(!e.ingress&&!e.flee)active++;
@@ -38,10 +38,11 @@ function createDirector(advanced=false,map='forest'){
       if(e.id==='vtol')air++;
       else if(!isInf(e.id))armor++;
       if(e.heavyTank122||e.heavyVTOL116||heavyMech135(e))heavy++;
+      if(e.id==='mortar')mortars++;
       if(e.id==='mortar'||e.id==='radio')indirect++;
       strength+=e.id==='apc'?4+e.passengers:costs[e.variant]||footCosts[e.id]||1;
     }
-    return {count,active,strength,armor,air,indirect,heavy};
+    return {count,active,strength,armor,air,indirect,mortars,heavy};
   }
   // Regular arrivals and events spend the same budgets. Reserve APC passengers
   // and the extra strength of rocket infantry before committing the group.
@@ -193,9 +194,23 @@ function createDirector(advanced=false,map='forest'){
     const size=Math.min(6+stage,target-live.count,Math.floor(b.strength-live.strength));
     if(size<4)return;
     let special;
-    if(now>=95&&now>=support&&live.indirect<(stage>=3?2:1)&&live.strength+size+4<=b.strength){
-      special=indirectSent++%2?'radio':'mortar';
-      support=now+39;
+    // One radio slot, plus batteries of up to three four-person teams.
+    const tubes=stage<2?1:stage<4?2:3;
+    if(!rest&&now>=95&&now>=support&&live.strength+size+4<=b.strength){
+      const room=tubes-live.mortars;
+      if(room>0&&(indirectSent%2===0||live.indirect>live.mortars)){
+        const teams=Math.min(room,Math.floor((target-live.count)/4),Math.floor((b.strength-live.strength)/8));
+        for(let i=0;i<teams;i++)spawnFormationGroup({id:'inf',size:4,special:'mortar'});
+        indirectSent++;
+        support=now+39-stage*3;
+        nextSquad=now+b.cadence;
+        return;
+      }
+      if(live.indirect===live.mortars){
+        special='radio';
+        indirectSent++;
+        support=now+39-stage*3;
+      }
     }else if(now>=40&&squadsSent%4===1&&live.strength+size<b.strength)special='rocketInf';
     const group={id:'inf',size,special,charge:!special&&squadsSent%3===0};
     spawnFormationGroup(group);
