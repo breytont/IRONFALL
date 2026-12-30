@@ -72,9 +72,9 @@ if(wideTrial){
   function passives(id){
     if(id==='marksman')return '<div class="op-recon op-longbow"><span><b>Rangefinder</b> Weapon damage rises beyond 180 units from launch, up to +30% at 390.</span>'+
       '<span><b>Target Designator</b> Dash landing marks the visible enemy with most HP in range for 3s. +30 penetration points. Auto weapons with 400+ range favor it within firing arcs and seeker rules.</span></div>';
-    if(id==='breacher')return '<div class="op-recon op-kodiak"><span><b>Impact Ram</b> Dash into vehicles, mechs or turrets for 90–180 damage with 60% penetration. Later hits land harder. Once per target. Excludes aircraft and bosses.</span>'+
+    if(id==='breacher')return '<div class="op-recon op-kodiak"><span><b>Impact Ram</b> Dash into vehicles, mechs or turrets for 90–180 damage with 60% penetration. Later hits land harder. Amber ticks show clear-ground reach. Once per target. Excludes aircraft and bosses.</span>'+
       '<span><b>Close Assault</b> Rams, infantry crushes and weapon kills within 180 units refresh 30% damage reduction for 2s.</span></div>';
-    if(id==='heavy')return '<div class="op-recon op-bastion"><span><b>Siege Feed</b> Stand still for 1s or land a dash for 20% faster weapon cycling. Stay still to keep both systems online.</span>'+
+    if(id==='heavy')return '<div class="op-recon op-bastion"><span><b>Siege Feed</b> Stand still for 0.75s or land a dash for 20% faster weapon cycling. Stay still to keep both systems online.</span>'+
       '<span><b>Active Protection</b> Stops one direct explosive projectile every 5s while online. Dodge splash, mortars and air strikes.</span></div>';
     if(id==='assault')return '<div class="op-recon op-vanguard"><span><b>Fire Relay</b> Hits advance other reloading weapons by 20% of a full cycle. Once per weapon every 1.5s. Needs two mounts.</span>'+
       '<span><b>Assault Window</b> Land a dash for +25% weapon range and double torso turn speed for 2s. Dash again to refresh.</span></div>';
@@ -203,7 +203,8 @@ if(wideTrial){
     const assault=r.assaultUntil>elapsed?' • ASSAULT '+(Math.ceil((r.assaultUntil-elapsed)*10)/10).toFixed(1)+'s':'';
     $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+assault+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'')+(r.slipUntil>elapsed?' • SLIPSTREAM':'');
     const deployed=r.chassisId==='heavy'&&Bastion.online(r);
-    const aps=r.interceptUntil>elapsed?' • INTERCEPT':deployed?' • SIEGE '+(Bastion.remaining(r)>0?Math.ceil(Bastion.remaining(r))+'s':'◆'):'';
+    const setting=r.chassisId==='heavy'&&!p.dash&&!deployed&&r.stationary>0;
+    const aps=r.interceptUntil>elapsed?' • INTERCEPT':deployed?' • SIEGE '+(Bastion.remaining(r)>0?Math.ceil(Bastion.remaining(r))+'s':'◆'):setting?' • SETTING':'';
     const close=r.closeUntil>elapsed?' • '+(r.ramUntil>elapsed?'RAM':'CLOSE')+' '+((r.closeUntil-elapsed).toFixed(1))+'s':'';
     const lock=r.chassisId==='marksman'&&Longbow.active(r);
     const precision=(lock?' • LOCK '+Math.ceil(lock.designatedUntil-elapsed)+'s':'')+(r.rangeUntil>elapsed?' • +'+r.rangeBonus+'%':'');
@@ -240,8 +241,23 @@ if(wideTrial){
     else if(r.commander?.hp>0)mark({x:r.commander.x,y:r.commander.y,marker:r.boss.name.toUpperCase()});
   }
   function kodiakCues(r,c){
-    if(!p.dash&&!(r.closeUntil>elapsed))return;
+    if(deployment||(!p.charges&&!p.dash&&!(r.closeUntil>elapsed)))return;
     c.save();c.translate(p.x,p.y);
+    if(p.charges||p.dash){
+      const a=p.dash?Math.atan2(p.dy,p.dx):p.body,reach=OperationDash.breachReach();
+      const x=clamp(p.x+Math.cos(a)*reach,p.r,W-p.r)-p.x;
+      const y=clamp(p.y+Math.sin(a)*reach,p.r,H-p.r)-p.y;
+      // Two open brackets leave the target and the terrain visible.
+      if(x*x+y*y>(p.r+16)**2){
+        c.save();c.translate(x,y);c.rotate(a);
+        c.globalAlpha=p.dash?1:.78;c.beginPath();
+        for(const sign of [-1,1]){
+          c.moveTo(-9,sign*16);c.lineTo(0,sign*16);c.lineTo(0,sign*7);
+        }
+        c.strokeStyle='#271809';c.lineWidth=4;c.stroke();
+        c.strokeStyle='#ffb268';c.lineWidth=2;c.stroke();c.restore();
+      }
+    }
     if(r.closeUntil>elapsed){
       c.strokeStyle='#ffb268';c.lineWidth=3;c.beginPath();
       c.arc(0,0,p.r+13,-Math.PI/2,Math.PI*(r.closeUntil-elapsed)-Math.PI/2);c.stroke();
@@ -259,7 +275,7 @@ if(wideTrial){
   }
   function bastionCues(r,c){
     if(p.dash)return;
-    const live=Bastion.online(r),progress=live?1:r.stationary||0;
+    const live=Bastion.online(r),progress=live?1:Math.min(1,(r.stationary||0)/Bastion.setup);
     if(!progress)return;
     const ready=1-Bastion.remaining(r)/Bastion.reload;
     c.save();c.translate(p.x,p.y);
@@ -269,7 +285,11 @@ if(wideTrial){
       c.rotate(Math.PI/2);c.beginPath();
       c.arc(0,0,p.r+14,-.46*progress,.46*progress);c.stroke();
     }
-    if(live){
+    // The filling blue bar switches to interceptor charge once deployed.
+    if(!live){
+      c.fillStyle='#102030';c.fillRect(-22,p.r+18,44,6);
+      c.fillStyle='#7ecae8';c.fillRect(-21,p.r+19,42*progress,4);
+    }else{
       c.fillStyle='#11222e';c.fillRect(-16,p.r+18,32,5);
       c.fillStyle=ready===1?'#b5f5ff':'#73b0ca';c.fillRect(-15,p.r+19,30*ready,3);
     }

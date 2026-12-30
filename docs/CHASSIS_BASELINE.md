@@ -39,3 +39,32 @@ Run `node tests/continuous-operations.cjs --balance 13` and repeat with seeds 43
 - Kodiak gained about 81 seconds with intentional charges over the common pilot with rockets, improving in five of six pairs. Close Assault covered about 52% of the aggressive runs. Test a 5s recharge instead of 5.5s to make an escape easier. Keep the impact damage and mitigation unchanged.
 - Keep Longbow unchanged until phone visibility and player aim are evaluated.
 - Test each adjustment separately. Compare human and simulated runs before applying a global difficulty increase.
+
+## v0.11.176 follow-up
+
+Repeated the same 102 forest trials with the three approved adjustments. The last column counts longer, equal and shorter survival in whole seconds for the same six seeds. Each trial uses one chassis. The two unchanged chassis repeated their previous survival times. These simulations exercise combat logic and cannot evaluate human use of the new visual cues.
+
+| Frame | Mode | Old mean seconds | New mean seconds | Mean kills | Mean level | Mean dashes | Longer / equal / shorter |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Wraith | 0 | 187.2 | 227.3 | 410.7 | 6.8 | 4.3 | 5/1/0 |
+| Wraith | 2 | 207.0 | 214.7 | 375.8 | 6.5 | 3.3 | 5/1/0 |
+| Wraith | 1 | 217.3 | 242.2 | 441.5 | 7.2 | 51.0 | 5/1/0 |
+| Vanguard | 0 | 338.8 | 338.8 | 650.5 | 9.7 | 11.2 | 0/6/0 |
+| Vanguard | 2 | 338.8 | 338.8 | 650.5 | 9.7 | 11.2 | 0/6/0 |
+| Vanguard | 1 | 296.5 | 296.5 | 577.7 | 8.8 | 45.5 | 0/6/0 |
+| Bastion | 0 | 311.8 | 339.3 | 664.5 | 9.8 | 4.0 | 3/2/1 |
+| Bastion | 2 | 396.3 | 432.0 | 885.8 | 12.5 | 10.7 | 4/2/0 |
+| Bastion | 1 | 438.2 | 440.7 | 913.0 | 12.8 | 33.2 | 2/0/4 |
+| Bastion | 3 | 387.0 | 373.7 | 737.0 | 10.8 | 26.2 | 3/0/3 |
+| Kodiak | 0 | 336.2 | 336.2 | 675.7 | 9.8 | 7.2 | 0/6/0 |
+| Kodiak | 2 | 279.3 | 279.3 | 523.7 | 8.2 | 6.5 | 0/6/0 |
+| Kodiak | 1 | 360.2 | 334.7 | 680.7 | 10.2 | 36.7 | 2/0/4 |
+| Kodiak | 3 | 345.8 | 407.2 | 811.7 | 11.7 | 33.5 | 5/0/1 |
+| Longbow | 0 | 247.8 | 247.8 | 489.3 | 7.7 | 1.3 | 0/6/0 |
+| Longbow | 2 | 309.7 | 309.7 | 638.3 | 9.7 | 3.3 | 0/6/0 |
+| Longbow | 1 | 317.3 | 317.3 | 623.3 | 9.0 | 57.7 | 0/6/0 |
+
+- Wraith gained survival time in 15 of 18 comparisons and tied in three. Its mobility pilot averaged 242 seconds, up from 217.
+- Bastion's railgun with common movement gained 36 seconds. With specialized tactics the average barely changed, with four shorter runs and two large gains. Longer stops alone did not reliably help.
+- Kodiak's selective rams and escape dashes gained 61 seconds on average. Aggressive charging lost 25 seconds. Keeping an exit matters more than simply dashing as soon as possible.
+- All 102 pilots secured the objective but none reached the 540-second commander trigger. Use a stronger pilot and controlled commander scenarios for R12d before drawing conclusions about extraction odds.

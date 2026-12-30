@@ -707,13 +707,20 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
  const rest=['light','apc','turret','mech'].map(id=>unit(id,105));
  enemies=[start,late,rear,...excluded,inbound,...rest];
  const drive=()=>{for(let i=0;i<21;i++){elapsed+=1/60;movePlayer(1/60)}};
- p.systems={reserve:1,loader:40};p.charges=2;p.weapons[0].cd=1;dash();drive();
+ p.systems={reserve:1,loader:40};p.charges=2;p.weapons[0].cd=1;
+ const origin=p.x,reach=OperationDash.breachReach();
+ check(near(reach,181.3)&&OperationDash.period()===5,'Kodiak stock reach and cooldown');
+ draw();dash();drive();
+ check(near(p.x-origin,reach)&&near(p.dashcd,4.65),'projected ground travel and recharge');
  check(!p.dash&&near(p.weapons[0].cd,.6),'breach loader');
  check(near(start.hp,1000-enemyDamage80(90,38,.6)),'single early impact');
  check(late.hp<start.hp-50&&late.hp>=1000-enemyDamage80(180,38,.6),'late impact');
  check(rest.every(e=>e.hp<1000)&&[rear,inbound,...excluded].every(e=>e.hp===1000),'ground only');
  r.hud();check($('enemytext').textContent.includes('RAM'),'ram cue');
- joy.x=-1;const hp=start.hp,behind=late.hp;dash();drive();
+ joy.x=-1;const hp=start.hp,behind=late.hp;
+ p.speed*=1.1;p.systems.cooling=15;
+ check(near(OperationDash.breachReach(),reach*1.1)&&near(OperationDash.period(),4.25),'speed and cooling');
+ dash();drive();
  check(start.hp<hp&&late.hp===behind,'fresh dash only strikes forward');
  p.inv=0;const before=p.hp;playerDamage(20,1,'blast');
  check(near(before-p.hp,14),'refresh without stacking');
@@ -741,9 +748,15 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
  $('op-start').onclick();deployment=null;elapsed=10;
  const r=continuous;enemies=[];p.inv=0;auto=true;
  const tick=()=>{elapsed+=1/60;OperationDash.tick(1/60);r.tick(1/60)};
- for(let i=0;i<59;i++)tick();
+ for(let i=0;i<44;i++)tick();
+ r.hud();check($('enemytext').textContent.includes('SETTING'),'setup cue');draw();
  check(!Bastion.online(r),'settling');
- tick();check(Bastion.online(r)&&!r.braced,'independent of anchors');
+ tick();check(Bastion.online(r)&&!r.braced,'online after 45 frames');draw();
+ p.systems={brace:15};
+ for(let i=0;i<14;i++)tick();
+ check(!r.braced,'anchors still settling');
+ tick();check(r.braced,'anchors still require one second');
+ p.systems={};tick();
  const orig=p.weapons;
  for(const id of Object.keys(WEAPONS)){
    const w={id,lv:1,cd:1,components:{}};
@@ -797,6 +810,7 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
  check(panel.innerHTML.includes('Recon Sweep')&&panel.innerHTML.includes('Slipstream'),'passive briefing');
  $('op-start').onclick();deployment=null;
  const r=continuous;
+ check(p.hp===110&&p.maxhp===110&&p.armor===0,'Wraith starting hull');
  p.x=1500;p.y=1200;p.body=0;elapsed=10;
  const unit=x=>({id:'inf',x:p.x+x,y:p.y,hp:100,maxhp:100,armor:0,r:9});
  const start=unit(-280),both=unit(90),end=unit(400),far=unit(550),hidden=unit(0);

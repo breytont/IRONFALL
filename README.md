@@ -2,7 +2,7 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.175** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=175) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.175) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.175)
+**v0.11.176** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=176) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.176) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.176)
 
 All six commanders now approach from beyond the map perimeter in operations and commander drills. They follow a road entrance before their attacks activate. Normal mobile reinforcements use perimeter routes. APC passengers still dismount from the rear ramp. No chassis stats changed.
 
@@ -18,7 +18,7 @@ Kodiak's Breach Charge deals 90 to 180 raw damage with 60% armor penetration as 
 
 Close Assault reduces incoming damage by 30% for two seconds after a ram, infantry crush or weapon kill within 180 units. Further triggers refresh the orange ring without stacking. Pair rockets and a machine gun with Salvage Dynamo to fight through crowds. Pair a railgun and autocannon with Inertial Loader and a reserve charge to finish armor and disengage.
 
-Bastion deploys after one second stationary. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
+Bastion deploys after 0.75 seconds stationary. Blue brackets and a progress bar show setup. Siege Anchors retain their separate one-second delay. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
 
 Armored Thrust powers both systems during its one-second landing guard. Hold position to stay deployed and engage Siege Anchors if installed. Moving after guard releases both systems. Changing position never resets the interceptor timer. Inertial Loader and extra dash charges help establish new firing lanes.
 
@@ -28,11 +28,11 @@ Fire Relay unlocks its value with a second weapon. A hit advances every other re
 
 Inertial Loader advances cooldowns at launch. Siege Anchors can engage during the second half of the window if you stop on landing. Extra charges and cooling support more frequent changes of position.
 
-Wraith retains 100 hull, zero armor and steerable Vector Jets. Recon Sweep tags active enemies within 300 units at both ends of a dash. Green brackets identify targets taking 20% more weapon damage for three seconds. Another scan refreshes the duration. Slipstream increases pickup range by 60% while moving after a 0.6s buildup or immediately on dash, lingering for 1.5s after stopping.
+Wraith starts with 110 hull, zero armor and steerable Vector Jets. Recon Sweep tags active enemies within 300 units at both ends of a dash. Green brackets identify targets taking 20% more weapon damage for three seconds. Another scan refreshes the duration. Slipstream increases pickup range by 60% while moving after a 0.6s buildup or immediately on dash, lingering for 1.5s after stopping.
 
 Choose any of the six stock weapons on any unlocked Operations chassis at no cost. Each mech defaults to its signature weapon and remembers its selection until page reload. One level-one weapon occupies the first mount. Conversions remain run rewards. Commander drills keep their fixed loadout.
 
-Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5.5s). Bastion makes a short burst followed by one second of 40% damage reduction (6s).
+Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5s). Amber brackets show the projected endpoint on clear ground. Bastion makes a short burst followed by one second of 40% damage reduction (6s).
 
 At levels 5, 9, 13 and every fourth level thereafter, the initial draft offers eligible dash systems. Reserve Capacitor adds a ready dash up to three total. Thruster Cooling cuts recharge by 15–35% once per run. Charges regenerate in sequence. Salvage Dynamo accelerates the queue and Inertial Loader triggers once per successful dash.
 

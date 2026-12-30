@@ -1,3 +1,7 @@
+## v0.11.176 • Chassis handling
+
+Bastion.setup is 0.75 simulation seconds. The deployment progress and online check use the same threshold. Anchor mitigation retains its separate one-second requirement. OperationDash.breachReach integrates the remaining linear thrust ramp with the current movement speed. Project the center onto the committed dash direction during a charge and hull heading when ready. Clamp the display to map limits. Do not precompute obstacle interactions or change collision resolution.
+
 ## v0.11.175 • Perimeter arrival
 
 Commander deployment reserves an independent ingress packet with an 80-unit radius and 80 extra units of depth. Route selection uses existing road ports and history. Spawn at the exact exterior position with an inward heading. The normal ingress movement pass handles arrival. Commanders.update defers special attacks until arrival and offsets opening timers by travel time. See [balance test modes](CHASSIS_BASELINE.md).
