@@ -1,3 +1,9 @@
+## v0.11.177 • Combat research
+
+ResearchBank stores optional branch depths under combat in the v2 Operations profile. Missing depths mean zero. Reject malformed depths without overwriting browser data. At confirmation, re-read the balance and expected branch depth, then persist both the debit and upgrade in a single write. Never import Classic combat ranks.
+
+Snapshot equipment on the first real deployment. Carry the same snapshot and fitted stats across sectors. Hull, armor, power, pickup, speed and rerolls are initialized once. Penetration and firing rate use derived weapon stats. Recharge multiplies with Thruster Cooling. Landing immunity preserves longer invulnerability. Drills omit the snapshot and campaign modifiers. See [research matrix](RESEARCH_BALANCE.md).
+
 ## v0.11.176 • Chassis handling
 
 Bastion.setup is 0.75 simulation seconds. The deployment progress and online check use the same threshold. Anchor mitigation retains its separate one-second requirement. OperationDash.breachReach integrates the remaining linear thrust ramp with the current movement speed. Project the center onto the committed dash direction during a charge and hull heading when ready. Clamp the display to map limits. Do not precompute obstacle interactions or change collision resolution.

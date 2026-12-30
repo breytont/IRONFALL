@@ -36,7 +36,7 @@ Continuous Operations is the sole campaign. Retain the separate developer sandbo
 | Bastion | v0.11.172 | Check direct interception, sustained fire, landing handoff and artillery pressure. |
 | Vanguard | v0.11.171 | Compare mixed mounts against single-target fire. Check dash reach, gold indicators and Siege Anchors. |
 | Wraith | v0.11.170 | Test dash endpoint scans, mobile scrap recovery and transitions into Siege Anchors. Check the new single hangar and arm mount previews. |
-| R12d | Permanent combat research | Test the difficulty targets below. |
+| R12d | Implemented v0.11.177 | Four branches and 12 purchases. [Opening and checkpoint results](RESEARCH_BALANCE.md). Check human difficulty and spending cadence before R12e. |
 | R12e | Debrief | Explain unlock progress, rewards and next purchases. |
 | R12f | Profile migration | Preserve classic purchases, validate recovery and prevent double credit. |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
@@ -89,13 +89,13 @@ Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant
 
 ### After R12c • chassis identity and roster expansion
 
-All five chassis have their first identity pass. The opening comparison and first tuning pass are complete. Next, compare research levels and offer quality under R12d. Check heavy-frame handling and Wraith survival with players before committing new difficulty values. Test starting weapon choices against all five chassis and the cross-chassis systems. Keep the signature starter as the default. Compare Wraith with dash cycling, Kodiak with dynamo and rockets, and Bastion with anchors against mobile builds. Revisit each mech individually with the owner before expanding the roster. Give each a distinct behavior and trade-off. Design several additional chassis around uncovered playstyles and test at least two viable system combinations for each before committing artwork or prices.
+All five chassis have their first identity pass. The opening comparison and first tuning pass are complete. Research comparisons are recorded under R12d. Check heavy-frame handling and Wraith survival with players before committing new difficulty values. Test starting weapon choices against all five chassis and the cross-chassis systems. Keep the signature starter as the default. Compare Wraith with dash cycling, Kodiak with dynamo and rockets, and Bastion with anchors against mobile builds. Revisit each mech individually with the owner before expanding the roster. Give each a distinct behavior and trade-off. Design several additional chassis around uncovered playstyles and test at least two viable system combinations for each before committing artwork or prices.
 
 ### R12d • owner direction on difficulty
 
 Make a zero-point run **significantly harder** than the current unresearched trial. Permanent research should give a meaningful combat advantage. A skilled player with a strong combination of rare field upgrades should still have a credible path to extraction without spending points. Do not require a particular rare card to counter an enemy.
 
-Before setting values, compare the same routes and encounter seeds with zero, partial and mature research. At each level, compare ordinary offers with a strong rare-upgrade build. Record sector reached, damage taken, time in each commander phase and extraction rate. Verify both the advantage from research and the viability of a strong zero-point run. Exact bonuses and difficulty targets are undecided.
+Before setting values, compare the same routes and encounter seeds with zero, partial and mature research. At each level, compare ordinary offers with a strong rare-upgrade build. Record sector reached, damage taken, time in each commander phase and extraction rate. Verify both the advantage from research and the viability of a strong zero-point run. The first tuning pass is live. Full-run player validation remains open.
 
 Earlier milestones below are historical.
 

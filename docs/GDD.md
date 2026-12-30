@@ -1,3 +1,16 @@
+## R12d • Permanent combat research
+
+Combat research is available in the deployment hangar. Each branch costs 1, 3 and 6 cores in order. All 12 upgrades cost 40 cores total, separate from chassis purchases but using the same balance. Purchases are permanent in this browser and apply to every chassis from the next deployment. Commander drills stay stock.
+
+| Branch | 1 core | 3 cores | 6 cores |
+| --- | --- | --- | --- |
+| Protection | +15 hull | +5 armor | 10% less incoming damage |
+| Fire control | +6% base weapon damage | +8 penetration points | 8% faster cycling |
+| Mobility | +5% base speed | 10% shorter dash recharge | 0.25s damage immunity on landing |
+| Field support | +35 pickup range | One extra reroll per operation | Refits restore 18% of maximum hull instead of 13% |
+
+The campaign increases incoming damage by 15% and regular enemy hull by 10% at every research level. Commander hull, field rarity and core awards are unchanged.
+
 ## Commander entry
 
 All six commanders now approach from beyond the map perimeter in operations and commander drills. They follow a road entrance before their attacks activate. Normal mobile reinforcements use perimeter routes. APC passengers still dismount from the rear ramp. No chassis stats changed.
@@ -73,7 +86,7 @@ Mortar escorts hold their positions while the tube tracks. Later formations can 
 
 Five named radio events punctuate each operation. Reserve ordinary group names for the director, keeping routine arrivals unannounced. The warning counts down to dispatch. The contact signal means an event unit has closed to combat range. Tactical pause shows entry roads. These are threats, not secondary objectives.
 
-**Planned for R12d.** The owner wants materially higher difficulty at zero research points. Permanent research should give a real edge while a strong run with rare field upgrades can still succeed at zero points. This is a future balance target. The current trial uses Vanguard without permanent bonuses.
+R12d preserves a path to extraction with rare field upgrades and no permanent investment. See the controlled checkpoint results in RESEARCH_BALANCE.md.
 
 ## Continuous Operations • six-sector trial
 

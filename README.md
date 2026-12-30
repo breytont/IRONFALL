@@ -2,7 +2,20 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.176** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=176) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.176) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.176)
+**v0.11.177** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=177) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.177) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.177)
+
+Combat research is available in the deployment hangar. Each branch costs 1, 3 and 6 cores in order. All 12 upgrades cost 40 cores total, separate from chassis purchases but using the same balance. Purchases are permanent in this browser and apply to every chassis from the next deployment. Commander drills stay stock.
+
+| Branch | 1 core | 3 cores | 6 cores |
+| --- | --- | --- | --- |
+| Protection | +15 hull | +5 armor | 10% less incoming damage |
+| Fire control | +6% base weapon damage | +8 penetration points | 8% faster cycling |
+| Mobility | +5% base speed | 10% shorter dash recharge | 0.25s damage immunity on landing |
+| Field support | +35 pickup range | One extra reroll per operation | Refits restore 18% of maximum hull instead of 13% |
+
+The campaign increases incoming damage by 15% and regular enemy hull by 10% at every research level. Commander hull, field rarity and core awards are unchanged.
+
+[Research test results](docs/RESEARCH_BALANCE.md)
 
 All six commanders now approach from beyond the map perimeter in operations and commander drills. They follow a road entrance before their attacks activate. Normal mobile reinforcements use perimeter routes. APC passengers still dismount from the rear ramp. No chassis stats changed.
 
