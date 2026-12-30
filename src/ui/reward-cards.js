@@ -29,6 +29,10 @@ const RewardCards=(()=>{
       return 'DMG '+num(q.dmg)+(q.burst?' × '+q.burst:'')+'  /  RNG '+num(q.range);
     }
     if(type==='chassis'){
+      if(card.system){
+        const {base,step,label}=Requisitions.systems[id];
+        return change(label,0,base+step*tier,id==='recovery'?'s':'%');
+      }
       const n=units*UPGRADES[id].step;
       switch(id){
         case 'armor':return change('Armor',p.armor,p.armor+n);

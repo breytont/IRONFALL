@@ -1,3 +1,9 @@
+## v0.11.168 • Operations hangar and chassis systems
+
+The main hangar links to the Operations briefing. ResearchBank reads version 1 balances and upgrades the same storage key to version 2 with a chassis array on the next award or purchase. A single write debits the current quoted balance and records ownership. A failed purchase leaves ownership and balance unchanged. Invalid data and unavailable storage disable purchases. The Classic profile is read for technology access only. Run identity survives route changes. Drills remain fixed.
+
+Requisitions.systems is independent of Classic upgrades. Common through Legendary give 40–80% remaining weapon cooldown reduction on dash, 0.15–0.35 seconds of dash recovery per ten scrap or 15–35% incoming damage reduction before armor while braced. Sector carry copies installed values. Movement and dash release the brace. No movement timers cross a sector boundary.
+
 ## v0.11.167 • Operations progression
 
 ResearchBank reads a versioned integer balance from `ironfall.operations.research.v1`. Each sector owns a paid set and subtotal. Awards are written immediately. The debrief sums sector history and never pays again. Failed storage or invalid data switches to session memory without overwriting the unreadable profile. Classic `ironfall.v1` remains separate.

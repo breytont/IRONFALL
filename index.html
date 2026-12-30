@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>IRONFALL 0.11.167 // Continuous Operations</title><link rel="stylesheet" href="styles/game.css?v=148"><link rel="stylesheet" href="styles/operations.css?v=167"></head><body><canvas id="game"></canvas><div id="hud"><div class="hudbox mission90"><span class="small" id="wavelabel"></span><b id="enemytext"></b><span id="scraptext" style="color:var(--accent)"></span><span class="small" id="dashtext"></span><span id="objective90" hidden></span><span id="fieldEvent" hidden></span></div><button id="pause">Pause</button><div id="hudbuttons"><button id="aim">Aim: AUTO</button></div></div><div id="wephud"></div><div id="toast"></div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="dash">DASH</button></div><div id="overlay" class="overlay"><div id="op-salute" aria-hidden="true"></div><div id="panel" class="panel"></div></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>IRONFALL 0.11.168 // Continuous Operations</title><link rel="stylesheet" href="styles/game.css?v=148"><link rel="stylesheet" href="styles/operations.css?v=168"></head><body><canvas id="game"></canvas><div id="hud"><div class="hudbox mission90"><span class="small" id="wavelabel"></span><b id="enemytext"></b><span id="scraptext" style="color:var(--accent)"></span><span class="small" id="dashtext"></span><span id="objective90" hidden></span><span id="fieldEvent" hidden></span></div><button id="pause">Pause</button><div id="hudbuttons"><button id="aim">Aim: AUTO</button></div></div><div id="wephud"></div><div id="toast"></div><div id="touch"><div id="stick"><div id="knob"></div></div><button id="dash">DASH</button></div><div id="overlay" class="overlay"><div id="op-salute" aria-hidden="true"></div><div id="panel" class="panel"></div></div>
 <script src="assets/raster-145.js"></script>
 <script src="assets/audio-engine.js?v=93"></script>
 <script src="assets/score.js?v=76"></script>
@@ -383,6 +383,7 @@ function updateDrops(dt){
   drops.length=kept;
   if(collected){
     if(continuous){
+      if(p.systems?.recovery)p.dashcd=Math.max(0,p.dashcd-collected*p.systems.recovery/10);
       let label=continuous.pickup;
       if(!label||elapsed-label.at>.16){
         label=continuous.pickup={type:'text',x:p.x,y:p.y-p.r,at:elapsed,value:0,life:.85,max:.85};
@@ -734,8 +735,14 @@ function mitigatedDamage(n,armor,pen=0,kind='collision'){let effective=armor*(1-
 function playerDamage(n,pen=0,kind='collision'){if(state!=='play'||p.inv>0||p.dash>0||intermission>=0)return;const previousHP=p.hp;
  // Rifle volleys are chip damage against the trial Vanguard. Anti-armor weapons retain their penetration.
  if(continuous&&(kind==='inf'||kind==='leader'))n*=.18;
+ if(continuous?.braced&&p.x===continuous.lastX&&p.y===continuous.lastY)n*=1-p.systems.brace/100;
  p.hp-=mitigatedDamage(n,p.armor,pen,kind)*(p.smoke>0&&!['airstrike','mortar','blast','collision'].includes(kind)?.42:1);if(p.hp<previousHP){feedback78('hullHit',.20,clamp((previousHP-p.hp)/20,.45,1.2),3);if(p.hp>0&&p.hp<=p.maxhp*.25&&previousHP>p.maxhp*.25)cue73('lowHull',null,700,5);p.lastHit=elapsed;}p.inv=continuous ? .20 : .10;shake=Math.max(shake,kind==='inf'?1:3);if(p.hp<=0){if(!p.emergencyUsed&&rank("emergency")>0){p.emergencyUsed=true;p.hp=p.maxhp*(.12+.04*rank("emergency"));p.inv=1.8;toast("EMERGENCY RESTART");return}p.hp=0;deathClock=0;playerExploded=false;setState('dying');toast('CRITICAL // REACTOR MELTDOWN');updateHUD()}}
-function dash(){if(state!=='play'||deployment||p.dashcd>0)return;let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,y=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;if(Math.hypot(x,y)<.1){x=Math.cos(p.body);y=Math.sin(p.body)}let a=Math.atan2(y,x);p.structureDash=(p.structureDash||0)+1;p.dash=.23;p.dashcd=(p.m.id==='scout'?1.9:3)*(1-.06*rank("dash"));p.dx=Math.cos(a);p.dy=Math.sin(a);burst(p.x,p.y,'#99cbbb',8)}
+function dash(){if(state!=='play'||deployment||p.dashcd>0)return;let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,y=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;if(Math.hypot(x,y)<.1){x=Math.cos(p.body);y=Math.sin(p.body)}let a=Math.atan2(y,x);p.structureDash=(p.structureDash||0)+1;
+ if(continuous){
+   continuous.braced=false;continuous.stationary=0;
+   if(p.systems?.loader)for(const w of p.weapons)w.cd=Math.max(0,w.cd*(1-p.systems.loader/100));
+ }
+ p.dash=.23;p.dashcd=(p.m.id==='scout'?1.9:3)*(1-.06*rank("dash"));p.dx=Math.cos(a);p.dy=Math.sin(a);burst(p.x,p.y,'#99cbbb',8)}
 function movePlayer(dt){let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,y=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y,len=Math.hypot(x,y);if(len>1){x/=len;y/=len}if(p.dash>0){x=p.dx;y=p.dy;len=1}if(len>.1)p.body=Math.atan2(y,x);let speed=p.speed*(p.dash>0?3.1:1);p.x=clamp(p.x+x*speed*dt,p.r,W-p.r);p.y=clamp(p.y+y*speed*dt,p.r,H-p.r);for(let o of nearbyMovementProps(p)){if(o.dead)continue;if(o.structure){const contact=structureContact(o,p);if(contact&&!attemptStructureRam(o,p,contact,x,y,speed,len,elapsed))resolveStructure(o,p,contact);continue}const parked=isParkedVehicle(o),contact=parked?parkedContact(o,p):null;let d=dist(p,o),r=p.r+o.r*.83;if(parked?contact:d<r){let weight=p.m.weight|| (p.m.id==='heavy'?3:p.m.id==='assault'?2:1),limit=weight===3?32:weight===2?19:0,canCrush=o.type==='bush'||o.type==='tree'&&o.r<=limit+(p.dash>0?12:0)||(o.type==='crate'||o.type==='fuel')&&(weight>=2||p.dash>0)||o.type==='building'&&!o.objective&&weight===3&&o.r<=(o.kind==='bunker'?0:o.kind==='warehouse'||o.kind==='workshop'?(p.dash>0?46:28):(p.dash>0?46:32));if(canCrush&&len>.1){hitProp(o,o.hp+1);if(o.type==='building'&&o.dead)o.crushed=true;crushed++;runCrushed++;shake=Math.max(shake,o.type==='building'?4:1.2);continue}if(o.type!=='bush'){if(parked)resolveStructure(o,p,contact);else{let a=angle(o,p);p.x=o.x+Math.cos(a)*r;p.y=o.y+Math.sin(a)*r}}}}for(let pass=0;pass<2;pass++)for(const o of nearbyMovementProps(p)){if(o.structure&&!o.dead)resolveStructure(o,p,structureContact(o,p));else if(isParkedVehicle(o)&&!o.dead)resolveStructure(o,p,parkedContact(o,p))}p.x=clamp(p.x,p.r,W-p.r);p.y=clamp(p.y,p.r,H-p.r);p.dash=Math.max(0,p.dash-dt);p.dashcd=Math.max(0,p.dashcd-dt);p.inv=Math.max(0,p.inv-dt)}
 function floatLabel(e,text,color='#ebc28f'){fx.push({type:'text',x:e.x,y:e.y-e.r-14,text,color,life:1.45,max:1.45})}
 // Tank shells retain the existing cannon cadence, direct damage, penetration and travel speed.
@@ -6009,6 +6016,9 @@ const base=menu;menu=function(){
   const deck=make('div','cd-deploy cd-hangar104'),mechSide=make('div','cd-hangar-chassis'),zone=make('div','cd-zone');deck.append(mechSide,zone);
   const rosterLabel=label('01 / Chassis'),zoneLabel=label('02 / Insertion zone');mechSide.append(rosterLabel);zone.append(zoneLabel);
   const summary=make('div','cd-status'),action=make('div','cd-footer'),deploy=footer.querySelector('#deploy'),back=btn('Back to operation',()=>navigate('operation'));back.className='primary';action.append(summary,deploy,back);
+  const operations=btn('Continuous Operations',()=>location.assign('?mode=continuous'));
+  operations.id='op-launch';
+  if(!sandbox)action.insertBefore(operations,deploy);
   let navigate,view='operation',focus=MECHS.find(m=>m.id===hangarFocus)?.id||selected;
   if(sandbox)focus=sandbox.chassis;
   const roster=make('div','cd-index cd-hangar-roster'),detail=make('div','cd-detail cd-hangar-detail'),browser=make('div','cd-browser');browser.append(roster,detail);mechSide.append(browser);
@@ -6024,7 +6034,7 @@ const base=menu;menu=function(){
    const active=MECHS.find(m=>m.id===selected),preview=MECHS.find(m=>m.id===focus)||active,map=displayMap(),manifest=deploymentManifest104(active,grantMap(),displayRank);
    const ready=focus===selected&&!locked(active);
    summary.replaceChildren(make('strong','',active.name+' / '+map.name),make('div','cd-minor',view==='operation'?(ready?'Starting scrap '+manifest.scrap+' · '+loadout(active).map(id=>WEAPONS[id].name).join(' + '):'Preview only · select an available chassis to deploy'):(meta.cores+' research cores · Best wave '+meta.best)));
-   deploy.textContent='DEPLOY '+active.name;deploy.disabled=!ready;deploy.hidden=view!=='operation';back.hidden=view==='operation';
+   deploy.textContent='DEPLOY '+active.name;deploy.disabled=!ready;deploy.hidden=view!=='operation';operations.hidden=deploy.hidden;back.hidden=view==='operation';
    for(const row of rows){
     const m=row.m,chosen=m.id===selected,inspected=m.id===focus,isLocked=locked(m);
     row.b.setAttribute('aria-pressed',String(inspected));row.b.classList.toggle('cd-deployed',chosen);
@@ -6238,8 +6248,8 @@ drawEnemy=function(e,dead=false){
 
 window.addEventListener('keydown',e=>{if(state==='assetlab'&&e.key==='Escape'){cancelAnimationFrame(raf);menu()}});menu();const inspectID=new URLSearchParams(location.search).get('inspect');if(inspectID==='assets'||inspectID==='units'){reset();inspect()}else if(['structures','warehouse','office','apartments','urban','bunker','house','rural','adobe','workshop'].includes(inspectID)){openStructureLab(inspectID==='workshop'?'workshop':inspectID==='adobe'?'adobe':['house','rural'].includes(inspectID)?'house':inspectID==='bunker'?'bunker':inspectID==='apartments'?'apartments':inspectID==='office'||inspectID==='urban'?'office':'warehouse')}else if(inspectID==='scale'){openScaleLab()}else if(inspectID==='roads'){openRoadLab()}else if(inspectID==='projectiles'){openProjectileLab()}else if(inspectID==='effects'){openEffectsLab()}else if(inspectID==='vehicles'){openVehicleLab()}else if(inspectID==='utilities'){openUtilityLab()}else if(inspectID==='barriers'){openBarrierLab()}else if(inspectID==='industrialProps'){openIndustrialPropLab()}else if(inspectID==='storage'){openStorageLab()}else if(inspectID==='vegetation'){openVegetationLab()}else if(inspectID==='turret'||inspectID==='emplacement'){cfg.id='turret';cfg.mode='turn';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='rifleman'||['leader','rocketInf','radio','mortar'].includes(inspectID)){cfg.id=inspectID==='rifleman'?'rifleReview':inspectID+'Review';cfg.weapon='machine';cfg.mode=inspectID==='mortar'?'fire':'walk';cfg.zoom=8;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='heavyHostile'||inspectID==='heavyMech'){cfg.id='heavyHostile';cfg.weapon='cannon';cfg.mode='walk';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='mounts'){cfg.id='assault';cfg.slots='3';cfg.zoom=3;cfg.anchors=true;cfg.arcs=true;cfg.ref=false;inspect()}else if(inspectID==='vtol'){cfg.id='vtol';cfg.weapon='machine';cfg.mode='idle';cfg.zoom=4.5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='light'){cfg.id='light';cfg.weapon='machine';cfg.mode='idle';cfg.zoom=7;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;reset();inspect()}else if(inspectID==='apc'){chooseLabUnit('apc')}else if(inspectID==='tank'){cfg.id='tank';cfg.weapon='cannon';cfg.mode='idle';cfg.zoom=5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(['breacher','kodiak','heavy','bastion'].includes(inspectID)){cfg.id=['heavy','bastion'].includes(inspectID)?'heavy':'breacher';cfg.weapon=chosen().starter;cfg.mode='wreck';cfg.zoom=4;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='assault'||inspectID==='vanguard'){cfg.id='assault';cfg.weapon='cannon';cfg.mode='wreck';cfg.zoom=5;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='marksman'||inspectID==='longbow'){cfg.id='marksman';cfg.weapon='missile';cfg.mode='wreck';cfg.zoom=6;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(inspectID==='scout'||inspectID==='wraith'){cfg.id='scout';cfg.weapon='machine';cfg.mode='wreck';cfg.zoom=6;cfg.hit=cfg.anchors=cfg.ref=cfg.arcs=false;inspect()}else if(['hostile','boss'].includes(inspectID)){cfg.id=inspectID;cfg.weapon=inspectID==='boss'?'heavy':'cannon';cfg.mode='idle';cfg.zoom=inspectID==='boss'?2.5:5;cfg.hit=cfg.anchors=cfg.ref=false;inspect();}
 })();
-</script><script src="src/progression/research.js?v=167"></script>
-<script src="src/progression/requisitions.js?v=167"></script>
+</script><script src="src/progression/research.js?v=168"></script>
+<script src="src/progression/requisitions.js?v=168"></script>
 <script src="src/campaign/frontier.js?v=157"></script>
 <script src="src/campaign/coordination.js?v=167"></script>
 <script src="src/campaign/events.js?v=166"></script>
@@ -6251,7 +6261,7 @@ window.addEventListener('keydown',e=>{if(state==='assetlab'&&e.key==='Escape'){c
 <script src="src/campaign/spotter.js?v=165"></script>
 <script src="src/campaign/castellan.js?v=164"></script>
 <script src="src/campaign/commanders.js?v=165"></script>
-<script src="src/campaign/continuous.js?v=167"></script>
-<script src="src/ui/reward-cards.js?v=167"></script>
-<script src="src/ui/operations.js?v=167"></script>
+<script src="src/campaign/continuous.js?v=168"></script>
+<script src="src/ui/reward-cards.js?v=168"></script>
+<script src="src/ui/operations.js?v=168"></script>
 </body></html>

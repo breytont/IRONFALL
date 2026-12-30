@@ -1,8 +1,8 @@
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.
-function createContinuousRun(ui,map='forest',drill=false){
+function createContinuousRun(ui,map='forest',drill=false,chassisId='assault'){
   const frontier=createFrontier(map);
   const stage=operationRoutes.findIndex(pair=>pair.includes(map));
-  const run={paid:{},earned:0,frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
+  const run={chassisId:!drill&&ResearchBank.owned(chassisId)?chassisId:'assault',paid:{},earned:0,frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
     title:operationNames[map],priorTime:0,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
     commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(stage>0,map),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
@@ -72,6 +72,12 @@ function createContinuousRun(ui,map='forest',drill=false){
     }
   }
   function tick(dt){
+    if(p.systems?.brace){
+      const still=!p.dash&&p.x===run.lastX&&p.y===run.lastY;
+      run.lastX=p.x;run.lastY=p.y;
+      run.stationary=still?(run.stationary||0)+dt:0;
+      run.braced=run.stationary>=1;
+    }
     // Recover a damaged reactor only after breaking contact.
     if(elapsed-p.lastHit>9 && p.hp<p.maxhp*.55)p.hp=Math.min(p.maxhp*.55,p.hp+dt*p.maxhp*.018);
     run.installTime=Math.max(0,run.installTime-dt);
@@ -110,10 +116,11 @@ function createContinuousRun(ui,map='forest',drill=false){
     if(!run.options?.includes(destination)||continuous!==run||state!=='end'||run.progress<3||run.aborted)return;
     // Only durable build fields cross the boundary. Never retain a target, a burst or a cooldown.
     const chassis={};
-    for(const key of ['hp','maxhp','armor','speed','power','magnet','up','chassisHistory'])chassis[key]=p[key];
+    for(const key of ['hp','maxhp','armor','speed','power','magnet','up','chassisHistory','systems'])chassis[key]=p[key];
     const weapons=p.weapons.map(({id,lv,components,fieldHistory,experimental})=>
       ({id,lv,components,fieldHistory,experimental,cd:0}));
     const next=createContinuousRun(ui,destination);
+    next.chassisId=run.chassisId;
     for(const key of ['level','installs','rerolls','banned','recovered'])next[key]=run[key];
     next.priorTime=run.priorTime+elapsed;
     next.history=run.history.concat(record());
@@ -125,7 +132,7 @@ function createContinuousRun(ui,map='forest',drill=false){
     return {cores:run.earned,title:run.title,time:elapsed,kills:kills-(run.initialKills||0),boss:run.boss.name,down:run.commander?.hp<=0};
   }
   function deploy(carry){
-    selected='assault';startMap=map;
+    selected=run.chassisId;startMap=map;
     meta={best:0,cores:0,perks:{}};
     startRun();
     scrap=0;

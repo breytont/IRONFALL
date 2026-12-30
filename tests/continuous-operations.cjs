@@ -455,6 +455,74 @@ if(!process.argv.includes('--pilot')){
    account.bank(run,'objective');account.bank(run,'objective');
    if(account.read()!==1||!account.temporary||writes!==Number(raw===null))throw Error('temporary ledger');
  }
+ const accountKey='ironfall.operations.research.v1';
+ {
+   const saved=new Map([[accountKey,'{"version":1,"cores":5}']]);
+   const store={getItem:k=>saved.get(k)??null,setItem:(k,v)=>saved.set(k,v)};
+   const ledger=bank(store);
+   if(ledger.read()!==5||ledger.purchase('heavy',5)||ledger.purchase('marksman',5)||ledger.purchase('bogus',5))throw Error('invalid debit');
+   if(ledger.purchase('breacher',4)||!ledger.purchase('breacher',5)||ledger.purchase('breacher',1))throw Error('purchase guard');
+   const reload=bank(store);
+   if(reload.read()!==1||!reload.owned('breacher'))throw Error('ownership lost');
+   reload.bank({paid:{},earned:0},'objective');
+   if(ledger.read()!==2||!ledger.owned('breacher'))throw Error('award overwrote chassis');
+   saved.set(accountKey,'{"version":1,"cores":10}');
+   saved.set('ironfall.v1','{"cores":60,"perks":{"marksman":1}}');
+   const inherited=bank(store);
+   if(inherited.read()!==10||!inherited.owned('marksman')||inherited.purchase('marksman',10))throw Error('classic entitlement');
+   const denied=bank({...store,setItem:()=>{throw Error('quota')}});
+   if(denied.purchase('breacher',10)||denied.read()!==10||denied.owned('breacher')||!denied.temporary)throw Error('failed purchase');
+ }
+ const hangarTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+ const click=id=>$(id).onclick();
+ check(panel.innerHTML.includes('Deployment hangar'),'operations entry');
+ click('op-mech-breacher');
+ check(!panel.innerHTML.includes('id="op-start"'),'locked launch');
+ click('op-review');click('op-cancel');
+ check(ResearchBank.read()===10,'cancel');
+ click('op-review');
+ const stale=$('op-buy').onclick;
+ stale();stale();
+ check(ResearchBank.read()===6&&ResearchBank.owned('breacher'),'one debit');
+ click('op-mech-marksman');click('op-review');click('op-buy');
+ check(ResearchBank.read()===0&&ResearchBank.owned('marksman'),'exact balance');
+ for(const m of MECHS){
+   click('op-mech-'+m.id);click('op-start');
+   check(p.m===m&&p.weapons[0].id===m.starter&&p.hp===m.hp&&p.armor===m.armor&&p.speed===m.speed&&!p.systems,'deploy '+m.id);
+   const r=continuous;
+   for(const level of [4,8,12]){
+     const cards=Requisitions.draft({level},false,()=>0);
+     const card=cards[1];
+     check(card.system&&!p.systems?.[card.id]&&RewardCards.preview(card).includes('→'),'system offer');
+     setState('requisition');r.cards=cards;r.choose(card);
+   }
+   deployment=null;p.weapons[0].cd=1;p.dashcd=0;dash();
+   check(Math.abs(p.weapons[0].cd-.6)<.001,'inertial loader');
+   const cd=p.dashcd;
+   drops=[{x:p.x,y:p.y,value:10}];updateDrops(1/60);
+   check(scrap===10&&Math.abs(cd-p.dashcd-.15)<.001,'dynamo');
+   p.dash=0;
+   for(let i=0;i<65;i++)r.tick(1/60);
+   check(r.braced,'anchors engage');
+   p.inv=0;
+   const before=p.hp;
+   playerDamage(20,1,'blast');
+   const reduced=before-p.hp;
+   p.x+=2;r.tick(1/60);p.inv=0;
+   const after=p.hp;playerDamage(20,1,'blast');
+   check(!r.braced&&reduced>0&&reduced<after-p.hp,'anchors release');
+   r.progress=3;setState('end');r.advance('industrial');
+   check(p.m===m&&p.systems.loader===40&&!continuous.braced&&p.weapons[0].id===m.starter,'carry '+m.id);
+   finish(false);click('op-again');
+ }
+ `;
+ const hangarArgs=vals.slice(),hangarStore=new Map([[accountKey,'{"version":1,"cores":10}']]);
+ hangarArgs[names.indexOf('localStorage')]={getItem:k=>hangarStore.get(k)??null,setItem:(k,v)=>{
+   if(k==='ironfall.v1')throw Error('classic write');
+   hangarStore.set(k,v);
+ }};
+ new Function(...names,[script,...modules,hangarTest].join('\n'))(...hangarArgs);
  const kitTest=`
  $('op-start').onclick();
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
