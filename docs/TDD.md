@@ -1,3 +1,7 @@
+## v0.11.175 • Perimeter arrival
+
+Commander deployment reserves an independent ingress packet with an 80-unit radius and 80 extra units of depth. Route selection uses existing road ports and history. Spawn at the exact exterior position with an inward heading. The normal ingress movement pass handles arrival. Commanders.update defers special attacks until arrival and offsets opening timers by travel time. See [balance test modes](CHASSIS_BASELINE.md).
+
 ## v0.11.174 • Longbow
 
 fieldImpact86 snapshots Longbow's center for each projectile or beam. Apply Rangefinder separately for each target at impact before commander component damage. Only weapon metadata gets the snapshot. The landing scan chooses the highest current HP within the longest equipped range and on screen, breaking ties by proximity. Replacing the mark clears the old deadline. Elapsed simulation time governs the three-second penetration bonus.

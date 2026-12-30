@@ -20,6 +20,14 @@ const modules=['progression/research','progression/requisitions','campaign/front
 const harness=`
 $('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
 const r=continuous,check=(ok,msg)=>{if(!ok)throw Error(msg)};
+function awaitCommander(unit){
+ check(unit.ingress&& !onScreen(unit),'commander approaching');
+ for(let i=0;i<300&&unit.ingress;i++){
+   if(continuous.cards)continuous.choose(continuous.cards[0]);
+   step(1);
+ }
+ check(!unit.ingress&&unit.hp>0,'commander entered');
+}
 step(130);
 {
  const saveTime=elapsed,original=r.events;
@@ -100,7 +108,7 @@ if(r.cards)r.choose(r.cards[0]);
 p.x=r.pods[0].x;p.y=r.pods[0].y;step(2);
 check(panel.innerHTML.includes('pod-issue'),'pod presentation');check(r.bonus&&r.cards.every(c=>c.tier>=2),'bonus');r.choose(r.cards[2]);
 elapsed=541;step(10);check(r.commander?.hp>0,'boss');draw();
-hitEnemy(r.commander,1e6,1);
+awaitCommander(r.commander);hitEnemy(r.commander,1e6,1);
 for(let i=0;i<300;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
 check(ResearchBank.read()===3,'commander once');
 check(r.exit&&dist(r.exit,r.frontier.lz)===0,'south exit');
@@ -158,7 +166,7 @@ check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first e
  if(!objective.done)hitProp(objective.prop,1e6);
  step(2);check(next.secured,'industrial objective');
  elapsed=541;step(8);check(next.commander?.hp>0,'second boss');
- hitEnemy(next.commander,1e6,1);
+ awaitCommander(next.commander);hitEnemy(next.commander,1e6,1);
  for(let i=0;i<300;i++){if(next.cards)next.choose(next.cards[0]);step(1)}
  check(next.exit&&dist(next.exit,next.frontier.lz)===0,'west LZ');
  p.x=next.exit.x;p.y=next.exit.y;
@@ -169,7 +177,7 @@ check(state==='end'&&r.progress>=3&&panel.innerHTML.includes('op-next'),'first e
  const port=continuous;
  check(port.map==='coast'&&port.priorTime===total&&route[sector]==='coast','port transfer');
  step(170);hitProp(objective.prop,1e6);step(2);elapsed=541;step(5);
- hitEnemy(port.commander,1e6,1);
+ awaitCommander(port.commander);hitEnemy(port.commander,1e6,1);
  for(let i=0;i<300;i++){if(port.cards)port.choose(port.cards[0]);step(1)}
  p.x=port.exit.x;p.y=port.exit.y;
  for(let i=0;i<195;i++){if(port.cards)port.choose(port.cards[0]);step(1)}
@@ -412,9 +420,26 @@ verifyOtherRoutes();
 return 'Continuous operations smoke passed';
 `;
 // Optional deterministic movement pilot, with no skips, extra HP or forced kills.
-const pilot=`reseed(13);$('op-start').onclick();const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
+const pilot=`
+const [frame,mode,trial]=config;
+reseed(trial??13);
+if(frame){
+ $('op-mech-'+frame).onclick();
+ if(!mode)$('op-gun-cannon').onclick();
+}
+$('op-start').onclick();
+const gun=p.weapons[0].id,damage={};
+let active=0,blocks=0,rams=0,stops=0;
+if(frame){
+ const originalDamage=playerDamage;
+ playerDamage=(n,pen,kind='collision')=>{
+   const hp=p.hp;originalDamage(n,pen,kind);
+   if(p.hp<hp)damage[kind]=(damage[kind]||0)+hp-p.hp;
+ };
+}
+const step=(count)=>{for(let i=0;i<count&&state==='play';i++){camera.x=clamp(p.x-vw/scale/2,0,Math.max(0,W-vw/scale));camera.y=clamp(p.y-vh/scale/2,0,Math.max(0,H-vh/scale));update(1/60)}};
 let r=continuous;const times=[];let samples=0,contact=0,gap=0,worst=0,stuck=0,lastX=0,lastY=0,peak=0;
-for(let i=0;i<60*2060;i++){
+for(let i=0;i<60*(frame?540:2060);i++){
  if(state==='end'&&r.options&&r.progress>=3){
    $('op-next').onclick();r=continuous;stuck=0;
  }
@@ -437,14 +462,49 @@ for(let i=0;i<60*2060;i++){
    if(Math.hypot(p.x-lastX,p.y-lastY)<2&&v!==0)stuck++;else stuck=0;lastX=p.x;lastY=p.y;
    if(stuck>=3){h+=Math.PI/2;v=1;if(stuck>=8)h+=Math.PI/2}
    joy.x=Math.cos(h)*v;joy.y=Math.sin(h)*v;
-   if(threat&&p.charges>0&&!p.dash)dash();
+   let use=threat;
+   if((mode===1||mode===3)&&!threat){
+     if(frame==='heavy'){
+       const hold=mode===1?!target:(!target||!objective?.done&&objective?.phase!=='active')&&i%480<270;
+       if(hold&&d<450&&d>105)joy.x=joy.y=0;
+       if(d<120)use=true;
+     }
+     if(frame==='breacher'&&p.charges&&!p.dash){
+       const tank=nearest(enemies.filter(x=>!x.ingress&&x.hp>0&&['mech','tank','light','apc'].includes(x.id)));
+       const ram=tank&&dist(tank,p)<(mode===1?217:212)?tank:mode===1&&d<135?e:null;
+       if(!ram&&mode===3&&d<95){joy.x=-Math.cos(angle(p,e));joy.y=-Math.sin(angle(p,e));use=true}
+       if(ram){joy.x=Math.cos(angle(p,ram));joy.y=Math.sin(angle(p,ram));use=true}
+     }
+     if(frame==='marksman'&&d<235){joy.x=joy.y=0;use=true}
+     if(frame==='scout'&&d<250||frame==='assault'&&d<270)use=true;
+   }
+   if(use&&p.charges>0&&!p.dash)dash();
  }
  perfInUpdate=true;step(1);perfInUpdate=false;
  peak=Math.max(peak,enemies.length);
+ if(frame){
+   if(r.closeUntil>elapsed||frame==='heavy'&&Bastion.online(r))active++;
+   if(r.interceptUntil===elapsed+.55)blocks++;
+   if(r.ramUntil===elapsed+.45)rams++;
+   if(!joy.x&&!joy.y)stops++;
+ }
 }
+if(frame)return {frame,mode,trial,gun,t:Math.round(elapsed),kills,level:r.level,secured:r.secured,
+ active:Math.round(active/60),stops:Math.round(stops/60),blocks,rams,dashes:p.structureDash||0,damage,kit:p.weapons.map(w=>w.id)};
 return {map:r.title,prior:r.priorTime,contact:contact/samples,gap:worst/5,events:r.events.log.map(e=>[e.name,Math.round(e.at),e.sent]),coordination:r.orders.stats,director:r.director.stats,extracted:state==='end'&&r.progress>=3,elapsed,kills,hp:p.hp,level:r.level,secured:r.secured,pods:r.recovered,peak,times};`;
-console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
-if(!process.argv.includes('--pilot')){
+// Optional first-sector balance trials, separate from the smoke suite and full pilot.
+if(process.argv[2]==='--balance'){
+ const trial=Number(process.argv[3]||13);
+ for(const mode of [0,1,2,3])for(const id of ['scout','assault','heavy','breacher','marksman']){
+   if(mode===3&&!['heavy','breacher'].includes(id))continue;
+   storage.clear();
+   storage.set('ironfall.operations.research.v1','{"version":2,"cores":0,"chassis":["marksman","breacher"]}');
+   config.splice(0,3,id,mode,trial);
+   console.log(JSON.stringify(new Function(...names,[script,...modules,pilot].join('\n'))(...vals)));
+ }
+ process.exitCode=0;
+}else console.log(new Function(...names,[script,...modules,process.argv.includes('--pilot')?pilot:harness].join('\n'))(...vals));
+if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
  const bank=store=>new Function('localStorage',modules[0]+'\nreturn ResearchBank')(store);
  for(const raw of [null,'{','{"version":2,"cores":4}','{"version":1,"cores":-1}']){
    let writes=0;
@@ -871,8 +931,35 @@ if(!process.argv.includes('--pilot')){
  const drillTest=`
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  function step(n){for(let i=0;i<n&&state==='play';i++)update(1/60)}
- for(const map of operationRoutes.flat()){
+ function approach(map){
   $('drill-'+map).onclick();step(155);
+  const e=continuous.commander;
+  const outside=u=>u.x+u.r<0||u.y+u.r<0||u.x-u.r>W||u.y-u.r>H;
+  check(e.ingress&&outside(e)&&!onScreen(e),map+' beyond perimeter');
+  const hp=e.hp;hitEnemy(e,999,1);check(e.hp===hp,map+' protected ingress');
+  for(let i=0;i<300&&e.ingress;i++){
+    const x=e.x,y=e.y;
+    step(1);
+    check(Math.hypot(e.x-x,e.y-y)<6,map+' continuous movement');
+    check(!strikes.length&&!bullets.some(b=>b.enemy),map+' no entry fire');
+  }
+  check(!e.ingress&&e.x>=e.r&&e.x<=W-e.r&&e.y>=e.r&&e.y<=H-e.r&&e.nextSalvo>elapsed,map+' entered');
+  const original=enemies;
+  enemies=[];
+  for(const id of ['inf','leader','radio','rocketInf','mortar','light','apc','tank','tankHeavy','vtol','vtolRocket','vtolMixed','vtolHeavy','mechSkirmisher','mechHunter','mechAssault','mechJuggernaut','mechSiege','mechDestroyer','mechHeavy','mechMixed','mechHeavyMixed','mechAllMixed']){
+    const foot=isInf(id),base=foot?'inf':id.startsWith('mech')?'mech':id.startsWith('tank')?'tank':id.startsWith('vtol')?'vtol':id;
+    spawnFormationGroup({id:base,size:foot?6:1,special:foot?id:null,variant:foot?null:id});
+    check(enemies.length&&enemies.every(u=>u.ingress&&outside(u)&&!onScreen(u)),map+' '+id+' start');
+    for(const u of enemies){
+      for(let i=0;i<600&&u.ingress;i++)advanceIngress(u,1/60);
+      check(!u.ingress&&insideBattlefield(u),map+' '+id+' arrival');
+    }
+    enemies=[];
+  }
+  enemies=original;
+ }
+ for(const map of operationRoutes.flat()){
+  approach(map);
   const r=continuous,e=r.commander;
   check(e&&e.commander&&r.drill&&r.map===map&&!r.options&&p.weapons.length===3,map+' drop');
   check(enemies.length===1&&e.id===r.boss.id&&!objective,map+' solo');
@@ -1109,7 +1196,7 @@ if(!process.argv.includes('--pilot')){
   check(state==='end'&&panel.innerHTML.includes('Commander destroyed'),map+' clear');
   $('op-roster').onclick();
  }
- $('drill-desert').onclick();step(155);
+ approach('desert');
  const unit=continuous.commander,s=unit.scorpion;
  check(unit.maxhp===4300&&s.armor>HEAVY_TANK122.armor,'reinforced Scorpion');
  props=[];enemies=[unit];p.x=W/2;p.y=H/2;unit.x=p.x-300;unit.y=p.y;unit.body=0;
