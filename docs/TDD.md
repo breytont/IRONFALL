@@ -1,3 +1,9 @@
+## v0.11.169 • Operations movement
+
+The hangar keeps a per-chassis selection in memory. The campaign validates the starter against WEAPONS and applies it before the first HUD update. The original weapon record, components and conversion travel between maps. No profile schema change.
+
+OperationDash uses simulation time, with speed interpolated across the dash as a multiple of current chassis speed. Movement still runs through terrain and crush checks. Reserve capacity and cooling live in p.systems. p.charges counts ready dashes and p.dashcd tracks only the next one. A second use preserves the partial timer. Sector transfer refills the new capacity and clears active thrust and guard. Classic movement retains its own timer.
+
 ## v0.11.168 • Operations hangar and chassis systems
 
 The main hangar links to the Operations briefing. ResearchBank reads version 1 balances and upgrades the same storage key to version 2 with a chassis array on the next award or purchase. A single write debits the current quoted balance and records ownership. A failed purchase leaves ownership and balance unchanged. Invalid data and unavailable storage disable purchases. The Classic profile is read for technology access only. Run identity survives route changes. Drills remain fixed.

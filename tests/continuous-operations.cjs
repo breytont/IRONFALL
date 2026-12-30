@@ -437,7 +437,7 @@ for(let i=0;i<60*2060;i++){
    if(Math.hypot(p.x-lastX,p.y-lastY)<2&&v!==0)stuck++;else stuck=0;lastX=p.x;lastY=p.y;
    if(stuck>=3){h+=Math.PI/2;v=1;if(stuck>=8)h+=Math.PI/2}
    joy.x=Math.cos(h)*v;joy.y=Math.sin(h)*v;
-   if(threat&&p.dashcd<=0)dash();
+   if(threat&&p.charges>0&&!p.dash)dash();
  }
  perfInUpdate=true;step(1);perfInUpdate=false;
  peak=Math.max(peak,enemies.length);
@@ -516,6 +516,72 @@ if(!process.argv.includes('--pilot')){
    check(p.m===m&&p.systems.loader===40&&!continuous.braced&&p.weapons[0].id===m.starter,'carry '+m.id);
    finish(false);click('op-again');
  }
+ // Deploy every stock weapon through the hangar, including carry to a new map.
+ const approx=(a,b)=>Math.abs(a-b)<1e-6;
+ for(const m of MECHS){
+   for(const weapon of Object.keys(WEAPONS)){
+     click('op-mech-'+m.id);
+     check(panel.innerHTML.includes('id="op-gun-'+weapon+'"'),'available starter');
+     click('op-gun-'+weapon);
+     click('op-mech-'+(m.id==='assault'?'heavy':'assault'));
+     click('op-mech-'+m.id);
+     check(panel.innerHTML.includes('id="op-gun-'+weapon+'" aria-pressed="true"'),'per-mech selection');
+     click('op-desert');
+     const r=continuous,w=p.weapons[0];
+     check(p.m===m&&p.weapons.length===1&&w.id===weapon&&w.lv===1&&!w.experimental&&p.charges===1&&!p.dashcd,'stock '+m.id+'/'+weapon);
+     check(!Requisitions.draft({level:2},false,()=>0).some(c=>c.type==='mount'&&c.id===weapon),'duplicate starter');
+     fire(w,{id:'inf',uid:777,x:p.x+200,y:p.y},0);
+     check(weapon==='laser'?fx.some(e=>e.type==='beam'):bullets.some(b=>b.visualWeapon===weapon),'fire '+weapon);
+     if(weapon==='laser'){
+       deployment=null;joy.x=joy.y=0;p.body=p.torso=0;
+       const drive=OperationDash.profiles[m.id];
+       const take=(level,id)=>{
+         r.level=level;
+         r.cards=Requisitions.draft(r,false,()=>0);
+         const c=r.cards.find(card=>card.id===id);
+         check(c&&RewardCards.preview(c).includes('→'),'offer '+id);
+         setState('requisition');r.choose(c);
+       };
+       take(5,'reserve');
+       check(p.charges===2&&OperationDash.capacity()===2,'extra charge');
+       dash();dash();
+       check(p.charges===1&&p.dashcd===drive.cooldown&&Math.sign(p.dx)===(m.id==='marksman'?-1:1),'neutral dash '+m.id);
+       const first=OperationDash.thrust(0,1,1/60);
+       check((Math.abs(p.dy)>.01)===(m.id==='scout'),'steering '+m.id);
+       for(let i=1;i<Math.round(drive.duration*60);i++)OperationDash.tick(1/60);
+       const last=OperationDash.thrust(0,1,1/60);
+       check(m.id==='assault'?first===last:m.id==='breacher'?first<last:first>last,'speed curve');
+       OperationDash.tick(1/60);
+       check(!p.dash&&(p.guard>0)===(m.id==='heavy'),'guard '+m.id);
+       if(m.id==='heavy'){
+         p.inv=0;const hp=p.hp;playerDamage(20,1,'blast');
+         check(approx(hp-p.hp,12),'guard mitigation');
+       }
+       const partial=p.dashcd;
+       joy.x=1;dash();joy.x=0;
+       check(!p.charges&&p.dx>0&&approx(p.dashcd,partial),'reserve keeps first timer');
+       take(9,'cooling');
+       check(approx(p.dashcd,partial*.85),'cooling preserves progress');
+       take(13,'reserve');
+       check(p.charges===1&&OperationDash.capacity()===3,'max charges');
+       check(!Requisitions.draft({level:17},false).some(c=>c.id==='reserve'||c.id==='cooling'),'no exhausted offers');
+       OperationDash.tick(.5);dash();OperationDash.tick(.5);dash();
+       check(!p.dash&&!p.charges,'empty dash blocked');
+       OperationDash.recharge(p.dashcd+.1);
+       check(p.charges===1&&approx(p.dashcd,OperationDash.period()-.1),'sequential refill');
+       OperationDash.hud();
+       check($('dash').textContent.includes('1/3')&&$('dashtext').textContent.includes('1/3'),'dash indicators');
+       OperationDash.recharge(100);
+       check(p.charges===3&&!p.dashcd,'refill cap');
+       dash();
+     }
+     r.progress=3;setState('end');r.advance('industrial');
+     check(p.m===m&&p.weapons[0].id===weapon&&continuous.starter===weapon,'loadout carry');
+     check(p.charges===(weapon==='laser'?3:1)&&!p.dashcd&&!p.dash&&!p.guard,'fresh capacitors');
+     finish(false);click('op-again');
+   }
+ }
+ check(ResearchBank.read()===0,'loadouts cost no cores');
  `;
  const hangarArgs=vals.slice(),hangarStore=new Map([[accountKey,'{"version":1,"cores":10}']]);
  hangarArgs[names.indexOf('localStorage')]={getItem:k=>hangarStore.get(k)??null,setItem:(k,v)=>{

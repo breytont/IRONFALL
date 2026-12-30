@@ -2,7 +2,13 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.168** · [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=168) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=168) · [Classic twelve-wave game](https://breytont.github.io/IRONFALL/) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.168) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.168)
+**v0.11.169** · [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=169) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=169) · [Classic twelve-wave game](https://breytont.github.io/IRONFALL/) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.169) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.169)
+
+Choose any of the six stock weapons on any unlocked Operations chassis at no cost. Each mech defaults to its signature weapon and remembers its selection until page reload. One level-one weapon occupies the first mount. Conversions remain run rewards. Classic and commander drills keep their original loadouts.
+
+Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5.5s). Bastion makes a short burst followed by one second of 40% damage reduction (6s).
+
+At levels 5, 9, 13 and every fourth level thereafter, the initial draft offers eligible dash systems. Reserve Capacitor adds a ready dash up to three total. Thruster Cooling cuts recharge by 15–35% once per run. Charges regenerate in sequence. Salvage Dynamo accelerates the queue and Inertial Loader triggers once per successful dash.
 
 Continuous Operations banks 1 core for the objective, 2 for the commander, 1 for extraction and another 3 for completing the campaign. A full clear pays 15. Death keeps earned cores. Kills, time and drills pay none.
 

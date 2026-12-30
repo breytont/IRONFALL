@@ -1,3 +1,15 @@
+# IRONFALL • R12c playtest
+
+**v0.11.169 · base c4e7589** · [Operations hangar](https://breytont.github.io/IRONFALL/?mode=continuous&rev=169)
+
+Choose any of the six stock weapons on any unlocked Operations chassis at no cost. Each mech defaults to its signature weapon and remembers its selection until page reload. One level-one weapon occupies the first mount. Conversions remain run rewards. Classic and commander drills keep their original loadouts.
+
+Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5.5s). Bastion makes a short burst followed by one second of 40% damage reduction (6s).
+
+At levels 5, 9, 13 and every fourth level thereafter, the initial draft offers eligible dash systems. Reserve Capacitor adds a ready dash up to three total. Thruster Cooling cuts recharge by 15–35% once per run. Charges regenerate in sequence. Salvage Dynamo accelerates the queue and Inertial Loader triggers once per successful dash.
+
+Run `node tests/continuous-operations.cjs` to check firing and transfer for all combinations, charge limits, steering, cooldown progress, mitigation and resets. Next, review chassis identity with the owner. Compare Longbow backsteps on touch and keyboard, Wraith reload chains, and whether heavy frames can escape late barrages before R12d balance.
+
 # IRONFALL • R12b playtest
 
 **v0.11.168 · base 41b546a** · [Command deck](https://breytont.github.io/IRONFALL/) · [Operations hangar](https://breytont.github.io/IRONFALL/?mode=continuous&rev=168)

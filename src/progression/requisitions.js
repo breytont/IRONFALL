@@ -58,7 +58,9 @@ const Requisitions = (() => {
   const systems={
     loader:{name:'Inertial loader',detail:'Dash to cut the remaining cooldown on every weapon. Time it just after a salvo.',label:'Cooldown cut',base:40,step:10},
     recovery:{name:'Salvage dynamo',detail:'Collected scrap recharges dash without consuming the scrap. Pair with pickup range.',label:'Seconds per 10 scrap',base:.15,step:.05},
-    brace:{name:'Siege anchors',detail:'Stand still for 1 second to reduce incoming damage. Moving releases the anchors.',label:'Damage blocked',base:15,step:5}
+    brace:{name:'Siege anchors',detail:'Stand still for 1 second to reduce incoming damage. Moving releases the anchors.',label:'Damage blocked',base:15,step:5},
+    reserve:{name:'Reserve capacitor',detail:'Gain one charged dash. Store up to three. Spent charges refill one at a time.',base:1,step:0},
+    cooling:{name:'Thruster cooling',detail:'Shorten every dash recharge. Keeps current recharge progress.',base:15,step:5}
   };
   function draft(run,pod,rng=Math.random){
     const pick=list=>list[Math.floor(rng()*list.length)];
@@ -70,16 +72,20 @@ const Requisitions = (() => {
     const mount=!pod&&!run.cards&&[3,7,11].includes(run.level)&&
       p.weapons.find(w=>experimental.filter(o=>o.w===w).length===2);
     const pair=mount&&experimental.filter(o=>o.w===mount);
-    const available=Object.keys(systems).filter(id=>!p.systems?.[id]&&id!==run.banned);
+    const mobility=!pod&&!run.cards&&run.level%4===1&&run.level>=5
+      ?['reserve','cooling'].filter(id=>id!==run.banned&&(id==='reserve'?OperationDash.capacity()<3:!p.systems?.cooling)):[];
+    const available=['loader','recovery','brace'].filter(id=>!p.systems?.[id]&&id!==run.banned);
     const system=!pod&&!run.cards&&run.level%4===0&&available.length&&pick(available);
     const cards=[];
     for(let i=0;i<3;i++){
       let tier=rarity(run.level,pod,rng);
       const units=2+tier;
       let card;
-      if(i===1&&system){
-        const {name,detail}=systems[system];
-        card={type:'chassis',system:true,id:system,target:p.m.name,name,detail};
+      const moduleId=mobility[i-1]||(i===1&&system);
+      if(moduleId){
+        const {name,detail}=systems[moduleId];
+        if(moduleId==='reserve')tier=2;
+        card={type:'chassis',system:true,id:moduleId,target:p.m.name,name,detail};
       }else if(pair&&i!==1){
         const {w,id}=pair[i/2];
         tier=2;
@@ -116,9 +122,16 @@ const Requisitions = (() => {
       if(!specializationOffers(w).includes(id))return false;
       w.experimental=id;
     }else if(type==='chassis'&&card.system){
-      if(p.systems?.[id]||!Object.hasOwn(systems,id))return false;
-      const {base,step}=systems[id];
-      (p.systems??={})[id]=base+tier*step;
+      if(id==='reserve'){
+        if(OperationDash.capacity()>=3)return false;
+        (p.systems??={}).reserve=(p.systems.reserve||0)+1;
+        p.charges++;
+      }else{
+        if(p.systems?.[id]||!Object.hasOwn(systems,id))return false;
+        const {base,step}=systems[id],value=base+tier*step;
+        (p.systems??={})[id]=value;
+        if(id==='cooling')p.dashcd*=1-value/100;
+      }
     }else if(type==='chassis')applyChassisComponent(card);
     else if(type==='field'&&fieldEligible(w,id))applyWeaponComponent(w,card);
     else return false;
