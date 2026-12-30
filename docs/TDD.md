@@ -1,3 +1,9 @@
+## v0.11.174 • Longbow
+
+fieldImpact86 snapshots Longbow's center for each projectile or beam. Apply Rangefinder separately for each target at impact before commander component damage. Only weapon metadata gets the snapshot. The landing scan chooses the highest current HP within the longest equipped range and on screen, breaking ties by proximity. Replacing the mark clears the old deadline. Elapsed simulation time governs the three-second penetration bonus.
+
+Auto acquisition uses the visible candidate list, existing arc limits and the current upgraded range. A long-range guide mount turns the torso and holds fire while traversing. Preserve seeker restrictions and close depot priority. Manual fire shares the impact rules only. No lock crosses maps.
+
 ## v0.11.173 • Kodiak
 
 OperationDash.tick sweeps the resolved movement segment against eligible ground targets before expiring the dash. Interpolate the first circle contact to scale damage by dash progress. The existing structureDash serial limits repeat hits per enemy. Route ram damage through hitEnemy with the approach position for armor facing and normal salvage.
