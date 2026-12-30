@@ -1,3 +1,33 @@
+// Breach Charge uses actual travel after terrain resolution. Only scan on dash frames.
+const Kodiak=(()=>{
+  const targets=new Set(['light','apc','tank','mech','turret']);
+  const radius=180;
+  function protect(run){run.closeUntil=elapsed+2}
+  function sweep(run,dt,duration){
+    const x=run.ramX,y=run.ramY,dx=p.x-x,dy=p.y-y,len2=dx*dx+dy*dy;
+    run.ramX=p.x;run.ramY=p.y;
+    if(!(len2>0)||dx*p.dx+dy*p.dy<=0)return;
+    for(const e of enemies){
+      if(e.hp<=0||e.ingress||e.kodiakDash===p.structureDash||!targets.has(e.id))continue;
+      const ex=e.x-x,ey=e.y-y,dot=ex*dx+ey*dy;
+      if(dot<0)continue;
+      const t=Math.min(1,dot/len2),reach=p.r+e.r;
+      if((ex-t*dx)**2+(ey-t*dy)**2>reach*reach)continue;
+      // First contact along the segment, including the final dash frame.
+      const disc=dot*dot-len2*(ex*ex+ey*ey-reach*reach);
+      const entry=clamp((dot-Math.sqrt(Math.max(0,disc)))/len2,0,1);
+      const progress=clamp(1-(p.dash-entry*Math.min(dt,p.dash))/duration,0,1);
+      e.kodiakDash=p.structureDash;
+      hitEnemy(e,90+90*progress,.6,{x,y});
+      protect(run);run.ramUntil=elapsed+.45;
+      const ix=x+entry*dx,iy=y+entry*dy;
+      burst((ix+e.x)/2,(iy+e.y)/2,'#ffad56',9);
+      shake=Math.max(shake,3+progress*3);
+    }
+  }
+  return {sweep,protect,radius};
+})();
+
 // A stable firing position or the landing guard powers both Bastion systems.
 // Test displacement again before combat because the campaign tick follows fire.
 const Bastion=(()=>{
@@ -86,7 +116,7 @@ const OperationDash=(()=>{
     scout:{name:'Vector jets',cooldown:3.5,duration:.2,start:3.9,end:3.3,hint:'Steer mid-dash to curve around danger.'},
     assault:{name:'Line drive',cooldown:4.5,duration:.25,start:3.2,end:3.2,hint:'Steady speed in the chosen direction.'},
     marksman:{name:'Break contact',cooldown:4,duration:.25,start:4.2,end:1.8,hint:'Release movement to dash away from your aim.'},
-    breacher:{name:'Breach charge',cooldown:5.5,duration:.35,start:1.8,end:3.8,hint:'Accelerate in a straight line through infantry.'},
+    breacher:{name:'Breach charge',cooldown:5.5,duration:.35,start:1.8,end:3.8,hint:'Accelerate into ground armor for a harder impact.'},
     heavy:{name:'Armored thrust',cooldown:6,duration:.2,start:3.5,end:2.5,hint:'Short burst, then 40% damage reduction for 1s.'}
   };
   const capacity=()=>1+(p.systems?.reserve||0);
@@ -108,6 +138,7 @@ const OperationDash=(()=>{
     p.dx=Math.cos(a);p.dy=Math.sin(a);p.dash=profile.duration;
     p.charges--;
     if(!p.dashcd)p.dashcd=period();
+    if(p.m.id==='breacher'){continuous.ramX=p.x;continuous.ramY=p.y}
     if(p.m.id==='scout')Wraith.sweep(continuous);
     continuous.braced=false;continuous.stationary=0;
     if(p.systems?.loader)for(const w of p.weapons)w.cd=Math.max(0,w.cd*(1-p.systems.loader/100));
@@ -125,6 +156,7 @@ const OperationDash=(()=>{
   function tick(dt){
     recharge(dt);
     p.guard=Math.max(0,(p.guard||0)-dt);
+    if(p.dash>0&&p.m.id==='breacher')Kodiak.sweep(continuous,dt,profiles.breacher.duration);
     if(p.dash>0&&p.dash<=dt+1e-8){
       p.dash=0;
       if(p.m.id==='scout')Wraith.sweep(continuous);

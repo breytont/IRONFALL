@@ -70,6 +70,8 @@ if(wideTrial){
     $('op-back').onclick=()=>ready();
   }
   function passives(id){
+    if(id==='breacher')return '<div class="op-recon op-kodiak"><span><b>Impact Ram</b> Dash into vehicles, mechs or turrets for 90–180 damage with 60% penetration. Later hits land harder. Once per target. Excludes aircraft and bosses.</span>'+
+      '<span><b>Close Assault</b> Rams, infantry crushes and weapon kills within 180 units refresh 30% damage reduction for 2s.</span></div>';
     if(id==='heavy')return '<div class="op-recon op-bastion"><span><b>Siege Feed</b> Stand still for 1s or land a dash for 20% faster weapon cycling. Stay still to keep both systems online.</span>'+
       '<span><b>Active Protection</b> Stops one direct explosive projectile every 5s while online. Dodge splash, mortars and air strikes.</span></div>';
     if(id==='assault')return '<div class="op-recon op-vanguard"><span><b>Fire Relay</b> Hits advance other reloading weapons by 20% of a full cycle. Once per weapon every 1.5s. Needs two mounts.</span>'+
@@ -200,7 +202,8 @@ if(wideTrial){
     $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+assault+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'')+(r.slipUntil>elapsed?' • SLIPSTREAM':'');
     const deployed=r.chassisId==='heavy'&&Bastion.online(r);
     const aps=r.interceptUntil>elapsed?' • INTERCEPT':deployed?' • SIEGE '+(Bastion.remaining(r)>0?Math.ceil(Bastion.remaining(r))+'s':'◆'):'';
-    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles'+aps+(r.relayUntil>elapsed?' • RELAY':'');
+    const close=r.closeUntil>elapsed?' • '+(r.ramUntil>elapsed?'RAM':'CLOSE')+' '+((r.closeUntil-elapsed).toFixed(1))+'s':'';
+    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles'+close+aps+(r.relayUntil>elapsed?' • RELAY':'');
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const signal=$('fieldEvent'),sc=r.commander?.scorpion;
@@ -231,6 +234,24 @@ if(wideTrial){
     for(const pod of r.pods)mark(pod);
     if(r.exit)mark(r.exit);
     else if(r.commander?.hp>0)mark({x:r.commander.x,y:r.commander.y,marker:r.boss.name.toUpperCase()});
+  }
+  function kodiakCues(r,c){
+    if(!p.dash&&!(r.closeUntil>elapsed))return;
+    c.save();c.translate(p.x,p.y);
+    if(r.closeUntil>elapsed){
+      c.strokeStyle='#ffb268';c.lineWidth=3;c.beginPath();
+      c.arc(0,0,p.r+13,-Math.PI/2,Math.PI*(r.closeUntil-elapsed)-Math.PI/2);c.stroke();
+    }
+    if(p.dash){
+      c.rotate(Math.atan2(p.dy,p.dx));
+      const progress=1-p.dash/OperationDash.profiles.breacher.duration;
+      c.strokeStyle='#ffb268';c.lineWidth=3;
+      for(let i=0;i<3;i++){
+        const x=p.r+14+i*10;c.globalAlpha=progress>=i/3?1:.2;
+        c.beginPath();c.moveTo(x,-12);c.lineTo(x+7,0);c.lineTo(x,12);c.stroke();
+      }
+    }
+    c.restore();
   }
   function bastionCues(r,c){
     if(p.dash)return;
@@ -275,6 +296,7 @@ if(wideTrial){
     c.restore();
   }
   function world(r,c){
+    if(r.chassisId==='breacher')kodiakCues(r,c);
     if(r.chassisId==='heavy')bastionCues(r,c);
     if(r.chassisId==='assault')vanguardCues(r,c);
     for(const pod of r.pods){

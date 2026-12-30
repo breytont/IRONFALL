@@ -2,9 +2,13 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.172** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=172) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.172) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.172)
+**v0.11.173** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=173) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.173) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.173)
 
 Continuous Operations is the only campaign. The main URL opens the deployment hangar, and old Operations links lead to the same game. Settings includes sound, camera shake, graphics and developer tools. The first gun uses the same arm position and hull layering as combat. Previous chassis unlocks remain valid.
+
+Kodiak's Breach Charge deals 90 to 180 raw damage with 60% armor penetration as it accelerates. Impact Ram strikes each ground vehicle, mech or turret once per charge. Aircraft and commanders are excluded. Orange chevrons show acceleration.
+
+Close Assault reduces incoming damage by 30% for two seconds after a ram, infantry crush or weapon kill within 180 units. Further triggers refresh the orange ring without stacking. Pair rockets and a machine gun with Salvage Dynamo to fight through crowds. Pair a railgun and autocannon with Inertial Loader and a reserve charge to finish armor and disengage.
 
 Bastion deploys after one second stationary. Siege Feed advances weapon cooldowns 20% faster. Active Protection intercepts one direct explosive projectile every five seconds. A full blue bar means ready. Small arms, splash, artillery and air strikes bypass interception.
 
