@@ -70,6 +70,8 @@ if(wideTrial){
     $('op-back').onclick=()=>ready();
   }
   function passives(id){
+    if(id==='heavy')return '<div class="op-recon op-bastion"><span><b>Siege Feed</b> Stand still for 1s or land a dash for 20% faster weapon cycling. Stay still to keep both systems online.</span>'+
+      '<span><b>Active Protection</b> Stops one direct explosive projectile every 5s while online. Dodge splash, mortars and air strikes.</span></div>';
     if(id==='assault')return '<div class="op-recon op-vanguard"><span><b>Fire Relay</b> Hits advance other reloading weapons by 20% of a full cycle. Once per weapon every 1.5s. Needs two mounts.</span>'+
       '<span><b>Assault Window</b> Land a dash for +25% weapon range and double torso turn speed for 2s. Dash again to refresh.</span></div>';
     if(id!=='scout')return '';
@@ -196,7 +198,9 @@ if(wideTrial){
     const cost=Requisitions.cost(r.level);
     const assault=r.assaultUntil>elapsed?' • ASSAULT '+(Math.ceil((r.assaultUntil-elapsed)*10)/10).toFixed(1)+'s':'';
     $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+assault+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'')+(r.slipUntil>elapsed?' • SLIPSTREAM':'');
-    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles'+(r.relayUntil>elapsed?' • RELAY':'');
+    const deployed=r.chassisId==='heavy'&&Bastion.online(r);
+    const aps=r.interceptUntil>elapsed?' • INTERCEPT':deployed?' • SIEGE '+(Bastion.remaining(r)>0?Math.ceil(Bastion.remaining(r))+'s':'◆'):'';
+    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles'+aps+(r.relayUntil>elapsed?' • RELAY':'');
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const signal=$('fieldEvent'),sc=r.commander?.scorpion;
@@ -228,6 +232,24 @@ if(wideTrial){
     if(r.exit)mark(r.exit);
     else if(r.commander?.hp>0)mark({x:r.commander.x,y:r.commander.y,marker:r.boss.name.toUpperCase()});
   }
+  function bastionCues(r,c){
+    if(p.dash)return;
+    const live=Bastion.online(r),progress=live?1:r.stationary||0;
+    if(!progress)return;
+    const ready=1-Bastion.remaining(r)/Bastion.reload;
+    c.save();c.translate(p.x,p.y);
+    c.strokeStyle=live?'#8ce6ff':'#9fbac8';c.lineWidth=live?3:1.5;
+    // Four fixed hull brackets close as the platform settles.
+    for(let i=0;i<4;i++){
+      c.rotate(Math.PI/2);c.beginPath();
+      c.arc(0,0,p.r+14,-.46*progress,.46*progress);c.stroke();
+    }
+    if(live){
+      c.fillStyle='#11222e';c.fillRect(-16,p.r+18,32,5);
+      c.fillStyle=ready===1?'#b5f5ff':'#73b0ca';c.fillRect(-15,p.r+19,30*ready,3);
+    }
+    c.restore();
+  }
   function vanguardCues(r,c){
     if(!(r.assaultUntil>elapsed||r.relayUntil>elapsed))return;
     c.save();c.translate(p.x,p.y);
@@ -253,6 +275,7 @@ if(wideTrial){
     c.restore();
   }
   function world(r,c){
+    if(r.chassisId==='heavy')bastionCues(r,c);
     if(r.chassisId==='assault')vanguardCues(r,c);
     for(const pod of r.pods){
       drawObjectiveWorld(c,pod,elapsed);

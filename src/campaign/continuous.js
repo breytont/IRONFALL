@@ -1,3 +1,23 @@
+// A stable firing position or the landing guard powers both Bastion systems.
+// Test displacement again before combat because the campaign tick follows fire.
+const Bastion=(()=>{
+  const reload=5;
+  function online(run){
+    return !p.dash&&(p.guard>0||(run.stationary>=1&&p.x===run.lastX&&p.y===run.lastY));
+  }
+  const remaining=run=>Math.max(0,(run.apsReady||0)-elapsed);
+  function intercept(run,b,distance){
+    if(!online(run)||remaining(run)>0||p.inv>0||state!=='play'||p.hp<=0)return false;
+    run.apsReady=elapsed+reload;
+    run.interceptUntil=elapsed+.55;
+    const x=b.px+Math.cos(b.a)*distance,y=b.py+Math.sin(b.a)*distance;
+    burst(x,y,'#8ce6ff',9);
+    fx.push({type:'ring',x,y,r:42,color:'#b8f6ff',life:.23,max:.23});
+    return true;
+  }
+  return {online,intercept,remaining,reload};
+})();
+
 // Share one impact record across every projectile from a trigger pull.
 // A single hit can feed other mounts, never its own weapon or a future cycle.
 const Vanguard=(()=>{
@@ -108,7 +128,10 @@ const OperationDash=(()=>{
     if(p.dash>0&&p.dash<=dt+1e-8){
       p.dash=0;
       if(p.m.id==='scout')Wraith.sweep(continuous);
-      if(p.m.id==='heavy')p.guard=1;
+      if(p.m.id==='heavy'){
+        p.guard=1;
+        continuous.lastX=p.x;continuous.lastY=p.y;
+      }
       if(p.m.id==='assault')Vanguard.land(continuous);
     }else if(p.dash>0)p.dash-=dt;
   }
@@ -198,11 +221,11 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',sta
   }
   function tick(dt){
     if(run.chassisId==='scout')Wraith.move(run,dt);
-    if(p.systems?.brace){
+    if(run.chassisId==='heavy'||p.systems?.brace){
       const still=!p.dash&&p.x===run.lastX&&p.y===run.lastY;
       run.lastX=p.x;run.lastY=p.y;
       run.stationary=still?(run.stationary||0)+dt:0;
-      run.braced=run.stationary>=1;
+      run.braced=!!p.systems?.brace&&run.stationary>=1;
     }
     // Recover a damaged reactor only after breaking contact.
     if(elapsed-p.lastHit>9 && p.hp<p.maxhp*.55)p.hp=Math.min(p.maxhp*.55,p.hp+dt*p.maxhp*.018);
@@ -269,6 +292,7 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',sta
       wave=stage*4+1;
     }
     p.charges=OperationDash.capacity();
+    if(run.chassisId==='heavy'){run.lastX=p.x;run.lastY=p.y}
     run.initialKills=kills;
     if(drill){
       run.secured=true;
