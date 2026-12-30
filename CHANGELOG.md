@@ -1,3 +1,9 @@
+## v0.11.168 • Operations hangar and chassis research
+
+Open Continuous Operations from the main command deck. Wraith, Vanguard and Bastion are available immediately. Kodiak costs 4 Operations cores and Longbow costs 6. An existing Classic unlock grants access to that chassis. Classic balances and combat perks stay separate. Select a locked mech to review the price, then confirm the permanent unlock in this browser.
+
+At levels 4, 8, 12 and every fourth level thereafter, the first draw offers one uninstalled chassis system while any remain. You can combine all three on any chassis. Inertial Loader cuts remaining weapon cooldowns when dashing. Salvage Dynamo restores dash cooldown as scrap comes in. Siege Anchors trade mobility for damage reduction after a second at rest. Installed systems last through extraction and reset on a new run.
+
 ## v0.11.167 • Research cores, weapon conversions and mortar batteries
 
 Continuous Operations banks 1 core for the objective, 2 for the commander, 1 for extraction and another 3 for completing the campaign. A full clear pays 15. Death keeps earned cores. Kills, time and drills pay none. Spending comes later.

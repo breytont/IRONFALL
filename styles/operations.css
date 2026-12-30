@@ -186,3 +186,21 @@
 .op-bank .earned,.op-bank .earned b{color:#86ffd2}
 .op-bank small{color:#a8b9bb;font-size:11px}
 @media(max-width:500px){.op-bank>div{display:grid;grid-template-columns:1fr 1fr}.op-bank{padding:7px 9px}}
+
+.op-roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#panel .op-roster button{display:grid;gap:4px;justify-items:start;padding:11px 8px;min-height:54px;letter-spacing:.025em;font:700 14px monospace;background:#192528;color:#c6d1ce;border:1px solid #495859}
+#panel .op-roster button[aria-pressed=true]{background:#343126;border-color:#ebbf73;color:#ffe0a3;box-shadow:inset 0 -3px #ebbf73}
+#panel .op-roster small{font:12px system-ui;color:inherit}
+.op-spec{display:grid;grid-template-columns:30% 1fr;gap:14px;align-items:center;padding:14px 10px;background:repeating-linear-gradient(0deg,#162328,#162328 19px,#1c2a30 20px);border:1px solid #3f5156;margin:9px 0;font:14px/1.45 system-ui}
+.op-spec canvas{width:100%;image-rendering:pixelated}
+.op-figures{font:700 13px/1.6 monospace;color:#9ddacb;margin:4px 0}
+.op-shop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#ffdb99;font:600 14px system-ui}
+.op-shop button{min-height:44px}
+#panel #op-launch{background:#ebc884;color:#101b1d;white-space:normal}
+@media(max-width:620px){
+  .op-roster{grid-template-columns:repeat(3,1fr)}
+  #panel .op-roster button{padding:7px;font-size:13px}
+  .op-spec{grid-template-columns:1fr;gap:4px;padding:8px;font-size:13px}
+  .op-spec canvas{width:180px;justify-self:center}
+  .op-actions{flex-wrap:wrap}
+}

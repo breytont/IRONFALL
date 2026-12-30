@@ -1,3 +1,13 @@
+# IRONFALL • R12b playtest
+
+**v0.11.168 · base 41b546a** · [Command deck](https://breytont.github.io/IRONFALL/) · [Operations hangar](https://breytont.github.io/IRONFALL/?mode=continuous&rev=168)
+
+Open Continuous Operations from the main command deck. Wraith, Vanguard and Bastion are available immediately. Kodiak costs 4 Operations cores and Longbow costs 6. An existing Classic unlock grants access to that chassis. Classic balances and combat perks stay separate. Select a locked mech to review the price, then confirm the permanent unlock in this browser.
+
+At levels 4, 8, 12 and every fourth level thereafter, the first draw offers one uninstalled chassis system while any remain. You can combine all three on any chassis. Inertial Loader cuts remaining weapon cooldowns when dashing. Salvage Dynamo restores dash cooldown as scrap comes in. Siege Anchors trade mobility for damage reduction after a second at rest. Installed systems last through extraction and reset on a new run.
+
+Run `node tests/continuous-operations.cjs` for purchases, storage errors, five loadouts, sector transfer and system effects. Review hangar layout on phones, pricing and active versus stationary builds. Next is R12c starting weapon selection followed by an owner review of chassis roles and future roster additions. Commander drills retain their fixed Vanguard loadout.
+
 # IRONFALL • R12a playtest
 
 **v0.11.167 · base 61980b0** · [Continuous Operations](https://breytont.github.io/IRONFALL/?mode=continuous&rev=167)

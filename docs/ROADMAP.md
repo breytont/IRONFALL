@@ -27,7 +27,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R11e | Shipped v0.11.158 | Three drops, sector results and six solo commander drills. Compare the isolated encounters with real builds and support groups under R11d. |
 | R11f | **Complete • v0.11.165** | Five individual commander overhauls, new component sprites, stronger escorts and full-map bomber flights. Owner confirmed the revised Spotter feels much better. |
 | R12a | Implemented v0.11.167 | Operations ledger, failure retention, isolated classic saves, reward-free drills. Playtest conversion choices and mortar pressure. |
-| R12b | Chassis access | Give cores their first use. Compare chassis roles, affordability and existing unlocks. |
+| R12b | Implemented v0.11.168 | Five Operations chassis, confirmed core spending, Classic access and three run-only systems. Compare early unlock timing and build diversity. |
 | R12c | Starting weapons | Offer distinct starting loadouts. Keep field conversions exclusive to the run. |
 | R12d | Permanent combat research | Test the difficulty targets below. |
 | R12e | Debrief | Explain unlock progress, rewards and next purchases. |
@@ -76,9 +76,13 @@ Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant
 
 ### R12–R14 • remaining work
 
-1. **R12 research and profiles.** Operations now awards 1 core per primary objective, 2 per commander, 1 per extraction and 3 extra on full clear. One sector yields 4 and three yield 15. Keep completed milestones on death or abort. Review earnings before pricing chassis. Agree on migration rules before touching classic purchases.
+1. **R12 research and profiles.** Operations now awards 1 core per primary objective, 2 per commander, 1 per extraction and 3 extra on full clear. One sector yields 4 and three yield 15. Keep completed milestones on death or abort. R12b recognizes Classic technology without moving balances. Review pricing after playtests. Agree on migration rules before touching classic purchases.
 2. **R13 presentation.** Improve interface readability, feedback, accessibility and audio. Retain the approved card layout and review weak upgrade choices separately.
 3. **R14 release balance.** Recheck route difficulty, late builds, performance and regressions on desktop and phones with fresh and researched profiles.
+
+### R12c • chassis identity and roster expansion
+
+Test starting weapon choices against all five chassis and the three cross-chassis systems. Keep the signature starter as the default. Compare Wraith with dash cycling, Kodiak with dynamo and rockets, and Bastion with anchors against mobile builds. Revisit each mech individually with the owner before expanding the roster. Give each a distinct behavior and trade-off. Design several additional chassis around uncovered playstyles and test at least two viable system combinations for each before committing artwork or prices.
 
 ### R12d • owner direction on difficulty
 

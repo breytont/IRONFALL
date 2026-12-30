@@ -55,6 +55,11 @@ const Requisitions = (() => {
     interceptor:e=>e.id==='vtol',
     tandem:e=>['boss','mech','tank','apc'].includes(e.id)
   };
+  const systems={
+    loader:{name:'Inertial loader',detail:'Dash to cut the remaining cooldown on every weapon. Time it just after a salvo.',label:'Cooldown cut',base:40,step:10},
+    recovery:{name:'Salvage dynamo',detail:'Collected scrap recharges dash without consuming the scrap. Pair with pickup range.',label:'Seconds per 10 scrap',base:.15,step:.05},
+    brace:{name:'Siege anchors',detail:'Stand still for 1 second to reduce incoming damage. Moving releases the anchors.',label:'Damage blocked',base:15,step:5}
+  };
   function draft(run,pod,rng=Math.random){
     const pick=list=>list[Math.floor(rng()*list.length)];
     const fresh=Object.keys(WEAPONS).filter(id=>id!==run.banned&&!p.weapons.some(w=>w.id===id));
@@ -65,12 +70,17 @@ const Requisitions = (() => {
     const mount=!pod&&!run.cards&&[3,7,11].includes(run.level)&&
       p.weapons.find(w=>experimental.filter(o=>o.w===w).length===2);
     const pair=mount&&experimental.filter(o=>o.w===mount);
+    const available=Object.keys(systems).filter(id=>!p.systems?.[id]&&id!==run.banned);
+    const system=!pod&&!run.cards&&run.level%4===0&&available.length&&pick(available);
     const cards=[];
     for(let i=0;i<3;i++){
       let tier=rarity(run.level,pod,rng);
       const units=2+tier;
       let card;
-      if(pair&&i!==1){
+      if(i===1&&system){
+        const {name,detail}=systems[system];
+        card={type:'chassis',system:true,id:system,target:p.m.name,name,detail};
+      }else if(pair&&i!==1){
         const {w,id}=pair[i/2];
         tier=2;
         card={type:'experimental',id,w,target:WEAPONS[w.id].name,...kit(id)};
@@ -105,6 +115,10 @@ const Requisitions = (() => {
     }else if(type==='experimental'){
       if(!specializationOffers(w).includes(id))return false;
       w.experimental=id;
+    }else if(type==='chassis'&&card.system){
+      if(p.systems?.[id]||!Object.hasOwn(systems,id))return false;
+      const {base,step}=systems[id];
+      (p.systems??={})[id]=base+tier*step;
     }else if(type==='chassis')applyChassisComponent(card);
     else if(type==='field'&&fieldEligible(w,id))applyWeaponComponent(w,card);
     else return false;
@@ -112,5 +126,5 @@ const Requisitions = (() => {
     run.installs++;
     return true;
   }
-  return {draft,install,cost,kit,tune,heat,spin,seekers};
+  return {systems,draft,install,cost,kit,tune,heat,spin,seekers};
 })();
