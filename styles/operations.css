@@ -224,3 +224,6 @@
 #op-options .row{display:flex;flex-wrap:wrap;align-items:center}
 #op-options label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 #op-options select{max-width:100%}
+
+.op-recon.op-vanguard{border-color:#e1b861;background:#28261e}
+.op-recon.op-vanguard b{color:#ffda8e}

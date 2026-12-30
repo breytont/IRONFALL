@@ -1,3 +1,33 @@
+// Share one impact record across every projectile from a trigger pull.
+// A single hit can feed other mounts, never its own weapon or a future cycle.
+const Vanguard=(()=>{
+  function relay(impact){
+    impact.canRelay=false;
+    const source=p.weapons.find(w=>w.id===impact.weapon);
+    if(!source||(source.relayReady||0)>elapsed)return;
+    let advanced=false;
+    for(const other of p.weapons){
+      if(other===source||!(other.cd>0))continue;
+      other.cd=Math.max(0,other.cd-getWeapon(other).rate*.2);
+      other.relayPulse=elapsed+.38;
+      advanced=true;
+    }
+    if(!advanced)return;
+    source.relayReady=elapsed+1.5;
+    continuous.relayUntil=elapsed+.55;
+  }
+  function land(run){
+    run.assaultUntil=elapsed+2;
+  }
+  // Only combat specs receive the temporary reach. Keep card previews stock.
+  function spec(w){
+    const q=getWeapon(w);
+    if(continuous?.assaultUntil>elapsed)q.range*=1.25;
+    return q;
+  }
+  return {relay,land,spec};
+})();
+
 // Only dash endpoints scan the enemy list. Track a tag on the actual unit
 // so subsequent spawns, friendly fire and terrain hits never inherit it.
 const Wraith=(()=>{
@@ -79,6 +109,7 @@ const OperationDash=(()=>{
       p.dash=0;
       if(p.m.id==='scout')Wraith.sweep(continuous);
       if(p.m.id==='heavy')p.guard=1;
+      if(p.m.id==='assault')Vanguard.land(continuous);
     }else if(p.dash>0)p.dash-=dt;
   }
   function hud(){

@@ -1,3 +1,15 @@
+# IRONFALL • Vanguard playtest
+
+**v0.11.171 · base 5d783ae** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=171)
+
+Vanguard uses Line Drive to reposition and bring several weapons to bear. Assault Window starts on landing and gives 25% more weapon range and double torso turn speed for two seconds. Dash again to refresh it. Gold arcs show the time remaining.
+
+Fire Relay unlocks its value with a second weapon. A hit advances every other reloading mount by 20% of its own full firing cycle. Each source can trigger once every 1.5 seconds, at most once per volley. Gold bars flash on receiving mounts. A machine gun clearing infantry can cycle a railgun firing at armor. Coordinated Fire still rewards concentrating hits on one target.
+
+Inertial Loader advances cooldowns at launch. Siege Anchors can engage during the second half of the window if you stop on landing. Extra charges and cooling support more frequent changes of position.
+
+Run `node tests/continuous-operations.cjs`. Check readability during crowded encounters and compare dashing to hold a firing position with dashing through the enemy line.
+
 # IRONFALL • Wraith playtest
 
 **v0.11.170 · base 157de84** · [Deployment hangar](https://breytont.github.io/IRONFALL/)

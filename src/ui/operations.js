@@ -69,7 +69,10 @@ if(wideTrial){
     $('op-options').append(V10.volumeControls(),$('performanceControls'));
     $('op-back').onclick=()=>ready();
   }
-  function passives(){
+  function passives(id){
+    if(id==='assault')return '<div class="op-recon op-vanguard"><span><b>Fire Relay</b> Hits advance other reloading weapons by 20% of a full cycle. Once per weapon every 1.5s. Needs two mounts.</span>'+
+      '<span><b>Assault Window</b> Land a dash for +25% weapon range and double torso turn speed for 2s. Dash again to refresh.</span></div>';
+    if(id!=='scout')return '';
     return '<div class="op-recon"><span><b>Recon Sweep</b> Dash start and landing tag enemies within 300 units. Green brackets mean +20% weapon damage for 3s.</span>'+
       '<span><b>Slipstream</b> Move for 0.6s or dash for +60% pickup range. Lasts 1.5s after stopping.</span></div>';
   }
@@ -93,7 +96,7 @@ if(wideTrial){
       '<div><b>'+mech.role+' • '+WEAPONS[starter].name+'</b>'+
       '<div class="op-figures">HULL '+mech.hp+'　ARM '+mech.armor+'　SPD '+mech.speed+'　DMG '+Math.round(mech.damage*100)+'%</div>'+
       '<span><b>'+drive.name+' • '+drive.cooldown+'s</b> '+drive.hint+'</span></div></section>'+
-      (focus==='scout'?passives():'')+
+      passives(focus)+
       (owned?armory(mech,starter):'')+
       (message||shop?'<div class="op-shop" role="status">'+message+shop+'</div>':'')+
       ledger()+
@@ -191,8 +194,9 @@ if(wideTrial){
   }
   function hud(r){
     const cost=Requisitions.cost(r.level);
-    $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'')+(r.slipUntil>elapsed?' • SLIPSTREAM':'');
-    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles';
+    const assault=r.assaultUntil>elapsed?' • ASSAULT '+(Math.ceil((r.assaultUntil-elapsed)*10)/10).toFixed(1)+'s':'';
+    $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+assault+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'')+(r.slipUntil>elapsed?' • SLIPSTREAM':'');
+    $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles'+(r.relayUntil>elapsed?' • RELAY':'');
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
     const signal=$('fieldEvent'),sc=r.commander?.scorpion;
@@ -224,7 +228,32 @@ if(wideTrial){
     if(r.exit)mark(r.exit);
     else if(r.commander?.hp>0)mark({x:r.commander.x,y:r.commander.y,marker:r.boss.name.toUpperCase()});
   }
+  function vanguardCues(r,c){
+    if(!(r.assaultUntil>elapsed||r.relayUntil>elapsed))return;
+    c.save();c.translate(p.x,p.y);
+    if(r.assaultUntil>elapsed){
+      // Split traverse indicator drains toward the torso bearing.
+      const a=p.torso??p.body,span=(r.assaultUntil-elapsed)*.68;
+      c.strokeStyle='#ffd071';c.lineWidth=2.3;
+      for(const side of [-1,1]){
+        c.beginPath();c.arc(0,0,p.r+18,a+side*.12,a+side*(.12+span),side<0);c.stroke();
+      }
+    }
+    if(r.relayUntil>elapsed){
+      c.fillStyle='#ffdc85';
+      for(let i=0;i<p.weapons.length;i++){
+        const remaining=p.weapons[i].relayPulse-elapsed;
+        if(!(remaining>0))continue;
+        const q=playerMountAt(p,i,p.weapons.length);
+        c.save();c.translate(q.x-p.x,q.y-p.y);c.rotate(p.weapons[i].a??q.heading);
+        c.globalAlpha=Math.min(1,remaining*6);
+        c.fillRect(30,-4,3,8);c.fillRect(36,-4,3,8);c.restore();
+      }
+    }
+    c.restore();
+  }
   function world(r,c){
+    if(r.chassisId==='assault')vanguardCues(r,c);
     for(const pod of r.pods){
       drawObjectiveWorld(c,pod,elapsed);
       if(!pod.arrival)objectivePod(c,pod.x,pod.y,1.3,elapsed);
@@ -278,7 +307,7 @@ if(wideTrial){
     setState('pause');
     const model=r.commander?.castellan?Castellan:r.commander?.spotter?Spotter:r.commander?.foundry?Foundry:r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
-      chart(r)+(r.chassisId==='scout'?passives():'')+ledger(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      chart(r)+passives(r.chassisId)+ledger(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
       OperationDash.profiles[p.m.id].name+' • '+OperationDash.capacity()+' max • '+Number(OperationDash.period().toFixed(2))+'s recharge<br>'+
       (systems()?systems()+'<br>':'')+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>',
       '<button id="op-end">End operation</button><button class="primary" id="op-resume">Resume</button>');

@@ -87,7 +87,7 @@ check(r.rerolls===1&&state==='requisition','stale');
 r.ban(r.cards[1]);check(r.banned&&r.cards.every(c=>c.id!==r.banned),'exclusion');
 r.choose(r.cards[2]);check(state==='play'&&p.weapons.length===2,'mount');
 pause();check(state==='pause'&&panel.innerHTML.includes('frontier-map'),'pause chart');
-check(!/route-|Airfield|Relay|Repair bay|Cache/.test(panel.innerHTML),'side objectives removed');
+check(!/route-|Airfield|(?<!Fire )Relay|Repair bay|Cache/.test(panel.innerHTML),'side objectives removed');
 check(['UPLINK','LZ','polyline','MISSION'].every(label=>panel.innerHTML.includes(label)),'map landmarks');
 $('op-resume').onclick();check(state==='play','resume from chart');
 p.inv=10000;elapsed=111;step(370);check(objective?.phase==='active'&&dist(objective,r.frontier.uplink)===0,'north uplink');
@@ -636,6 +636,49 @@ if(!process.argv.includes('--pilot')){
  const rootArgs=vals.slice();
  rootArgs[names.indexOf('location')]={search:''};
  new Function(...names,[script,...modules,reconTest].join('\n'))(...rootArgs);
+ const vanguardTest=`
+ const check=(ok,msg)=>{if(!ok)throw Error(msg)},near=(x,y)=>Math.abs(x-y)<1e-6;
+ check(panel.innerHTML.includes('Fire Relay')&&panel.innerHTML.includes('Assault Window'),'Vanguard briefing');
+ $('op-start').onclick();deployment=null;elapsed=10;
+ const r=continuous,gun=id=>({id,lv:1,components:{},cd:0});
+ p.x=W/2;p.y=H/2;p.body=p.torso=0;auto=true;enemies=[];
+ const target={x:p.x+120,y:p.y,id:'inf',uid:711,hp:10000,maxhp:10000,r:10,armor:0};
+ const hit=meta=>combatHit86(target,10,1,p,meta);
+ for(const id of Object.keys(WEAPONS)){
+   elapsed+=2;
+   const w=gun(id),second=gun(id==='heavy'?'machine':'heavy'),third=gun(id==='rocket'?'cannon':'rocket');
+   p.weapons=[w,second,third];second.cd=getWeapon(second).rate;third.cd=.001;
+   bullets=[];enemies=[];
+   if(id==='laser'){
+     const m=muzzlePoint(mountPosition(w),id,0);
+     enemies=[80,150].map(x=>({...target,id:'vtol',x:m.x+x,y:m.y,uid:x}));
+     w.experimental='refractor';fire(w,enemies[0],0);
+   }else{
+     fire(w,target,0);if(id==='rocket')advanceRocket80(w,1);
+     const meta=bullets[0].fieldImpact;
+     check(meta.canRelay&&bullets.every(b=>b.fieldImpact===meta),'shared impact '+id);
+     w.cd=1;hit(meta);check(w.cd===1,'self reload');
+     hit({...meta,canRelay:true});elapsed+=2;hit(meta);
+   }
+   check(near(second.cd,.8*getWeapon(second).rate)&&third.cd===0,'one relay '+id);
+ }
+ enemies=[];const primary=gun('machine');p.weapons=[primary];
+ p.systems={loader:40,brace:15,reserve:1};p.charges=2;primary.cd=1;
+ const base=getWeapon(primary).range;
+ dash();check(!r.assaultUntil&&near(primary.cd,.6),'loader on launch');
+ elapsed+=.25;OperationDash.tick(.25);
+ check(Vanguard.spec(primary).range===base*1.25&&getWeapon(primary).range===base,'single gun reach');
+ r.hud();check($('wavelabel').textContent.includes('ASSAULT'),'assault cue');
+ p.body=Math.PI/2;updatePlayerWeapons(.05,false);
+ check(near(p.torso,TORSO_RATE*.1),'fast traverse');
+ elapsed+=1;dash();elapsed+=.25;OperationDash.tick(.25);
+ check(r.assaultUntil===elapsed+2,'refresh without stacking');
+ elapsed+=2;p.torso=0;updatePlayerWeapons(.05,false);
+ check(near(p.torso,TORSO_RATE*.05)&&Vanguard.spec(primary).range===base,'expiry');
+ r.progress=3;setState('end');r.advance('industrial');
+ check(!continuous.assaultUntil&&!continuous.relayUntil,'reset between maps');
+ `;
+ new Function(...names,[script,...modules,vanguardTest].join('\n'))(...rootArgs);
  const kitTest=`
  $('op-start').onclick();
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
