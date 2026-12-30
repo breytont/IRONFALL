@@ -4,7 +4,11 @@
 // node tests/phase2-campaign.cjs --slice [seed] [legacy|tactical|armored] [maxWaves] [standard|antiarmor|area] [baseline|value] (20 processes: five chassis, both research states/routes)
 const fs=require('node:fs'),path=require('node:path');
 const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
-const script=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1].replace('menu();requestAnimationFrame(loop);','');
+const script=[...source.matchAll(/<script>([\s\S]*?)<\/script>/g)][0][1]
+  // This historical simulator exercises the sandbox's 2400 × 1800 battlefield.
+  // Public campaign launch and its 3600 × 2700 maps run in continuous-operations.cjs.
+  .replace(/^const wideTrial=.*;$/m,'const wideTrial=false;')
+  .replace(/requestAnimationFrame\(loop\);\s*$/, '');
 const noop=()=>{};
 const ctx=new Proxy({getImageData:()=>({data:new Uint8ClampedArray(4)}),measureText:()=>({width:50}),createLinearGradient:()=>({addColorStop:noop}),createRadialGradient:()=>({addColorStop:noop}),createPattern:()=>({})},{get:(t,k)=>k in t?t[k]:noop});
 function el(){const e={style:{},dataset:{},classList:{add:noop,remove:noop,toggle:noop,contains:()=>false},addEventListener:noop,append:noop,appendChild:noop,remove:noop,setAttribute:noop,querySelector:()=>el(),querySelectorAll:()=>[],getContext:()=>ctx,insertAdjacentHTML:noop,innerHTML:'',textContent:'',width:100,height:100};e.parentElement=e;e.parentNode=e;return e}

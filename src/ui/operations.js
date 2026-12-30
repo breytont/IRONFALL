@@ -60,7 +60,7 @@ if(wideTrial){
       '<div class="op-tools"><button id="audio09">Sound '+(muted09?'off':'on')+'</button>'+
       '<label>Camera shake <select id="shakeSetting"><option value="1">Full</option><option value="0.4">Reduced</option><option value="0">Off</option></select></label></div>'+
       '<div id="op-options"></div><p>Move with WASD, arrow keys or the touch stick. Space or Dash fires the thrusters. M toggles aim. Esc pauses.</p>'+
-      '<div class="op-tools"><a href="?inspect=assets">Asset Lab</a><a href="sound-lab.html">Sound Lab</a><a href="sandbox.html">Combat sandbox</a><a href="proving-ground.html">Enemy Proving Ground</a></div>',
+      '<div class="op-tools"><a href="?inspect=assets">Asset Lab</a><a href="sound-lab.html">Sound Lab</a><a href="sandbox.html">Combat sandbox</a><a href="proving-ground.html?rev='+encodeURIComponent(BUILD_VERSION)+'">Enemy Proving Ground</a></div>',
       '<button id="op-back" class="primary">Back to hangar</button>');
     $('audio09').onclick=toggle09;
     $('shakeSetting').value=String(shakeFactor);

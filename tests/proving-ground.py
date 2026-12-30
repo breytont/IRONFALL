@@ -14,12 +14,12 @@ BUILD = re.search(r"<title>IRONFALL (\d+\.\d+\.\d+)", SOURCE).group(1)
 CONTACT_CHECK = (ROOT / "tests/local-contact.js").read_text(encoding="utf-8")
 SETUP = (ROOT / "proving-ground.html").read_text(encoding="utf-8")
 LAUNCH_REV = re.search(r'name="rev" value="([^"]+)"', SETUP).group(1)
-ANCHOR = "});menu();const inspectID=new URLSearchParams(location.search).get('inspect');"
+ANCHOR = "const inspectID=new URLSearchParams(location.search).get('inspect');"
 assert SOURCE.count(ANCHOR) == 1
 # Count carriers independently of soldiers that disembark before the browser polls.
-HTML = SOURCE.replace(ANCHOR, """});
+HTML = SOURCE.replace(ANCHOR, """
 window.__provingTest={stats:()=>({heavyArtReady:RASTER10.ready('heavyHostile_body','heavyHostile_legL','heavyHostile_legR'),heavyArtDraws:RASTER10.counts.heavyHostile_body||0,state,wave,shots,enemy:proving112?.enemy,mode:proving112?.weaponless,queue:spawnQueue.length,units:proving112?.enemy==='apc'?enemies.filter(e=>e.id==='apc').length:enemies.length,roster:enemies.map(e=>e.id).sort(),squadLeaders:enemies.filter(e=>e.id==='leader'&&e.squad?.commander===e).length,squadRockets:enemies.filter(e=>e.id==='rocketInf'&&e.squad).length,squadCount:new Set(enemies.filter(e=>e.squad).map(e=>e.squad)).size,rockets:enemies.filter(e=>e.rocketVTOL114).length,heavies:enemies.filter(e=>e.heavyVTOL116).length,heavyTanks:enemies.filter(e=>e.heavyTank122&&e.id==='tank'&&e.r===34&&e.maxhp===420).length,heavyMechs:enemies.filter(e=>heavyMech135(e)&&e.r===37&&e.maxhp===720).length,loadouts:enemies.map(e=>e.loadout134).filter(Boolean).sort(),props:props.length,hp:p?.hp}),clear(){enemies=[];dying=[];strikes=[];bullets=[];spawnQueue=[];update(1/60)}};
-menu();const inspectID=new URLSearchParams(location.search).get('inspect');""")
+const inspectID=new URLSearchParams(location.search).get('inspect');""")
 
 def run():
     server = ThreadingHTTPServer(("127.0.0.1",0),partial(SimpleHTTPRequestHandler,directory=str(ROOT)))
@@ -42,7 +42,7 @@ def run():
                 # Enter through the actual hangar link, not only the standalone page.
                 page.goto(root+"/index.html")
                 page.get_by_role("button",name="Settings",exact=True).click()
-                page.get_by_role("button",name="Open Enemy Proving Ground").click()
+                page.get_by_role("link",name="Enemy Proving Ground").click()
                 page.wait_for_url(f"**/proving-ground.html?rev={BUILD}")
                 page.get_by_role("heading",name="Enemy Proving Ground").wait_for()
                 assert page.locator("[name=enemy] option[value=vtolHeavy]").count()==1
