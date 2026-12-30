@@ -36,18 +36,30 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       '<small>'+note+'</small></section>';
   }
   let focus='assault',briefing=0;
-  const tactics={
-    assault:'Flexible midrange fire. Try airburst shells against infantry or sabot for armored columns.',
-    scout:'Short dash cooldown. Pair the inertial loader with slower secondary weapons.',
-    heavy:'Punch through columns. Siege anchors reward holding a firing lane.',
-    breacher:'Close in after a rocket salvo. A dash with the inertial loader speeds up the next volley.',
-    marksman:'Fight from outside the crowd. Pair pickup range with the salvage dynamo to keep moving.'
+  const loadouts=new Map();
+  const roles={
+    machine:['Machine gun','Sustained fire against close infantry.'],
+    cannon:['Autocannon','Accurate midrange fire with partial armor penetration.'],
+    heavy:['Railgun','Slow shots pierce two extra targets.'],
+    laser:['Pulse laser','Instant beam ignores half of armor.'],
+    missile:['Missile','Homing warhead with splash damage.'],
+    rocket:['Rockets','Four weaving rockets cover a wide area.']
   };
+  function armory(mech,id){
+    const spec=WEAPONS[id],damage=Math.round(spec.dmg*mech.damage*10)/10;
+    return '<div class="op-armory"><b>STARTING WEAPON</b> • Stock / one of three mounts'+
+      '<div class="op-weapons">'+Object.keys(roles).map(key=>
+        '<button id="op-gun-'+key+'" aria-pressed="'+(key===id)+'">'+roles[key][0]+
+        (key===mech.starter?'<small>Signature</small>':'')+'</button>').join('')+'</div>'+
+      '<div class="op-figures">DMG '+damage+(spec.burst?' × '+spec.burst:'')+'　RANGE '+spec.range+'　CYCLE '+spec.rate+'s</div>'+
+      roles[id][1]+'</div>';
+  }
   function ready(confirming=false,message=''){
     setState('briefing');
     const page=++briefing,balance=ResearchBank.read();
     const roster=MECHS.filter(m=>Object.hasOwn(ResearchBank.costs,m.id));
     const mech=roster.find(m=>m.id===focus),cost=ResearchBank.costs[focus],owned=ResearchBank.owned(focus);
+    const starter=loadouts.get(focus)||mech.starter,drive=OperationDash.profiles[focus];
     const canBuy=!owned&&balance>=cost&&!ResearchBank.temporary;
     const confirm=confirming===true&&canBuy;
     const shop=owned?'':canBuy?
@@ -59,18 +71,19 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
         '<button id="op-mech-'+m.id+'" aria-pressed="'+(m.id===focus)+'"><b>'+m.name+'</b><small>'+
         (ResearchBank.classic(m.id)?'Classic unlock':ResearchBank.owned(m.id)?(m.id===focus?'Selected':'Available'):ResearchBank.costs[m.id]+' cores')+'</small></button>').join('')+'</div>'+
       '<section class="op-spec"><canvas id="op-model" width="250" height="90" aria-label="'+mech.name+'"></canvas>'+
-      '<div><b>'+mech.role+' • '+WEAPONS[mech.starter].name+'</b>'+
+      '<div><b>'+mech.role+' • '+WEAPONS[starter].name+'</b>'+
       '<div class="op-figures">HULL '+mech.hp+'　ARM '+mech.armor+'　SPD '+mech.speed+'　DMG '+Math.round(mech.damage*100)+'%</div>'+
-      '<span>'+tactics[focus]+'</span></div></section>'+
+      '<span><b>'+drive.name+' • '+drive.cooldown+'s</b> '+drive.hint+'</span></div></section>'+
+      (owned?armory(mech,starter):'')+
       (message||shop?'<div class="op-shop" role="status">'+message+shop+'</div>':'')+
       ledger()+
       '<small>Choose a drop zone • Hold the uplink from 1:50. Destroy the commander from 9:00 and extract south. Carry your build through three sectors.</small>',
       '<a href="./">Classic</a><a href="?mode=continuous&preview=commanders">Commander drills</a>'+
       (owned?'<button id="op-desert">Saffron Wastes ›</button><button id="op-start" class="primary">Verdant Frontier ›</button>':'<button id="op-free">Select Vanguard</button>'));
     const canvas=$('op-model');
-    mechIcon(canvas,mech);
+    mechIcon(canvas,{...mech,starter});
     if(document.readyState!=='complete')window.addEventListener('load',()=>{
-      if(canvas.isConnected)mechIcon(canvas,mech);
+      if(canvas.isConnected)mechIcon(canvas,{...mech,starter});
     },{once:true});
     const current=()=>state==='briefing'&&briefing===page;
     for(const m of roster)$('op-mech-'+m.id).onclick=()=>{if(current()){focus=m.id;ready()}};
@@ -86,18 +99,26 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
       }else if(canBuy)$('op-review').onclick=()=>{if(current())ready(true)};
       return;
     }
+    for(const id of Object.keys(roles))$('op-gun-'+id).onclick=()=>{
+      if(!current())return;
+      loadouts.set(focus,id);
+      const scroll=panel.scrollTop;
+      ready();
+      panel.scrollTop=scroll;
+      $('op-gun-'+id).focus?.({preventScroll:true});
+    };
     const launch=map=>{
       if(!current())return;
       ResearchBank.read();
       if(!ResearchBank.owned(focus)){ready();return}
-      continuous=createContinuousRun(ui,map,false,focus);
+      continuous=createContinuousRun(ui,map,false,focus,starter);
       continuous.deploy();
     };
     $('op-start').onclick=()=>launch('forest');
     $('op-desert').onclick=()=>launch('desert');
   }
   function systems(){
-    return Object.entries(p.systems||{}).map(([id,n])=>Requisitions.systems[id].name+' '+Number(n.toFixed(2))+(id==='recovery'?'s / 10 scrap':'%')).join(' • ');
+    return Object.entries(p.systems||{}).map(([id,n])=>Requisitions.systems[id].name+' '+Number(n.toFixed(2))+(id==='recovery'?'s / 10 scrap':id==='reserve'?' extra':'%')).join(' • ');
   }
   function present(batch,kicker,title,footer,bonus){
     const scene=RewardCards.celebrate(batch);
@@ -149,7 +170,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
   }
   function hud(r){
     const cost=Requisitions.cost(r.level);
-    $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+(r.braced?' • BRACED':'');
+    $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'');
     $('enemytext').textContent=enemies.reduce((n,e)=>n+Number(!e.ingress&&!e.flee&&e.hp>0),0)+' hostiles';
     $('scraptext').textContent=r.drill?'DRILL':'◆ '+scrap+' / '+cost;
     $('scraptext').style.setProperty('--filled',Math.min(100,scrap*100/cost)+'%');
@@ -237,6 +258,7 @@ if(!sandbox101 && sandboxParams101.get('mode')==='continuous' && !sandboxParams1
     const model=r.commander?.castellan?Castellan:r.commander?.spotter?Spotter:r.commander?.foundry?Foundry:r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
       chart(r)+ledger(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
+      OperationDash.profiles[p.m.id].name+' • '+OperationDash.capacity()+' max • '+Number(OperationDash.period().toFixed(2))+'s recharge<br>'+
       (systems()?systems()+'<br>':'')+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>',
       '<button id="op-end">End trial</button><button class="primary" id="op-resume">Resume</button>');
     if(model&&r.commander.hp>0){

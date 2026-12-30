@@ -28,7 +28,7 @@ Continuous Operations takes priority. Keep the twelve-wave operation playable fo
 | R11f | **Complete • v0.11.165** | Five individual commander overhauls, new component sprites, stronger escorts and full-map bomber flights. Owner confirmed the revised Spotter feels much better. |
 | R12a | Implemented v0.11.167 | Operations ledger, failure retention, isolated classic saves, reward-free drills. Playtest conversion choices and mortar pressure. |
 | R12b | Implemented v0.11.168 | Five Operations chassis, confirmed core spending, Classic access and three run-only systems. Compare early unlock timing and build diversity. |
-| R12c | Starting weapons | Offer distinct starting loadouts. Keep field conversions exclusive to the run. |
+| R12c | Implemented v0.11.169 | All 30 stock combinations, five dash profiles, reserve charges and cooling. Review dash timing, mobile controls and opening weapon balance. |
 | R12d | Permanent combat research | Test the difficulty targets below. |
 | R12e | Debrief | Explain unlock progress, rewards and next purchases. |
 | R12f | Profile migration | Preserve classic purchases, validate recovery and prevent double credit. |
@@ -80,7 +80,7 @@ Use the current Vanguard baseline before adding permanent bonuses. Run **Verdant
 2. **R13 presentation.** Improve interface readability, feedback, accessibility and audio. Retain the approved card layout and review weak upgrade choices separately.
 3. **R14 release balance.** Recheck route difficulty, late builds, performance and regressions on desktop and phones with fresh and researched profiles.
 
-### R12c • chassis identity and roster expansion
+### After R12c • chassis identity and roster expansion
 
 Test starting weapon choices against all five chassis and the three cross-chassis systems. Keep the signature starter as the default. Compare Wraith with dash cycling, Kodiak with dynamo and rockets, and Bastion with anchors against mobile builds. Revisit each mech individually with the owner before expanding the roster. Give each a distinct behavior and trade-off. Design several additional chassis around uncovered playstyles and test at least two viable system combinations for each before committing artwork or prices.
 

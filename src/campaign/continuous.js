@@ -1,11 +1,71 @@
+// Simulation seconds. One capacitor recharges at a time.
+const OperationDash=(()=>{
+  const profiles={
+    scout:{name:'Vector jets',cooldown:3.5,duration:.2,start:3.9,end:3.3,hint:'Steer mid-dash to curve around danger.'},
+    assault:{name:'Line drive',cooldown:4.5,duration:.25,start:3.2,end:3.2,hint:'Steady speed in the chosen direction.'},
+    marksman:{name:'Break contact',cooldown:4,duration:.25,start:4.2,end:1.8,hint:'Release movement to dash away from your aim.'},
+    breacher:{name:'Breach charge',cooldown:5.5,duration:.35,start:1.8,end:3.8,hint:'Accelerate in a straight line through infantry.'},
+    heavy:{name:'Armored thrust',cooldown:6,duration:.2,start:3.5,end:2.5,hint:'Short burst, then 40% damage reduction for 1s.'}
+  };
+  const capacity=()=>1+(p.systems?.reserve||0);
+  const period=()=>profiles[p.m.id].cooldown*(1-(p.systems?.cooling||0)/100);
+  function recharge(seconds){
+    if(!p.dashcd)return;
+    p.dashcd-=seconds;
+    while(p.dashcd<=1e-8){
+      if(++p.charges>=capacity()){p.dashcd=0;return}
+      p.dashcd+=period();
+    }
+  }
+  function start(x,y){
+    if(p.dash>0||!p.charges)return;
+    const profile=profiles[p.m.id];
+    const neutral=p.m.id==='marksman'?(p.torso??p.body)+Math.PI:p.body;
+    const a=Math.hypot(x,y)<.1?neutral:Math.atan2(y,x);
+    p.structureDash=(p.structureDash||0)+1;
+    p.dx=Math.cos(a);p.dy=Math.sin(a);p.dash=profile.duration;
+    p.charges--;
+    if(!p.dashcd)p.dashcd=period();
+    continuous.braced=false;continuous.stationary=0;
+    if(p.systems?.loader)for(const w of p.weapons)w.cd=Math.max(0,w.cd*(1-p.systems.loader/100));
+    burst(p.x,p.y,'#99cbbb',8);
+  }
+  function thrust(x,y,dt){
+    const profile=profiles[p.m.id];
+    if(p.m.id==='scout'&&Math.hypot(x,y)>.1){
+      const a=turnToward(Math.atan2(p.dy,p.dx),Math.atan2(y,x),dt*8);
+      p.dx=Math.cos(a);p.dy=Math.sin(a);
+    }
+    const progress=1-(p.dash-Math.min(p.dash,dt)/2)/profile.duration;
+    return profile.start+(profile.end-profile.start)*progress;
+  }
+  function tick(dt){
+    recharge(dt);
+    p.guard=Math.max(0,(p.guard||0)-dt);
+    if(p.dash>0&&p.dash<=dt+1e-8){
+      p.dash=0;
+      if(p.m.id==='heavy')p.guard=1;
+    }else if(p.dash>0)p.dash-=dt;
+  }
+  function hud(){
+    const count=(p.charges??capacity())+'/'+capacity();
+    const wait=p.dashcd?' '+(Math.ceil(p.dashcd*10)/10).toFixed(1)+'s':'';
+    $('dashtext').textContent='DASH '+count+wait;
+    $('dash').textContent='DASH '+count+(wait?'\n'+wait.trim():'');
+    $('dash').style.opacity=p.charges===0||p.dash>0?'.64':'1';
+  }
+  return {profiles,capacity,period,recharge,start,thrust,tick,hud};
+})();
+
 // One uninterrupted operation. Wave is only a compatibility input for combat scaling.
-function createContinuousRun(ui,map='forest',drill=false,chassisId='assault'){
+function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',starter=null){
   const frontier=createFrontier(map);
   const stage=operationRoutes.findIndex(pair=>pair.includes(map));
   const run={chassisId:!drill&&ResearchBank.owned(chassisId)?chassisId:'assault',paid:{},earned:0,frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
     title:operationNames[map],priorTime:0,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
     commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(stage>0,map),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};
+  run.starter=!drill&&Object.hasOwn(WEAPONS,starter)?starter:MECHS.find(m=>m.id===run.chassisId).starter;
   function supply(dt){
     if(run.requested && elapsed>=run.dropDue){
       const q=objectiveSite(145,430,38,p,'supply',run.pods.at(-1));
@@ -120,7 +180,7 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault'){
     const weapons=p.weapons.map(({id,lv,components,fieldHistory,experimental})=>
       ({id,lv,components,fieldHistory,experimental,cd:0}));
     const next=createContinuousRun(ui,destination);
-    next.chassisId=run.chassisId;
+    next.chassisId=run.chassisId;next.starter=run.starter;
     for(const key of ['level','installs','rerolls','banned','recovered'])next[key]=run[key];
     next.priorTime=run.priorTime+elapsed;
     next.history=run.history.concat(record());
@@ -142,6 +202,7 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault'){
       scrap=carry.scrap;kills=carry.kills;auto=carry.auto;
       wave=stage*4+1;
     }
+    p.charges=OperationDash.capacity();
     run.initialKills=kills;
     if(drill){
       run.secured=true;
@@ -171,6 +232,6 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault'){
       run.rerolls--;
       offer(run.bonus);
     },
-    hud:()=>ui.hud(run),markers:c=>ui.markers(run,c),drawWorld:c=>ui.world(run,c),
+    dashHUD:OperationDash.hud,hud:()=>ui.hud(run),markers:c=>ui.markers(run,c),drawWorld:c=>ui.world(run,c),
     pause:()=>ui.pause(run),finish:win=>ui.finish(run,win)});
 }

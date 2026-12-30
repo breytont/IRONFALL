@@ -31,6 +31,8 @@ const RewardCards=(()=>{
     if(type==='chassis'){
       if(card.system){
         const {base,step,label}=Requisitions.systems[id];
+        if(id==='reserve')return change('Dash charges',OperationDash.capacity(),OperationDash.capacity()+1);
+        if(id==='cooling')return change('Recharge',OperationDash.period(),OperationDash.period()*(1-(base+step*tier)/100),'s');
         return change(label,0,base+step*tier,id==='recovery'?'s':'%');
       }
       const n=units*UPGRADES[id].step;

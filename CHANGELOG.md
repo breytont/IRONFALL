@@ -1,3 +1,11 @@
+## v0.11.169 • Starting weapons and dash systems
+
+Choose any of the six stock weapons on any unlocked Operations chassis at no cost. Each mech defaults to its signature weapon and remembers its selection until page reload. One level-one weapon occupies the first mount. Conversions remain run rewards. Classic and commander drills keep their original loadouts.
+
+Dash with Space or the touch button. Wraith can steer (3.5s recharge). Longbow backsteps opposite its torso when no movement is held (4s). Vanguard travels at constant speed (4.5s). Kodiak accelerates in a committed line (5.5s). Bastion makes a short burst followed by one second of 40% damage reduction (6s).
+
+At levels 5, 9, 13 and every fourth level thereafter, the initial draft offers eligible dash systems. Reserve Capacitor adds a ready dash up to three total. Thruster Cooling cuts recharge by 15–35% once per run. Charges regenerate in sequence. Salvage Dynamo accelerates the queue and Inertial Loader triggers once per successful dash.
+
 ## v0.11.168 • Operations hangar and chassis research
 
 Open Continuous Operations from the main command deck. Wraith, Vanguard and Bastion are available immediately. Kodiak costs 4 Operations cores and Longbow costs 6. An existing Classic unlock grants access to that chassis. Classic balances and combat perks stay separate. Select a locked mech to review the price, then confirm the permanent unlock in this browser.

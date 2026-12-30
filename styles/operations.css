@@ -204,3 +204,12 @@
   .op-spec canvas{width:180px;justify-self:center}
   .op-actions{flex-wrap:wrap}
 }
+
+.op-armory{padding:9px 10px;background:#101b1e;border-left:3px solid #79c6bb;font:13px/1.4 system-ui;color:#c9d5d2}
+.op-armory>b{font:700 12px monospace;color:#a4d7ce;letter-spacing:.09em}
+.op-weapons{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:7px 0}
+#panel .op-weapons button{padding:4px 2px;min-height:46px;font:700 13px/1.2 system-ui;white-space:normal;color:#cfdbd8;border:1px solid #435859;background:#17282a}
+#panel .op-weapons button[aria-pressed=true]{color:#ffe0a3;background:#343126;border-color:#ebbf73;box-shadow:inset 0 -3px #ebbf73}
+#panel .op-weapons small{display:block;font:11px/1.4 system-ui;color:inherit}
+.continuous #dash{white-space:pre-line;font:700 12px/1.2 monospace}
+@media(max-width:660px){.op-weapons{grid-template-columns:repeat(3,minmax(0,1fr))}}
