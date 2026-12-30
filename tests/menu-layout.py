@@ -88,6 +88,14 @@ def run():
     page.once("dialog",lambda dialog: dialog.accept())
     tap("#op-end")
     check("debrief")
+    assert "5 banked" in page.locator(".report-totals").text_content()
+    assert "1 core short" in page.locator(".report-items").text_content()
+    tap(".op-report summary");check("sector record")
+    tap("#report-fire");check("debrief purchase")
+    tap("#tech-cancel");tap("#report-fire");tap("#tech-buy")
+    assert "4 banked" in page.locator(".report-totals").text_content()
+    assert "Armor analysis" in page.locator("#report-fire").text_content()
+    check("updated debrief")
     tap("#op-again");check("return")
     assert page.locator("#op-gun-heavy").get_attribute("aria-pressed")=="true"
     page.goto(url+"?mode=continuous")
@@ -95,6 +103,7 @@ def run():
     assert "Available" in page.locator("#op-mech-breacher").text_content()
     tap("#op-research")
     assert "Installed" in page.locator("#tech-protection-0").text_content()
+    assert "Installed" in page.locator("#tech-fire-0").text_content()
     check("research reload")
     assert not errors,errors
     print(f"PASS {w}x{h}",flush=True)

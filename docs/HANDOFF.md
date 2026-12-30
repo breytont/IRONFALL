@@ -1,3 +1,13 @@
+# IRONFALL • R12e debrief
+
+**v0.11.178 · base 52425fa** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=178)
+
+The debrief separates sector earnings, total run earnings and the current core balance. Objective, commander, extraction and full-clear credits are summed from actual awards. Expand the sector record for times, kills, commander outcomes and the final loadout.
+
+Between sectors, choose the next route or inspect the read-only upgrade list. Once the run ends, review and confirm the next tier in any branch or unlock a chassis directly from the debrief. The list shows prices and missing cores. Spending changes the balance without changing earned totals. Purchases apply on the next deployment. Drills remain reward-free.
+
+Local campaign tests passed for clear, loss, withdrawal, read-only transitions, spending, full ownership and unavailable storage. Check goal clarity on a phone after a low-earning run. Next is R12f, preserving older profile purchases and testing recovery without duplicate credit.
+
 # IRONFALL • R12d combat research
 
 **v0.11.177 · base e77111d** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=177)

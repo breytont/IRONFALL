@@ -2,7 +2,11 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.177** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=177) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.177) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.177)
+**v0.11.178** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=178) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.178) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.178)
+
+The debrief separates sector earnings, total run earnings and the current core balance. Objective, commander, extraction and full-clear credits are summed from actual awards. Expand the sector record for times, kills, commander outcomes and the final loadout.
+
+Between sectors, choose the next route or inspect the read-only upgrade list. Once the run ends, review and confirm the next tier in any branch or unlock a chassis directly from the debrief. The list shows prices and missing cores. Spending changes the balance without changing earned totals. Purchases apply on the next deployment. Drills remain reward-free.
 
 Combat research is available in the deployment hangar. Each branch costs 1, 3 and 6 cores in order. All 12 upgrades cost 40 cores total, separate from chassis purchases but using the same balance. Purchases are permanent in this browser and apply to every chassis from the next deployment. Commander drills stay stock.
 

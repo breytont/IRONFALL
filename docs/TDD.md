@@ -1,3 +1,9 @@
+## v0.11.178 • Operation debrief
+
+Record a copy of each sector's paid milestones along with its time, local kill count and commander outcome. The debrief reads those snapshots and the current run record without awarding cores. ResearchBank.read supplies the current balance separately. Each branch contributes only its next rank, and eligible chassis are filtered through ResearchBank.owned to include Classic access.
+
+A shared review dialog checks the screen generation and state before calling the existing quoted-balance purchase methods. Terminal debrief purchases refresh the report without calling finish again. During route selection the offers have no purchase controls. Temporary profiles retain a session balance and cannot make purchases.
+
 ## v0.11.177 • Combat research
 
 ResearchBank stores optional branch depths under combat in the v2 Operations profile. Missing depths mean zero. Reject malformed depths without overwriting browser data. At confirmation, re-read the balance and expected branch depth, then persist both the debit and upgrade in a single write. Never import Classic combat ranks.

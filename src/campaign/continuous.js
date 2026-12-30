@@ -356,7 +356,7 @@ function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',sta
     next.deploy(carry);
   }
   function record(){
-    return {cores:run.earned,title:run.title,time:elapsed,kills:kills-(run.initialKills||0),boss:run.boss.name,down:run.commander?.hp<=0};
+    return {cores:run.earned,paid:{...run.paid},title:run.title,time:elapsed,kills:kills-(run.initialKills||0),boss:run.boss.name,encountered:!!run.commander,down:run.commander?.hp<=0};
   }
   function deploy(carry){
     selected=run.chassisId;startMap=map;
