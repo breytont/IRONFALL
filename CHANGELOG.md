@@ -1,3 +1,7 @@
+## v0.11.175 • Perimeter entry and balance tests
+
+All six commanders now approach from beyond the map perimeter in operations and commander drills. They follow a road entrance before their attacks activate. Normal mobile reinforcements use perimeter routes. APC passengers still dismount from the rear ramp. No chassis stats changed.
+
 ## v0.11.174 • Longbow
 
 Longbow's Rangefinder increases weapon damage linearly beyond 180 units from the firing position, up to +30% at 390. A neutral Break Contact dash retreats opposite the torso. On landing, Target Designator marks the visible enemy with the most current HP inside weapon range for three seconds. A purple reticle shows the lock. Hits on the mark gain 30 percentage points of penetration, capped at 100%.

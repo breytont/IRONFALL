@@ -2,7 +2,11 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.174** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=174) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.174) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.174)
+**v0.11.175** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=175) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.175) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.175)
+
+All six commanders now approach from beyond the map perimeter in operations and commander drills. They follow a road entrance before their attacks activate. Normal mobile reinforcements use perimeter routes. APC passengers still dismount from the rear ramp. No chassis stats changed.
+
+[Chassis comparison and test method](docs/CHASSIS_BASELINE.md)
 
 Continuous Operations is the only campaign. The main URL opens the deployment hangar, and old Operations links lead to the same game. Settings includes sound, camera shake, graphics and developer tools. The first gun uses the same arm position and hull layering as combat. Previous chassis unlocks remain valid.
 

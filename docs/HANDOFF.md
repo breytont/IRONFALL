@@ -1,3 +1,11 @@
+# IRONFALL • Perimeter entry and chassis comparison
+
+**v0.11.175 · base bd958a3** · [Commander drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=175)
+
+All six commanders now approach from beyond the map perimeter in operations and commander drills. They follow a road entrance before their attacks activate. Normal mobile reinforcements use perimeter routes. APC passengers still dismount from the rear ramp. No chassis stats changed.
+
+Local smoke tests cover all six commanders and 23 formation configurations per map. [102 simulated trials](CHASSIS_BASELINE.md) did not reach the commander trigger. Next, compare human results with the opening baseline and test one adjustment at a time. No R12d spending or difficulty changes yet.
+
 # IRONFALL • Longbow playtest
 
 **v0.11.174 · base dae5a23** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=174)
