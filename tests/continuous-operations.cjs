@@ -43,6 +43,10 @@ function awaitCommander(unit){
 }
 step(130);
 {
+ const hull=p.hp;
+ p.hp=p.maxhp*.2;r.hud();
+ check($('op-hull').dataset.condition==='critical'&&$('op-hull').textContent.includes('/'+Math.ceil(p.maxhp)),'critical hull gauge');
+ p.hp=hull;r.hud();check($('op-hull').dataset.condition==='nominal','hull recovery');
  const saveTime=elapsed,original=r.events;
  r.events=createBattlefieldEvents(()=>0);elapsed=75;
  r.events.update(elapsed,r,()=>false);r.hud();
@@ -121,7 +125,9 @@ if(r.cards)r.choose(r.cards[0]);
 p.x=r.pods[0].x;p.y=r.pods[0].y;step(2);
 check(panel.innerHTML.includes('pod-issue'),'pod presentation');check(r.bonus&&r.cards.every(c=>c.tier>=2),'bonus');r.choose(r.cards[2]);
 elapsed=541;step(10);check(r.commander?.hp>0,'boss');draw();
-awaitCommander(r.commander);hitEnemy(r.commander,1e6,1);
+awaitCommander(r.commander);r.hud();
+check($('objective90').dataset.mode==='commander'&&$('objective90').textContent.includes($('objective90').dataset.fill),'commander gauge');
+hitEnemy(r.commander,1e6,1);
 for(let i=0;i<300;i++){if(r.cards)r.choose(r.cards[0]);step(1)}
 check(ResearchBank.read()===3,'commander once');
 check(r.exit&&dist(r.exit,r.frontier.lz)===0,'south exit');

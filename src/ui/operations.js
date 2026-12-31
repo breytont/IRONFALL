@@ -180,7 +180,7 @@ if(wideTrial){
     const current=()=>origin===state&&page===briefing;
     const {id,n,cost,name,effect,group,chassis}=item;
     screenOps('ARMORY   /   '+group,chassis?'Confirm chassis unlock':'Confirm research',
-      '<section class="op-tech-confirm"><b>'+name+'</b><p>'+effect+'</p>'+
+      '<section class="op-tech-confirm">'+(chassis?'':techIcon(id))+'<b>'+name+'</b><p>'+effect+'</p>'+
       '<strong>'+quote+' → '+(quote-cost)+' cores</strong><p>Permanent in this browser. Applies from your next deployment. Purchases cannot be refunded.</p></section>',
       '<button id="tech-cancel">Cancel</button><button class="primary" id="tech-buy">Spend '+coreLabel(cost)+'</button>');
     $('tech-cancel').onclick=()=>{if(current())back('')};
@@ -190,6 +190,15 @@ if(wideTrial){
       back(ok?name+(chassis?' unlocked':' installed')+' • '+coreLabel(cost)+' spent':'Purchase cancelled. Check your balance and storage.');
     };
   }
+  const techSymbols={
+    protection:'M12 2 3 5v6q0 7 9 11 9-4 9-11V5Z M12 6v12 M7 9l5-2 5 2',
+    fire:'M12 1v6m0 10v6M1 12h6m10 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M11 12h2',
+    mobility:'M2 6l6 6-6 6M9 6l6 6-6 6M16 6l6 6-6 6',
+    support:'M8 2h8v6h6v8h-6v6H8v-6H2V8h6Z'
+  };
+  function techIcon(id){
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="'+techSymbols[id]+'"/></svg>';
+  }
   function research(message=''){
     const page=++briefing,balance=ResearchBank.read();
     const current=()=>state==='briefing'&&briefing===page;
@@ -198,16 +207,18 @@ if(wideTrial){
     const heading='ARMORY   /   '+balance+' CORES   •   '+count+' / 12 INSTALLED';
     const cards=Object.entries(branches).map(([id,branch])=>{
       const n=rank(id);
-      return '<section><h3>'+branch.title+' <small>'+n+'/3</small></h3>'+
+      return '<section><h3>'+techIcon(id)+branch.title+' <small>'+n+'/3</small></h3>'+
+        '<div class="tech-track" aria-hidden="true">'+[1,2,3].map(t=>'<i class="'+(t<=n?'lit':'')+'"></i>').join('')+'</div>'+
         branch.nodes.map(([name,effect],i)=>{
           const cost=prices[i],done=i<n,next=i===n,buy=next&&!temporary&&balance>=cost;
-          const tag=done?'Installed':(next?'':'Locked · ')+cost+(cost===1?' core':' cores');
+          const tag=done?'✓ Installed':!next?'Locked · '+coreLabel(cost):buy?'Review · '+coreLabel(cost):
+            temporary?'Save unavailable':coreLabel(cost)+' · '+coreLabel(cost-balance)+' short';
           return '<button id="tech-'+id+'-'+i+'" class="'+(done?'owned':next?'next':'later')+'" '+(buy?'':'disabled')+'>'+
-            '<strong>'+name+'</strong><small>'+effect+'</small><b>'+(buy?'Review · ':'')+tag+'</b></button>';
+            '<strong><i>0'+(i+1)+'</i>'+name+'</strong><small>'+effect+'</small><b>'+tag+'</b></button>';
         }).join('')+'</section>';
     }).join('');
     screenOps(heading,'Combat research',
-      '<div class="op-tech-intro">Shared by all chassis. Buy each branch in order. Uses the same cores as chassis unlocks. Commander drills stay stock.</div>'+
+      '<div class="op-tech-intro">Install in order from top to bottom. All chassis share these upgrades and the same core balance. Drills use stock equipment.</div>'+
       (message||temporary?'<p role="status">'+(temporary?'Purchases unavailable. Saved data could not be read or written.':message)+'</p>':'')+
       '<div class="op-tech">'+cards+'</div>',
       '<button id="tech-back">Return to hangar</button><small>Earn cores from objectives, commanders and extraction.</small>');
@@ -215,7 +226,12 @@ if(wideTrial){
     for(const id of Object.keys(branches)){
       const n=rank(id);
       if(!temporary&&balance>=prices[n])$('tech-'+id+'-'+n).onclick=()=>{
-        if(current())reviewPurchase(nextTech(id),balance,research);
+        if(!current())return;
+        const scroll=panel.scrollTop;
+        reviewPurchase(nextTech(id),balance,note=>{
+          research(note);
+          if(!note)panel.scrollTop=scroll;
+        });
       };
     }
   }
@@ -368,6 +384,18 @@ if(wideTrial){
   }
   function hud(r){
     const cost=Requisitions.cost(r.level);
+    const hull=$('op-hull'),hp=Math.max(0,Math.ceil(p.hp)),max=Math.max(1,Math.ceil(p.maxhp));
+    const label='HULL '+hp+'/'+max;
+    if(hull.textContent!==label){
+      hull.textContent=label;
+      hull.style.setProperty('--integrity',Math.min(100,hp*100/max)+'%');
+      hull.dataset.condition=hp/max<=.25?'critical':hp/max<=.5?'damaged':'nominal';
+    }
+    const thrust=p.charges===0?'empty':p.dash>0?'active':'ready';
+    if($('dash').dataset.thrust!==thrust){
+      $('dash').dataset.thrust=thrust;
+      $('dashtext').dataset.thrust=thrust;
+    }
     const assault=r.assaultUntil>elapsed?' • ASSAULT '+(Math.ceil((r.assaultUntil-elapsed)*10)/10).toFixed(1)+'s':'';
     $('wavelabel').textContent=clock(elapsed)+'  /  LV '+r.level+assault+(p.guard>0?' • GUARDED':r.braced?' • BRACED':'')+(r.slipUntil>elapsed?' • SLIPSTREAM':'');
     const deployed=r.chassisId==='heavy'&&Bastion.online(r);
@@ -395,10 +423,20 @@ if(wideTrial){
     }
     const task=$('objective90');
     task.hidden=false;
-    task.textContent=r.exit?(elapsed<r.exit.pursuitAt?'EXTRACT • PURSUIT IN '+Math.ceil(r.exit.pursuitAt-elapsed)+'s':'EXTRACT • PURSUIT ACTIVE'):r.commander?r.boss.name.toUpperCase()+' • '+Math.max(0,Math.ceil(100*r.commander.hp/r.commander.maxhp))+'%':
+    const mode=r.exit?'extract':r.commander?'commander':r.drill||r.secured?'standby':r.frontier.depot?'depot':objective?.phase==='active'&&!r.secured?'uplink':'standby';
+    if(task.dataset.mode!==mode)task.dataset.mode=mode;
+    const progress=mode==='commander'?Math.ceil(100*r.commander.hp/r.commander.maxhp):
+      mode==='uplink'?Math.floor(100*objective.progress/OBJECTIVE_CONFIG.hold):
+      mode==='depot'?(objective?.prop?objectiveHealthPercent(objective.prop):100):0;
+    const fill=Math.round(Math.min(100,Math.max(0,progress)))+'%';
+    if(task.dataset.fill!==fill){
+      task.dataset.fill=fill;
+      task.style.setProperty('--progress',fill);
+    }
+    task.textContent=r.exit?(elapsed<r.exit.pursuitAt?'EXTRACT • PURSUIT IN '+Math.ceil(r.exit.pursuitAt-elapsed)+'s':'EXTRACT • PURSUIT ACTIVE'):r.commander?r.boss.name.toUpperCase()+' • '+fill:
       r.drill?r.boss.name:r.secured?'COMMANDER IN '+clock(Math.max(0,Math.ceil(540-elapsed))):
-      r.frontier.depot?'EAST DEPOT • '+(objective?.prop?objectiveHealthPercent(objective.prop):100)+'%':objective?.phase==='active'?
-      'CAPTURE UPLINK • '+Math.min(100,Math.floor(objective.progress*100/OBJECTIVE_CONFIG.hold))+'%':
+      r.frontier.depot?'EAST DEPOT • '+fill:objective?.phase==='active'?
+      'CAPTURE UPLINK • '+fill:
       elapsed>=110?'UPLINK INBOUND':'NORTH UPLINK IN '+clock(Math.ceil(110-elapsed));
     if(!r.exit&&elapsed<15)task.textContent+='  /  PAUSE FOR MAP';
   }

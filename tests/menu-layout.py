@@ -73,10 +73,13 @@ def run():
     assert "6 banked" in page.locator(".op-bank").text_content()
     tap("#op-research");check("research")
     assert page.locator(".op-tech button").count()==12
+    assert page.locator(".op-tech h3 svg").count()==4
+    assert page.locator(".tech-track i.lit").count()==0
     assert page.locator("#tech-protection-1").is_disabled()
     tap("#tech-protection-0");check("research purchase")
     tap("#tech-cancel");tap("#tech-protection-0");tap("#tech-buy")
     assert page.locator("#tech-protection-0").is_disabled()
+    assert page.locator(".tech-track i.lit").count()==1
     assert "5 CORES" in page.locator(".op-kicker").text_content()
     tap("#tech-back")
     tap("#op-mech-scout");tap("#op-gun-heavy")
@@ -87,6 +90,14 @@ def run():
     tap("#op-start")
     page.wait_for_function("state==='play' && !deployment")
     assert page.evaluate("p.m.id==='scout' && p.weapons[0].id==='heavy' && W===3600 && H===2700")
+    page.locator("#op-hull").wait_for()
+    assert "/125" in page.locator("#op-hull").text_content()
+    assert page.locator("#objective90").is_visible()
+    assert page.evaluate("""()=>{
+     const rect=id=>document.querySelector(id).getBoundingClientRect();
+     return rect('.mission90').right<=rect('#pause').left && rect('#pause').right<=innerWidth &&
+       rect('#op-hull').height>0 && rect('#objective90').bottom<=innerHeight/2
+    }"""), (w,h,"HUD clearance")
     if mobile: tap("#dash")
     else: page.keyboard.press("Space")
     page.wait_for_function("p.dashcd>0 && continuous.slipUntil>elapsed")

@@ -401,3 +401,130 @@
 .deck .h-roster{order:-1;flex-basis:auto;gap:4px}
 #panel .deck .h-roster button{min-height:44px}
 }
+
+/* B2 operations instruments. The requisition scene owns its own palette and effects. */
+.continuous #panel[data-screen=operations]:has(>.op-kicker):not(:has(>.op-cards)){
+  --signal:#59f7d8;--rail:#286363;
+  color:#edf9fa;border:clamp(5px,1vw,12px) solid transparent;border-radius:6px;
+  background:linear-gradient(126deg,#091e26,#031319 60%,#07191e) padding-box,
+    repeating-linear-gradient(112deg,#ffffff09 0 1px,transparent 1px 5px) border-box,
+    linear-gradient(145deg,#899499,#242a30 28%,#536066 53%,#24282c 83%,#757d81) border-box;
+  box-shadow:0 18px 70px #000a,inset 0 0 0 3px #040a10,inset 0 0 0 4px #456469;
+  padding:clamp(14px,2.4vw,28px);max-height:100%;scroll-padding:14px;scrollbar-width:thin;overflow-wrap:anywhere
+}
+#panel[data-screen=operations]:not(:has(.op-cards))>.op-kicker{
+  color:var(--signal);font:700 13px/1.45 IronDisplay,system-ui;letter-spacing:.065em;
+  border-bottom:1px solid var(--rail);padding-bottom:9px
+}
+#panel[data-screen=operations]:not(:has(.op-cards))>.op-kicker:before{
+  content:'';display:inline-block;width:23px;height:11px;margin:0 12px 0 4px;transform:skew(-28deg);
+  background:repeating-linear-gradient(90deg,currentColor 0 5px,transparent 5px 9px)
+}
+#panel[data-screen=operations]:not(:has(.op-cards))>h2{
+  font:700 clamp(25px,3vw,42px)/1.1 IronDisplay,system-ui;text-transform:uppercase;letter-spacing:-.02em;
+  margin:12px 0;color:#f3f8fa
+}
+#panel[data-screen=operations]:not(:has(.op-cards))>.op-actions{
+  padding-top:12px;border-top:1px solid var(--rail);color:#b3cece
+}
+#panel[data-screen=operations]:not(:has(.op-cards))>.op-actions button,
+#panel[data-screen=operations] .op-tools button{
+  border:1px solid #458584;border-radius:0;background:#0a292e;color:#ccfff7;min-height:44px;
+  font:700 14px/1.25 IronDisplay,system-ui;text-transform:uppercase
+}
+#panel[data-screen=operations]:not(:has(.op-cards))>.op-actions button.primary{
+  color:#171503;background:linear-gradient(#ffcf66,#f5a51c);border-color:#ffea99
+}
+#panel[data-screen=operations] :is(.op-actions,.op-tools) button:enabled:is(:hover,:focus-visible){outline:2px solid #d3fff5;outline-offset:1px}
+#panel[data-screen=operations] :is(.op-bank,.op-save,.op-recon,.report-summary,.report-sector){border-color:#357975;background:#0b242b}
+#panel[data-screen=operations] :is(.op-report h3,.op-bank header,.report-note){color:#77f7e1}
+.continuous #panel[data-screen=operations]:has(>.op-tech){width:min(1160px,100%)}
+.op-tech-intro{color:#b7cdcf}
+#panel .op-tech{gap:clamp(10px,1.4vw,18px);margin:18px 0}
+#panel .op-tech section{grid-template-rows:auto auto repeat(3,1fr);gap:12px}
+#panel .op-tech h3{align-items:center;justify-content:flex-start;gap:8px;text-transform:uppercase;font:700 clamp(14px,1.35vw,18px)/1.15 IronDisplay,system-ui}
+#panel .op-tech h3 small{margin-left:auto;font:700 13px monospace;color:#9fe6dc}
+.op-tech svg,.op-tech-confirm svg{width:26px;flex:none;color:var(--signal)}
+.tech-track{display:flex;gap:4px;transform:skew(-25deg);margin:-3px 1px 0}
+.tech-track i{flex:1;height:4px;background:#25474d}
+.tech-track i.lit{background:var(--signal);box-shadow:0 0 7px #50ffd951}
+#panel .op-tech button{position:relative;gap:6px;border:1px solid #37525b;border-radius:0;background:#0d232b;padding:12px;min-height:108px}
+.op-tech button+button:before{content:'';position:absolute;height:12px;width:2px;background:#3d6268;top:-13px;left:20px}
+.op-tech button.owned+button:before{background:var(--signal)}
+.op-tech button strong{display:flex;gap:8px;align-items:baseline;font-size:15px}
+.op-tech strong i{font:700 13px IronDisplay,system-ui;color:#7fa6af}
+#panel .op-tech button small{line-height:1.4;font-size:13px}
+#panel .op-tech button b{font:700 13px/1.3 IronDisplay,system-ui;text-transform:uppercase;letter-spacing:.025em}
+#panel .op-tech button.next{color:white;border-color:#ad9358;background:#252722}
+#panel .op-tech button.next:enabled{background:linear-gradient(120deg,#3c3320,#191f20);border-color:#ffc55d;box-shadow:inset 3px 0 #ffbf4a}
+#panel .op-tech button.next:enabled b{color:#ffcf75}
+#panel .op-tech button.owned{border-color:#36b9a4;background:linear-gradient(110deg,#10433e,#09272c)}
+#panel .op-tech button.owned :is(i,b){color:var(--signal)}
+#panel .op-tech button.later{color:#b3cacf;background:#0b1b22}
+#panel .op-tech button.later small{color:#9fb8be}
+#panel .op-tech button:enabled:is(:focus-visible,:hover){outline:2px solid #ffe8b0;outline-offset:2px}
+#panel .op-tech-confirm{background:#0b242b;border:1px solid var(--rail);border-left:3px solid var(--signal);padding:clamp(12px,2vw,24px)}
+.op-tech-confirm svg{vertical-align:middle;margin-right:10px}
+.op-tech-confirm b,.op-tech-confirm strong{font:700 clamp(18px,2vw,25px)/1.3 IronDisplay,system-ui;text-transform:uppercase}
+.op-tech-confirm strong{color:var(--signal)}
+@media(max-width:940px){#panel .op-tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){
+  #panel .op-tech{grid-template-columns:1fr;gap:22px}
+  #panel .op-tech section{grid-template-rows:auto}
+  #panel .op-tech button{min-height:0;padding:9px 11px;gap:4px}
+  #panel:has(>.op-tech)>.op-actions{position:sticky;bottom:-14px;background:#031319;padding:6px 0 10px}
+  #panel:has(>.op-tech)>.op-actions small{display:none}
+  #panel:has(>.op-tech) #tech-back{width:100%}
+}
+
+/* B2 combat readouts share the existing HUD refresh and never capture movement input. */
+#op-hull:empty{display:none}
+.continuous #hud .mission90{
+  width:max-content;max-width:min(480px,calc(100% - 64px));border:1px solid #397676;border-left:3px solid #52e3cb;
+  background:linear-gradient(105deg,#04161def,#06161adb);border-radius:0;
+  color:#edf8fa;gap:4px 12px;padding:6px 10px;font-variant-numeric:tabular-nums
+}
+.continuous #hud .mission90 .small{font:700 12px/1.3 IronDisplay,system-ui;color:#d1eeef;letter-spacing:.02em}
+.continuous #hud #op-hull,.continuous #hud #scraptext{
+  color:#f0f9fc!important;white-space:nowrap;font:bold 12px/1.3 monospace;padding:1px 0 5px
+}
+#op-hull{--hue:#63f8d8;background:linear-gradient(90deg,var(--hue) var(--integrity),#395157 var(--integrity)) bottom/100% 3px no-repeat}
+#op-hull[data-condition=damaged]{--hue:#ffbf53}
+#op-hull[data-condition=critical]{--hue:#ff745d}
+#op-hull[data-condition=critical]:before{content:'! ';color:var(--hue)}
+.continuous #hud #scraptext{background:linear-gradient(90deg,#ffc360 var(--filled),#424e50 var(--filled)) bottom/100% 3px no-repeat}
+.continuous #hud .mission90 #enemytext{font:600 12px/1.25 system-ui;color:#dee8ee}
+.continuous #hud .mission90 #dashtext{color:#74ffe4}
+.continuous #hud .mission90 #dashtext[data-thrust=empty]{color:#ffc96b}
+.continuous #hud .mission90 #objective90{
+  --cue:#ffce79;color:var(--cue);border-top:1px solid #356064;padding-top:4px;
+  font:700 13px/1.3 IronDisplay,system-ui;letter-spacing:.03em
+}
+.continuous #hud #objective90:before{content:'◇ ';font-family:system-ui}
+.continuous #hud .mission90 #objective90:is([data-mode=uplink],[data-mode=extract]){--cue:#6fffe2}
+.continuous #hud .mission90 #objective90[data-mode=commander]{--cue:#ff9c81}
+#objective90:is([data-mode=uplink],[data-mode=depot],[data-mode=commander]):after{
+  content:'';display:block;height:3px;margin-top:4px;background:linear-gradient(90deg,var(--cue) var(--progress),#374e54 var(--progress))
+}
+.continuous #pause,.continuous #hudbuttons button,.continuous #dash,.continuous #wephud .chip{
+  background:#04181ee8;border:1px solid #529a97;border-radius:0;color:#cefff5;font:700 13px/1.15 IronDisplay,system-ui;text-transform:uppercase
+}
+.continuous #pause,.continuous #hudbuttons button{min-height:44px;min-width:52px}
+.continuous #dash{border-radius:50%;border:2px solid #6bffdf;box-shadow:inset 0 0 0 4px #052025,inset 0 0 0 5px #458c87;color:#80ffe5;font-size:12px;padding:3px}
+.continuous #dash[data-thrust=empty]{color:#ffce80;border-color:#ffce80}
+.continuous #stick{border-color:#89ffe3aa}
+.continuous #knob{background:#6ef7d0a6}
+.continuous #wephud .chip{font-size:12px;letter-spacing:.03em}
+@media(min-width:1120px){
+  .continuous #hud .mission90{max-width:min(480px,calc(50vw - 192px))}
+}
+@media(max-width:650px),(pointer:coarse){
+  .continuous #hud .mission90{gap:3px 8px;padding:4px 6px}
+  .continuous #hud .mission90 :is(.small,#enemytext,#objective90),.continuous #hud #op-hull,.continuous #hud #scraptext{font-size:11px}
+  .continuous #hud #hudbuttons{grid-template-columns:auto}
+}
+
+.continuous #toast{background:#04181eef;border-color:#46837d;border-radius:0}
+@media(max-width:1119px){
+  .continuous #hud:has(#fieldEvent:not([hidden]))~#toast{top:auto;bottom:16%}
+}

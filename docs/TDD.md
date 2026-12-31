@@ -1,3 +1,9 @@
+## v0.11.182 • Research and field instruments
+
+Operations HUD refresh updates the hull meter and objective state without a new loop. The objective gauge and number share the same clamped value. Research rank segments derive from ResearchBank. Keep visual styling scoped away from .op-cards and the existing hangar.
+
+Research branches now show rank segments, installation state, costs and shortfalls. Review purchases before spending. The B2 console frame continues into settings, purchase review, tactical pause and debrief. Combat shows hull integrity, dash availability, scrap and objective progress without an outer frame. Requisition cards and progression rules are unchanged.
+
 ## v0.11.181 • Deployment console
 
 The .deck styles only apply inside the hangar. The active image uses assets/hangar/{runtime ID}.png with mechIcon as the fallback. Weapon previews read the shared IronfallRaster payload. Chakra Petch Bold Italic is bundled under the OFL. Browser coverage in tests/menu-layout.py checks image decoding, passive expansion and starter selection.
