@@ -2,7 +2,11 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.179** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=179) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.179) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.179)
+**v0.11.180** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=180) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.180) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.180)
+
+Settings > Save recovery > Reset account offers a separate confirmation. Export JSON first to keep a copy. Reset clears Operations cores, paid chassis, research and reward history, replaces the local backup and disables further Classic unlock imports. Settings and the retired Classic archive stay intact.
+
+[Compare R13 interface studies](https://breytont.github.io/IRONFALL/concepts.html) using sample data. Select a direction and chassis to compare hangars and static combat HUDs. The playable interface awaits owner selection.
 
 Open the hangar in your usual browser to migrate Operations cores, chassis and research automatically. Previously purchased Classic Kodiak and Longbow access carries over. Classic cores and perks stay in their original save.
 

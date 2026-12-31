@@ -39,6 +39,8 @@ Continuous Operations is the sole campaign. Retain the separate developer sandbo
 | R12d | Implemented v0.11.177 | Four branches and 12 purchases. [Opening and checkpoint results](RESEARCH_BALANCE.md). Continue checking human difficulty and spending cadence. |
 | R12e | Implemented v0.11.178 | Post-operation earnings, sector history and confirmed upgrades. Check readability after defeat and extraction. |
 | R12f | Implemented v0.11.179 | Migrate Operations profiles, retain Classic chassis, record sector credits and offer backup recovery. |
+| R12g | Implemented v0.11.180 | Confirmed Operations account reset and Classic import opt-out. |
+| R13a | Awaiting design selection | Compare Motor Pool, Tactical Grid and Field Manual at concepts.html. Choose hangar and HUD separately before production. |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
 

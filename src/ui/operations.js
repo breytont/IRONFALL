@@ -101,7 +101,25 @@ if(wideTrial){
       (info.canImport?'<label class="op-import">Review an Operations backup<input type="file" id="save-import" accept=".json,application/json"></label>':
        '<p>File restore is available only for empty, missing or damaged profiles.</p>')+
       '<p>Backups include Operations cores, unlocks and combat research. They exclude live runs, settings and Classic balances. Clearing site data removes both local copies. Keep an exported file elsewhere.</p>',
+      (info.resetQuote?'<button id="save-reset">Reset account</button>':'')+
       '<button id="save-back" class="primary">Return to hangar</button>');
+    if(info.resetQuote)$('save-reset').onclick=()=>{
+      if(!current())return;
+      const token=++briefing;
+      const active=()=>state==='briefing'&&briefing===token;
+      screenOps('SAVE RECOVERY   /   RESET','Erase Operations progress?',
+        profileSummary(JSON.parse(info.data))+
+        '<p>Lose all cores and research. Kodiak and Longbow will lock again. This also replaces the local backup. Settings stay unchanged. Classic purchases will no longer carry over.</p>'+
+        '<p>Close other tabs first. To keep a copy, cancel and export JSON before resetting.</p>',
+        '<button id="reset-cancel" class="primary">Cancel</button><button id="reset-confirm" style="color:#ff9884">Erase all progress</button>');
+      $('reset-cancel').onclick=()=>{if(active())profileScreen()};
+      $('reset-confirm').onclick=()=>{
+        if(!active())return;
+        if(!ResearchBank.reset(info.resetQuote)){profileScreen('Reset failed. Check storage and profile changes.');return}
+        focus='assault';loadouts.clear();
+        profileScreen('Operations reset. Starter chassis available.');
+      };
+    };
     $('save-back').onclick=()=>{if(current())ready()};
     if(exportable)$('save-export').onclick=()=>{
       if(!current())return;

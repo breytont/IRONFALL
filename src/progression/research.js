@@ -67,10 +67,13 @@ const ResearchBank=(()=>{
       Array.isArray(row)&&row.length===2&&typeof row[0]==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(row[0])&&
       Number.isInteger(row[1])&&row[1]>=1&&row[1]<=15))throw Error('receipts');
     if(new Set(receipts.map(row=>row[0])).size!==receipts.length)throw Error('duplicates');
-    return {version:3,cores:data.cores,chassis:[...new Set(chassis)],combat,receipts};
+    if(data.freshStart!==undefined&&typeof data.freshStart!=='boolean')throw Error('reset');
+    return {version:3,cores:data.cores,chassis:[...new Set(chassis)],combat,receipts,
+      ...(data.freshStart?{freshStart:true}:{})};
   }
   function inherited(data){
-    for(const id of Object.keys(costs))if(classic(id)&&!data.chassis.includes(id))data.chassis.push(id);
+    if(data.freshStart)return data;
+    for(const id of Object.keys(costs))if(classicGrant(id)&&!data.chassis.includes(id))data.chassis.push(id);
     return data;
   }
   function mirror(){
@@ -118,7 +121,8 @@ const ResearchBank=(()=>{
     }catch{problem='storage'}
     return profile.cores;
   }
-  function classic(id){
+  function classic(id){return !profile.freshStart&&classicGrant(id)}
+  function classicGrant(id){
     if(!Object.hasOwn(costs,id)||!costs[id])return false;
     try{return JSON.parse(localStorage.getItem('ironfall.v1'))?.perks?.[id]===1}
     catch{return false}
@@ -190,11 +194,16 @@ const ResearchBank=(()=>{
     problem='';
     return flush(checked.data);
   }
+  function reset(quote){
+    if(problem||pending.length||!quote||quote!==raw)return false;
+    // Keep the opt-out in exports too. Otherwise Classic purchases reappear on load.
+    return write({...blank(),freshStart:true});
+  }
   function status(){
     read();
-    return {problem,mirrorOK,saved:raw!==null,pending:pending.length,canImport:canImport(),backup:preview(),
+    return {resetQuote:problem||pending.length?null:raw,problem,mirrorOK,saved:raw!==null,pending:pending.length,canImport:canImport(),backup:preview(),
       data:JSON.stringify(profile,null,2)};
   }
   return {branches,prices,rank,train,equipment,read,bank,awards,costs,owned,classic,purchase,
-    sectorId,status,retry,preview,restore,get temporary(){return !!problem},get degraded(){return raw!==null&&!mirrorOK}};
+    sectorId,status,reset,retry,preview,restore,get temporary(){return !!problem},get degraded(){return raw!==null&&!mirrorOK}};
 })();
