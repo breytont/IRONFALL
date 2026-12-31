@@ -1,3 +1,11 @@
+# IRONFALL • v0.11.183 · base 57b8594
+
+Review R13c card contrast, Legendary timing and mobile alert density before the accessibility and audio passes.
+
+[Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=183) with Replay and Next grade. B2 requisition cards show equipment category, actual gear and highlighted stat changes. The highest offer sets the reveal. Selection stays immediate. Reduced motion keeps the grade colors and insignia.
+
+Radio warnings count down to reinforcement dispatch. Inbound and contact remain distinct. Commander attacks take priority in the same slot. Toasts distinguish supplies, installations and warnings. Reward odds, combat timing and audio are unchanged.
+
 # IRONFALL • v0.11.182 · base bb1a048
 
 Owner approved the R13a hangar. Next review R13b research legibility and HUD clearance during events on a phone before the accessibility and audio passes.

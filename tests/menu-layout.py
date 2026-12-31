@@ -98,6 +98,18 @@ def run():
      return rect('.mission90').right<=rect('#pause').left && rect('#pause').right<=innerWidth &&
        rect('#op-hull').height>0 && rect('#objective90').bottom<=innerHeight/2
     }"""), (w,h,"HUD clearance")
+    assert page.evaluate("""()=>{
+     const run=continuous,original=run.events,time=elapsed,signal=document.getElementById('fieldEvent');
+     try{
+      run.events=createBattlefieldEvents(()=>0);elapsed=75;
+      run.events.update(elapsed,run,()=>false);run.hud();
+      const icon=signal.querySelector('svg'),bounds=signal.getBoundingClientRect();
+      elapsed++;run.hud();
+      return icon && icon===signal.querySelector('svg') && signal.textContent.includes('IN 4s') &&
+        bounds.left>=0 && bounds.right<=innerWidth && bounds.height>0 &&
+        bounds.right<=document.getElementById('pause').getBoundingClientRect().left;
+     }finally{run.events=original;elapsed=time;run.hud()}
+    }"""),(w,h,"radio layout")
     if mobile: tap("#dash")
     else: page.keyboard.press("Space")
     page.wait_for_function("p.dashcd>0 && continuous.slipUntil>elapsed")
@@ -170,6 +182,28 @@ def run():
        page.locator(".rail button").nth(j).click()
        assert page.locator("h1").text_content()==name
        assert page.locator("#unit").evaluate("c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)")
+     assert json.loads(current())==cleared
+    page.goto(url+"?mode=continuous&preview=rewards")
+    page.locator("#op-cycle").wait_for()
+    check("legendary")
+    assert page.locator(".issue .reticle").count()==3
+    assert page.locator(".issue small svg").count()==3
+    assert page.locator(".tier-4").count()>=1
+    # A click during the reveal must trigger the preview again, with no install.
+    first=page.locator("#op-0").element_handle()
+    tap("#op-0")
+    assert first.evaluate("node=>!node.isConnected")
+    assert page.evaluate("state==='briefing' && !continuous.installs")
+    assert page.locator(".tier-4").count()>=1
+    if not mobile or w==320:
+     for grade in ["Common","Uncommon","Rare","Epic","Legendary"]:
+      tap("#op-cycle");check(grade)
+      assert grade in page.locator(".issue .rank").first.text_content()
+     page.emulate_media(reduced_motion="reduce")
+     tap("#op-repeat")
+     assert page.locator(".op-flare i").count()==0
+     assert page.locator(".op-clearance").is_visible()
+     assert page.locator("#panel").evaluate("p=>!p.getAnimations({subtree:true}).length")
      assert json.loads(current())==cleared
     assert not errors,errors
     print(f"PASS {w}x{h}",flush=True)

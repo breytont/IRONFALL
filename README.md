@@ -2,9 +2,13 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.182** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=182) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.182) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.182)
+**v0.11.183** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=183) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.183) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.183)
 
-Research branches now show rank segments, installation state, costs and shortfalls. Review purchases before spending. The B2 console frame continues into settings, purchase review, tactical pause and debrief. Combat shows hull integrity, dash availability, scrap and objective progress without an outer frame. Requisition cards and progression rules are unchanged.
+[Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=183) with Replay and Next grade. B2 requisition cards show equipment category, actual gear and highlighted stat changes. The highest offer sets the reveal. Selection stays immediate. Reduced motion keeps the grade colors and insignia.
+
+Radio warnings count down to reinforcement dispatch. Inbound and contact remain distinct. Commander attacks take priority in the same slot. Toasts distinguish supplies, installations and warnings. Reward odds, combat timing and audio are unchanged.
+
+Research branches now show rank segments, installation state, costs and shortfalls. Review purchases before spending. The B2 console frame continues into settings, purchase review, tactical pause and debrief. Combat shows hull integrity, dash availability, scrap and objective progress without an outer frame. Progression rules are unchanged.
 
 The B2 hangar pairs a chassis portrait with the live top-down first mount. Select a starter to update the fitted sprite and weapon stats. Open the passive names for dash and trait details. Use Mission briefing & earnings for objective timing and the core ledger. Both deployment routes, research, recovery and drills remain available.
 

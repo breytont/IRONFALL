@@ -1,3 +1,11 @@
+## v0.11.183 • Field upgrades and alerts
+
+RewardCards owns preview art and the single tier reveal. Keep the original animation timing and accessibility media query. Radio messages reuse their DOM within a phase and only update the countdown and warning meter. All callbacks check the active batch.
+
+[Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=183) with Replay and Next grade. B2 requisition cards show equipment category, actual gear and highlighted stat changes. The highest offer sets the reveal. Selection stays immediate. Reduced motion keeps the grade colors and insignia.
+
+Radio warnings count down to reinforcement dispatch. Inbound and contact remain distinct. Commander attacks take priority in the same slot. Toasts distinguish supplies, installations and warnings. Reward odds, combat timing and audio are unchanged.
+
 ## v0.11.182 • Research and field instruments
 
 Operations HUD refresh updates the hull meter and objective state without a new loop. The objective gauge and number share the same clamped value. Research rank segments derive from ResearchBank. Keep visual styling scoped away from .op-cards and the existing hangar.

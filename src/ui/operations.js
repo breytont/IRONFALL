@@ -3,6 +3,7 @@ if(wideTrial){
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
   function screenOps(kicker,title,body,footer){
     $('op-salute').innerHTML='';
+    delete panel.dataset.excluding;
     delete panel.dataset.clearance;
     panel.dataset.screen='operations';
     panel.innerHTML='<div class="op-kicker">'+kicker+'</div><h2>'+title+'</h2>'+body+
@@ -352,13 +353,18 @@ if(wideTrial){
       '<small>Tap or press 1 / 2 / 3 &nbsp; • &nbsp; '+Math.ceil(p.hp)+' / '+p.maxhp+' HP</small>'+
       (r.banned?'':'<button id="op-ban">Exclude one</button>')+
       '<button id="op-roll" '+(r.rerolls?'':'disabled')+'>Reroll × '+r.rerolls+'</button>',r.bonus);
-    batch.forEach((c,i)=>$('op-'+i).onclick=()=>r.banning?r.ban(c):r.choose(c));
+    const live=()=>continuous===r&&state==='requisition'&&r.cards===batch;
+    batch.forEach((c,i)=>$('op-'+i).onclick=()=>{
+      if(live())r.banning?r.ban(c):r.choose(c);
+    });
     if(!r.banned)$('op-ban').onclick=()=>{
+      if(!live())return;
       r.banning=!r.banning;
+      panel.dataset.excluding=String(r.banning);
       $('op-ban').textContent=r.banning?'Cancel':'Exclude one';
       panel.querySelector('h2').innerHTML=r.banning?'Exclude from this run':title;
     };
-    $('op-roll').onclick=()=>{if(batch===r.cards)r.reroll()};
+    $('op-roll').onclick=()=>{if(live())r.reroll()};
     RewardCards.signal(r);
   }
   // One silhouette per radio net. Keep attack warnings and event traffic
@@ -374,8 +380,18 @@ if(wideTrial){
     const left=Math.ceil(q.first-elapsed);
     const phase=left>0?'warning':q.contact?'contact':'inbound';
     const status=left>0?'IN '+left+'s':q.contact?'CONTACT':q.sent?'INBOUND':'STAGING';
-    const key=q.name+q.directions+status;
-    if(signal.dataset.report===key)return;
+    const key=q.at+'|'+q.name+'|'+q.directions;
+    if(left>0&&signal.dataset.status!==status){
+      signal.style.setProperty('--warning',Math.min(100,100*left/(q.first-q.at))+'%');
+    }
+    if(signal.dataset.report===key&&signal.dataset.phase===phase){
+      if(signal.dataset.status!==status){
+        signal.querySelector('strong small').textContent=status;
+        signal.dataset.status=status;
+      }
+      return;
+    }
+    signal.dataset.status=status;
     signal.dataset.report=key;signal.dataset.phase=phase;
     signal.hidden=false;
     signal.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="'+insignia[q.kind]+'"/></svg>'+
@@ -412,14 +428,21 @@ if(wideTrial){
     const forge=r.commander?.hp>0&&r.commander.foundry;
     const flight=r.commander?.spotter;
     const siege=r.commander?.castellan;
-    const message=siege&&elapsed<siege.until?'CASTELLAN • '+siege.pattern:
+    const attack=siege&&elapsed<siege.until?'CASTELLAN • '+siege.pattern:
       flight&&elapsed<flight.until?'SPOTTER • '+(flight.following?'SECOND PASS':flight.pattern)+' ×'+flight.count:
-      forge&&forge.mode!=='hunt'?(forge.mode==='vent'?'FOUNDRY • DISCHARGE':'FOUNDRY • CHARGE'):air&&r.commander.hp>0&&air.mode==='line'?'OSPREY • INBOUND':sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':r.events.label(elapsed);
-    if(r.events.signal&&!r.commander)radio(signal,r.events.signal);
-    else if(signal.dataset.report||signal.textContent!==message){
-      delete signal.dataset.report;delete signal.dataset.phase;
-      signal.textContent=message;
-      signal.hidden=!message;
+      forge&&forge.mode!=='hunt'?(forge.mode==='vent'?'FOUNDRY • DISCHARGE':'FOUNDRY • CHARGE'):air&&r.commander.hp>0&&air.mode==='line'?'OSPREY • INBOUND':sc&&r.commander.hp>0&&sc.mode==='prime'?'SCORPION • BOOST':'';
+    if(attack&&r.commander.hp>0){
+      if(signal.dataset.phase!=='strike'||signal.dataset.report!==attack){
+        signal.dataset.phase='strike';signal.dataset.report=attack;
+        delete signal.dataset.status;
+        signal.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3 30 28H2Z M16 11v8m0 3v2" fill="none" stroke="currentColor" stroke-width="3"/></svg><b></b>';
+        signal.querySelector('b').textContent=attack;
+        signal.hidden=false;
+      }
+    }else if(r.events.signal&&!r.commander)radio(signal,r.events.signal);
+    else if(!signal.hidden||signal.dataset.report){
+      delete signal.dataset.report;delete signal.dataset.phase;delete signal.dataset.status;
+      signal.textContent='';signal.hidden=true;
     }
     const task=$('objective90');
     task.hidden=false;

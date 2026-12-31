@@ -42,6 +42,7 @@ Continuous Operations is the sole campaign. Retain the separate developer sandbo
 | R12g | Implemented v0.11.180 | Confirmed Operations account reset and Classic import opt-out. |
 | R13a | B2 hangar approved v0.11.181 | Carry the frame and type into supporting screens. |
 | R13b | Implemented v0.11.182 | Research tree, supporting console screens and compact combat readouts. Review mobile event density. |
+| R13c | Implemented v0.11.183 | B2 upgrade cards, escalating grade reveals and phase-aware battlefield notifications. |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
 

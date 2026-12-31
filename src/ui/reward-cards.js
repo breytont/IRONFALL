@@ -71,20 +71,30 @@ const RewardCards=(()=>{
       scene:'<div class="op-flare" data-rank="'+tier+'" style="--flare:'+color+'">'+jets+'</div>'
     };
   }
+  const icons={
+    mount:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5m8-8v10m-5-5h10',
+    field:'M3 10l9-6 9 6M3 16l9-6 9 6M3 22l9-6 9 6',
+    chassis:'M3 6l9-4 9 4v7l-9 9-9-9ZM8 9l4-2 4 2v3l-4 4-4-4Z',
+    experimental:'M4 6h4l8 12h5m-4-4 4 4-4 4M4 18h4l2-3m4-6 2-3h5m-4-4 4 4-4 4'
+  };
+  function readout(card){
+    const [before,after]=preview(card).split('→');
+    return after?before+'→ <em>'+after.trim()+'</em>':before;
+  }
   function markup(card,i){
     const {tier,grade,type,color,name,target,detail}=card;
     const insignia='<i aria-hidden="true">'+('<b></b>'.repeat(tier+1))+'</i>';
     return '<button id="op-'+i+'" class="issue tier-'+tier+' '+type+'" style="--grade:'+color+';--delay:'+i*55+'ms">'+
       '<span class="rank"><kbd>0'+(i+1)+'</kbd>'+grade+insignia+'</span>'+
-      '<span class="scope"><canvas id="gear-'+i+'" width="320" height="120" aria-hidden="true"></canvas></span>'+
-      '<small>'+actions[type]+' • '+target+'</small><strong>'+name+'</strong>'+
-      '<span class="readout">'+preview(card)+'</span><span class="effect">'+detail+'</span></button>';
+      '<span class="scope"><span class="reticle" aria-hidden="true"></span><canvas id="gear-'+i+'" width="320" height="120" aria-hidden="true"></canvas></span>'+
+      '<small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[type]+'"/></svg><span>'+actions[type]+' • '+target+'</span></small><strong>'+name+'</strong>'+
+      '<span class="readout">'+readout(card)+'</span><span class="effect">'+detail+'</span></button>';
   }
   function paint(card,i){
     const c=$('gear-'+i).getContext('2d');
     if(!c)return;
     c.save();c.translate(160,60);
-    if(card.type==='chassis')drawMech(c,p.m.color,0,0,1.68,0,false);
+    if(card.type==='chassis')mechRender(c,p.m.color,0,0,p.m.weight===3?1.75:2,0,false,p.m.id);
     else{
       const id=card.w?.id||card.id,len=weaponSpriteLength(id);
       const zoom=Math.min(4.4,208/len);
