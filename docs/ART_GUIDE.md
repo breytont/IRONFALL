@@ -309,3 +309,8 @@ Both guns inherit the production mount at ±0.92r, scale 1.55, with the live muz
 ## Scorpion • v0.11.159 • provisional
 
 Live top-down assembly shares the heavy tank hull and independently aiming turret at a 47-unit radius. The nose points right at angle zero. Added paired sand-colored cheek plates, lateral three-tube racks and rear drive with boost exhaust. Each module shows its own condition, including burnt sockets after destruction. Tactical pause reuses the same renderer at a fixed heading. Existing tank primitives are shared with the standard renderer. No new raster assets or final visual approval claimed.
+
+
+## R13a • Hangar-only portrait exception, v0.11.181
+
+Owner selected B2 framing and typography. The five transparent, weaponless three-quarter chassis illustrations under assets/hangar are for deployment only. They interpret the approved overhead shapes, colors, vents, canopy and markings. A separate live overhead assembly shows the actual first mount. Never substitute portraits for gameplay components. Preserve W-01, V-03 and B-05 panel codes, Kodiak's striped ram and Longbow's optical nose. Portrait review pending.

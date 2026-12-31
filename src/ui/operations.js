@@ -47,7 +47,7 @@ if(wideTrial){
   };
   function armory(mech,id,tech){
     const spec=WEAPONS[id],damage=Math.round(spec.dmg*mech.damage*10)/10;
-    return '<div class="op-armory"><b>STARTING WEAPON</b> • One of three mounts'+
+    return '<div class="op-armory">'+
       '<div class="op-weapons">'+Object.keys(roles).map(key=>
         '<button id="op-gun-'+key+'" aria-pressed="'+(key===id)+'">'+roles[key][0]+
         (key===mech.starter?'<small>Signature</small>':'')+'</button>').join('')+'</div>'+
@@ -219,6 +219,17 @@ if(wideTrial){
       };
     }
   }
+  function silhouette(id){
+    const shape={
+      scout:'M1 16 7 8 16 5 20 2 28 2 32 5 41 8 47 16 35 15 29 21 19 21 13 15Z',
+      assault:'M3 6H16L20 3H28L32 6H45V19H33L28 23H20L15 19H3Z',
+      heavy:'M0 6 4 2H17V5H31V2H44L48 6V21H32L29 24H19L16 21H0Z',
+      breacher:'M1 8 12 4H36L47 8 44 18 30 24H18L4 18Z',
+      marksman:'M0 17 10 8 20 6 23 1H27L29 6 39 8 48 17 32 14 26 25H22L16 14Z'
+    }[id];
+    return '<svg aria-hidden="true" viewBox="0 0 48 42" fill="currentColor"><path d="'+shape+
+      'M14 16H22L17 26 13 36 17 39V41H3L5 35 8 33 10 25ZM34 16H26L31 26 35 36 31 39V41H45L43 35 40 33 38 25Z"/></svg>';
+  }
   function ready(confirming=false,message=''){
     setState('briefing');
     const page=++briefing,balance=ResearchBank.read();
@@ -234,21 +245,37 @@ if(wideTrial){
       (confirm?'<span>Unlock '+mech.name+' permanently? '+balance+' → '+(balance-cost)+' cores</span><button id="op-cancel">Cancel</button><button id="op-buy" class="primary">Spend '+cost+' cores</button>':
         '<button id="op-review" class="primary">Unlock for '+cost+' cores</button>'):
       '<span>'+(ResearchBank.temporary?'Purchases need writable storage.':(cost-balance)+' more cores needed')+'</span>';
-    screenOps('IRONFALL   /   CONTINUOUS OPERATIONS   •   V'+BUILD_VERSION,'Deployment hangar',
-      '<div class="op-roster">'+roster.map(m=>
-        '<button id="op-mech-'+m.id+'" aria-pressed="'+(m.id===focus)+'"><b>'+m.name+'</b><small>'+
-        (ResearchBank.classic(m.id)?'Owned':ResearchBank.owned(m.id)?(m.id===focus?'Selected':'Available'):ResearchBank.costs[m.id]+' cores')+'</small></button>').join('')+'</div>'+
-      '<section class="op-spec"><canvas id="op-model" width="250" height="90" aria-label="'+mech.name+'"></canvas>'+
-      '<div><b>'+mech.role+' • '+WEAPONS[starter].name+'</b>'+
-      '<div class="op-figures">HULL '+fitted.hp+'　ARM '+fitted.armor+'　SPD '+fitted.speed+'　DMG '+Math.round(fitted.damage*100)+'%</div>'+
-      '<span><b>'+drive.name+' • '+Number((drive.cooldown*tech.cooldown).toFixed(2))+'s</b> '+drive.hint+'</span></div></section>'+
-      passives(focus)+
+    const meter=(label,n,max)=>'<div class="h-meter" aria-label="'+label+' '+n+'"><b>'+label+' </b><span>'+n+'</span><i style="--level:'+Math.min(100,n/max*100)+'%"></i></div>';
+    const image=globalThis.IronfallRaster?.[starter];
+    const num=String(roster.indexOf(mech)+1).padStart(2,'0');
+    $('op-salute').innerHTML='';
+    delete panel.dataset.clearance;
+    panel.dataset.screen='operations';
+    panel.innerHTML='<section class="deck" aria-label="Deployment hangar">'+
+      '<header><strong>IRONFALL</strong><em>Deployment</em><button id="op-research">Research</button>'+
+      '<button id="op-settings">Settings</button><span class="h-balance">'+balance+' cores</span></header>'+
+      (ResearchBank.temporary||ResearchBank.degraded?'<div class="op-shop">Check your save in Settings › Save recovery.</div>':'')+
+      '<div class="h-grid"><div class="h-stage">'+
+      '<div class="h-ring"></div><img class="h-portrait" src="assets/hangar/'+focus+'.png" alt="'+mech.name+' chassis">'+
+      '<div class="h-plan"><canvas id="op-model" width="250" height="124" aria-label="Equipped '+mech.name+'"></canvas>Mount 01</div></div>'+
+      '<section class="op-spec"><small>'+num+' / '+mech.role+'</small><h2>'+mech.name+'</h2>'+
+      meter('HULL',fitted.hp,250)+meter('ARMOR',fitted.armor,40)+meter('SPEED',fitted.speed,300)+
+      '<div class="h-gun"><div><small>Starting weapon</small><b>'+WEAPONS[starter].name+'</b></div>'+
+      (image?'<img alt="" src="data:image/webp;base64,'+image+'">':'')+'</div>'+
       (owned?armory(fitted,starter,tech):'')+
+      '<details class="h-traits"><summary>'+passives(focus).match(/<b>[^<]+/g).map(x=>x.slice(3)).join('　/　')+'</summary>'+
+      passives(focus)+'<div><b>'+drive.name+' • '+Number((drive.cooldown*tech.cooldown).toFixed(2))+'s</b> '+drive.hint+
+      ' • Damage '+Math.round(fitted.damage*100)+'%</div></details></section></div>'+
       (message||shop?'<div class="op-shop" role="status">'+message+shop+'</div>':'')+
-      ledger()+
-      '<small>Choose a drop zone • Hold the uplink from 1:50. Destroy the commander from 9:00 and extract south. Carry your build through three sectors.</small>',
-      '<button id="op-research">Combat research</button><button id="op-settings">Settings</button><a href="?preview=commanders">Commander drills</a>'+
-      (owned?'<button id="op-desert">Saffron Wastes ›</button><button id="op-start" class="primary">Verdant Frontier ›</button>':'<button id="op-free">Select Vanguard</button>'));
+      '<footer><div class="h-roster">'+roster.map(m=>
+        '<button id="op-mech-'+m.id+'" aria-pressed="'+(m.id===focus)+'">'+silhouette(m.id)+'<span>'+m.name+'<small>'+
+        (ResearchBank.classic(m.id)?'Owned':ResearchBank.owned(m.id)?(m.id===focus?'Selected':'Available'):ResearchBank.costs[m.id]+' cores')+'</small></span></button>').join('')+'</div>'+
+      (owned?'<div class="h-launch"><button id="op-desert">Saffron Wastes ›</button><button id="op-start">Deploy ›<small>Verdant Frontier</small></button></div>':'<button id="op-free">Select Vanguard</button>')+'</footer>'+
+      '<div class="h-info"><details><summary>Mission briefing &amp; earnings</summary>Hold the uplink from 1:50. Destroy the commander from 9:00 and extract south. Carry your build through three sectors.'+
+      ledger()+'</details><a href="?preview=commanders">Commander drills</a><small>V'+BUILD_VERSION+'</small></div></section>';
+    panel.scrollTop=0;
+    const portrait=$('op-model').parentElement?.previousElementSibling;
+    if(portrait)portrait.onerror=()=>{portrait.hidden=true};
     $('op-settings').onclick=settings;
     $('op-research').onclick=()=>{if(current())research()};
     const canvas=$('op-model');

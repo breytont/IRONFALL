@@ -288,3 +288,116 @@
 .op-save b{color:#87e2cb}
 .op-import input{min-width:0;width:100%;font:13px system-ui;color:#bdd2d1}
 .op-import input::file-selector-button{min-height:44px;background:#253c41;color:#edf6ee;border:1px solid #74938c;padding:8px 14px}
+
+/* B2 deployment console. Keep the frame and controls independent of the portrait. */
+@font-face{font-family:IronDisplay;src:url(../assets/hangar/ChakraPetch-BoldItalic.ttf) format('truetype');font-weight:700;font-display:swap}
+.continuous #overlay:has(.deck){padding:1.2vmin;background:#02090df5}
+.continuous #panel[data-screen=operations]:has(>.deck){
+  width:min(1380px,100%);max-height:100%;padding:clamp(5px,1.2vw,17px);border:1px solid #858786;border-radius:9px;
+  background:repeating-linear-gradient(112deg,#ffffff05 0 1px,transparent 1px 5px),linear-gradient(152deg,#6b7377,#24282e 21%,#535962 40%,#20272c 62%,#5c646a 88%,#373838);
+  box-shadow:inset 0 1px 2px #fff7,inset 0 -4px 5px #000a;scroll-padding:0;scrollbar-width:thin
+}
+#panel .deck{
+  --teal:#59f7d8;--rule:#30736f;--heading:700 clamp(14px,1.35vw,20px)/1.15 IronDisplay,Arial,sans-serif;
+  position:relative;min-width:0;padding:0 clamp(10px,2vw,28px);background:linear-gradient(128deg,#071920,#001015 65%,#06151b);
+  border:3px solid #090c10;box-shadow:0 0 0 1px #788284,inset 0 0 26px #000a;
+  font:14px/1.35 system-ui;color:#f0f6f8;overflow-wrap:anywhere
+}
+.deck:before,.deck:after{content:'';position:absolute;width:100%;left:0;height:12px;top:-16px;pointer-events:none;
+  background:radial-gradient(circle at 6px 50%,#111 3px,#7c8283 4px,transparent 5px),radial-gradient(circle at calc(100% - 6px) 50%,#111 3px,#7c8283 4px,transparent 5px),
+  linear-gradient(#59f7d8,#28aa87) center/23px 5px no-repeat,
+  repeating-linear-gradient(-55deg,#ffc456 0 5px,transparent 5px 10px) 12% center/34px 7px no-repeat,
+  repeating-linear-gradient(-55deg,#ffc456 0 5px,transparent 5px 10px) 88% center/34px 7px no-repeat}
+.deck:after{top:auto;bottom:-16px}
+#panel .deck button,.deck header em,.deck header strong,.deck .h-balance{
+  font:var(--heading);letter-spacing:.035em;text-transform:uppercase;min-height:44px;padding:7px 10px;
+  border:1px solid transparent;border-radius:0;background:none;color:inherit;box-shadow:none
+}
+#panel .deck button:hover,#panel .deck button:focus-visible,.deck summary:hover{color:var(--teal);background:#103c40;border-color:var(--teal)}
+#panel .deck :focus-visible{outline:2px solid white;outline-offset:-3px}
+.deck header,.deck footer,.h-gun,.h-info,.h-launch{display:flex;align-items:center;gap:clamp(6px,1vw,18px)}
+.deck header{border-bottom:1px solid var(--teal);padding:8px 0}
+.deck header strong{margin-right:auto;font-size:clamp(22px,2.65vw,39px);padding:2px;min-height:0;letter-spacing:-.035em}
+.deck header strong:before{content:'';display:inline-block;width:1em;height:.68em;transform:skew(-30deg);margin-right:.32em;background:repeating-linear-gradient(90deg,currentColor 0 22%,transparent 22% 36%)}
+.deck header em{background:var(--teal);color:#001717;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);padding:10px 24px;min-height:0}
+.deck .h-balance{min-height:0;margin-left:auto;border-left-color:var(--rule);white-space:nowrap}
+.h-balance:before{content:'';display:inline-block;vertical-align:middle;width:.84em;height:1.22em;margin-right:.55em;background:conic-gradient(#c9fff9,#109e8b,#42f9db,#045e58,#ccfffc);clip-path:polygon(60% 0,100% 34%,75% 82%,35% 100%,0 61%,20% 17%)}
+.h-grid{display:grid;grid-template-columns:55% minmax(0,1fr);margin:14px 0}
+.h-stage{position:relative;min-height:clamp(350px,58vh,720px);overflow:hidden;background:linear-gradient(#32eac31a 1px,transparent 1px) center/56px 56px,linear-gradient(90deg,#32eac31a 1px,transparent 1px) center/56px 56px,radial-gradient(ellipse at 50% 70%,#0c3a3d,transparent 74%)}
+.h-stage:before{content:'';position:absolute;inset:70% -40% -25%;background:repeating-linear-gradient(0deg,#24827b 0 1px,transparent 1px 37px),repeating-linear-gradient(90deg,#24827b 0 1px,transparent 1px 70px),#04222a;transform:perspective(200px) rotateX(53deg);opacity:.6}
+.h-ring{position:absolute;bottom:2%;left:7%;width:86%;height:17%;border-radius:50%;border:2px solid #4ffce1;box-shadow:0 0 17px #54ffdf38,inset 0 0 20px #2deec937}
+.h-ring:after{content:'';position:absolute;inset:8%;border:2px dashed #4ffce19e;border-radius:50%}
+.h-portrait{position:absolute;left:9%;top:3%;width:82%;height:88%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 5px #0008)}
+.h-plan{position:absolute;left:5px;top:5px;text-align:center;color:#a1dddb;font:11px monospace;text-transform:uppercase;background:#03161ad6;border:1px solid #22605c;padding:3px}
+.h-plan canvas{display:block;width:clamp(78px,8vw,124px);height:auto}
+.h-portrait[hidden]+.h-plan{inset:15%;display:grid;align-content:center}
+.h-portrait[hidden]+.h-plan canvas{width:100%}
+.deck .op-spec{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;background:none;border:0;border-left:1px solid var(--teal);margin:0;padding:5px 0 5px clamp(12px,2vw,32px);min-width:0}
+.deck .op-spec>small,.h-gun small,.h-info small{font:var(--heading);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#bde2e0}
+#panel .deck h2{font:var(--heading);font-size:clamp(32px,min(5vw,7vh),68px);letter-spacing:-.035em;margin:0 0 6px}
+.h-meter{display:grid;grid-template-columns:24% 1fr 15%;align-items:center;font:bold clamp(14px,1.25vw,19px) 'Arial Narrow',system-ui}
+.h-meter i{grid-area:1 / 2;height:.78em;transform:skew(-18deg);background:linear-gradient(90deg,var(--teal) var(--level),#415258 var(--level))}
+.h-meter span{text-align:right}
+.h-gun{justify-content:space-between;border-top:1px solid var(--rule);margin-top:7px;padding-top:7px}
+.h-gun b{display:block;font:var(--heading);text-transform:uppercase;margin-top:3px}
+.h-gun img{width:47%;height:clamp(42px,7vh,78px);object-fit:contain}
+.deck .op-armory{background:none;padding:0;border:0;font-size:12px}
+.deck .op-weapons{grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0 6px}
+#panel .deck .op-weapons button{font:600 13px/1.1 system-ui;text-transform:none;letter-spacing:0;padding:3px;border-color:#315359;background:#0c242a}
+#panel .deck button[aria-pressed=true]{background:linear-gradient(110deg,#10453f,#07292d);border-color:var(--teal);color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
+.deck .op-figures{font:12px/1.6 monospace;color:#89e7db;white-space:normal}
+#panel .deck details{background:none;padding:0;border:0}
+#panel .deck summary{cursor:pointer;min-height:44px;padding:12px 0;color:#bbd6db}
+#panel .deck .h-traits summary{border-top:1px solid var(--rule);margin-top:5px;font:var(--heading);font-size:15px;color:var(--teal)}
+.deck footer{border-top:1px solid var(--teal);padding:10px 0}
+.h-roster{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#panel .deck .h-roster button{display:flex;justify-content:center;align-items:center;gap:6px;color:#c4d6d8;font-size:clamp(12px,1.16vw,17px);padding:6px 2px;min-height:58px;border-left-color:#3f7376}
+.h-roster svg{width:30%;max-width:50px}
+.deck button small{display:block;font:11px/1.4 system-ui;text-transform:none;letter-spacing:0}
+#panel .deck #op-start,#panel .deck .primary{font-size:clamp(18px,1.8vw,28px);background:linear-gradient(#ffcf66,#f5a51c);border:1px solid #ffea99;color:#171503;padding:7px 18px}
+#panel .deck #op-start:hover,#panel .deck .primary:hover{background:#ffe399}
+#panel .deck #op-desert{font-size:13px;border-color:#476968}
+.h-info{color:#b8d1d0;font-size:13px;justify-content:space-between;align-items:baseline}
+.h-info a{color:inherit;white-space:nowrap}
+@media(max-width:1100px){
+.h-grid{grid-template-columns:50% minmax(0,1fr)}
+.h-roster svg{display:none}
+.deck:before,.deck:after{display:none}
+.deck footer{flex-wrap:wrap}.h-roster{flex-basis:100%}.h-launch{margin-left:auto}
+}
+@media(max-width:780px){
+.deck header{flex-wrap:wrap;gap:0}.deck header em{display:none}
+.h-grid{grid-template-columns:42% minmax(0,1fr)}
+.h-stage{min-height:220px}.h-portrait{height:72%;top:17%}.h-plan{left:0;top:0}
+#panel .deck header button,.deck .h-balance{font-size:13px;padding:5px}
+.deck .op-spec>small,.h-gun small{font-size:11px}
+.h-info{flex-wrap:wrap}.h-info small{display:none}
+}
+@media(max-width:640px){
+.h-grid{display:contents}.h-stage{height:clamp(230px,70vw,340px);margin:6px 0}
+.h-portrait{height:86%;top:5%;width:74%;left:13%}
+.h-plan canvas{width:60px}
+.deck .op-spec{padding:8px 0;border:0}
+.deck header strong{order:-2}.deck .h-balance{order:-1}
+#panel .deck header button{flex:1 0 48%;border-bottom:1px solid var(--rule)}
+.deck header{display:grid;grid-template-columns:1fr 1fr}
+.deck .h-balance{justify-self:end}
+#panel .deck .h-roster button{font-size:12px}
+.h-roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+.h-launch{width:100%;display:grid;grid-template-columns:1fr 1fr}
+#panel .deck #op-start{padding:6px}
+.h-info{gap:4px;padding-bottom:8px}
+}
+
+@media(min-width:1101px) and (max-height:800px){
+.deck header{padding:3px 0}.h-grid{margin:7px 0}
+.deck footer{padding:6px 0}.deck .op-spec{gap:3px;padding-block:0}
+}
+@media(max-width:640px){
+.deck{display:flex;flex-direction:column}
+.deck header{order:-3}
+.deck .h-stage{order:-2}
+.deck footer{display:contents}
+.deck .h-roster{order:-1;flex-basis:auto;gap:4px}
+#panel .deck .h-roster button{min-height:44px}
+}
