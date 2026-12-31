@@ -1,3 +1,13 @@
+# IRONFALL • R12f profile recovery
+
+**v0.11.179 · base 037e8be** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=179)
+
+Open the hangar in your usual browser to migrate Operations cores, chassis and research automatically. Previously purchased Classic Kodiak and Longbow access carries over. Classic cores and perks stay in their original save.
+
+Use **Settings > Save recovery** to export an Operations JSON file before changing browsers or clearing site data. Both local copies live in the same browser. For an empty, missing or damaged profile, review a backup and confirm to restore it. Balances never stack. If storage fails, retry before closing the tab. Backups exclude live runs and settings.
+
+Next up is R13 presentation, sound and accessibility. Regression coverage lives in tests/continuous-operations.cjs and tests/menu-layout.py.
+
 # IRONFALL • R12e debrief
 
 **v0.11.178 · base 52425fa** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=178)

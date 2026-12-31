@@ -227,7 +227,7 @@ const OperationDash=(()=>{
 function createContinuousRun(ui,map='forest',drill=false,chassisId='assault',starter=null){
   const frontier=createFrontier(map);
   const stage=operationRoutes.findIndex(pair=>pair.includes(map));
-  const run={chassisId:!drill&&ResearchBank.owned(chassisId)?chassisId:'assault',paid:{},earned:0,frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
+  const run={chassisId:!drill&&ResearchBank.owned(chassisId)?chassisId:'assault',paid:{},receipt:drill?null:ResearchBank.sectorId(),earned:0,frontier,map,stage,drill,history:[],boss:Commanders.roster[map],options:drill?null:operationRoutes[stage+1],sectorIndex:stage===0?0:map==='city'?1:2,
     title:operationNames[map],priorTime:0,level:1,installs:0,rerolls:2,pods:[],recovered:0,secured:false,
     commander:null,exit:null,progress:0,cards:null,bonus:false,director:createDirector(stage>0,map),events:createBattlefieldEvents(),orders:createCoordination(),
     service:0,installTime:0,dropDue:0,requested:0};

@@ -26,8 +26,8 @@ if(wideTrial){
     if(r?.drill)return '';
     const total=ResearchBank.read();
     const earned=r?r.history.reduce((sum,item)=>sum+item.cores,r.earned):0;
-    const note=ResearchBank.temporary?'Storage unavailable or incompatible. Session only.':
-      'Saved in this browser. Select a locked chassis in the hangar to research it.';
+    const note=ResearchBank.temporary?'Session only. Open Settings › Save recovery before closing this tab.':
+      ResearchBank.degraded?'Primary save only. Check Settings › Save recovery.':'Saved in this browser. Select a locked chassis in the hangar to research it.';
     const a=ResearchBank.awards;
     return '<section class="op-bank"><header><b>RESEARCH CORES</b>'+
       (r?'<span>Run +'+earned+'</span>':'')+'<strong>'+total+(ResearchBank.temporary?' session':' banked')+'</strong></header>'+
@@ -59,15 +59,83 @@ if(wideTrial){
     screenOps('IRONFALL   /   COMMAND DECK','Settings',
       '<div class="op-tools"><button id="audio09">Sound '+(muted09?'off':'on')+'</button>'+
       '<label>Camera shake <select id="shakeSetting"><option value="1">Full</option><option value="0.4">Reduced</option><option value="0">Off</option></select></label></div>'+
-      '<div id="op-options"></div><p>Move with WASD, arrow keys or the touch stick. Space or Dash fires the thrusters. M toggles aim. Esc pauses.</p>'+
+      '<div id="op-options"></div><div class="op-tools"><button id="op-profile">Save recovery</button></div><p>Move with WASD, arrow keys or the touch stick. Space or Dash fires the thrusters. M toggles aim. Esc pauses.</p>'+
       '<div class="op-tools"><a href="?inspect=assets">Asset Lab</a><a href="sound-lab.html">Sound Lab</a><a href="sandbox.html">Combat sandbox</a><a href="proving-ground.html?rev='+encodeURIComponent(BUILD_VERSION)+'">Enemy Proving Ground</a></div>',
       '<button id="op-back" class="primary">Back to hangar</button>');
+    $('op-profile').onclick=()=>profileScreen();
     $('audio09').onclick=toggle09;
     $('shakeSetting').value=String(shakeFactor);
     $('shakeSetting').onchange=e=>shakeFactor=+e.target.value;
     perfControls();
     $('op-options').append(V10.volumeControls(),$('performanceControls'));
     $('op-back').onclick=()=>ready();
+  }
+  function profileSummary(data){
+    const unlocked=data.chassis.filter(id=>ResearchBank.costs[id]).map(id=>MECHS.find(m=>m.id===id).name);
+    return '<section class="op-save"><strong>'+coreLabel(data.cores)+'</strong><span>Unlocked chassis • '+(unlocked.join(' / ')||'Starter roster')+'</span>'+
+      '<div>'+Object.entries(ResearchBank.branches).map(([id,branch])=>
+        '<span>'+branch.title+' <b>'+(data.combat[id]||0)+'/3</b></span>').join('')+'</div></section>';
+  }
+  function profileScreen(note=''){
+    const page=++briefing,info=ResearchBank.status();
+    const current=()=>briefing===page&&state==='briefing';
+    const reasons={
+      unsupported:'Unrecognized version. Open the game version that created this save. The original is untouched.',
+      missing:'The primary profile is missing. Review a backup before restoring.',
+      damaged:'The primary profile is unreadable. Its contents will be kept separately on restore.',
+      storage:'Browser storage failed. Allow site storage or free up space, then retry.',
+      changed:'Another tab changed the profile. Close other game tabs and retry.',
+      overflow:'Balance exceeds the supported limit. No further credits can be recorded.'
+    };
+    const status=reasons[info.problem]||(info.mirrorOK?'Primary save and local backup match.':
+      info.saved?'Primary saved. The backup could not be verified. Retry or export a copy.':'No progress saved yet.');
+    const exportable=!info.problem||info.pending||info.problem==='storage'||info.problem==='changed';
+    screenOps('COMMAND DECK   /   PROFILE','Save recovery',
+      '<p role="status">'+(note?note+' ':'')+status+'</p>'+
+      (info.problem?'<b>Session only • '+info.pending+' unsaved rewards</b>':'')+
+      profileSummary(JSON.parse(info.data))+
+      '<div class="op-tools">'+
+      (exportable?'<button id="save-export">Export JSON</button>':'')+
+      (info.problem||!info.mirrorOK?'<button id="save-retry">Retry save</button>':'')+
+      (info.backup?'<button id="save-local">Review local backup</button>':'')+'</div>'+
+      (info.canImport?'<label class="op-import">Review an Operations backup<input type="file" id="save-import" accept=".json,application/json"></label>':
+       '<p>File restore is available only for empty, missing or damaged profiles.</p>')+
+      '<p>Backups include Operations cores, unlocks and combat research. They exclude live runs, settings and Classic balances. Clearing site data removes both local copies. Keep an exported file elsewhere.</p>',
+      '<button id="save-back" class="primary">Return to hangar</button>');
+    $('save-back').onclick=()=>{if(current())ready()};
+    if(exportable)$('save-export').onclick=()=>{
+      if(!current())return;
+      const url=URL.createObjectURL(new Blob([ResearchBank.status().data],{type:'application/json'}));
+      const link=document.createElement('a');
+      link.href=url;link.download='IRONFALL-operations.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    };
+    if(info.problem||!info.mirrorOK)$('save-retry').onclick=()=>{
+      if(current()){ResearchBank.retry();profileScreen()}
+    };
+    function review(candidate){
+      if(!current())return;
+      if(!candidate){profileScreen('Invalid or unsupported backup.');return}
+      const token=++briefing;
+      const reviewing=()=>state==='briefing'&&briefing===token;
+      screenOps('SAVE RECOVERY   /   '+(candidate.local?'LOCAL BACKUP':'FILE'),'Review restoration',
+        profileSummary(candidate.data)+'<p>This will restore the displayed profile. Balances are never added together.</p>'+
+        (info.pending?'<p>Unsaved rewards will be checked against the backup before crediting.</p>':''),
+        '<button id="save-cancel">Cancel</button><button id="save-confirm" class="primary">Restore profile</button>');
+      $('save-cancel').onclick=()=>{if(reviewing())profileScreen()};
+      $('save-confirm').onclick=()=>{
+        if(!reviewing())return;
+        const ok=ResearchBank.restore(candidate);
+        profileScreen(ok?'Profile restored.':'Restore cancelled. Check storage and the current profile.');
+      };
+    }
+    if(info.backup)$('save-local').onclick=()=>review(info.backup);
+    if(info.canImport)$('save-import').onchange=async event=>{
+      const file=event.target.files[0];
+      if(!file)return;
+      try{review(file.size<=65536?ResearchBank.preview(await file.text()):null)}
+      catch{review(null)}
+    };
   }
   function passives(id){
     if(id==='marksman')return '<div class="op-recon op-longbow"><span><b>Rangefinder</b> Weapon damage rises beyond 180 units from launch, up to +30% at 390.</span>'+
@@ -487,7 +555,7 @@ if(wideTrial){
       '<div class="report-totals"><span>Sector <b>+'+r.earned+'</b></span><span>Run +'+total+'</span>'+
       '<strong>'+balance+(ResearchBank.temporary?' session':' banked')+'</strong></div>'+
       '<div class="report-paid">'+credits+'</div>'+
-      '<small>'+(ResearchBank.temporary?'Storage unavailable. Session balance only.':
+      '<small>'+(ResearchBank.temporary?'Session balance only. Open Settings › Save recovery before closing this tab.':
         (total?'Run earnings credited. ':'')+(next||'Unspent cores carry over.'))+'</small></section>';
   }
   function recordList(rows,r){
