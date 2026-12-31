@@ -189,6 +189,12 @@ def run():
     assert page.locator(".issue .reticle").count()==3
     assert page.locator(".issue small svg").count()==3
     assert page.locator(".tier-4").count()>=1
+    # A click during the reveal must trigger the preview again, with no install.
+    first=page.locator("#op-0").element_handle()
+    tap("#op-0")
+    assert first.evaluate("node=>!node.isConnected")
+    assert page.evaluate("state==='briefing' && !continuous.installs")
+    assert page.locator(".tier-4").count()>=1
     if not mobile or w==320:
      for grade in ["Common","Uncommon","Rare","Epic","Legendary"]:
       tap("#op-cycle");check(grade)
