@@ -280,3 +280,11 @@
 .report-sector{border-bottom:1px solid #344949;font-size:13px}
 @media(min-width:760px){.report-items{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.report-paid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-items,.report-routes{grid-template-columns:1fr}.report-totals{font-size:14px}.report-totals strong{font-size:16px}.report-earn{padding:8px}}
+
+.op-save,.op-import{display:grid;gap:10px;border-left:3px solid #74ddc6;background:#112327;text-align:left;padding:14px;margin:12px 0;color:#d7e2dd;font:14px/1.4 system-ui}
+.op-save strong{font:700 19px monospace;color:#ffdb96}
+.op-save div{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px 20px}
+.op-save div span{display:flex;justify-content:space-between;gap:6px}
+.op-save b{color:#87e2cb}
+.op-import input{min-width:0;width:100%;font:13px system-ui;color:#bdd2d1}
+.op-import input::file-selector-button{min-height:44px;background:#253c41;color:#edf6ee;border:1px solid #74938c;padding:8px 14px}

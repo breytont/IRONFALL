@@ -7,6 +7,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+import json
 import os
 from playwright.sync_api import sync_playwright
 
@@ -105,6 +106,28 @@ def run():
     assert "Installed" in page.locator("#tech-protection-0").text_content()
     assert "Installed" in page.locator("#tech-fire-0").text_content()
     check("research reload")
+    tap("#tech-back");tap("#op-settings");tap("#op-profile");check("profile")
+    key="ironfall.operations.research.v1"
+    def current(): return page.evaluate("k=>localStorage.getItem(k)",key)
+    saved=json.loads(current())
+    assert saved["version"]==3
+    if not mobile:
+     with page.expect_download() as exported:
+      tap("#save-export")
+     data=Path(exported.value.path()).read_bytes()
+     assert json.loads(data)==saved
+    if not mobile or w==320:
+     page.evaluate("k=>localStorage.setItem(k,'{damaged')",key)
+     page.reload();tap("#op-settings");tap("#op-profile");tap("#save-local");check("review backup")
+     tap("#save-cancel");assert current()=="{damaged"
+     tap("#save-local");tap("#save-confirm");check("restored")
+     assert json.loads(current())==saved
+    if not mobile:
+     page.evaluate("k=>{localStorage.removeItem(k+'.backup');localStorage.setItem(k,'{damaged')}",key)
+     page.reload();tap("#op-settings");tap("#op-profile")
+     page.locator("#save-import").set_input_files({"name":"profile.json","mimeType":"application/json","buffer":data})
+     tap("#save-confirm")
+     assert json.loads(current())==saved
     assert not errors,errors
     print(f"PASS {w}x{h}",flush=True)
     context.close()

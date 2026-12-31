@@ -1,3 +1,9 @@
+## v0.11.179 • R12f profile recovery
+
+Open the hangar in your usual browser to migrate Operations cores, chassis and research automatically. Previously purchased Classic Kodiak and Longbow access carries over. Classic cores and perks stay in their original save.
+
+Use **Settings > Save recovery** to export an Operations JSON file before changing browsers or clearing site data. Both local copies live in the same browser. For an empty, missing or damaged profile, review a backup and confirm to restore it. Balances never stack. If storage fails, retry before closing the tab. Backups exclude live runs and settings.
+
 ## v0.11.178 • R12e debrief
 
 The debrief separates sector earnings, total run earnings and the current core balance. Objective, commander, extraction and full-clear credits are summed from actual awards. Expand the sector record for times, kills, commander outcomes and the final loadout.

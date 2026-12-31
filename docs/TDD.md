@@ -1,3 +1,9 @@
+## v0.11.179 • Operations profiles
+
+ResearchBank validates v1–3 at ironfall.operations.research.v1, archives the pre-migration record under .original and writes v3. Keep ironfall.v1 read-only. A confirmed damaged-profile restore saves the unreadable primary under .damaged. Unknown versions block writes. Revalidate the preview and storage value before committing. A failed .backup mirror never invalidates a committed purchase.
+
+Each non-drill sector gets an ID. The latest 64 sector IDs carry objective, commander, extraction and clear flags in the same JSON write as the balance. Retry replays in-memory rewards against those flags. This protects retries and repeated callbacks within the history window. It cannot serialize simultaneous tabs, authenticate edited files or resume interrupted operations.
+
 ## v0.11.178 • Operation debrief
 
 Record a copy of each sector's paid milestones along with its time, local kill count and commander outcome. The debrief reads those snapshots and the current run record without awarding cores. ResearchBank.read supplies the current balance separately. Each branch contributes only its next rank, and eligible chassis are filtered through ResearchBank.owned to include Classic access.

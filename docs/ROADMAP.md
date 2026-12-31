@@ -38,7 +38,7 @@ Continuous Operations is the sole campaign. Retain the separate developer sandbo
 | Wraith | v0.11.170 | Test dash endpoint scans, mobile scrap recovery and transitions into Siege Anchors. Check the new single hangar and arm mount previews. |
 | R12d | Implemented v0.11.177 | Four branches and 12 purchases. [Opening and checkpoint results](RESEARCH_BALANCE.md). Continue checking human difficulty and spending cadence. |
 | R12e | Implemented v0.11.178 | Post-operation earnings, sector history and confirmed upgrades. Check readability after defeat and extraction. |
-| R12f | Profile migration | Preserve classic purchases, validate recovery and prevent double credit. |
+| R12f | Implemented v0.11.179 | Migrate Operations profiles, retain Classic chassis, record sector credits and offer backup recovery. |
 | R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
 | R14 | Release balance | Difficulty, device performance and regression passes |
 
