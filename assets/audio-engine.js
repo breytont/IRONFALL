@@ -1,4 +1,4 @@
-/* IRONFALL audio foundation. Original procedural PCM, no external assets. */
+/* IRONFALL audio foundation. Recorded effects with procedural PCM fallback. */
 (function(root){
 'use strict';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -208,11 +208,25 @@ function spatial(x,y,r=1000){
  const d=Math.hypot(x,y),q=clamp(d/Math.max(1,r),0,1);
  return {gain:(1-q)*(1-q*.45),pan:clamp(x/Math.max(150,r*.55),-.85,.85),cutoff:18000*Math.pow(.075,q)};
 }
+// Load independently after audio unlock. A bad take must not silence a bank.
+async function loadEffects(ctx,mixer){
+ const banks={machine:[4,.20],cannon:[4,.34],heavyStep:[2,.14]};
+ return Promise.all(Object.entries(banks).map(async ([id,[count,gain]])=>{
+  const results=await Promise.allSettled(Array.from({length:count},async (_,i)=>{
+   const response=await fetch('assets/audio/r13e/'+id+'_0'+(i+1)+'.wav');
+   if(!response.ok)throw Error(response.status);
+   return ctx.decodeAudioData(await response.arrayBuffer());
+  }));
+  const clips=results.filter(r=>r.status==='fulfilled').map(r=>r.value);
+  if(clips.length)mixer.register(id,clips,gain);
+  return clips.length;
+ }));
+}
 function create(ctx,{maxVoices=32,maxCache=96}={}){
  const output=ctx.createDynamicsCompressor();
  output.threshold.value=-14;output.knee.value=18;output.ratio.value=5;output.attack.value=.004;output.release.value=.18;output.connect(ctx.destination);
  const cache=new Map(),samples=new Map(),voices=new Set();
- let muted=false,serial=0,variationSeed=82731,peak=0,dropped=0;const sequence=new Map();
+ let muted=false,variationSeed=82731,peak=0,dropped=0;const sequence=new Map();
  function remove(v,stop=false){if(!voices.delete(v))return;if(stop)try{v.source.stop()}catch(_){}for(const n of v.nodes)try{n.disconnect()}catch(_){}}
  function playBuffer(buffer,{bus=output,gain=1,pan=0,cutoff=18000,priority=1,rate=1}={}){
   if(muted||ctx.state!=='running'||!buffer||!Number.isFinite(gain)||gain<=.001)return false;
@@ -249,10 +263,17 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
   else{cache.delete(key);cache.set(key,buffer)}
   return playBuffer(buffer,{...opts,gain:(isBattlefield?battlefieldGain(id):isMechanical?mechanical[id][6]:combat[id][8])*(opts.gain??1),rate:opts.rate??1});
  }
- return {output,legacy,spatial,playBuffer,register(id,buffers){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,buffers.slice())},
- play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):(combat[id]||mechanical[id]||ambience[id]||warnings[id])?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
+ return {output,legacy,spatial,playBuffer,register(id,buffers,gain=1){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,{clips:buffers.slice(),gain,next:0})},
+ play(id,opts={}){const bank=samples.get(id)||(id.startsWith('heavyStep_')&&samples.get('heavyStep'));
+  if(bank){
+   const clip=bank.clips[bank.next];
+   bank.next=(bank.next+1)%bank.clips.length;
+   const surfaceGain=mechanical[id]&&id.startsWith('heavyStep_')?mechanical[id][6]/mechanical.heavyStep[6]:1;
+   return playBuffer(clip,{...opts,gain:(opts.gain??1)*bank.gain*surfaceGain});
+  }
+  return (combat[id]||mechanical[id]||ambience[id]||warnings[id])?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
  setMuted(value){muted=!!value;if(muted)this.stopAll()},stopAll(){for(const v of [...voices])remove(v,true)},
  stats(){return {active:voices.size,peak,dropped,cache:cache.size,maxVoices}}};
 }
-root.IronfallAudio={create,spatial,presets,render,combat,renderCombat,mechanical,renderMechanical,stepId,ambience,warnings,renderBattlefield};
+root.IronfallAudio={create,loadEffects,spatial,presets,render,combat,renderCombat,mechanical,renderMechanical,stepId,ambience,warnings,renderBattlefield};
 })(typeof globalThis!=='undefined'?globalThis:this);
