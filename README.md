@@ -2,9 +2,11 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.181** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=181) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.181) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.181)
+**v0.11.182** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=182) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.182) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.182)
 
-The B2 hangar pairs a chassis portrait with the live top-down first mount. Select a starter to update the fitted sprite and weapon stats. Open the passive names for dash and trait details. Use Mission briefing & earnings for objective timing and the core ledger. Both deployment routes, research, recovery and drills remain available. Combat HUD work is separate.
+Research branches now show rank segments, installation state, costs and shortfalls. Review purchases before spending. The B2 console frame continues into settings, purchase review, tactical pause and debrief. Combat shows hull integrity, dash availability, scrap and objective progress without an outer frame. Requisition cards and progression rules are unchanged.
+
+The B2 hangar pairs a chassis portrait with the live top-down first mount. Select a starter to update the fitted sprite and weapon stats. Open the passive names for dash and trait details. Use Mission briefing & earnings for objective timing and the core ledger. Both deployment routes, research, recovery and drills remain available.
 
 Settings > Save recovery > Reset account offers a separate confirmation. Export JSON first to keep a copy. Reset clears Operations cores, paid chassis, research and reward history, replaces the local backup and disables further Classic unlock imports. Settings and the retired Classic archive stay intact.
 

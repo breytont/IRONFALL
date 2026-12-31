@@ -1,3 +1,9 @@
+# IRONFALL • v0.11.182 · base bb1a048
+
+Owner approved the R13a hangar. Next review R13b research legibility and HUD clearance during events on a phone before the accessibility and audio passes.
+
+Research branches now show rank segments, installation state, costs and shortfalls. Review purchases before spending. The B2 console frame continues into settings, purchase review, tactical pause and debrief. Combat shows hull integrity, dash availability, scrap and objective progress without an outer frame. Requisition cards and progression rules are unchanged.
+
 # IRONFALL • v0.11.181 · base 926468a
 
 R13a B2 deployment hangar. Next review the portraits and responsive layout with the owner before carrying the visual language to other screens. No physical Android benchmark yet.
