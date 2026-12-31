@@ -1,3 +1,11 @@
+# IRONFALL • v0.11.184 · base fa7bbb2
+
+R13d display settings. Next check readability on physical phones during combat and move to R13e sound effects. Chromium touch emulation does not measure Android performance.
+
+Open **Settings** or pause an operation and expand **Display & accessibility**. Preview Standard, Large or Extra large HUD text, switch to high contrast, and set camera shake. Motion follows the device by default. Reduce motion turns off shake and decorative interface animation while retaining attack warnings and grade indicators. Returning to normal motion restores the selected shake level.
+
+These settings stay in this browser separately from Operations progress. Account reset and imported profiles leave them unchanged. If storage is blocked, changes last for the tab.
+
 # IRONFALL • v0.11.183 · base 57b8594
 
 Review R13c card contrast, Legendary timing and mobile alert density before the accessibility and audio passes.

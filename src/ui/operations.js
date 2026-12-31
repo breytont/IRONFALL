@@ -1,6 +1,65 @@
 // The public root and existing Operations links share the same hangar.
 if(wideTrial){
   const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  // Presentation preferences are separate from Operations and Classic progress.
+  const displayKey='ironfall.display.v1';
+  const displayOptions={
+    size:['HUD size',[['standard','Standard'],['large','Large'],['xl','Extra large']]],
+    contrast:['Contrast',[['standard','Standard'],['high','High contrast']]],
+    motion:['Motion',[['system','Follow device'],['reduce','Reduce motion']]],
+    shake:['Camera shake',[['1','Full'],['0.4','Reduced'],['0','Off']]]
+  };
+  const deviceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const display={};
+  let savedDisplay;
+  try{savedDisplay=JSON.parse(localStorage.getItem(displayKey))}catch{}
+  for(const [id,[,choices]] of Object.entries(displayOptions)){
+    display[id]=choices.find(([v])=>v===savedDisplay?.[id])?.[0]??choices[0][0];
+  }
+  function applyDisplay(){
+    const reduce=deviceMotion.matches||display.motion==='reduce';
+    document.body.classList.toggle('hud-large',display.size==='large');
+    document.body.classList.toggle('hud-xl',display.size==='xl');
+    document.body.classList.toggle('high-contrast',display.contrast==='high');
+    document.body.classList.toggle('motion-reduced',reduce);
+    shakeFactor=reduce?0:Number(display.shake);
+    const shake=$('shakeSetting'),note=$('motion-hint');
+    if(shake&&note){
+      shake.disabled=reduce;
+      shake.value=reduce?'0':display.shake;
+      note.textContent=reduce?'Reduced motion is active. Shake is off. Attack warnings and grade colors stay visible.':
+        'Reduce motion to disable camera shake and decorative effects.';
+    }
+  }
+  deviceMotion.addEventListener?.('change',applyDisplay);
+  function displayControls(){
+    return '<section class="op-display" aria-label="Display and accessibility">'+
+      '<small>HUD preview • Sample values</small><div class="display-preview"><b>HULL 84/155</b><span>◆ 40 / 65</span><strong>◇ OBJECTIVE • 72%</strong></div>'+
+      '<div class="display-fields">'+Object.entries(displayOptions).map(([id,[label,choices]])=>
+        '<label>'+label+'<select id="'+id+'Setting">'+choices.map(([value,name])=>
+          '<option value="'+value+'">'+name+'</option>').join('')+'</select></label>').join('')+
+      '</div><small id="motion-hint"></small><small id="display-status" role="status"></small></section>';
+  }
+  function bindDisplay(){
+    for(const id of Object.keys(displayOptions)){
+      const control=$(id+'Setting');
+      control.value=display[id];
+      control.onchange=()=>{
+        display[id]=control.value;
+        applyDisplay();
+        try{
+          localStorage.setItem(displayKey,JSON.stringify(display));
+          $('display-status').textContent='Saved in this browser.';
+        }catch{$('display-status').textContent='Storage unavailable. Changes apply to this tab only.'}
+      };
+    }
+    applyDisplay();
+  }
+  function focusScreen(){
+    panel.tabIndex=-1;
+    panel.focus?.({preventScroll:true});
+    panel.scrollTop=0;
+  }
   function screenOps(kicker,title,body,footer){
     $('op-salute').innerHTML='';
     delete panel.dataset.excluding;
@@ -8,7 +67,7 @@ if(wideTrial){
     panel.dataset.screen='operations';
     panel.innerHTML='<div class="op-kicker">'+kicker+'</div><h2>'+title+'</h2>'+body+
       '<div class="op-actions">'+footer+'</div>';
-    panel.scrollTop=0;
+    focusScreen();
   }
   function launchDrill(map){
     continuous=createContinuousRun(ui,map,true);
@@ -58,18 +117,17 @@ if(wideTrial){
   function settings(){
     ++briefing;
     screenOps('IRONFALL   /   COMMAND DECK','Settings',
-      '<div class="op-tools"><button id="audio09">Sound '+(muted09?'off':'on')+'</button>'+
-      '<label>Camera shake <select id="shakeSetting"><option value="1">Full</option><option value="0.4">Reduced</option><option value="0">Off</option></select></label></div>'+
+      '<h3 class="display-heading">Display &amp; accessibility</h3>'+displayControls()+
+      '<div class="op-tools"><button id="audio09">Sound '+(muted09?'off':'on')+'</button></div>'+
       '<div id="op-options"></div><div class="op-tools"><button id="op-profile">Save recovery</button></div><p>Move with WASD, arrow keys or the touch stick. Space or Dash fires the thrusters. M toggles aim. Esc pauses.</p>'+
       '<div class="op-tools"><a href="?inspect=assets">Asset Lab</a><a href="sound-lab.html">Sound Lab</a><a href="sandbox.html">Combat sandbox</a><a href="proving-ground.html?rev='+encodeURIComponent(BUILD_VERSION)+'">Enemy Proving Ground</a></div>',
       '<button id="op-back" class="primary">Back to hangar</button>');
     $('op-profile').onclick=()=>profileScreen();
     $('audio09').onclick=toggle09;
-    $('shakeSetting').value=String(shakeFactor);
-    $('shakeSetting').onchange=e=>shakeFactor=+e.target.value;
+    bindDisplay();
     perfControls();
     $('op-options').append(V10.volumeControls(),$('performanceControls'));
-    $('op-back').onclick=()=>ready();
+    $('op-back').onclick=()=>{ready();$('op-settings').focus?.()};
   }
   function profileSummary(data){
     const unlocked=data.chassis.filter(id=>ResearchBank.costs[id]).map(id=>MECHS.find(m=>m.id===id).name);
@@ -223,7 +281,7 @@ if(wideTrial){
       (message||temporary?'<p role="status">'+(temporary?'Purchases unavailable. Saved data could not be read or written.':message)+'</p>':'')+
       '<div class="op-tech">'+cards+'</div>',
       '<button id="tech-back">Return to hangar</button><small>Earn cores from objectives, commanders and extraction.</small>');
-    $('tech-back').onclick=()=>{if(current())ready()};
+    $('tech-back').onclick=()=>{if(current()){ready();$('op-research').focus?.()}};
     for(const id of Object.keys(branches)){
       const n=rank(id);
       if(!temporary&&balance>=prices[n])$('tech-'+id+'-'+n).onclick=()=>{
@@ -290,7 +348,7 @@ if(wideTrial){
       (owned?'<div class="h-launch"><button id="op-desert">Saffron Wastes ›</button><button id="op-start">Deploy ›<small>Verdant Frontier</small></button></div>':'<button id="op-free">Select Vanguard</button>')+'</footer>'+
       '<div class="h-info"><details><summary>Mission briefing &amp; earnings</summary>Hold the uplink from 1:50. Destroy the commander from 9:00 and extract south. Carry your build through three sectors.'+
       ledger()+'</details><a href="?preview=commanders">Commander drills</a><small>V'+BUILD_VERSION+'</small></div></section>';
-    panel.scrollTop=0;
+    focusScreen();
     const portrait=$('op-model').parentElement?.previousElementSibling;
     if(portrait)portrait.onerror=()=>{portrait.hidden=true};
     $('op-settings').onclick=settings;
@@ -301,7 +359,7 @@ if(wideTrial){
       if(canvas.isConnected)mechIcon(canvas,{...mech,starter});
     },{once:true});
     const current=()=>state==='briefing'&&briefing===page;
-    for(const m of roster)$('op-mech-'+m.id).onclick=()=>{if(current()){focus=m.id;ready()}};
+    for(const m of roster)$('op-mech-'+m.id).onclick=()=>{if(current()){focus=m.id;ready();$('op-mech-'+m.id).focus?.({preventScroll:true})}};
     if(!owned){
       $('op-free').onclick=()=>{if(current()){focus='assault';ready()}};
       if(confirm){
@@ -605,10 +663,12 @@ if(wideTrial){
     setState('pause');
     const model=r.commander?.castellan?Castellan:r.commander?.spotter?Spotter:r.commander?.foundry?Foundry:r.commander?.osprey?Osprey:r.commander?.scorpion?Scorpion:null;
     screenOps(r.title+'   /   '+clock(elapsed),'Operation paused',
+      '<details class="pause-display"><summary>Display &amp; accessibility</summary>'+displayControls()+'</details>'+
       chart(r)+passives(r.chassisId)+ledger(r)+(model&&r.commander.hp>0?'<div style="display:flex;align-items:center;justify-content:center;gap:16px"><canvas id="sc-hull" width="300" height="244" style="width:140px;max-width:40%;height:auto"></canvas><div style="text-align:left">'+model.status(r.commander).split(' • ').join('<br>')+'</div></div>':'')+'<p>'+r.boss.name+' • '+r.boss.hint+'</p><p>'+p.m.name+' • '+Math.ceil(p.hp)+' HP • '+kills+' kills • '+r.installs+' installs</p><p>'+
       OperationDash.profiles[p.m.id].name+' • '+OperationDash.capacity()+' max • '+Number(OperationDash.period().toFixed(2))+'s recharge<br>'+
       (systems()?systems()+'<br>':'')+p.weapons.map(w=>WEAPONS[w.id].name+' LV '+w.lv+(w.experimental?' • '+Requisitions.kit(w.experimental).name:'')).join(' / ')+'</p>',
       '<button id="op-end">End operation</button><button class="primary" id="op-resume">Resume</button>');
+    bindDisplay();
     if(model&&r.commander.hp>0){
       const e=r.commander;
       if(e.castellan)Castellan.draw($('sc-hull').getContext('2d'),{...e,x:150,y:122,r:80,body:0,a:0,castellan:{...e.castellan,gap:null}});
@@ -716,9 +776,12 @@ if(wideTrial){
   }
   const ui={hud,markers,world,reveal,pause:pauseOps,finish:result};
   window.addEventListener('keydown',e=>{
-    if(state==='requisition'&&!e.repeat&&['1','2','3'].includes(e.key))$('op-'+(Number(e.key)-1)).click();
+    if(state==='requisition'&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.repeat&&['1','2','3'].includes(e.key))$('op-'+(Number(e.key)-1)).click();
   });
   document.body.classList.add('continuous');
+  applyDisplay();
+  // Position notifications relative to the HUD when readouts wrap.
+  $('hud').append($('toast'));
   // Separate visual test. The draft is never assigned to a playable run.
   function preview(tier){
     const rolls=[.2,.7,.88,.97,.995];

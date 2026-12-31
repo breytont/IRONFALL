@@ -2,9 +2,13 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.183** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=183) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.183) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.183)
+**v0.11.184** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=184) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.184) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.184)
 
-[Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=183) with Replay and Next grade. B2 requisition cards show equipment category, actual gear and highlighted stat changes. The highest offer sets the reveal. Selection stays immediate. Reduced motion keeps the grade colors and insignia.
+Open **Settings** or pause an operation and expand **Display & accessibility**. Preview Standard, Large or Extra large HUD text, switch to high contrast, and set camera shake. Motion follows the device by default. Reduce motion turns off shake and decorative interface animation while retaining attack warnings and grade indicators. Returning to normal motion restores the selected shake level.
+
+These settings stay in this browser separately from Operations progress. Account reset and imported profiles leave them unchanged. If storage is blocked, changes last for the tab.
+
+[Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=184) with Replay and Next grade. B2 requisition cards show equipment category, actual gear and highlighted stat changes. The highest offer sets the reveal. Selection stays immediate. Reduced motion keeps the grade colors and insignia.
 
 Radio warnings count down to reinforcement dispatch. Inbound and contact remain distinct. Commander attacks take priority in the same slot. Toasts distinguish supplies, installations and warnings. Reward odds, combat timing and audio are unchanged.
 

@@ -1,3 +1,9 @@
+## R13d • Display and accessibility
+
+Open **Settings** or pause an operation and expand **Display & accessibility**. Preview Standard, Large or Extra large HUD text, switch to high contrast, and set camera shake. Motion follows the device by default. Reduce motion turns off shake and decorative interface animation while retaining attack warnings and grade indicators. Returning to normal motion restores the selected shake level.
+
+These settings stay in this browser separately from Operations progress. Account reset and imported profiles leave them unchanged. If storage is blocked, changes last for the tab.
+
 ## R13c • Field upgrades and alerts
 
 [Preview all five grades](https://breytont.github.io/IRONFALL/?mode=continuous&preview=rewards&rev=183) with Replay and Next grade. B2 requisition cards show equipment category, actual gear and highlighted stat changes. The highest offer sets the reveal. Selection stays immediate. Reduced motion keeps the grade colors and insignia.
