@@ -1,3 +1,11 @@
+## v0.11.184 • HUD and accessibility
+
+Operations validates each ironfall.display.v1 field against its selector choices. A change listener follows system motion preferences. Preserve the preferred shake value when the effective value is zero. The HUD uses CSS variables and responsive wrapping without changing the camera, pointer positions or simulation. Keep live announcements off per-frame gauges. Browser tests in tests/menu-layout.py cover display settings in hangar, pause and reward preview.
+
+Open **Settings** or pause an operation and expand **Display & accessibility**. Preview Standard, Large or Extra large HUD text, switch to high contrast, and set camera shake. Motion follows the device by default. Reduce motion turns off shake and decorative interface animation while retaining attack warnings and grade indicators. Returning to normal motion restores the selected shake level.
+
+These settings stay in this browser separately from Operations progress. Account reset and imported profiles leave them unchanged. If storage is blocked, changes last for the tab.
+
 ## v0.11.183 • Field upgrades and alerts
 
 RewardCards owns preview art and the single tier reveal. Keep the original animation timing and accessibility media query. Radio messages reuse their DOM within a phase and only update the countdown and warning meter. All callbacks check the active batch.

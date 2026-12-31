@@ -1,7 +1,7 @@
 // Continuous Operations • read-only equipment previews and confirmation cues.
 const RewardCards=(()=>{
   const actions={field:'Weapon upgrade',mount:'New weapon',chassis:'Chassis',experimental:'Conversion • one per mount'};
-  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced=()=>document.body.classList.contains('motion-reduced')||matchMedia('(prefers-reduced-motion: reduce)').matches;
   const num=n=>String(Number(n.toFixed(2)));
   const metrics={
     damage:['Damage',q=>q.dmg],cycle:['Shots/s',q=>1/q.rate],range:['Range',q=>q.range],

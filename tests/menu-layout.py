@@ -65,6 +65,28 @@ def run():
     assert page.locator("#hangarVolumes input").count()==2
     assert page.locator("#performanceControls select").count()==1
     check("settings")
+    def choose(control,value):
+     page.locator("#"+control+"Setting").select_option(value)
+    def font(selector):
+     return page.locator(selector).evaluate("e=>parseFloat(getComputedStyle(e).fontSize)")
+    sizes=[]
+    for value in ["standard","large","xl"]:
+     choose("size",value)
+     sizes.append(font(".display-preview b"))
+    assert sizes[0]<sizes[1]<sizes[2],sizes
+    choose("contrast","high")
+    choose("shake","0.4")
+    choose("motion","reduce")
+    assert page.locator("#shakeSetting").is_disabled()
+    assert page.evaluate("shakeFactor===0 && RewardCards.reduced()")
+    check("large high contrast")
+    choose("motion","system")
+    assert page.evaluate("shakeFactor===0.4")
+    if not mobile:
+     page.emulate_media(reduced_motion="reduce")
+     page.wait_for_function("shakeFactor===0")
+     page.emulate_media(reduced_motion="no-preference")
+     page.wait_for_function("shakeFactor===0.4")
     tap("#op-back")
     tap("#op-mech-breacher")
     assert not page.locator("#op-start").count()
@@ -93,6 +115,10 @@ def run():
     page.locator("#op-hull").wait_for()
     assert "/125" in page.locator("#op-hull").text_content()
     assert page.locator("#objective90").is_visible()
+    assert font("#op-hull")==sizes[2]
+    assert page.locator("body.high-contrast").count()==1
+    assert page.evaluate("getComputedStyle(document.querySelector('.mission90')).backgroundColor==='rgb(1, 8, 12)'")
+    assert page.locator("#pause").bounding_box()["height"]>=44
     assert page.evaluate("""()=>{
      const rect=id=>document.querySelector(id).getBoundingClientRect();
      return rect('.mission90').right<=rect('#pause').left && rect('#pause').right<=innerWidth &&
@@ -105,6 +131,9 @@ def run():
       run.events.update(elapsed,run,()=>false);run.hud();
       const icon=signal.querySelector('svg'),bounds=signal.getBoundingClientRect();
       elapsed++;run.hud();
+      const dash=document.querySelector('#dash').getBoundingClientRect();
+      const box=document.querySelector('.mission90');
+      if(box.scrollWidth>box.clientWidth+1 || (dash.height && dash.top<bounds.bottom)) return false;
       return icon && icon===signal.querySelector('svg') && signal.textContent.includes('IN 4s') &&
         bounds.left>=0 && bounds.right<=innerWidth && bounds.height>0 &&
         bounds.right<=document.getElementById('pause').getBoundingClientRect().left;
@@ -116,7 +145,15 @@ def run():
     tap("#pause")
     page.locator("#op-resume").wait_for()
     check("pause")
+    assert page.locator("#hud").evaluate("el=>el.inert")
+    tap(".pause-display summary")
+    check("pause display")
+    assert page.locator("#sizeSetting").input_value()=="xl"
+    choose("size","large")
+    choose("motion","reduce")
+    assert page.evaluate("state==='pause' && shakeFactor===0")
     tap("#op-resume")
+    assert font("#op-hull")==sizes[1]
     page.keyboard.press("Escape")
     page.once("dialog",lambda dialog: dialog.dismiss())
     tap("#op-end")
@@ -141,6 +178,7 @@ def run():
     assert "Installed" in page.locator("#tech-protection-0").text_content()
     assert "Installed" in page.locator("#tech-fire-0").text_content()
     check("research reload")
+    assert page.evaluate("document.body.classList.contains('hud-large') && document.body.classList.contains('high-contrast') && RewardCards.reduced() && shakeFactor===0")
     tap("#tech-back");tap("#op-settings");tap("#op-profile");check("profile")
     key="ironfall.operations.research.v1"
     def current(): return page.evaluate("k=>localStorage.getItem(k)",key)
@@ -186,6 +224,8 @@ def run():
     page.goto(url+"?mode=continuous&preview=rewards")
     page.locator("#op-cycle").wait_for()
     check("legendary")
+    assert page.locator(".op-flare i").count()==0
+    assert page.locator("#panel").evaluate("p=>!p.getAnimations({subtree:true}).length")
     assert page.locator(".issue .reticle").count()==3
     assert page.locator(".issue small svg").count()==3
     assert page.locator(".tier-4").count()>=1
@@ -199,6 +239,9 @@ def run():
      for grade in ["Common","Uncommon","Rare","Epic","Legendary"]:
       tap("#op-cycle");check(grade)
       assert grade in page.locator(".issue .rank").first.text_content()
+     page.evaluate("localStorage.removeItem('ironfall.display.v1')")
+     page.reload()
+     page.locator(".op-flare i").first.wait_for(state="attached")
      page.emulate_media(reduced_motion="reduce")
      tap("#op-repeat")
      assert page.locator(".op-flare i").count()==0

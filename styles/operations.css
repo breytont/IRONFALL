@@ -525,9 +525,7 @@
 }
 
 .continuous #toast{background:#04181eef;border-color:#46837d;border-radius:0}
-@media(max-width:1119px){
-  .continuous #hud:has(#fieldEvent:not([hidden]))~#toast{top:auto;bottom:16%}
-}
+
 
 /* R13c • Requisitions */
 .continuous #panel[data-screen=operations]:has(>.op-cards){
@@ -638,3 +636,85 @@
 .continuous #toast[data-channel=warning]:before{content:'⚠'}
 .continuous #toast[data-channel=supply]{--cue:#88caff}
 .continuous #toast[data-channel=supply]:before{content:'◆'}
+
+/* R13d. Type scales independently of the camera and pointer coordinates. */
+.continuous{--hud-size:13px;--gauge:3px}
+.continuous.hud-large{--hud-size:15px;--gauge:4px}
+.continuous.hud-xl{--hud-size:18px;--gauge:5px}
+#panel .display-heading,#panel .pause-display summary{
+  color:#88ffe3;font:700 17px/1.3 IronDisplay,system-ui;text-transform:uppercase;letter-spacing:.04em
+}
+#panel .pause-display{margin-bottom:12px;background:#081b20;border:1px solid #417775;padding:0 10px}
+#panel .pause-display summary{cursor:pointer;min-height:44px;padding:11px 0}
+.op-display{padding:12px;margin-bottom:12px;border-left:3px solid #60e7d3;background:#0d282e;text-align:left}
+.display-preview{display:flex;flex-wrap:wrap;gap:6px 16px;background:#04161e;border:1px solid #468781;padding:10px;font:bold var(--hud-size)/1.3 monospace}
+.display-preview b,.display-preview span{padding-bottom:4px;background:linear-gradient(90deg,#63f8d8 54%,#395157 54%) bottom/100% var(--gauge) no-repeat}
+.display-preview span{background-image:linear-gradient(90deg,#ffca61 62%,#424e50 62%)}
+.display-preview strong{flex-basis:100%;font:700 calc(var(--hud-size) + 1px)/1.3 IronDisplay,system-ui;color:#6fffe2}
+.display-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:12px 0}
+.display-fields label{font:600 14px/1.3 system-ui;color:#d1eded;min-width:0}
+#panel .display-fields select{display:block;width:100%;min-height:44px;padding:6px;background:#051b21;border-color:#4e9793;font-size:16px;margin-top:5px}
+#panel .display-fields select:disabled{opacity:1;color:#b3c6c7;border-color:#506365}
+.op-display small{display:block;color:#ceebef;font:14px/1.4 system-ui}
+#display-status{color:#83f7da}
+.continuous :is(#panel,#hud,#touch) :is(button,select,summary,input,a):focus-visible{
+  outline:3px solid white;outline-offset:-3px;box-shadow:0 0 0 2px #082022
+}
+.continuous #panel:focus{outline:none}
+.continuous #hud .mission90 :is(#op-hull,#scraptext,#wavelabel,#enemytext,#dashtext),
+.continuous #hud #fieldEvent :is(small,strong),.continuous #wephud .chip,.continuous #hud #toast{font-size:var(--hud-size)}
+.continuous #hud .mission90 #objective90,.continuous #hud #fieldEvent b{font-size:calc(var(--hud-size) + 1px)}
+.continuous #hud :is(#op-hull,#scraptext){background-size:100% var(--gauge);padding-bottom:calc(var(--gauge) + 2px)}
+.continuous #hud #objective90:after{height:var(--gauge)}
+.continuous #hud #fieldEvent strong{flex:none}
+.continuous #hud #fieldEvent small{line-height:1.3}
+.continuous #hud .mission90>*{max-width:100%;overflow-wrap:anywhere}
+.continuous #hud #pause,.continuous #hud #hudbuttons button,.continuous #dash{font-size:max(13px,var(--hud-size))}
+.continuous #hud #pause{flex:none;padding-inline:8px}
+.continuous #hud #toast{top:calc(100% + 7px);max-width:min(100%,520px)}
+.continuous #dash{left:max(14px,env(safe-area-inset-left));line-height:1.1;width:max(74px,5.5em);height:max(74px,5.5em)}
+.continuous #hud[inert]{visibility:hidden}
+@media(min-width:1120px){
+  .continuous #hud .mission90 #fieldEvent[data-phase]:not([hidden]){max-width:340px}
+  .continuous #hud #toast{top:max(120px,calc(100% + 7px))}
+}
+@media(pointer:coarse),(max-width:650px){
+  .continuous{--hud-size:12px}
+  .continuous.hud-large{--hud-size:14px}
+  .continuous.hud-xl{--hud-size:16px}
+  .continuous #hud .mission90{gap:3px 7px;padding:4px 6px}
+  .continuous #hud #hudbuttons{max-width:42vw}
+  .continuous #hud .mission90 #fieldEvent[data-phase]:not([hidden]){gap:6px;padding:4px 6px}
+  .continuous #panel .issue small,.continuous #panel .op-armory,.continuous #panel .op-figures{font-size:13px}
+  .continuous #panel .issue .effect{font-size:14px}
+  .continuous #panel .deck button small{font-size:12px}
+  .continuous #panel :is(.h-info a,.h-info summary,.h-traits summary){min-height:44px;display:flex;align-items:center}
+  .continuous #panel :is(.h-info summary,.h-traits summary):before{content:'▸';margin-right:6px}
+  .continuous #panel details[open]>:is(.h-info summary,.h-traits summary):before{content:'▾'}
+}
+@media(max-height:470px) and (orientation:landscape){
+  .continuous #hud .mission90{gap:2px 7px;padding:3px 5px}
+  .continuous #hud .mission90 #fieldEvent span small{display:none}
+  .continuous #hud #toast{position:fixed;top:auto;bottom:max(7px,env(safe-area-inset-bottom));max-width:48vw;padding:4px 7px}
+  .continuous #dash{bottom:max(16px,env(safe-area-inset-bottom))}
+  .continuous #hud #hudbuttons{max-width:23vw}
+}
+.continuous.high-contrast #hud .mission90,.continuous.high-contrast #hud :is(button,#toast,#fieldEvent[data-phase]:not([hidden])),
+.continuous.high-contrast #wephud .chip,.continuous.high-contrast #dash,.high-contrast .display-preview{
+  background:#01080c;border-color:#e2ffff;box-shadow:0 0 0 2px #01070b
+}
+.continuous.high-contrast #hud .mission90 :is(#wavelabel,#enemytext),.high-contrast #panel :is(.effect,.op-tech small,.op-armory,.op-recon,.report-summary,.display-fields label){color:white}
+.high-contrast #panel :is(.op-tech button,.op-cards .issue,.op-weapons button,.h-roster button){border-width:2px}
+.high-contrast #panel .deck button[aria-pressed=true]{color:#fff;background:#004843;border-color:#94ffeb}
+.high-contrast #panel .deck .h-roster button[aria-pressed=true] small{color:white}
+.high-contrast #panel .issue .readout{background:#000;color:#fff}
+.high-contrast #panel :is(.op-tools,.op-bank,.op-recon,.op-display){background:#031216}
+.high-contrast #panel .issue small{color:#fff}
+.high-contrast #hud .mission90 #op-hull[data-condition=critical]{color:#ffaf9e!important}
+.high-contrast #hud #dashtext[data-thrust=empty]{color:#ffcf7b}
+.continuous.motion-reduced :is(#overlay,#hud,#touch,#wephud),
+.continuous.motion-reduced :is(#overlay,#hud,#touch,#wephud) *,
+.continuous.motion-reduced :is(#overlay,#hud,#touch,#wephud) *::before,
+.continuous.motion-reduced :is(#overlay,#hud,#touch,#wephud) *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}

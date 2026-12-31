@@ -43,7 +43,11 @@ Continuous Operations is the sole campaign. Retain the separate developer sandbo
 | R13a | B2 hangar approved v0.11.181 | Carry the frame and type into supporting screens. |
 | R13b | Implemented v0.11.182 | Research tree, supporting console screens and compact combat readouts. Review mobile event density. |
 | R13c | Implemented v0.11.183 | B2 upgrade cards, escalating grade reveals and phase-aware battlefield notifications. |
-| R13 | Presentation | Interface, effects, game-wide sound redesign and accessibility |
+| R13d | Implemented v0.11.184 | HUD sizes, mobile text, high contrast, keyboard focus and reduced motion. Verify on physical devices. |
+| R13e | Next | Sound effects and battlefield mix |
+| R13f | Planned | Upgrade and installation audio |
+| R13g | Planned | Dynamic soundtrack |
+| R13h | Planned | Presentation and performance review |
 | R14 | Release balance | Difficulty, device performance and regression passes |
 
 ### R9 reward presentation
