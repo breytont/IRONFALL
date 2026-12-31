@@ -1,3 +1,9 @@
+# IRONFALL • v0.11.181 · base 926468a
+
+R13a B2 deployment hangar. Next review the portraits and responsive layout with the owner before carrying the visual language to other screens. No physical Android benchmark yet.
+
+The B2 hangar pairs a chassis portrait with the live top-down first mount. Select a starter to update the fitted sprite and weapon stats. Open the passive names for dash and trait details. Use Mission briefing & earnings for objective timing and the core ledger. Both deployment routes, research, recovery and drills remain available. Combat HUD work is separate.
+
 # IRONFALL • v0.11.180 · base cf757cf · R13 studies
 
 Next step is owner selection of the hangar and combat HUD before implementation.

@@ -49,6 +49,18 @@ def run():
     page.locator("#op-start").wait_for()
     assert not page.locator("#deploy,#op-launch,a:text-is('Classic')").count()
     check("hangar")
+    page.wait_for_function("document.querySelector('.h-portrait').naturalWidth>0 && document.querySelector('.h-gun img').naturalWidth>0")
+    if not mobile or w==320:
+     for chassis in ["scout","heavy","marksman","breacher","assault"]:
+      tap("#op-mech-"+chassis)
+      assert page.locator(".h-portrait").get_attribute("src")=="assets/hangar/"+chassis+".png"
+      page.wait_for_function("document.querySelector('.h-portrait').naturalWidth>0")
+      check("portrait "+chassis)
+     tap(".h-traits summary")
+     assert page.locator(".op-recon").is_visible()
+     check("expanded traits")
+     tap(".h-traits summary")
+     assert page.evaluate("document.fonts.check('700 20px IronDisplay')")
     tap("#op-settings")
     assert page.locator("#hangarVolumes input").count()==2
     assert page.locator("#performanceControls select").count()==1

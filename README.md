@@ -2,11 +2,13 @@
 
 Top-down military sci-fi mech roguelite. In Continuous Operations, collect scrap, choose field upgrades and carry your build through three deployments across six possible battlefields.
 
-**v0.11.180** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=180) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.180) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.180)
+**v0.11.181** · [Continuous Operations](https://breytont.github.io/IRONFALL/) · [Commander Drills](https://breytont.github.io/IRONFALL/?mode=continuous&preview=commanders&rev=181) · [Asset Lab](https://breytont.github.io/IRONFALL/?inspect=assets&v=0.11.181) · [Scale comparison](https://breytont.github.io/IRONFALL/?inspect=scale&v=0.11.181)
+
+The B2 hangar pairs a chassis portrait with the live top-down first mount. Select a starter to update the fitted sprite and weapon stats. Open the passive names for dash and trait details. Use Mission briefing & earnings for objective timing and the core ledger. Both deployment routes, research, recovery and drills remain available. Combat HUD work is separate.
 
 Settings > Save recovery > Reset account offers a separate confirmation. Export JSON first to keep a copy. Reset clears Operations cores, paid chassis, research and reward history, replaces the local backup and disables further Classic unlock imports. Settings and the retired Classic archive stay intact.
 
-[Compare R13 interface studies](https://breytont.github.io/IRONFALL/concepts.html) using sample data. Select a direction and chassis to compare hangars and static combat HUDs. The playable interface awaits owner selection.
+[Compare R13 interface studies](https://breytont.github.io/IRONFALL/concepts.html) using sample data. Select a direction and chassis to compare hangars and static combat HUDs. The playable hangar uses the B2 design.
 
 Open the hangar in your usual browser to migrate Operations cores, chassis and research automatically. Previously purchased Classic Kodiak and Longbow access carries over. Classic cores and perks stay in their original save.
 

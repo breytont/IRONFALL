@@ -1,3 +1,9 @@
+## v0.11.181 • Deployment console
+
+The .deck styles only apply inside the hangar. The active image uses assets/hangar/{runtime ID}.png with mechIcon as the fallback. Weapon previews read the shared IronfallRaster payload. Chakra Petch Bold Italic is bundled under the OFL. Browser coverage in tests/menu-layout.py checks image decoding, passive expansion and starter selection.
+
+The B2 hangar pairs a chassis portrait with the live top-down first mount. Select a starter to update the fitted sprite and weapon stats. Open the passive names for dash and trait details. Use Mission briefing & earnings for objective timing and the core ledger. Both deployment routes, research, recovery and drills remain available. Combat HUD work is separate.
+
 ## v0.11.180 • Profile reset
 
 Optional v3 freshStart suppresses Classic inheritance across reads and exports. Match the reviewed raw profile before writing. Block reset during storage faults and pending credits. The standalone concepts page uses Asset Lab for rendering.
