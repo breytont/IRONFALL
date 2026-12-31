@@ -1,3 +1,9 @@
+## v0.11.180 • Reset account and R13 design studies
+
+Settings > Save recovery > Reset account offers a separate confirmation. Export JSON first to keep a copy. Reset clears Operations cores, paid chassis, research and reward history, replaces the local backup and disables further Classic unlock imports. Settings and the retired Classic archive stay intact.
+
+[Compare R13 interface studies](https://breytont.github.io/IRONFALL/concepts.html) using sample data. Select a direction and chassis to compare hangars and static combat HUDs. The playable interface awaits owner selection.
+
 ## v0.11.179 • R12f profile recovery
 
 Open the hangar in your usual browser to migrate Operations cores, chassis and research automatically. Previously purchased Classic Kodiak and Longbow access carries over. Classic cores and perks stay in their original save.

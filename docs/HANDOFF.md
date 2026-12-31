@@ -1,3 +1,11 @@
+# IRONFALL • v0.11.180 · base cf757cf · R13 studies
+
+Next step is owner selection of the hangar and combat HUD before implementation.
+
+Settings > Save recovery > Reset account offers a separate confirmation. Export JSON first to keep a copy. Reset clears Operations cores, paid chassis, research and reward history, replaces the local backup and disables further Classic unlock imports. Settings and the retired Classic archive stay intact.
+
+[Compare R13 interface studies](https://breytont.github.io/IRONFALL/concepts.html) using sample data. Select a direction and chassis to compare hangars and static combat HUDs. The playable interface awaits owner selection.
+
 # IRONFALL • R12f profile recovery
 
 **v0.11.179 · base 037e8be** · [Deployment hangar](https://breytont.github.io/IRONFALL/?rev=179)

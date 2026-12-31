@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRONFALL • Interface studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#0b0e11;color:#e6e8eb;font:15px Arial,sans-serif;max-width:1240px;padding:2vw}
+nav,header,footer,.stats,.hud,.choices{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{flex-wrap:wrap;margin-bottom:16px}button{background:transparent;color:inherit;border:1px solid #ffffff42;padding:12px;font:bold 14px Arial;cursor:pointer;min-height:45px}
+nav button[aria-pressed=true]{background:#eaeff1;color:#10141a}button:hover{outline:1px solid currentColor}
+#options{display:flex;gap:6px;flex-wrap:wrap}p{line-height:1.5;margin:8px 0;color:inherit}nav p{color:#adb6be}
+main{--a:#ffc35b;--base:#191d20;--ink:#f1ede3;--rule:#ffffff30;--dim:#bfc3c5;background:var(--base);color:var(--ink);border:1px solid var(--rule);overflow:hidden}
+header,footer{padding:18px 2.5%;flex-wrap:wrap}
+header{border-bottom:1px solid var(--rule)}footer{border-top:1px solid var(--rule)}
+strong,h1{font:900 clamp(24px,3vw,38px)/1 Impact,'Arial Black',sans-serif;letter-spacing:1px}
+h1{font-size:clamp(40px,5vw,76px);margin:8px 0;letter-spacing:-1px}
+small,.tag,.cta,.hud{font:bold 13px/1.45 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+.tag{color:var(--a)}.dim,small{color:var(--dim)}strong:before{content:'';display:inline-block;background:repeating-linear-gradient(90deg,var(--a) 0 6px,transparent 6px 10px);width:29px;height:23px;transform:skew(-18deg);margin-right:11px}
+.grid{display:grid;grid-template-columns:18% 48% 34%;grid-template-areas:'rail bay brief'}
+.rail,article{padding:24px;border-inline-end:1px solid var(--rule)}.rail{grid-area:rail;padding:22px 12px}
+.rail button{display:block;width:100%;text-align:left;margin:8px 0;border:1px solid var(--rule);text-transform:uppercase}
+.rail button[aria-pressed=true]{background:var(--a);color:var(--base)}.rail button span{display:block;font:12px monospace;margin-top:4px}
+article{grid-area:brief}article p{color:var(--dim);font-size:14px}article b{display:block;margin-top:18px}
+.bay{grid-area:bay;position:relative;display:grid;place-items:center;min-height:320px;overflow:hidden;background:radial-gradient(ellipse,#596061,#202529 65%,#101316)}
+.bay:before,.bay:after{content:'';position:absolute;inset:12% 13%;border:1px solid var(--rule);border-radius:50%;box-shadow:0 0 0 10px #ffffff08,0 0 0 40px #ffffff04;aspect-ratio:1;margin:auto;max-width:75%;max-height:75%}
+.bay:after{inset:18%;border:2px dashed var(--rule);box-shadow:none}
+.bay canvas{width:125%;position:absolute;left:0;z-index:1;filter:drop-shadow(0 12px 6px #0008)}
+.bay small{position:absolute;left:5%;bottom:5%;z-index:2}.stats{margin:18px 0;padding:14px 0;border-block:1px solid var(--rule)}
+.stats span{font:bold 24px Consolas,monospace}.stats small{display:block}
+.cta{background:var(--a);color:var(--base);padding:14px 20px;text-align:center}.choices{flex-wrap:wrap}
+#B{--a:#70eadb;--base:#091d25;--dim:#abcad1;--rule:#65dfd549}
+#B .grid{grid-template-columns:55% 45%;grid-template-areas:'bay brief' 'rail rail'}
+#B .rail{display:flex;gap:6px;border-top:1px solid var(--rule);padding:5px 14px}
+#B .bay{background:linear-gradient(var(--rule) 1px,transparent 1px) center/48px 48px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) center/48px 48px,radial-gradient(#195363,#091e28)}
+#B .bay:after{border-radius:0;border:1px solid var(--a);transform:rotate(45deg)}
+#B h1{font-family:Consolas,monospace;font-weight:400;letter-spacing:2px}#B .cta{clip-path:polygon(10% 0,100% 0,100% 75%,90% 100%,0 100%,0 25%)}
+#C{--a:#ac3616;--ink:#232620;--base:#e6e2d5;--rule:#23262050;--dim:#45493e}
+#C .grid{grid-template-columns:42% 58%;grid-template-areas:'brief bay' 'brief rail'}
+#C .bay{background:repeating-linear-gradient(135deg,#00000006 0 1px,transparent 1px 6px),#d4d0c3}
+#C .rail{display:flex;padding:5px;gap:4px;flex-wrap:wrap}#C .rail button{width:auto;flex:1;font-size:12px}
+#C .bay:before{border-radius:0;transform:rotate(-8deg)}#C header{border-bottom:4px solid}
+#C article b{color:var(--a)}#C h1{font-family:Georgia,serif;font-style:italic;font-size:clamp(28px,4vw,52px)}
+aside{margin:18px 0}section{position:relative;background:#565b40;isolation:isolate;min-height:305px}
+#field{position:absolute;width:100%;height:100%;z-index:-1}
+.hud{position:absolute;inset:12px;align-items:flex-start;flex-wrap:wrap;font-size:12px;letter-spacing:.3px}
+.hud div{background:var(--base);color:var(--ink);padding:10px 14px;border-left:4px solid var(--a)}
+.hud i{display:block;height:5px;background:linear-gradient(90deg,var(--a) 78%,var(--rule) 78%);margin-top:5px}
+#B .hull,#B .dash{align-self:flex-end}#B .hud div{border:1px solid var(--a);background:#081c24ed}
+#C .hud{flex-direction:column;justify-content:flex-start;gap:3px}
+@media(max-width:800px){.grid,#B .grid,#C .grid{grid-template-columns:100%;grid-template-areas:'rail' 'bay' 'brief'}
+.rail,#B .rail,#C .rail{display:flex;overflow:auto;flex-wrap:nowrap;padding:4px;gap:4px}.rail button{flex:1;font-size:12px;padding:9px}
+.bay{min-height:clamp(235px,63vw,375px)}.bay canvas{max-width:745px}.hud{gap:4px;inset:6px;font-size:11px}.hud div{padding:6px}
+article{padding:15px}header,footer{padding:14px}.cta{width:100%}#options button{font-size:12px;padding:8px}body{padding:10px}}
+</style>
+<nav><div><b>IRONFALL &nbsp; / &nbsp; R13</b><p>Interface study • Select a direction and a chassis. Sample data only.</p></div>
+<div id="options"><button>A · Motor Pool</button><button>B · Tactical Grid</button><button>C · Field Manual</button></div></nav>
+<main id="A">
+<header><strong>IRONFALL</strong><small>01 &nbsp; / &nbsp; Deployment hangar</small><span class="tag">⬡ 04 cores &nbsp; · &nbsp; Research</span></header>
+<div class="grid">
+<div class="rail"><button>Wraith<span>Recon</span></button><button>Vanguard<span>Assault</span></button><button>Bastion<span>Siege</span></button><button>Kodiak<span>4 cores</span></button><button>Longbow<span>6 cores</span></button></div>
+<div class="bay"><canvas id="unit" width="250" height="124"></canvas><small id="serial"></small></div>
+<article><div id="role" class="tag"></div><h1></h1><div class="stats"></div><small>Starting weapon</small><div id="gun"></div><div id="ability"></div></article>
+</div>
+<footer><div><small>Operation &nbsp; / &nbsp; 01 of 03</small><p><b>Verdant Frontier</b> &nbsp; · &nbsp; Saffron Wastes</p></div><div class="cta">Deploy &nbsp; ↗</div></footer>
+<header><small>Combat HUD &nbsp; / &nbsp; Static layout study</small><span class="tag">Sector 01</span></header>
+<section><canvas id="field"></canvas><div class="hud"><div class="hull">HULL &nbsp; 78%<i></i></div><div>HOLD RELAY &nbsp; 14 / 20 s</div><div class="dash">DASH &nbsp; READY</div></div></section>
+</main>
+<aside id="notes"></aside>
+<iframe style="position:fixed;left:-2000px;top:0;width:800px;height:450px;visibility:hidden" tabindex="-1" aria-hidden="true" title="Asset renderer" src="./index.html?inspect=assets"></iframe>
+<script>
+const $=s=>document.querySelector(s), frame=$('iframe');
+let selected=1;
+const traits=[
+['Recon Sweep','Dash to mark enemies for 20% more damage.','Slipstream','Move or dash to extend pickup range.'],
+['Fire Relay','Hits advance other weapons’ reloads by 20%. Requires two mounts.','Assault Window','Dash for +25% range and faster torso rotation for 2 seconds.'],
+['Siege Feed','Hold position or dash to cycle weapons 20% faster.','Active Protection','Intercept one direct explosive shot every 5 seconds while online.'],
+['Impact Ram','Dash into vehicles and mechs to deal damage.','Close Assault','Close kills and rams reduce incoming damage by 30% for 2 seconds.'],
+['Rangefinder','Damage increases at long range, up to 30%.','Target Designator','Dash to mark a high-value target for 3 seconds.']];
+const notes=['A · Motor Pool. The roster stays on the left, with the selected machine on the service pad. Amber marks the selection and primary action. A single top row leaves the lower field clear for touch controls.',
+'B · Tactical Grid. The chassis takes center stage above a horizontal selector. Instruments sit in the lower corners so the objective stands alone. On phones those instruments would need clearance above both thumbs.',
+'C · Field Manual. A printed equipment sheet leads with specifications. Rust marks actions and passive traits. A compact left column groups the combat readouts, leaving the rest of the field open.'];
+function field(){
+ const c=$('#field'),w=c.width=c.clientWidth,h=c.height=c.clientHeight,x=c.getContext('2d');
+ let seed=15;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ x.fillStyle='#585c43';x.fillRect(0,0,w,h);
+ for(let i=0;i<3500;i++){x.fillStyle=i%2?'#0001':'#fff1';x.fillRect(rand()*w,rand()*h,rand()*6,2)}
+ x.save();x.translate(w/2,h/2);x.rotate(-.33);x.fillStyle='#847964';x.fillRect(-w,-49,2*w,98);
+ x.strokeStyle='#b4a486';x.setLineDash([15,15]);x.strokeRect(-w,0,2*w,1);x.restore();
+ for(let i=0;i<w/7;i++){let a=rand()*w,b=rand()*h;if(Math.abs(b-h/2+(a-w/2)*.34)<65)continue;
+ for(let j=0;j<4;j++){x.fillStyle=['#242c21','#343e28','#404c32','#465838'][j];x.beginPath();x.arc(a-j*2,b-j*2,15-j*2,0,7);x.fill()}}
+ x.strokeStyle='#87f5d8';x.lineWidth=2;x.beginPath();x.arc(w*.64,h*.4,63,0,7);x.stroke();
+ x.save();x.translate(w*.64,h*.4);x.fillStyle='#293635';x.fillRect(-12,-12,24,24);x.fillStyle='#86ecd1';x.fillRect(-4,-4,8,8);x.restore();
+ x.save();x.translate(w/2,h/2);x.rotate(-.33);x.drawImage($('#unit'),-68,-44,170,84);x.restore()
+}
+function render(){
+ const i=selected,m=frame.contentWindow.studyModels[i],t=traits[i];
+ frame.contentWindow.mechIcon($('#unit'),m);
+ $('#serial').textContent='IF / 0'+(1+i)+'   •   '+m.name;
+ $('#role').textContent=m.role;$('h1').textContent=m.name;
+ $('.stats').innerHTML=['Hull','Armor','Speed'].map((v,j)=>'<span><small>'+v+'</small>'+[m.hp,m.armor,m.speed][j]+'</span>').join('');
+ $('#gun').textContent=m.weapon;
+ $('#ability').innerHTML='<b>'+t[0]+'</b><p>'+t[1]+'</p><b>'+t[2]+'</b><p>'+t[3]+'</p>';
+ $('.cta').textContent=i<3?'Deploy   ↗':'Unlock   /   '+(i===3?4:6)+' cores';
+ document.querySelectorAll('.rail button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ field()
+}
+function direction(i){
+ $('main').id='ABC'[i];$('#notes').textContent=notes[i];
+ document.querySelectorAll('#options button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ field()
+}
+document.querySelectorAll('#options button').forEach((b,i)=>b.onclick=()=>direction(i));
+document.querySelectorAll('.rail button').forEach((b,i)=>b.onclick=()=>{selected=i;if(frame.contentWindow.studyModels)render()});
+direction(Math.max(0,['#A','#B','#C'].indexOf(location.hash)));
+function start(){
+ const doc=frame.contentDocument,s=doc.createElement('script');
+ s.textContent="window.studyModels=['scout','assault','heavy','breacher','marksman'].map(id=>MECHS.find(m=>m.id===id)).map(m=>({...m,weapon:WEAPONS[m.starter].name}))";
+ doc.body.appendChild(s);render();setTimeout(render,1000)
+}
+frame.onload=start;if(frame.contentDocument.readyState==='complete'&&frame.contentWindow.mechIcon)start();
+window.addEventListener('resize',field)
+</script></html>

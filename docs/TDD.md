@@ -1,3 +1,11 @@
+## v0.11.180 • Profile reset
+
+Optional v3 freshStart suppresses Classic inheritance across reads and exports. Match the reviewed raw profile before writing. Block reset during storage faults and pending credits. The standalone concepts page uses Asset Lab for rendering.
+
+Settings > Save recovery > Reset account offers a separate confirmation. Export JSON first to keep a copy. Reset clears Operations cores, paid chassis, research and reward history, replaces the local backup and disables further Classic unlock imports. Settings and the retired Classic archive stay intact.
+
+[Compare R13 interface studies](https://breytont.github.io/IRONFALL/concepts.html) using sample data. Select a direction and chassis to compare hangars and static combat HUDs. The playable interface awaits owner selection.
+
 ## v0.11.179 • Operations profiles
 
 ResearchBank validates v1–3 at ironfall.operations.research.v1, archives the pre-migration record under .original and writes v3. Keep ironfall.v1 read-only. A confirmed damaged-profile restore saves the unreadable primary under .damaged. Unknown versions block writes. Revalidate the preview and storage value before committing. A failed .backup mirror never invalidates a committed purchase.

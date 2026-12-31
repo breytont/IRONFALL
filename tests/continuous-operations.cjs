@@ -614,6 +614,19 @@ if(!process.argv.includes('--pilot')&&process.argv[2]!=='--balance'){
    fail='';
    check(copy.retry()&&copy.status().mirrorOK&&copy.read()===10,'repair mirror');
    const file=copy.status().data;
+   const separate=new Map(saved);
+   separate.set('ironfall.v1',classic);
+   const local=()=>bank({getItem:k=>separate.get(k)??null,setItem:(k,v)=>separate.set(k,v)});
+   const account=local(),quote=account.status().resetQuote;
+   separate.set(accountKey,JSON.stringify({...JSON.parse(quote),cores:11}));
+   check(!account.reset(quote)&&local().read()===11,'reject stale reset');
+   const clean=local(),ticket=clean.status().resetQuote;
+   check(clean.reset(ticket)&&!clean.reset(ticket),'confirmed reset once');
+   const restarted=local();
+   check(restarted.read()===0&&!restarted.owned('breacher')&&!restarted.owned('marksman')&&
+     restarted.owned('assault')&&!restarted.rank('fire')&&!restarted.rank('support')&&
+     separate.get(mirror)===separate.get(accountKey)&&separate.get('ironfall.v1')===classic,'reset reload');
+   check(restarted.restore(restarted.preview(file))&&restarted.read()===10&&restarted.rank('fire')===3,'undo via export');
    check(!copy.preview(file),'healthy import blocked');
    saved.set(accountKey,'{corrupt');
    const recovery=bank(store),candidate=recovery.status().backup;

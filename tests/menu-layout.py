@@ -128,6 +128,26 @@ def run():
      page.locator("#save-import").set_input_files({"name":"profile.json","mimeType":"application/json","buffer":data})
      tap("#save-confirm")
      assert json.loads(current())==saved
+    if not mobile or w==320:
+     tap("#save-reset");check("reset confirmation");tap("#reset-cancel")
+     assert json.loads(current())==saved
+     tap("#save-reset");tap("#reset-confirm")
+     page.reload();page.locator("#op-start").wait_for()
+     cleared=json.loads(current())
+     assert cleared==dict(version=3,cores=0,chassis=[],combat={},receipts=[],freshStart=True)
+     assert "Available" not in page.locator("#op-mech-breacher").text_content()
+    if not mobile or w==320:
+     page.goto(url+"concepts.html")
+     page.wait_for_function("document.querySelector('h1').textContent==='VANGUARD'")
+     for i in range(3):
+      page.locator("#options button").nth(i).click()
+      assert page.locator('main').get_attribute('id')=='ABC'[i]
+      assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+      for j,name in enumerate(["WRAITH","VANGUARD","BASTION","KODIAK","LONGBOW"]):
+       page.locator(".rail button").nth(j).click()
+       assert page.locator("h1").text_content()==name
+       assert page.locator("#unit").evaluate("c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v)")
+     assert json.loads(current())==cleared
     assert not errors,errors
     print(f"PASS {w}x{h}",flush=True)
     context.close()
