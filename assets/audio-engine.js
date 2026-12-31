@@ -241,15 +241,43 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
   else{cache.delete(key);cache.set(key,buffer)}
   return playBuffer(buffer,{...options,gain:vol*(options.gain??1),rate:options.rate??[.97,1,1.035][variant]});
  }
+ // Load once per mixer. Missing or undecodable takes leave synthesis available.
+ const recordings=new Map();
+ async function loadTakes(id){
+  const takes=await Promise.all([1,2,3,4].map(async n=>{
+   try{
+    const response=await fetch('assets/sfx/'+id+'_0'+n+'.wav');
+    if(response.ok)return await ctx.decodeAudioData(await response.arrayBuffer());
+   }catch{/* Offline, unsupported format or network failure. */}
+  }));
+  const buffers=takes.filter(Boolean);
+  if(buffers.length)recordings.set(id,{buffers,last:-1});
+ }
+ const ready=typeof fetch==='function'&&typeof ctx.decodeAudioData==='function'
+  ?Promise.all(['machine','cannon','heavyStep'].map(loadTakes)):Promise.resolve();
  function playCombat(id,opts={}){
   if(muted||ctx.state!=='running'||!Number.isFinite(opts.gain??1)||(opts.gain??1)<=.001)return false;
+  const base=id.startsWith('heavyStep_')?'heavyStep':id;
+  const bank=recordings.get(base);
+  if(bank){
+   // Keep audio randomness separate from gameplay and share step history across terrain.
+   variationSeed^=variationSeed<<13;variationSeed^=variationSeed>>>17;variationSeed^=variationSeed<<5;
+   const count=bank.buffers.length;
+   let pick=(variationSeed>>>0)%(bank.last<0||count===1?count:count-1);
+   if(count>1&&pick>=bank.last&&bank.last>=0)pick++;
+   const gain=base==='heavyStep'?mechanical[id][6]*.62:combat[id][8];
+   const rate=id===base?1:Math.pow(stepSurfaces[id.slice(10)][1],.25);
+   const played=playBuffer(bank.buffers[pick],{...opts,gain:gain*(opts.gain??1),rate:opts.rate??rate});
+   if(played)bank.last=pick;
+   return played;
+  }
   const variant=sequence.get(id)||0;sequence.set(id,(variant+1)%3);
   const isMechanical=!!mechanical[id],isBattlefield=!!(ambience[id]||warnings[id]),key=(isBattlefield?'battlefield/':isMechanical?'mechanical/':'combat/')+id+'/'+variant;let buffer=cache.get(key);
   if(!buffer){buffer=isBattlefield?renderBattlefield(ctx,id,variant):isMechanical?renderMechanical(ctx,id,variant):renderCombat(ctx,id,variant);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
   else{cache.delete(key);cache.set(key,buffer)}
   return playBuffer(buffer,{...opts,gain:(isBattlefield?battlefieldGain(id):isMechanical?mechanical[id][6]:combat[id][8])*(opts.gain??1),rate:opts.rate??1});
  }
- return {output,legacy,spatial,playBuffer,register(id,buffers){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,buffers.slice())},
+ return {ready,output,legacy,spatial,playBuffer,register(id,buffers){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,buffers.slice())},
  play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):(combat[id]||mechanical[id]||ambience[id]||warnings[id])?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
  setMuted(value){muted=!!value;if(muted)this.stopAll()},stopAll(){for(const v of [...voices])remove(v,true)},
  stats(){return {active:voices.size,peak,dropped,cache:cache.size,maxVoices}}};
