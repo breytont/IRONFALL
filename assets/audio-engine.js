@@ -243,6 +243,23 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
  }
  // Load once per mixer. Missing or undecodable takes leave synthesis available.
  const recordings=new Map();
+ // Shape the close-up mix once at decode time, without extra per-shot nodes.
+ // Keep the original heavy takes for distant enemy mechs.
+ function closeTake(id,source){
+  if(id==='cannon')return source;
+  const gun=id==='machine',hz=source.sampleRate;
+  const result=ctx.createBuffer(1,source.length,hz);
+  const input=source.getChannelData(0),out=result.getChannelData(0);
+  const alpha=1-Math.exp(-2*Math.PI*(gun?1700:850)/hz);
+  let low=0;
+  for(let i=0;i<input.length;i++){
+   const x=input[i];
+   low+=alpha*(x-low);
+   const attack=gun?1+.48*clamp((.075-i/hz)/.05,0,1):1;
+   out[i]=attack*(x+(x-low)*(gun ? .32:.85));
+  }
+  return result;
+ }
  async function loadTakes(id){
   const takes=await Promise.all([1,2,3,4].map(async n=>{
    try{
@@ -251,7 +268,7 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
    }catch{/* Offline, unsupported format or network failure. */}
   }));
   const buffers=takes.filter(Boolean);
-  if(buffers.length)recordings.set(id,{buffers,last:-1});
+  if(buffers.length)recordings.set(id,{buffers,close:buffers.map(b=>closeTake(id,b)),last:-1});
  }
  const ready=typeof fetch==='function'&&typeof ctx.decodeAudioData==='function'
   ?Promise.all(['machine','cannon','heavyStep'].map(loadTakes)):Promise.resolve();
@@ -265,9 +282,11 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
    const count=bank.buffers.length;
    let pick=(variationSeed>>>0)%(bank.last<0||count===1?count:count-1);
    if(count>1&&pick>=bank.last&&bank.last>=0)pick++;
-   const gain=base==='heavyStep'?mechanical[id][6]*.62:combat[id][8];
+   const gain=base==='heavyStep'?mechanical[id][6]*(opts.enemyStep ? .62:1.55):
+    base==='machine' ? .32:combat[id][8];
+   const takes=opts.enemyStep?bank.buffers:bank.close;
    const rate=id===base?1:Math.pow(stepSurfaces[id.slice(10)][1],.25);
-   const played=playBuffer(bank.buffers[pick],{...opts,gain:gain*(opts.gain??1),rate:opts.rate??rate});
+   const played=playBuffer(takes[pick],{...opts,gain:gain*(opts.gain??1),rate:opts.rate??rate});
    if(played)bank.last=pick;
    return played;
   }
@@ -275,7 +294,7 @@ function create(ctx,{maxVoices=32,maxCache=96}={}){
   const isMechanical=!!mechanical[id],isBattlefield=!!(ambience[id]||warnings[id]),key=(isBattlefield?'battlefield/':isMechanical?'mechanical/':'combat/')+id+'/'+variant;let buffer=cache.get(key);
   if(!buffer){buffer=isBattlefield?renderBattlefield(ctx,id,variant):isMechanical?renderMechanical(ctx,id,variant):renderCombat(ctx,id,variant);if(cache.size>=maxCache)cache.delete(cache.keys().next().value);cache.set(key,buffer)}
   else{cache.delete(key);cache.set(key,buffer)}
-  return playBuffer(buffer,{...opts,gain:(isBattlefield?battlefieldGain(id):isMechanical?mechanical[id][6]:combat[id][8])*(opts.gain??1),rate:opts.rate??1});
+  return playBuffer(buffer,{...opts,gain:(isBattlefield?battlefieldGain(id):isMechanical?mechanical[id][6]*(!opts.enemyStep&&/^(light|medium|heavy)Step/.test(id)?1.32:1):combat[id][8])*(opts.gain??1),rate:opts.rate??1});
  }
  return {ready,output,legacy,spatial,playBuffer,register(id,buffers){if(!Array.isArray(buffers)||!buffers.length||buffers.some(b=>!b||!Number.isFinite(b.duration)))throw Error('Invalid sample bank');samples.set(id,buffers.slice())},
  play(id,opts={}){const bank=samples.get(id);return bank?playBuffer(bank[serial++%bank.length],opts):(combat[id]||mechanical[id]||ambience[id]||warnings[id])?playCombat(id,opts):presets[id]?legacy(presets[id],opts):false},
